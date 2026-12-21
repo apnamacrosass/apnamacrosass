@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/pages.css">
-<script src="js/currency.js" defer></script>
 <script src="js/site.js" defer></script>
 <style>
+.tgh { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); margin: 20px 0 -8px; }
 .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
 .tgrid a { display: grid; gap: 4px; padding: 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--tc); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
 .tgrid a b { font-size: 15px; } .tgrid a span { font-size: 13px; color: var(--mute); }
@@ -79,10 +79,9 @@ mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="ptop"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
-  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="create.html#projects">Projects</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html" aria-current="page">Free tools</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="index.html#cloud">GPU cloud console</a><a href="policy.html">Privacy and terms</a></div></details></nav>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="create.html#projects">Projects</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><div class="mg"><p class="mhd">3D labs</p><a href="index.html#home3d">Sun to computers in 3D</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="models.html">1000 3D models</a></div><div class="mg"><p class="mhd">Tools</p><a href="tools.html#sheet">Sheets (Excel files)</a><a href="tools.html#doc">Docs (Word files)</a><a href="tools.html#mail">Mail (send with Outlook)</a><a href="tools.html" aria-current="page">All free tools</a></div><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">Careers</p><a href="jobs.html">Job portal</a><a href="earn.html">Student earning offers</a></div><div class="mg"><p class="mhd">Help</p><a href="feedback.html">Feedback and support</a><a href="policy.html">Privacy and terms</a></div></div></details></nav>
   <div class="pact">
     <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
-    <span class="cursel" data-short></span>
     <div class="themesw"></div>
   </div>
   <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
@@ -91,8 +90,96 @@ mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
 <section class="phero"><div class="wrap">
   <p class="kick">Free tools · they run in your browser</p>
   <h1>Everything a learner and developer needs, in one place</h1>
-  <p class="lead">Code, design, plan your money, edit videos, read today's tech news and keep your files. No sign-up. Your work stays on your device.</p>
-  <nav class="tgrid" aria-label="Tools"><a href="#dev" style="--tc:#22d3ee"><i aria-hidden="true">🧰</i><b>Developer tools</b><span>JSON, Base64, JWT, regex, hash and more</span></a><a href="#play" style="--tc:#a78bfa"><i aria-hidden="true">▶️</i><b>Code playground</b><span>Run JavaScript, Python and HTML</span></a><a href="#canvas" style="--tc:#f472b6"><i aria-hidden="true">🎨</i><b>Design canvas</b><span>Posts, thumbnails and posters</span></a><a href="#sip" style="--tc:#22c55e"><i aria-hidden="true">📈</i><b>SIP calculator</b><span>Plan monthly investing</span></a><a href="#video" style="--tc:#fb923c"><i aria-hidden="true">🎬</i><b>Video editor</b><span>Trim, text, filters, export</span></a><a href="#news" style="--tc:#fbbf24"><i aria-hidden="true">📰</i><b>Live tech news</b><span>Top stories, worldwide</span></a><a href="#drive" style="--tc:#60a5fa"><i aria-hidden="true">🗂️</i><b>My drive</b><span>Files and notes on your device</span></a><a href="models.html" style="--tc:#38bdf8"><i aria-hidden="true">🧊</i><b>1000 3D models</b><span>Original designs to download</span></a></nav>
+  <p class="lead">Office tools that work with Excel and Word files, plus code, design, video, money and news. No sign-up. Your work stays on your device.</p>
+  <h2 class="tgh">Office</h2><nav class="tgrid" aria-label="Office tools"><a href="#sheet" style="--tc:#22c55e"><i aria-hidden="true">📊</i><b>Sheets</b><span>Spreadsheet with formulas · opens and saves Excel .xlsx</span></a><a href="#doc" style="--tc:#3b82f6"><i aria-hidden="true">📝</i><b>Docs</b><span>Documents · opens and saves Word .docx</span></a><a href="#mail" style="--tc:#0ea5e9"><i aria-hidden="true">✉️</i><b>Mail</b><span>Write emails · send with Outlook, Gmail or your app</span></a><a href="#drive" style="--tc:#60a5fa"><i aria-hidden="true">🗂️</i><b>My drive</b><span>Files and notes on your device</span></a></nav><h2 class="tgh">Code</h2><nav class="tgrid" aria-label="Code tools"><a href="#dev" style="--tc:#22d3ee"><i aria-hidden="true">🧰</i><b>Developer tools</b><span>JSON, Base64, JWT, regex, hash and more</span></a><a href="#play" style="--tc:#a78bfa"><i aria-hidden="true">▶️</i><b>Code playground</b><span>Run JavaScript, Python and HTML</span></a></nav><h2 class="tgh">Design and media</h2><nav class="tgrid" aria-label="Design and media tools"><a href="#canvas" style="--tc:#f472b6"><i aria-hidden="true">🎨</i><b>Design canvas</b><span>Posts, thumbnails and posters</span></a><a href="#video" style="--tc:#fb923c"><i aria-hidden="true">🎬</i><b>Video editor</b><span>Trim, text, filters, export</span></a><a href="models.html" style="--tc:#38bdf8"><i aria-hidden="true">🧊</i><b>1000 3D models</b><span>Original designs to download</span></a></nav><h2 class="tgh">Money and news</h2><nav class="tgrid" aria-label="Money and news tools"><a href="#sip" style="--tc:#22c55e"><i aria-hidden="true">📈</i><b>SIP calculator</b><span>Plan monthly investing</span></a><a href="#news" style="--tc:#fbbf24"><i aria-hidden="true">📰</i><b>Live tech news</b><span>Top stories, worldwide</span></a></nav>
+</div></section>
+<section class="psec" id="sheet" aria-labelledby="shH"><div class="wrap">
+  <div class="head"><h2 id="shH">📊 Sheets <span class="status live">Works now</span></h2><p>A spreadsheet with formulas like =SUM(B2:B9), =AVERAGE(), =IF(). Open Excel (.xlsx) or CSV files and save back to .xlsx for Excel, Google Sheets or LibreOffice. Your sheet is saved in this browser.</p></div>
+  <div class="card office">
+    <div class="otb" role="toolbar" aria-label="Sheet">
+      <input id="shName" class="oname" aria-label="Sheet name" maxlength="60">
+      <button type="button" id="shNew">New</button><button type="button" id="shSample">Example budget</button>
+      <label class="btn" for="shImport">Open .xlsx / .csv</label><input type="file" id="shImport" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <button type="button" id="shBold" aria-pressed="false" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button type="button" class="pri" id="shXlsx">Save as Excel (.xlsx)</button><button type="button" id="shCsv">Save as CSV</button>
+    </div>
+    <div class="fxbar"><span id="shCell" class="fxcell">A1</span><span class="fxi" aria-hidden="true">fx</span><input id="shFx" aria-label="Cell contents or formula" placeholder="Type a value or a formula like =SUM(A1:A5), then Enter" autocomplete="off" spellcheck="false"></div>
+    <div class="gridwrap"><table class="sgrid" id="shGrid" aria-label="Spreadsheet cells"></table></div>
+    <p class="ostat" id="shStat" aria-live="polite"></p>
+    <p class="sr-live" id="shMsg" aria-live="polite"></p>
+    <details><summary>How to use, and the formulas it knows</summary>
+      <p>Click a cell and type, then press Enter. Arrow keys move, Delete clears, F2 or double-click edits. Start with = for a formula.</p>
+      <p><b>Functions:</b> SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS, SQRT, POWER, MOD, INT, PI, IF, AND, OR, NOT, CONCAT, LEN, UPPER, LOWER, TODAY. <b>Operators:</b> + − * / ^ % &amp; and = &lt;&gt; &lt; &gt; &lt;= &gt;=.</p>
+      <p><b>Limits:</b> one sheet of 26 columns × 100 rows. When you open an Excel file, values and formulas from the first sheet are loaded; charts, colours and other formatting are not.</p>
+    </details>
+  </div>
+</div></section>
+<section class="psec" id="doc" aria-labelledby="docH"><div class="wrap">
+  <div class="head"><h2 id="docH">📝 Docs <span class="status live">Works now</span></h2><p>Write letters, reports, resumes and notes. Open Word (.docx), text or web files and save as a Word document, web page, text or PDF. Your document is saved in this browser.</p></div>
+  <div class="card office">
+    <div class="otb" role="toolbar" aria-label="Document">
+      <input id="docName" class="oname" aria-label="Document name" maxlength="60" value="My document">
+      <button type="button" id="docNew">New</button>
+      <label class="btn" for="docImport">Open .docx / .txt</label><input type="file" id="docImport" accept=".docx,.txt,.html,.htm,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      <span class="osep" aria-hidden="true"></span>
+      <button type="button" data-dcmd="bold" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-dcmd="italic" title="Italic (Ctrl+I)"><i>I</i></button><button type="button" data-dcmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+      <button type="button" data-dcmd="formatBlock:h1">Title</button><button type="button" data-dcmd="formatBlock:h2">Heading</button><button type="button" data-dcmd="formatBlock:p">Text</button>
+      <button type="button" data-dcmd="insertUnorderedList" title="Bullet list">• List</button><button type="button" data-dcmd="insertOrderedList" title="Numbered list">1. List</button>
+      <button type="button" data-dcmd="undo" title="Undo">↶</button><button type="button" data-dcmd="redo" title="Redo">↷</button>
+      <span class="osep" aria-hidden="true"></span>
+      <button type="button" class="pri" id="docDocx">Save as Word (.docx)</button><button type="button" id="docPrint">Print / PDF</button><button type="button" id="docHtml">.html</button><button type="button" id="docTxt">.txt</button>
+    </div>
+    <div id="docEd" class="docpage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document text" spellcheck="true"></div>
+    <p class="ostat" id="docCount"></p>
+    <p class="sr-live" id="docMsg" aria-live="polite"></p>
+    <p class="ostat">When you open a Word file, text, headings, bold, italic, underline and lists are kept. Images, tables and page layout are not.</p>
+  </div>
+</div></section>
+<section class="psec" id="mail" aria-labelledby="mlH"><div class="wrap">
+  <div class="head"><h2 id="mlH">✉️ Mail <span class="status live">Works now</span></h2><p>Write a professional email with ready templates, then send it with <b>Outlook</b>, Gmail or your own email app. Drafts and contacts are saved in this browser.</p></div>
+  <p class="note" role="note"><b>How sending works:</b> this site has no mail server, so it cannot read your inbox or send email by itself. It hands your finished email to Outlook on the web, Gmail or your email app, where you press Send. "Outlook desktop file" downloads an .eml draft that Outlook opens ready to send.</p>
+  <div class="mailgrid">
+    <form class="card office" id="mlForm" novalidate>
+      <label>Start from a template<select id="mlTpl"><option value="">Choose a template…</option><option value="job">Job application</option><option value="intern">Internship request</option><option value="meet">Meeting request</option><option value="follow">Follow-up</option><option value="thanks">Thank you</option><option value="leave">Leave request</option></select></label>
+      <label>To<input id="mlTo" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com, second@example.com"></label>
+      <details><summary>Cc and Bcc</summary><div class="fgrid" style="margin-top:8px"><label>Cc<input id="mlCc" type="text" inputmode="email"></label><label>Bcc<input id="mlBcc" type="text" inputmode="email"></label></div></details>
+      <label>Subject<input id="mlSub" maxlength="200"></label>
+      <label>Message<textarea id="mlBody" rows="12" maxlength="20000"></textarea></label>
+      <p class="ostat" id="mlInfo"></p>
+      <div class="row">
+        <a class="btn pri" id="mlOutlook" href="#" target="_blank" rel="noopener noreferrer">Send with Outlook (web)</a>
+        <a class="btn" id="mlGmail" href="#" target="_blank" rel="noopener noreferrer">Send with Gmail</a>
+        <a class="btn" id="mlApp" href="#">My email app</a>
+        <button type="button" id="mlEml">Outlook desktop file (.eml)</button>
+      </div>
+      <div class="row"><button type="button" id="mlSave">Save draft</button><button type="button" id="mlCopy">Copy</button><button type="button" id="mlClear">Clear</button></div>
+      <p class="sr-live" id="mlMsg" aria-live="polite"></p>
+    </form>
+    <aside class="card office">
+      <h3>Drafts</h3><ul class="mlist" id="mlDrafts"></ul>
+      <h3 style="margin-top:14px">Contacts</h3>
+      <form id="mlCForm" class="row"><input id="mlCName" placeholder="Name" maxlength="60" aria-label="Contact name"><input id="mlCEmail" placeholder="Email" maxlength="120" aria-label="Contact email"><button type="submit">Add</button></form>
+      <ul class="mlist" id="mlContacts"></ul>
+      <p class="ostat">Tap a contact to add it to To.</p>
+    </aside>
+  </div>
+</div></section>
+<section class="psec" id="drive" aria-labelledby="drH"><div class="wrap">
+  <div class="head"><h2 id="drH">🗂️ My drive</h2><p>Keep files and notes for your studies and projects. They are stored only in this browser, on this device: we never receive them.</p></div>
+  <p class="warnbox" style="margin-bottom:12px"><b>Only on this device.</b> Clearing your browser data deletes these files, and they do not sync to your other devices. Sharing with other people (choosing who can see a file) and chat need accounts and a server; they are planned and not active yet. Until then, the "Who can see it" choice is a label to plan sharing, and nothing is shared.</p>
+  <div class="split">
+    <div style="display:grid;gap:10px">
+      <div class="drop" id="drDrop"><p>Drop files here, or</p><label class="btn pri" style="cursor:pointer;margin-top:8px">⬆ Upload files<input type="file" id="drFile" multiple hidden></label><p class="note" style="margin-top:8px">Up to 50 MB per file.</p></div>
+      <div class="card" style="display:grid;gap:8px"><b>New note</b><input type="text" id="drNoteT" placeholder="Title" maxlength="80"><textarea id="drNote" placeholder="Write your note…" style="font-family:inherit;min-height:110px"></textarea><button type="button" id="drSave">Save note</button></div>
+      <p class="note" id="drUse" role="status"></p>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <input type="search" id="drQ" placeholder="Search your files" aria-label="Search your files">
+      <p class="note" id="drMsg" aria-live="polite"></p>
+      <ul class="files" id="drList"></ul>
+      <div class="card preview" id="drPrev" hidden></div>
+    </div>
+  </div>
 </div></section>
 <section class="psec" id="dev" aria-labelledby="devH"><div class="wrap">
   <div class="head"><h2 id="devH">🧰 Developer tools</h2><p>Everyday tools for developers. Everything runs in your browser: nothing you paste is sent anywhere.</p></div>
@@ -201,23 +288,6 @@ else:
   <ul class="news" id="nwList"><li class="empty">Loading the latest stories…</li></ul>
   <p class="note" style="margin-top:10px">Headlines come from the public Hacker News API (Y Combinator) and the DEV Community API. We do not write, edit or endorse these stories.</p>
 </div></section>
-<section class="psec" id="drive" aria-labelledby="drH"><div class="wrap">
-  <div class="head"><h2 id="drH">🗂️ My drive</h2><p>Keep files and notes for your studies and projects. They are stored only in this browser, on this device: we never receive them.</p></div>
-  <p class="warnbox" style="margin-bottom:12px"><b>Only on this device.</b> Clearing your browser data deletes these files, and they do not sync to your other devices. Sharing with other people (choosing who can see a file) and chat need accounts and a server; they are planned and not active yet. Until then, the "Who can see it" choice is a label to plan sharing, and nothing is shared.</p>
-  <div class="split">
-    <div style="display:grid;gap:10px">
-      <div class="drop" id="drDrop"><p>Drop files here, or</p><label class="btn pri" style="cursor:pointer;margin-top:8px">⬆ Upload files<input type="file" id="drFile" multiple hidden></label><p class="note" style="margin-top:8px">Up to 50 MB per file.</p></div>
-      <div class="card" style="display:grid;gap:8px"><b>New note</b><input type="text" id="drNoteT" placeholder="Title" maxlength="80"><textarea id="drNote" placeholder="Write your note…" style="font-family:inherit;min-height:110px"></textarea><button type="button" id="drSave">Save note</button></div>
-      <p class="note" id="drUse" role="status"></p>
-    </div>
-    <div style="display:grid;gap:10px;align-content:start">
-      <input type="search" id="drQ" placeholder="Search your files" aria-label="Search your files">
-      <p class="note" id="drMsg" aria-live="polite"></p>
-      <ul class="files" id="drList"></ul>
-      <div class="card preview" id="drPrev" hidden></div>
-    </div>
-  </div>
-</div></section>
 <section class="psec" id="sites" aria-labelledby="sitesH"><div class="wrap">
   <div class="head"><h2 id="sitesH">🧊 Our 3D design library: 1000 original models</h2><p>CPUs, GPUs, server racks, electric cars, rockets, satellites, solar systems, wind turbines, batteries and green data centers, all made for this site. Turn them in 3D and download GLB, STL or OBJ.</p></div>
   <p class="row"><a class="btn pri" href="models.html">Open the 3D design library</a></p>
@@ -229,8 +299,8 @@ else:
 <footer class="pfoot"><div class="wrap fcols">
   <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
   <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
-  <nav aria-label="Tools"><b>Tools</b><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#designlab">3D Design Lab</a></nav>
-  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <nav aria-label="Tools"><b>Tools and labs</b><a href="tools.html#sheet">Sheets, Docs and Mail</a><a href="tools.html">All free tools</a><a href="models.html">1000 3D models</a><a href="index.html#designlab">3D Design Lab</a><a href="jobs.html">Job portal</a></nav>
+  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Shankar Kumar</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
 <script type="module" src="js/tools/tools.js"></script>
 </body>

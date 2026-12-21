@@ -264,3 +264,38 @@ table.plain th, table.plain td { text-align: left; padding: 9px 10px; border-bot
 @media print { body.printpf main > section:not(#portfolio) { display: none !important; } body.printpf #portfolio .row { display: none; } }
 .toolbar .cursel { display: grid; gap: 4px; } .toolbar .cursel select { width: 100%; }
 @media (max-width: 860px) { .phero2 .orb3d { width: 150px; } .phero2 .wrap > div:last-child { display: none; } }
+/* Office tools: Sheets, Docs, Mail */
+.office { display: grid; gap: 10px; }
+.otb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.otb button, .otb .btn { min-height: 38px; padding: 0 11px; font-size: 14px; }
+.otb button[aria-pressed=true] { border-color: var(--acc); box-shadow: 0 0 0 2px var(--glow); }
+.oname { width: auto; flex: 1 1 180px; max-width: 260px; min-height: 38px; font-weight: 700; }
+.osep { width: 1px; align-self: stretch; background: var(--line); margin: 0 2px; }
+.fxbar { display: flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel2); }
+.fxcell { min-width: 58px; text-align: center; font-weight: 800; padding: 0 8px; border-right: 1px solid var(--line); }
+.fxi { font: italic 700 14px Georgia, serif; color: var(--mute); padding: 0 8px; }
+.fxbar input { border: 0; border-radius: 0; background: transparent; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.gridwrap { overflow: auto; max-height: 460px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.sgrid { border-collapse: separate; border-spacing: 0; font: 14px/1.2 Inter, system-ui, sans-serif; color: #0f172a; }
+.sgrid th { position: sticky; background: #eef2f8; color: #475569; font-weight: 600; font-size: 12.5px; border-right: 1px solid #d5dbe5; border-bottom: 1px solid #d5dbe5; padding: 4px 6px; z-index: 1; }
+.sgrid thead th { top: 0; min-width: 96px; } .sgrid tbody th { left: 0; min-width: 40px; text-align: center; }
+.sgrid thead th.corner { left: 0; z-index: 2; min-width: 40px; }
+.sgrid td { min-width: 96px; max-width: 220px; height: 26px; padding: 3px 6px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: cell; outline: none; }
+.sgrid td.n { text-align: right; font-variant-numeric: tabular-nums; } .sgrid td.b { font-weight: 800; } .sgrid td.e { color: #dc2626; font-weight: 700; }
+.sgrid td.sel { box-shadow: inset 0 0 0 2px #16a34a; background: #f0fdf4; }
+.ostat { font-size: 13.5px; color: var(--mute); }
+.docpage { min-height: 420px; max-height: 70vh; overflow: auto; background: #fff; color: #111; border-radius: 10px; border: 1px solid var(--line); padding: clamp(18px, 4vw, 48px); font: 17px/1.65 Georgia, "Times New Roman", serif; outline: none; }
+.docpage:focus { box-shadow: 0 0 0 3px var(--glow); }
+.docpage h1 { font: 800 30px/1.2 Archivo, sans-serif; color: #1e3a8a; margin: 0 0 12px; } .docpage h2 { font: 800 22px/1.25 Archivo, sans-serif; color: #1e3a8a; margin: 18px 0 8px; } .docpage h3 { font: 700 18px Archivo, sans-serif; }
+.docpage p { margin: 0 0 12px; } .docpage blockquote { margin: 0 0 12px 18px; font-style: italic; }
+.mailgrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px; margin-top: 12px; align-items: start; }
+@media (max-width: 860px) { .mailgrid { grid-template-columns: 1fr; } }
+.mailgrid label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.mlist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.mlist li { display: flex; gap: 6px; } .mlist li > button:first-child { flex: 1; display: grid; justify-items: start; text-align: left; min-height: 44px; height: auto; padding: 6px 10px; line-height: 1.3; }
+.mlist small { color: var(--mute); font-weight: 400; } .mlist .del { min-height: 44px; padding: 0 12px; } .mlist .empty { color: var(--mute); font-size: 14px; }
+/* Grouped "More" menu */
+.morelist .mhd { margin: 8px 10px 2px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7dd3fc; break-after: avoid; }
+.morelist .mhd:first-child { margin-top: 2px; }
+@media (min-width: 1241px) { .morelist { display: block; columns: 2; column-gap: 6px; width: 460px; } .morelist a { display: block; break-inside: avoid; } }
+.morelist .mg { display: grid; break-inside: avoid; }

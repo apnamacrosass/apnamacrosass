@@ -32,9 +32,23 @@ function packs(list, cur, live) {
     const btn = live
       ? `<button type="button" class="pri" data-buy="${esc(p.id)}"${me ? '' : ' disabled'}>Buy ${esc(money(p.amount, cur))}</button>`
       : `<a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('Buy tokens: ' + p.name + ' pack')}&body=${encodeURIComponent(`I want to buy the ${p.name} pack (${num(p.tokens)} tokens).`)}">Ask to buy</a>`;
-    return `<li><b>${esc(p.name)}</b><span class="wtok">${num(p.tokens)} tokens</span><span class="wcost">${esc(money(p.amount, cur))}</span><span class="note">${esc(unit)} per 100 tokens${save > 0 ? ' · save ' + save + '%' : ''}</span>${btn}</li>`;
+    return `<li><b>${esc(p.name)}</b><span class="wtok">${num(p.tokens)} tokens</span><span class="wcost">${esc(money(p.amount, cur))}<small class="wconv" data-amt="${p.amount / 100}" data-cur="${esc(cur)}"></small></span><span class="note">${esc(unit)} per 100 tokens${save > 0 ? ' · save ' + save + '%' : ''}</span>${btn}</li>`;
   }).join('');
 }
+
+// Show each pack's price converted to the currency picked in this panel. Payment stays in the pack's own currency.
+function convert() {
+  const C = window.apnamaCurrency; if (!C) return;
+  document.querySelectorAll('#wPacks .wconv').forEach(el => {
+    const from = el.dataset.cur, amt = +el.dataset.amt;
+    el.textContent = C.get() === from ? '' : ' ≈ ' + C.formatPlain(amt / C.rate(from) * C.rate());
+  });
+  const n = document.getElementById('wFx'); if (!n) return;
+  const i = C.info();
+  n.textContent = C.get() === 'INR' ? 'Prices are in Indian rupees, the currency you pay in.'
+    : `You pay in Indian rupees. The ${C.get()} amounts are estimates using ${i.live ? `${i.source} rates updated ${new Date(i.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}` : 'approximate fallback rates (live rates unavailable right now)'}.`;
+}
+window.apnamaCurrency?.onChange(convert);
 
 function render() {
   const live = !!(conf && conf.payments);
@@ -50,9 +64,10 @@ function render() {
   } else { $('#wHistBox').hidden = true; }
   const p = conf || EXAMPLE;
   packs(p.packs, p.currency, live);
+  convert();
   $('#wNote').textContent = live
-    ? 'Prices include taxes. Payment is handled by Razorpay (UPI, cards, net banking); this site never sees your card or bank details. Tokens are prepaid credit for ApNamaCroSasS servers.'
-    : 'Example prices. The team confirms the final price before you pay.';
+    ? 'You pay in Indian rupees; other currencies are estimates for reading only. Prices include taxes. Payment is handled by Razorpay (UPI, cards, net banking); this site never sees your card or bank details. Tokens are prepaid credit for ApNamaCroSasS servers.'
+    : 'Example prices in Indian rupees; other currencies are estimates for reading only. The team confirms the final price before you pay.';
   window.apnamaBalance = me ? me.balance : null;
   document.dispatchEvent(new CustomEvent('apnama-balance', { detail: me ? me.balance : null }));
 }

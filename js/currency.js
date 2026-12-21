@@ -43,6 +43,7 @@
     get: () => code,
     set(c) { if (!CURRENCIES.some(x => x[0] === c) || c === code) return; code = c; store.set(KEY, c); sync(); subs.forEach(f => { try { f(code); } catch (e) { console.error(e); } }); },
     convert: usd => usd * rate(code),
+    rate: c => rate(c || code),
     // Converted value in the chosen currency. USD stays exact; anything else is marked "≈".
     format(usd, opts = {}) { const v = usd * rate(code); return (code === 'USD' || opts.noApprox ? '' : '≈ ') + nf(code, v); },
     formatPlain: n => nf(code, n),
