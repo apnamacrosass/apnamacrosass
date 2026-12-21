@@ -29,10 +29,12 @@ Each one goes Learn → quick check (Design unlocks after a correct answer) → 
 
 ## Careers, tools, themes and policy
 
+- `models.html`: 3D design library of 1000 original models (CPUs, GPUs, server racks, electric cars, rockets, satellites, solar systems, wind turbines, batteries and EV charging, green data centers). `js/models/gen.js` builds each one from its number with a seeded generator, so nothing is copied from other sites. Turn them in 3D, change the main colour and download GLB, STL, OBJ or PNG.
 - `jobs.html`: careers directory of 600+ real tech companies worldwide (AI, software, chips, electronics, automation, design and more). It links only to each company's official site, a LinkedIn jobs search and, for companies in India, a Naukri search. It never lists invented job openings. Filters, saved companies and "Today's 12".
 - `tools.html`: free tools that run in the browser.
   - Developer tools: JSON, Base64, URL, JWT decoder, hashes, UUID, passwords, regex, timestamps, colours, word count.
   - Code playground: JavaScript, Python (Pyodide, downloaded on first run) and HTML, plus a lesson on calling Claude from your own server.
-  - Also: a design canvas, a SIP calculator, a video trimmer/exporter, live tech news (Hacker News and DEV), a private drive (IndexedDB, this device only) and the top 10 3D-model websites.
+  - Also: a design canvas, a SIP calculator, a video trimmer/exporter, live tech news (Hacker News and DEV) and a private drive (IndexedDB, this device only).
+- Downloads go through `js/dl.js`, which keeps the file link alive long enough for phones and shows a tap-to-save link if the browser blocks the automatic download.
 - Background themes: dark, white and light grey, set by `js/theme.js` and saved in the browser.
 - `policy.html`: privacy policy, terms of use and disclaimers.

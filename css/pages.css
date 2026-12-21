@@ -63,3 +63,9 @@ pre { background: var(--panel2); border: 1px solid var(--line); border-radius: 1
 
 footer.pfoot { padding: 26px 0 40px; color: var(--mute); font-size: 14px; }
 footer.pfoot .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+
+/* Instagram: brand icon on every Instagram link, and a header button */
+a[href*="instagram.com"]::before, a[href*="ig.me/"]::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: .4em; vertical-align: -.2em; border-radius: 28%; background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cdefs%3E%3CradialGradient id="g" cx="30%25" cy="107%25" r="150%25"%3E%3Cstop offset="0" stop-color="%23fdf497"/%3E%3Cstop offset=".05" stop-color="%23fdf497"/%3E%3Cstop offset=".45" stop-color="%23fd5949"/%3E%3Cstop offset=".6" stop-color="%23d6249f"/%3E%3Cstop offset=".9" stop-color="%23285AEB"/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width="24" height="24" rx="6" fill="url(%23g)"/%3E%3Crect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="%23fff" stroke-width="1.8"/%3E%3Ccircle cx="12" cy="12" r="3.3" fill="none" stroke="%23fff" stroke-width="1.8"/%3E%3Ccircle cx="16.3" cy="7.7" r="1.1" fill="%23fff"/%3E%3C/svg%3E') center / contain no-repeat; flex: none; }
+.ptop .pig { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); white-space: nowrap; }
+.ptop .pig:hover { background: linear-gradient(90deg, rgba(253,89,73,.4), rgba(214,36,159,.4), rgba(40,90,235,.4)); }
+@media (max-width: 900px) { .ptop .pig .igt { display: none; } .ptop .pig { padding: 0 10px; } .ptop .pig::before { margin-right: 0; width: 1.45em; height: 1.45em; } }

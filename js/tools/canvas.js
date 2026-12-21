@@ -1,3 +1,4 @@
+import { saveBlob, downloadNote } from '../dl.js';
 // Design canvas: a small editor for posts, thumbnails and posters. Items are drawn on a <canvas>
 // at the real export size; the design (photos included, when they fit) is saved in localStorage.
 const KEY = 'apnama-canvas';
@@ -158,7 +159,7 @@ export function initCanvas() {
   $('cvUndo').addEventListener('click', () => { const p = hist.pop(); if (!p) return; doc = JSON.parse(p); sel = null; syncBg(); renderProps(); draw(); persist(); });
   $('cvPng').addEventListener('click', () => {
     draw(true);
-    cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `apnamacrosass-design-${doc.size}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); draw(); }, 'image/png');
+    cv.toBlob(b => { const name = `apnamacrosass-design-${doc.size}.png`; downloadNote($('cvMsg'), saveBlob(b, name), name); draw(); }, 'image/png');
   });
   document.addEventListener('keydown', e => {
     if (!sel || document.activeElement !== document.body && document.activeElement !== cv) return;

@@ -1,3 +1,4 @@
+import { saveBlob, downloadNote } from '../dl.js';
 // My drive: files and notes stored in this browser's IndexedDB. Nothing is uploaded to a server.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MAX = 50 * 1024 * 1024;
@@ -74,7 +75,7 @@ export function initDrive() {
   list.addEventListener('click', async e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const f = files.find(x => x.id === b.closest('li').dataset.id), prev = $('drPrev');
-    if (b.dataset.act === 'get') { const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+    if (b.dataset.act === 'get') downloadNote($('drMsg'), saveBlob(f.blob, f.name), f.name);
     if (b.dataset.act === 'del' && confirm(`Delete "${f.name}" from this browser?`)) { await del(f.id); prev.hidden = true; refresh(); }
     if (b.dataset.act === 'ren') { const n = prompt('New name', f.name); if (n && n.trim()) { f.name = n.trim().slice(0, 120); await put(f); render(); } }
     if (b.dataset.act === 'open') {

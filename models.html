@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D design library: 1000 original models of CPUs, GPUs, cars, rockets and solar | ApNamaCroSasS</title>
+<meta name="description" content="1000 original 3D designs made for ApNamaCroSasS: CPUs, GPUs, server racks, electric cars, rockets, satellites, solar systems, wind turbines, batteries and green data centers. Rotate in 3D and download GLB, STL or OBJ.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+.mtools { display: grid; grid-template-columns: 2fr auto auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+@media (max-width: 700px) { .mtools { grid-template-columns: 1fr 1fr; } .mtools .q { grid-column: 1 / -1; } }
+.mcats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.mcats button { min-height: 38px; font-size: 14px; }
+.mcats button[aria-pressed=true] { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; border-color: #3b82f6; }
+.mcats b { font-weight: 600; opacity: .75; margin-left: 4px; font-size: 12.5px; }
+#mSaved[aria-pressed=true] { background: rgba(245,158,11,.15); border-color: #f59e0b; }
+.mbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 6px 0 10px; font-weight: 700; }
+.mgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.mcard { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.mcard .open { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; min-height: 0; cursor: pointer; color: inherit; font: inherit; }
+.mthumb { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: linear-gradient(160deg, #13306f, #0b1a44); }
+.mthumb.wait { animation: mpulse 1.2s ease-in-out infinite; }
+@keyframes mpulse { 50% { opacity: .55; } }
+.mcap { display: grid; gap: 2px; padding: 9px 11px 11px; }
+.mcap .mnum { font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.mcap .mname { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
+.mstar { position: absolute; top: 8px; right: 8px; width: 38px; min-height: 38px; padding: 0; font-size: 18px; background: rgba(8,15,40,.6); color: #fff; border-color: rgba(255,255,255,.3); }
+.mstar[aria-pressed=true] { color: #fbbf24; border-color: #fbbf24; }
+.mfeat { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+dialog.mv { width: min(1180px, 100vw - 16px); max-height: calc(100vh - 16px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); overflow: auto; }
+dialog.mv::backdrop { background: rgba(3,8,25,.72); }
+.mvgrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); }
+@media (max-width: 860px) { .mvgrid { grid-template-columns: 1fr; } }
+.mvstage { position: relative; min-height: 420px; background: #0b1a44; }
+.mvstage canvas { display: block; width: 100%; height: 100%; min-height: 420px; touch-action: none; }
+@media (max-width: 860px) { .mvstage, .mvstage canvas { min-height: 56vh; } }
+.mvhint { position: absolute; left: 10px; bottom: 8px; font-size: 12.5px; color: #cfe0ff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 8px; pointer-events: none; }
+.mvside { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.mvtop { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.mvside h2 { font-size: 22px; }
+.mvspecs { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14.5px; }
+.mvspecs dt { color: var(--mute); }
+.mvspecs dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.mvopts { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14.5px; }
+.mvopts label { display: inline-flex; gap: 6px; align-items: center; }
+.mvdl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mvdl button { font-size: 14px; }
+.mvmsg { font-size: 13.5px; color: var(--mute); min-height: 1.2em; }
+.mvnav { display: flex; gap: 8px; }
+.mvnav button { flex: 1; }
+.howm { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.osites { columns: 2 220px; padding-left: 18px; margin: 8px 0 0; font-size: 14.5px; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38">ApNamaCroSasS</a>
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="models.html" aria-current="page">3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Tools</a><a href="policy.html">Policy</a></nav>
+  <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
+  <div class="themesw"></div>
+</div></header>
+<main id="main">
+<section class="phero"><div class="wrap">
+  <p class="kick">ApNamaCroSasS 3D design library</p>
+  <h1>1000 original 3D designs you can open, turn and download</h1>
+  <p class="lead">CPUs, GPUs, server racks, electric cars, rockets, satellites, solar energy systems, wind turbines, batteries and EV charging, and green data centers. Every design was made for this site by our own 3D design code. They are not copied from other websites. Open one to rotate it in 3D, change its colour and download it as GLB, STL or OBJ for Blender, games or 3D printing.</p>
+  <div class="row" style="margin-top:14px"><button class="pri" id="mRandom" type="button">🎲 Open a random design</button><a class="btn" href="#lib">Browse all 1000</a></div>
+</div></section>
+
+<section class="psec" id="today" aria-labelledby="todayH"><div class="wrap">
+  <div class="head"><h2 id="todayH">⭐ Today's 8 designs</h2><p>A new set every day, one from each of eight categories. Come back tomorrow for the next eight.</p></div>
+  <ul class="mfeat" id="mToday"></ul>
+</div></section>
+
+<section class="psec" id="lib" aria-labelledby="libH"><div class="wrap">
+  <div class="head"><h2 id="libH">🧊 All designs</h2><p>Pick a category, search by name or number, and press ★ to keep your favourites on this device.</p></div>
+  <div class="mcats" id="mCats" role="group" aria-label="Category"></div>
+  <div class="mtools">
+    <label class="f q">Search<input id="mQ" type="search" placeholder="e.g. pickup, 9 engine, tracker, #0417" autocomplete="off"></label>
+    <button id="mSaved" type="button" aria-pressed="false">★ Saved</button>
+    <button id="mTop" type="button">Clear filters</button>
+  </div>
+  <div class="mbar"><span id="mCount" aria-live="polite"></span><span id="mIdx" class="note"></span></div>
+  <ul class="mgrid" id="mList"></ul>
+  <div class="row" style="justify-content:center;margin-top:14px"><button id="mMore" type="button">Show more</button></div>
+</div></section>
+
+<section class="psec" id="howm" aria-labelledby="howH"><div class="wrap">
+  <div class="head"><h2 id="howH">How these designs are made</h2></div>
+  <div class="howm">
+    <div class="card"><h3>Made by code</h3><p class="note" style="margin-top:6px">Each design number is a seed. Our generator turns it into sizes, shapes, colours and part counts (fans, engines, panels, turbines), so design #0417 is always the same model.</p></div>
+    <div class="card"><h3>Concept numbers</h3><p class="note" style="margin-top:6px">Specs such as cores, range or MW are concept values for learning. They are not real products and are not from any manufacturer.</p></div>
+    <div class="card"><h3>Free to download</h3><p class="note" style="margin-top:6px">GLB keeps colours and opens in Blender, three.js, Unity and Windows 3D Viewer. STL is for 3D printing (some thin parts may need thickening). OBJ is for most 3D apps.</p></div>
+  </div>
+  <details style="margin-top:14px"><summary><b>Other 3D model websites</b></summary>
+    <p class="note" style="margin-top:6px">Models on these websites belong to their creators and their licences, so they are not copied here. You can visit them directly. We are not affiliated with them.</p>
+    <ul class="osites">
+      <li><a href="https://www.turbosquid.com" target="_blank" rel="noopener">TurboSquid</a></li><li><a href="https://sketchfab.com" target="_blank" rel="noopener">Sketchfab</a></li><li><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a></li><li><a href="https://grabcad.com/library" target="_blank" rel="noopener">GrabCAD Community</a></li><li><a href="https://www.nvidia.com/en-us/omniverse/" target="_blank" rel="noopener">NVIDIA Omniverse</a></li><li><a href="https://www.cgtrader.com" target="_blank" rel="noopener">CGTrader</a></li><li><a href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a></li><li><a href="https://www.printables.com" target="_blank" rel="noopener">Printables</a></li><li><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a></li><li><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a></li>
+    </ul>
+  </details>
+</div></section>
+</main>
+
+<dialog class="mv" id="mv" aria-labelledby="mvTitle">
+  <div class="mvgrid">
+    <div class="mvstage" id="mvStage"><span class="mvhint">Drag to turn · scroll or pinch to zoom</span></div>
+    <div class="mvside">
+      <div class="mvtop"><div><p class="mnum" id="mvNum" style="color:var(--acc);font-weight:700;font-size:13px"></p><h2 id="mvTitle"></h2><p class="note" id="mvCat"></p></div><button type="button" id="mvClose" aria-label="Close">✕</button></div>
+      <dl class="mvspecs" id="mvSpecs"></dl>
+      <div class="mvopts">
+        <label><input type="checkbox" id="mvRot" checked> Auto-rotate</label>
+        <label><input type="checkbox" id="mvAnim" checked> Moving parts</label>
+        <label><input type="checkbox" id="mvWire"> Wireframe</label>
+        <label>Main colour <input type="color" id="mvColor" value="#e5e7eb"></label>
+        <button type="button" id="mvColorReset" style="min-height:34px;font-size:13px">Reset colour</button>
+      </div>
+      <div class="mvdl">
+        <button class="pri" type="button" data-fmt="glb">⬇ GLB (colour)</button>
+        <button type="button" data-fmt="stl">⬇ STL (3D print)</button>
+        <button type="button" data-fmt="obj">⬇ OBJ</button>
+        <button type="button" data-fmt="png">⬇ PNG picture</button>
+      </div>
+      <p class="mvmsg" id="mvMsg" aria-live="polite"></p>
+      <div class="row"><button type="button" id="mvStar" aria-pressed="false">☆ Save</button><button type="button" id="mvLink">🔗 Copy link</button></div>
+      <div class="mvnav"><button type="button" id="mvPrev">← Previous</button><button type="button" id="mvNext">Next →</button></div>
+    </div>
+  </div>
+</dialog>
+<footer class="pfoot"><div class="wrap">
+  <span>ApNamaCroSasS · <a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a> · <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a></span>
+  <span><a href="policy.html">Privacy policy and terms</a></span>
+</div></footer>
+<script type="module" src="js/models/library.js"></script>
+</body>
+</html>

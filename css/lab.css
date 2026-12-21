@@ -511,3 +511,8 @@ html[data-bg=gray] :is(canvas, img, video, iframe, svg, .noinv):not(svg *) { fil
 .sidebgsw { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; font-size: 13px; font-weight: 700; color: #b0c3e8; }
 @media (max-width: 640px) { header .themesw { display: none; } }
 .sidebgsw .themesw .tname { display: none; }
+/* Keep the Instagram icon in its real colours under the white and light grey backgrounds */
+html[data-bg=white] :is(a[href*="instagram.com"], a[href*="ig.me/"])::before,
+html[data-bg=gray] :is(a[href*="instagram.com"], a[href*="ig.me/"])::before { filter: invert(1) hue-rotate(180deg); }
+header .iglink { margin-left: auto; margin-right: 8px; white-space: nowrap; }
+@media (max-width: 640px) { header .iglink { margin-right: 0; } header .iglink + .themesw + .sidetog { margin-left: 8px; } }
