@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative design and innovation studio | ApNamaCroSasS</title>
+<meta name="description" content="Design in 3D, run solar and wind experiments, plan projects with milestones, take weekly innovation challenges and build a portfolio.">
+<meta name="theme-color" content="#0c1d47">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/currency.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html" aria-current="page">Create</a><a href="create.html#projects">Projects</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="index.html#cloud">GPU cloud console</a><a href="policy.html">Privacy and terms</a></div></details></nav>
+  <div class="pact">
+    <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
+    <span class="cursel" data-short></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="phero2"><div class="wrap">
+  <div><p class="kick">Creative design and innovation studio</p><h1>From an idea to a <span class="grad">working project</span></h1><p class="lead">Design in 3D, run real physics experiments, plan projects with milestones, take on weekly challenges and build a portfolio. Each tool is labelled so you know exactly what works today.</p><div class="stats"><div class="stat"><b id="cProj">0</b><span>your projects</span></div><div class="stat"><b id="cMs">0</b><span>milestones done</span></div><div class="stat"><b>6</b><span>working tools</span></div></div></div>
+  <div><div class="orb3d" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="core"></div></div></div>
+</div></section>
+<section class="psec " id="tools" aria-labelledby="tools-h"><div class="wrap">
+  <div class="head"><h2 id="tools-h">Studio tools</h2><p><span class="status live">Works now</span> runs fully in your browser. <span class="status local">On this device</span> works, but is saved only in this browser. <span class="status planned">Planned</span> needs accounts and a server, and is not built yet.</p></div>
+  <div class="cgrid" id="toolGrid"></div>
+</div></section>
+<section class="psec " id="lab3d" aria-labelledby="lab3d-h"><div class="wrap">
+  <div class="head"><h2 id="lab3d-h">3D experimentation area</h2><p>Real formulas, not animations. Change the inputs and the numbers update.</p></div>
+  <div class="lab3d">
+  <div class="stage" id="solarStage" aria-label="3D solar panel and sun"><p class="empty" id="solarLoad" style="margin:12px">Loading the 3D view…</p></div>
+  <div class="card gcard" style="display:grid;gap:10px;align-content:start">
+    <h3>Solar panel angle experiment <span class="status live">Works now</span></h3>
+    <label>Sun height above the horizon: <b id="sunV">50°</b><input type="range" id="sunA" min="5" max="90" value="50"></label>
+    <label>Panel tilt from flat: <b id="tiltV">30°</b><input type="range" id="tiltA" min="0" max="90" value="30"></label>
+    <label>Panel rating (W)<input type="number" id="ratedW" value="400" min="10" max="1000"></label>
+    <p class="readout" id="solarOut">–</p>
+    <p style="color:var(--mute);font-size:14px">Power ≈ rating × cos θ, where θ is the angle between the sunlight and the line straight out of the panel. Best power when the panel faces the sun (θ = 0). This ignores clouds, heat and the atmosphere. In the 3D view the yellow line is sunlight and the green line points straight out of the panel.</p>
+    <p id="solarTip" class="note info"></p>
+  </div>
+ </div>
+ <div class="card gcard" style="margin-top:14px;display:grid;gap:10px">
+  <h3>Wind turbine power calculator <span class="status live">Works now</span></h3>
+  <div class="fgrid">
+    <label>Wind speed (m/s)<input type="number" id="wV" value="8" min="0" max="30" step="0.5"></label>
+    <label>Blade length (m)<input type="number" id="wR" value="40" min="1" max="120"></label>
+    <label>Efficiency Cp (max 0.59)<input type="number" id="wCp" value="0.4" min="0" max="0.59" step="0.01"></label>
+    <label>Air density (kg/m³)<input type="number" id="wRho" value="1.225" min="0.9" max="1.4" step="0.005"></label>
+  </div>
+  <p class="readout" id="windOut">–</p>
+  <p style="color:var(--mute);font-size:14px">P = ½ × ρ × A × v³ × Cp, with A = π × r². Doubling the wind speed gives 8 times the power. No turbine can beat Cp = 0.593 (the Betz limit). Real turbines also cap output at their rated power.</p>
+ </div>
+</div></section>
+<section class="psec " id="projects" aria-labelledby="projects-h"><div class="wrap">
+  <div class="head"><h2 id="projects-h">Project dashboard</h2><p><span class="status local">On this device</span> Projects are saved in this browser. Export a file to back them up or move them to another device.</p></div>
+  <form id="newProj" class="card gcard" style="display:grid;gap:10px">
+   <div class="fgrid"><label>Project name<input id="pName" required maxlength="80" placeholder="e.g. Solar phone charger"></label>
+   <label>Subject<select id="pSub"></select></label></div>
+   <label>Problem it solves<textarea id="pDesc" maxlength="600" placeholder="Who has the problem, and how will you know you solved it?"></textarea></label>
+   <label>Milestones (one per line)<textarea id="pMs" placeholder="Research&#10;Design&#10;Build a prototype&#10;Test and measure&#10;Share results"></textarea></label>
+   <div class="row"><button class="pri" type="submit">Create project</button><button type="button" id="pExport">Export all (JSON)</button><label class="btn" for="pImport" style="cursor:pointer">Import JSON</label><input type="file" id="pImport" accept="application/json,.json" hidden></div>
+   <p class="sr-live" id="pMsg" aria-live="polite"></p>
+ </form>
+ <div class="cgrid" id="projList" style="margin-top:14px"></div>
+</div></section>
+<section class="psec " id="ideas" aria-labelledby="ideas-h"><div class="wrap">
+  <div class="head"><h2 id="ideas-h">Idea development</h2><p>Shape an idea in four steps, then turn it into a project or send it to the team.</p></div>
+  <form id="ideaForm" class="card gcard" style="display:grid;gap:10px">
+   <div class="fgrid"><label>Idea title<input id="iTitle" maxlength="80" required></label><label>Who is it for?<input id="iWho" maxlength="120"></label></div>
+   <label>The problem<textarea id="iProb" maxlength="600"></textarea></label>
+   <label>Your solution<textarea id="iSol" maxlength="600"></textarea></label>
+   <label>How you will test it<textarea id="iTest" maxlength="400"></textarea></label>
+   <div class="row"><button type="submit" class="pri">Turn into a project</button><a class="btn" id="iMail" href="#">Email this idea to the team</a></div>
+   <p style="color:var(--mute);font-size:13.5px">"Email this idea" opens your own email app with the text filled in, addressed to supporthumindhub@gmail.com. Nothing is sent until you press send there.</p>
+ </form>
+</div></section>
+<section class="psec " id="weekly" aria-labelledby="weekly-h"><div class="wrap">
+  <div class="head"><h2 id="weekly-h">Weekly innovation challenge</h2><p>A new challenge every week. Start it and it becomes a project with milestones.</p></div>
+  <div id="weeklyBox" class="card gcard"></div>
+</div></section>
+<section class="psec " id="problems" aria-labelledby="problems-h"><div class="wrap">
+  <div class="head"><h2 id="problems-h">Problem-solving challenges</h2><p>Real-world problems to work on. Pick one to start a project.</p></div>
+  <div class="cgrid" id="probGrid"></div>
+</div></section>
+<section class="psec " id="featured" aria-labelledby="featured-h"><div class="wrap">
+  <div class="head"><h2 id="featured-h">Featured innovative projects</h2><p>Example builds written by the ApNamaCroSasS team to show what a strong project looks like. They are not community submissions.</p></div>
+  <div class="cgrid" id="featGrid"></div>
+</div></section>
+<section class="psec " id="portfolio" aria-labelledby="portfolio-h"><div class="wrap">
+  <div class="head"><h2 id="portfolio-h">Your portfolio</h2><p><span class="status local">On this device</span> Built from your projects and badges. Print it to PDF or download it as a web page.</p></div>
+  <div class="row noprint"><button type="button" id="pfPrint">Print or save as PDF</button><button type="button" id="pfDl">Download as HTML</button></div><div id="pfBox" class="card gcard" style="margin-top:12px"></div>
+</div></section>
+<section class="psec " id="showcase" aria-labelledby="showcase-h"><div class="wrap">
+  <div class="head"><h2 id="showcase-h">Community showcase</h2><p><span class="status planned">Planned</span> A public gallery needs accounts, moderation and a server, which this site does not have yet. Until then, share your project with us and we may feature it with your permission.</p></div>
+  <p><a class="btn" href="community.html#share">Share your project</a></p>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
+  <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
+  <nav aria-label="Tools"><b>Tools</b><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#designlab">3D Design Lab</a></nav>
+  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+</div></footer>
+<script src="js/progress.js"></script>
+<script type="module" src="js/create.js"></script>
+</body>
+</html>

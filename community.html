@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community and collaboration | ApNamaCroSasS</title>
+<meta name="description" content="Share ideas, problems, research and projects with the ApNamaCroSasS community. Positive, educational and respectful.">
+<meta name="theme-color" content="#0c1d47">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/currency.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="create.html#projects">Projects</a><a href="community.html" aria-current="page">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="index.html#cloud">GPU cloud console</a><a href="policy.html">Privacy and terms</a></div></details></nav>
+  <div class="pact">
+    <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
+    <span class="cursel" data-short></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="phero2"><div class="wrap">
+  <div><p class="kick">Community and collaboration</p><h1>Share ideas. Solve problems. <span class="grad">Build together.</span></h1><p class="lead">A positive, educational and respectful space for curious minds. Share an idea, a problem worth solving, research, or a project you are proud of.</p></div>
+  <div><div class="orb3d" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="core"></div></div></div>
+</div></section>
+<section class="psec " id="rules" aria-labelledby="rules-h"><div class="wrap">
+  <div class="head"><h2 id="rules-h">Community guidelines</h2></div>
+  <div class="cgrid">
+  <div class="tcard gcard"><span class="ico">🤝</span><h3>Be respectful</h3><p>Critique ideas, never people. Everyone starts as a beginner.</p></div>
+  <div class="tcard gcard"><span class="ico">🎓</span><h3>Keep it educational</h3><p>Science, technology, engineering, learning and making things. No politics, no religion debates, no hate.</p></div>
+  <div class="tcard gcard"><span class="ico">✅</span><h3>Be honest</h3><p>Share your own work, credit sources, and say what you have not tested yet.</p></div>
+  <div class="tcard gcard"><span class="ico">🛡️</span><h3>Stay safe</h3><p>No personal phone numbers, addresses or passwords in public. No spam or paid promotions.</p></div>
+ </div>
+</div></section>
+<section class="psec " id="share" aria-labelledby="share-h"><div class="wrap">
+  <div class="head"><h2 id="share-h">Share with the community</h2><p>Choose what you want to share. The form opens your own email app with everything filled in, addressed to supporthumindhub@gmail.com. Nothing is posted publicly or sent until you press send.</p></div>
+  <form id="comForm" class="card gcard" style="display:grid;gap:12px">
+  <fieldset class="choice" style="border:0;padding:0;margin:0"><legend class="sr">What are you sharing?</legend>
+   <label><input type="radio" name="ct" value="Idea" checked> 💡 An idea</label>
+   <label><input type="radio" name="ct" value="Problem to solve"> 🧩 A problem to solve</label>
+   <label><input type="radio" name="ct" value="Collaboration request"> 🤝 Looking for collaborators</label>
+   <label><input type="radio" name="ct" value="Research"> 📄 Research</label>
+   <label><input type="radio" name="ct" value="Project showcase"> 🏆 A project to showcase</label>
+  </fieldset>
+  <div class="fgrid"><label>Title<input id="cTitle" required maxlength="100"></label><label>Your name (optional)<input id="cName" maxlength="60"></label></div>
+  <label>Details<textarea id="cBody" required maxlength="3000" placeholder="What is it, why does it matter, what help do you need?"></textarea></label>
+  <label>Link (optional: GitHub, video, paper)<input id="cLink" type="url" maxlength="300" placeholder="https://"></label>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cOk"> You may feature this publicly with my name.</label>
+  <div class="row"><button class="pri" type="submit">Open in my email app</button><button type="button" id="cCopy">Copy the message</button><a class="btn" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener noreferrer">Message us on Instagram</a></div>
+  <p class="sr-live" id="cMsg" aria-live="polite"></p>
+ </form>
+</div></section>
+<section class="psec " id="board" aria-labelledby="board-h"><div class="wrap">
+  <div class="head"><h2 id="board-h">Open problem board</h2><p>Real problems, picked by the ApNamaCroSasS team. Start a project on any of them in the Create studio.</p></div>
+  <div class="cgrid" id="comProbs"></div>
+</div></section>
+<section class="psec " id="status" aria-labelledby="status-h"><div class="wrap">
+  <div class="head"><h2 id="status-h">What works today and what is planned</h2></div>
+  <table class="plain"><thead><tr><th>Feature</th><th>Status</th><th>How it works</th></tr></thead><tbody>
+  <tr><td>Share ideas, problems, research, projects</td><td><span class="status live">Works now</span></td><td>By email to the team, through your own email app, or on Instagram.</td></tr>
+  <tr><td>Open problem board</td><td><span class="status live">Works now</span></td><td>Curated by the team; start a project from any problem.</td></tr>
+  <tr><td>Public profiles, posts and comments</td><td><span class="status planned">Planned</span></td><td>Needs accounts, moderation and a database.</td></tr>
+  <tr><td>Real-time team collaboration</td><td><span class="status planned">Planned</span></td><td>Needs a server. For now, share a project file exported from Create.</td></tr>
+ </tbody></table>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
+  <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
+  <nav aria-label="Tools"><b>Tools</b><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#designlab">3D Design Lab</a></nav>
+  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+</div></footer>
+<script type="module" src="js/community.js"></script>
+</body>
+</html>

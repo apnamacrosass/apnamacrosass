@@ -1,40 +1,183 @@
-# ApNamaCroSasS (AMS) · 3D Green Energy Data Center
+# ApNamaCroSasS · 3D Green Energy AI Data Center
 
-Interactive 3D learning site: solar system, the energy chain from the Sun to every computer, a 3D data center campus, GPU server assembly, simulation, GPU and CPU cloud console, and more.
+An interactive learning lab in the browser. A renewable-powered AI campus in 3D: solar, wind, substation, battery storage, data hall, GPU servers, networking and cooling. You can explore it, assemble a server, wire the systems together and run a simulated day of operation. The page also keeps the earlier explainers on chips, CPUs, LLMs, quantum computing, operating systems, the internet, encryption and GPS ("More tech").
 
-Live on GitHub Pages: Settings > Pages > Deploy from a branch > `main` / root.
+The site is static (HTML, CSS, JavaScript, three.js). It needs no build step and runs without a backend. The included Node server is optional: it adds accounts, buying tokens through Razorpay, and live AI answers when you host it yourself.
 
-Contact: supporthumindhub@gmail.com · Instagram @apnamacrosass
+## What works
 
-## Run it locally
+| Area | What it does |
+|---|---|
+| 1 Home | Introduction, feature tiles, campus figures, energy path, saved progress. Beside the 3D solar system: a 3D energy chain from the Sun through solar, wind, grid and batteries to a data center, then to an algorithm on a CPU, cloud servers, an LLM on GPUs and a quantum computer. Day and night, narrated tour in English or Hindi, power ladder with solar panels needed |
+| Sidebar | Every section in a left sidebar (a drawer on phones) |
+| Universities and research | 60 sources: 20 world universities, 20 world research centres and 20 Indian government, power and university organisations with what they do and links to their official websites (no affiliation) |
+| 2 3D lab | Four modes (Explore, Assemble, Connect, Simulate). Camera presets, free orbit, labels, transparent building, isolate selected, power, network and cooling flow layers, guided tour with narration, construction animation, operation animation |
+| 3, 4, 7 Topic sections | Equipment cards by zone with "Show in 3D" and "Listen" |
+| 5 Assembly | Drag parts (or tap, or pick from a list) onto slots. Wrong slot or wrong order shows a red or orange flash and a reason. Includes exploded view, transparent lid, hints, reset, progress and step list. Progress is saved in this browser |
+| 6 Connections | 13 links (DC, AC, grid, battery, network, cooling). An invalid link flashes red. The system test fails with a reason until every link is made and the server is built |
+| 8 Simulation | Solar, wind, battery, grid, IT and cooling power, GPU and CPU load, network, rack temperatures, PUE, renewable share, CO₂ avoided, status. Five scenarios, 24-hour charts. Every value is labelled as simulated |
+| 9 Assistant | An offline guide that answers from the site's own data. A deeper answer from Claude where available (see below). Listen in English or Hindi. Voice input where available |
+| 10 Question, then purpose form | Ask first, get an answer, then the purpose form opens. Validation included. It prepares an email or Instagram message; **nothing is sent or stored by the site** |
+| 11 Library | All 47 components, with search and zone filters |
+| GPU and CPU cloud | 54 GPUs and CPUs with a 3D model and a 30-second design video each, a server builder priced in tokens per hour, saved servers, compare, and a request by email or Instagram |
+| Buy tokens | Token packs. With the server: account, balance, history and payment through Razorpay. Without it: example packs and an email or Instagram link |
+| 12 Contact | supporthumindhub@gmail.com and Instagram @apnamacrosass |
 
-ES modules do not load from `file://`, so serve the folder:
+## Learn, create, community and earn pages
+
+All pages share one header (Home, Learn, Explore, Create, Projects, Community, Earn, About, Feedback, plus "More" for the 3D lab, Design Lab, cloud console, 3D models, job portal, tools and policy), a currency picker, a theme switch and a floating Feedback button.
+
+| Page | What it does | Edit the content in |
+|---|---|---|
+| learn.html | 12 subjects × Beginner, Intermediate, Advanced: key ideas, 3-question quizzes, an auto-checked practice challenge, a project, free courses and research papers. Daily challenge with streak, progress bar and 13 badges earned only from checked activity | js/data/learn.js |
+| create.html | Studio tools labelled Works now / On this device / Planned, a 3D solar-panel angle experiment (three.js, loaded on demand), a wind power calculator, project dashboard with milestones and JSON export/import, idea development, weekly innovation challenge, open problems, team example projects, printable portfolio | js/data/studio.js |
+| explore.html | One page linking every existing feature | scratchpad generator (static HTML) |
+| community.html | Guidelines, share an idea, problem, research, collaboration request or project by email, open problem board, live-vs-planned table | js/data/studio.js (problems) |
+| earn.html | Student earning programs with category, region and text filters, estimated payout converted to your currency, source link and check date. Buttons open the official site in a new tab | js/data/offersData.js (put your own referral link in `affiliateUrl`) |
+| about.html | Mission, what works today, data, contact | – |
+| feedback.html | Feedback, idea, technical issue, feature request or support. Builds an email to supporthumindhub@gmail.com in your own email app, a Gmail web link, or copies the text. Nothing is sent by the site | – |
+
+Shared scripts: `js/currency.js` (18 currencies, daily rates from open.er-api.com with Frankfurter as backup, 12-hour cache, labelled fallback rates), `js/progress.js` (learning progress, projects and badges in localStorage), `js/site.js` (mobile menu, feedback button, card tilt, reveal on scroll).
+
+**Needs a backend before it can exist (not built):** accounts and sync across devices, public community posts and comments, the community showcase gallery, real-time collaboration, a server-side email form, and live job openings.
+
+## Files
+
+```
+index.html            Page: sections, older explainers, page styles
+css/lab.css           Lab styles (dark graphite with green accents, responsive, focus states, reduced motion)
+js/lab/data.js        Structured data: zones, 47 components, camera presets, parts, links, scenarios, guide articles, tour
+js/lab/scene.js       Renderer, camera, orbit controls, environment lighting, picking, labels, camera flights
+js/lab/campus.js      The 3D campus and its animated energy, network and coolant flows
+js/lab/assembly.js    Server assembly bench and the wiring layout
+js/lab/sim.js         Simulation model (runs in the browser)
+js/lab/voice.js       Speech narration with subtitles; dictation hook
+js/lab/assistant.js   Offline guide search, and Claude answers through the platform or your backend
+js/lab/main.js        Connects the UI to everything above (lazy-loads the 3D modules)
+js/lab/solar.js       Home page 3D solar system
+js/lab/compute3d.js   Home page 3D energy chain: Sun to algorithm, cloud, LLM and quantum computer
+js/lab/catalog.js     The 54 GPUs and CPUs of the cloud console, sizes, regions, example token rates
+js/lab/cloud3d.js     3D model and 30-second design video for each chip
+js/lab/wallet.js      Buy tokens panel: account, balance, token packs, Razorpay Checkout
+server/app.mjs        The server: site, accounts, token payments, optional AI answers
+server/db.mjs         SQLite tables and the token ledger (credits each payment once)
+server/auth.mjs       Password hashing (scrypt) and login sessions
+server/razorpay.mjs   Razorpay orders and signature checks (REST API, no SDK)
+server/ask.mjs        Optional Claude answers for the assistant
+server/packs.json     Token packs and prices (EXAMPLE values: set your own)
+server/test-payments.mjs  npm test: 25 checks against a fake Razorpay
+.env.example          Settings to copy into .env
+package.json          Only for the server
+```
+
+## Run locally
+
+ES modules do not load from `file://`, so serve the folder over HTTP:
+
+```bash
+cd mfg3d
+```
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open http://localhost:8080.
+Then open http://localhost:8080. Any static server works, for example `npx serve`.
 
-## Notes
+## Deploy
 
-- Online token payment and live AI answers need a separate Node server; on GitHub Pages the Buy tokens panel offers email and Instagram instead, and the assistant answers from its built-in guide.
-- The 3D engine (three.js r128) loads from public CDNs.
+Upload `index.html`, `css/` and `js/` to any static host, such as GitHub Pages, Netlify, Vercel or Cloudflare Pages. Do not upload `server/`, `.env` or `node_modules/` to a static host. A static host cannot take payments; for that, run the server below.
 
-## 3D Design Lab (`#designlab`)
-Five experiments: LED and resistor, solar string, battery pack, cable and breaker, GPU server cooling.
-Each one goes Learn → quick check (Design unlocks after a correct answer) → Design (you choose every value) → Test.
-`js/lab/designlab-data.js` holds the formulas and checks (pure, testable in Node); `js/lab/designlab3d.js` builds the
-3D lab room and rebuilds the apparatus from your design; `js/lab/designlab.js` is the UI. Progress is kept in localStorage only.
+three.js r128 loads from cdnjs and jsDelivr. To host it yourself, download `three.min.js` and `OrbitControls.js` from the three 0.128.0 package and change the two `<script src>` tags at the bottom of `index.html`.
 
-## Careers, tools, themes and policy
+## The server: buying tokens and live AI answers
 
-- `models.html`: 3D design library of 1000 original models (CPUs, GPUs, server racks, electric cars, rockets, satellites, solar systems, wind turbines, batteries and EV charging, green data centers). `js/models/gen.js` builds each one from its number with a seeded generator, so nothing is copied from other sites. Turn them in 3D, change the main colour and download GLB, STL, OBJ or PNG.
-- `jobs.html`: careers directory of 600+ real tech companies worldwide (AI, software, chips, electronics, automation, design and more). It links only to each company's official site, a LinkedIn jobs search and, for companies in India, a Naukri search. It never lists invented job openings. Filters, saved companies and "Today's 12".
-- `tools.html`: free tools that run in the browser.
-  - Developer tools: JSON, Base64, URL, JWT decoder, hashes, UUID, passwords, regex, timestamps, colours, word count.
-  - Code playground: JavaScript, Python (Pyodide, downloaded on first run) and HTML, plus a lesson on calling Claude from your own server.
-  - Also: a design canvas, a SIP calculator, a video trimmer/exporter, live tech news (Hacker News and DEV) and a private drive (IndexedDB, this device only).
-- Downloads go through `js/dl.js`, which keeps the file link alive long enough for phones and shows a tap-to-save link if the browser blocks the automatic download.
-- Background themes: dark, white and light grey, set by `js/theme.js` and saved in the browser.
-- `policy.html`: privacy policy, terms of use and disclaimers.
+Without the server the site still works fully, and the **Buy tokens** panel shows example packs with an email or Instagram link. Nothing pretends to charge anyone. With the server, people can create an account, pay through Razorpay (UPI, cards, net banking) and see their token balance.
+
+### How a payment works
+
+1. The person logs in and clicks **Buy** on a pack. The server looks up the price in `server/packs.json` (the browser never sends the amount) and creates a Razorpay order.
+2. Razorpay Checkout opens. The card or UPI details go to Razorpay only; this site never sees them.
+3. When the payment succeeds, the server checks Razorpay's signature, asks Razorpay whether the order is paid, and only then adds the tokens.
+4. The Razorpay webhook (`order.paid`, `payment.captured`) and a check every 10 minutes catch payments where the person closed the tab early.
+5. Every token change is a row in an append-only ledger, and each order can be credited only once, however many times Razorpay or the browser reports it. A wrong amount is never credited.
+
+### Set it up
+
+Needs Node 22.13 or later.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env
+```
+
+Fill in `.env`:
+
+- `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` from Razorpay dashboard > Account & Settings > API keys. Start with **test mode** keys (`rzp_test_...`); switch to live keys after Razorpay activates your account (business PAN, bank account and KYC).
+- `RAZORPAY_WEBHOOK_SECRET`: in Razorpay dashboard > Webhooks, add `https://YOUR-DOMAIN/api/razorpay/webhook` with the events `order.paid` and `payment.captured`, and choose a secret.
+- `PUBLIC_ORIGIN`: your site address exactly as the browser shows it, for example `https://apnamacrosass.com`. With `https://` the login cookie is marked Secure.
+- `TRUST_PROXY=1` only if a reverse proxy (Nginx, a hosting panel, Cloudflare) sits in front of Node.
+
+Set your real prices in `server/packs.json` (amounts are in paise and include GST) and keep the example list at the top of `js/lab/wallet.js` in step with it.
+
+Turn the panel on by adding this line to `index.html` before the `js/lab/main.js` script:
+
+```html
+<script>window.APNAMA_CONFIG = { api: true, aiEndpoint: '/api/ask' };</script>
+```
+
+Leave out `aiEndpoint` if you do not use the AI assistant. Then start it:
+
+```bash
+npm start
+```
+
+The site is at http://localhost:8787. Check everything without real keys:
+
+```bash
+npm test
+```
+
+In Razorpay test mode, pay with the test cards or test UPI IDs from Razorpay's documentation, then confirm the tokens appear.
+
+### Live AI answers (optional)
+
+Set `ANTHROPIC_API_KEY` in `.env` and the server answers `POST /api/ask` with `{ "question": "...", "lang": "en" | "hi" }`. On your own computer you can sign in instead of using a key:
+
+```bash
+ant auth login
+```
+
+Then start with `APNAMA_ASSISTANT=1` set. The default model is `claude-opus-5-5` (`APNAMA_MODEL` changes it), effort is low because answers are short, server-side refusal fallbacks are on, and each IP address can ask 20 questions per 10 minutes.
+
+### Security notes
+
+- Secrets live only in `.env` or your host's secret settings, never in `index.html` or `js/`. `.env`, `server/` and the database are never served.
+- Passwords are hashed with scrypt; sessions are random tokens stored only as hashes, in an HttpOnly, SameSite=Lax cookie.
+- Requests that change anything must come from your own site (Origin check) and be JSON. Logins, sign-ups, orders and AI questions are rate-limited.
+- Back up `server/data/apnama.db`: it holds accounts and balances.
+- Tokens are prepaid credit for your own servers only. Before going live, publish terms, a refund policy and a privacy policy (Razorpay asks for these), and check GST invoicing with your accountant.
+- Not built yet: spending tokens when a server runs, password reset by email, and an admin page. Until then, the team starts servers and deducts tokens by hand.
+
+### Deploy
+
+Run it on any host with Node 22.13 or later and a disk that persists (a VPS, Hostinger VPS, Render with a disk, Railway, Fly.io with a volume). Serverless hosts without a disk do not suit SQLite. Put HTTPS in front (Nginx, Caddy or your host's panel), set `PUBLIC_ORIGIN` to the https address and `TRUST_PROXY=1`.
+
+## Contact form: making it actually send
+
+The purpose form never claims to send anything. It prepares the message and offers email (mailto), Instagram DM and copy. To deliver submissions automatically, connect one of these and then change the confirmation text:
+
+- **A form service** (Formspree, Basin, Getform): POST the fields to their endpoint and show success only after a 2xx response.
+- **Your own endpoint**: add `POST /api/contact` to the proxy. Validate the fields, rate-limit, and send through an email API (Resend, Postmark, SES) with the key in an environment variable. Store messages in a database if you need a record.
+
+## Honest limits
+
+- The 3D models are built from code (boxes, cylinders, tubes), not imported CAD or GLB files. They are accurate in layout and function, not photoreal.
+- All figures are typical teaching values for a generic campus, and all live numbers are simulated.
+- Voices depend on the device. Hindi narration needs a Hindi voice installed; without one, Hindi subtitles show with no sound.
+- Voice input works through the claude.ai dictation capability (Chromium browsers and the desktop app). The site does not open the microphone directly.
+- Progress (assembly, connections, quiz) is stored in this browser's localStorage only.
+- Token prices and hardware rates are examples until you set your own. Payments run only on your own server with your Razorpay account; the claude.ai copy cannot take payments.

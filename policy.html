@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/pages.css">
+<script src="js/currency.js" defer></script>
+<script src="js/site.js" defer></script>
 <style>
 .pol { max-width: 82ch; display: grid; gap: 14px; }
 .pol h2 { margin-top: 18px; font-size: 24px; } .pol h3 { margin-top: 6px; }
@@ -21,10 +23,14 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="ptop"><div class="wrap">
-  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38">ApNamaCroSasS</a>
-  <nav aria-label="Site"><a href="index.html">Home</a><a href="models.html">3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Tools</a><a href="policy.html" aria-current="page">Policy</a></nav>
-  <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
-  <div class="themesw"></div>
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="create.html#projects">Projects</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="index.html#cloud">GPU cloud console</a><a href="policy.html" aria-current="page">Privacy and terms</a></div></details></nav>
+  <div class="pact">
+    <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
+    <span class="cursel" data-short></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
 </div></header>
 <main id="main">
 <section class="phero"><div class="wrap">
@@ -53,6 +59,9 @@
 <tr><td>apnama-play, apnama-canvas, apnama-sip</td><td>Your code, your design and your calculator values</td></tr>
 <tr><td>apnama-drive (IndexedDB)</td><td>Files and notes you put in My drive</td></tr>
 <tr><td>apnama-news-* (this tab only)</td><td>A 10-minute copy of the news headlines, so the page loads faster</td></tr>
+<tr><td>apnama-progress</td><td>Learning center quiz scores, daily challenge streak and solved challenges</td></tr>
+<tr><td>apnama-projects</td><td>Your projects and milestones in the Create studio</td></tr>
+<tr><td>apnama-currency, apnama-fx</td><td>Your chosen currency, and a 12-hour copy of the exchange rates</td></tr>
 <tr><td>Other apnama-* and it3d-* keys</td><td>Lab settings, saved servers, quiz progress and similar learning progress</td></tr>
 </tbody></table>
 <h2 id="third">3. Other services the site uses</h2>
@@ -61,6 +70,8 @@
   <li><b>GitHub Pages</b> (GitHub, Inc.) hosts the website.</li>
   <li><b>Google Fonts</b> provides the Archivo and Inter fonts.</li>
   <li><b>cdnjs (Cloudflare) and jsDelivr</b> provide the three.js 3D library and, only when you run Python, the Pyodide Python interpreter.</li>
+  <li><b>ExchangeRate-API (open.er-api.com), with Frankfurter (ECB rates) as a backup,</b> provides daily exchange rates for showing prices in your currency. The request contains no personal data. Conversions are for reading only; the site does not process payments in other currencies.</li>
+  <li><b>Email links (mailto:)</b> on the Feedback, Community and Create pages open your own email app. Nothing is sent until you press send there.</li>
   <li><b>Hacker News API and DEV Community API</b> provide the live tech headlines, only when you open the news on the Tools page.</li>
   <li><b>Links to other websites</b> (companies, universities, 3D sites, Instagram) open those websites, which have their own policies.</li>
 </ul>
@@ -83,9 +94,11 @@
 <p>Questions about this policy, or a request about your data: email <a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a> or message <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">@apnamacrosass on Instagram</a>.</p>
 </div></section>
 </main>
-<footer class="pfoot"><div class="wrap">
-  <span>ApNamaCroSasS · <a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a> · <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a></span>
-  <span><a href="policy.html">Privacy policy and terms</a></span>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
+  <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
+  <nav aria-label="Tools"><b>Tools</b><a href="models.html">1000 3D models</a><a href="jobs.html">Job portal</a><a href="tools.html">Free tools</a><a href="index.html#designlab">3D Design Lab</a></nav>
+  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
 </body>
 </html>
