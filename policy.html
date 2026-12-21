@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy and terms | ApNamaCroSasS</title>
 <meta name="description" content="Privacy policy, terms of use and disclaimer for ApNamaCroSasS. No accounts, no tracking: your files and progress stay on your device.">
@@ -35,7 +39,7 @@
   <p class="kick">Policy</p>
   <h1>Privacy policy, terms of use and disclaimer</h1>
   <p class="lead">Plain-language rules for ApNamaCroSasS. Effective 21 December 2026. If we change them, we update this page and the date.</p>
-  <nav class="toc" aria-label="On this page" style="margin-top:14px"><a class="btn" href="#privacy">Privacy</a><a class="btn" href="#storage">What is stored on your device</a><a class="btn" href="#third">Other services</a><a class="btn" href="#terms">Terms of use</a><a class="btn" href="#disclaimer">Disclaimer</a><a class="btn" href="#contact">Contact</a></nav>
+  <nav class="toc" aria-label="On this page" style="margin-top:14px"><a class="btn" href="#privacy">Privacy</a><a class="btn" href="#storage">What is stored on your device</a><a class="btn" href="#third">Other services</a><a class="btn" href="#terms">Terms of use</a><a class="btn" href="#disclaimer">Disclaimer</a><a class="btn" href="#security">Security</a><a class="btn" href="#contact">Contact</a></nav>
 </div></section>
 <section class="psec"><div class="wrap pol">
 <h2 id="privacy">1. Privacy policy</h2>
@@ -43,7 +47,7 @@
 <ul>
   <li><b>No sign-up.</b> You can use every page and tool without giving us your name, email or phone number.</li>
   <li><b>Your files stay with you.</b> Files and notes in "My drive", your designs, code, edited videos and calculator values are saved only in your browser on your device. We never receive them.</li>
-  <li><b>Contact form.</b> The contact form only prepares a message for your own email app or Instagram. Nothing is sent until you press send there, and it then goes to supporthumindhub@gmail.com or @apnamacrosass. We use your message only to reply to you.</li>
+  <li><b>Contact form.</b> The contact form only prepares a message for your own email app or Instagram. Nothing is sent until you press send there, and it then goes to apnamacrosass@gmail.com or @apnamacrosass. We use your message only to reply to you.</li>
   <li><b>Voice and narration</b> use your device's built-in speech voice, on your device.</li>
   <li><b>Payments are not active</b> on this website. If online token purchases are switched on in future, payments will be handled by a regulated payment provider, and this policy will be updated before that happens.</li>
   <li><b>Children.</b> The site is for learners of all ages and does not ask anyone for personal information.</li>
@@ -68,7 +72,8 @@
 <ul>
   <li><b>GitHub Pages</b> (GitHub, Inc.) hosts the website.</li>
   <li><b>Google Fonts</b> provides the Archivo and Inter fonts.</li>
-  <li><b>cdnjs (Cloudflare) and jsDelivr</b> provide the three.js 3D library and, only when you run Python, the Pyodide Python interpreter.</li>
+  <li><b>jsDelivr</b> provides the Pyodide Python interpreter, only when you run Python in the code playground. The three.js 3D library is served from this website itself.</li>
+  <li><b>Razorpay</b> opens its payment window only when you buy GPU tokens. Card and UPI details go to Razorpay, never to this website.</li>
   <li><b>ExchangeRate-API (open.er-api.com), with Frankfurter (ECB rates) as a backup,</b> provides daily exchange rates for showing prices in your currency. The request contains no personal data. Conversions are for reading only; the site does not process payments in other currencies.</li>
   <li><b>Email links (mailto:)</b> on the Feedback, Community and Create pages open your own email app. Nothing is sent until you press send there.</li>
   <li><b>Hacker News API and DEV Community API</b> provide the live tech headlines, only when you open the news on the Tools page.</li>
@@ -89,15 +94,26 @@
   <li><b>Money:</b> the SIP calculator shows estimates from the numbers you enter. Market returns are not guaranteed. It is not financial advice; speak to a registered adviser before you invest.</li>
   <li><b>News:</b> headlines come from public community feeds. We do not write, check or endorse them.</li>
 </ul>
-<h2 id="contact">6. Contact</h2>
-<p>Questions about this policy, or a request about your data: email <a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a> or message <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">@apnamacrosass on Instagram</a>.</p>
+<h2 id="security">6. Security</h2>
+<p>What protects this website and you:</p>
+<ul>
+  <li><b>HTTPS only.</b> GitHub Pages serves the site over an encrypted connection, and every page asks the browser to upgrade any plain-HTTP request.</li>
+  <li><b>Content Security Policy on every page.</b> The browser runs only this site’s own scripts and refuses scripts from anywhere else, so code slipped into a page cannot run. Each page may connect only to the services listed above. The code playground on the Tools page must run the code you type, so that page alone allows it, inside a sandbox.</li>
+  <li><b>No secret keys in the website.</b> No API key, payment secret or password is in the pages or in their code. Payment and AI keys live only on a server, in environment variables.</li>
+  <li><b>Your files stay with you.</b> Sheets, Docs, Mail drafts and the drive are kept in your browser. Files you open are cleaned of scripts before they are shown.</li>
+  <li><b>No trackers or ads.</b> There is no analytics, advertising or tracking code.</li>
+  <li><b>The 3D library is served from this site</b>, not from an outside code network, so a problem at another company cannot change our pages.</li>
+</ul>
+<p>No website can promise it will never have a problem. If you find one, please email <a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a> privately before telling others, so we can fix it. Our <a href="https://shankarkolhua-ops.github.io/apnamacrosass/.well-known/security.txt">security.txt</a> has the same contact.</p>
+<h2 id="contact">7. Contact</h2>
+<p>Questions about this policy, or a request about your data: email <a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a> or message <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">@apnamacrosass on Instagram</a>.</p>
 </div></section>
 </main>
 <footer class="pfoot"><div class="wrap fcols">
   <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
   <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
   <nav aria-label="Tools"><b>Tools and labs</b><a href="tools.html#sheet">Sheets, Docs and Mail</a><a href="tools.html">All free tools</a><a href="models.html">1000 3D models</a><a href="index.html#designlab">3D Design Lab</a><a href="jobs.html">Job portal</a></nav>
-  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <div><b>Contact</b><a href="https://shankarkolhua-ops.github.io/apnamacrosass/">🌐 Live site: shankarkolhua-ops.github.io/apnamacrosass</a><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
 </body>
 </html>

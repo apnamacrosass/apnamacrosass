@@ -4,7 +4,7 @@ import { TOOLS, WEEKLY, PROBLEMS, FEATURED } from './data/studio.js';
 import { SUBJECTS } from './data/learn.js';
 
 const P = window.apnamaProgress;
-const TO = 'supporthumindhub@gmail.com';
+const TO = 'apnamacrosass@gmail.com';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const subName = id => (SUBJECTS.find(s => s.id === id) || {}).name || 'General';
@@ -37,7 +37,7 @@ let scene = null;
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
 async function initSolar() {
   const stage = $('solarStage');
-  try { if (!window.THREE) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'); }
+  try { if (!window.THREE) await loadScript('js/vendor/three/three.min.js'); }
   catch { $('solarLoad').textContent = 'The 3D view could not load (offline?). The calculator still works.'; return; }
   const T = window.THREE;
   let renderer;

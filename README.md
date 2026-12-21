@@ -21,7 +21,7 @@ The site is static (HTML, CSS, JavaScript, three.js). It needs no build step and
 | 11 Library | All 47 components, with search and zone filters |
 | GPU and CPU cloud | 54 GPUs and CPUs with a 3D model and a 30-second design video each, a server builder priced in tokens per hour, saved servers, compare, and a request by email or Instagram |
 | Buy tokens | Token packs. With the server: account, balance, history and payment through Razorpay. Without it: example packs and an email or Instagram link |
-| 12 Contact | supporthumindhub@gmail.com and Instagram @apnamacrosass |
+| 12 Contact | apnamacrosass@gmail.com and Instagram @apnamacrosass |
 
 ## Learn, create, community and earn pages
 
@@ -36,7 +36,7 @@ All pages share one header (Home, Learn, Explore, Create, Projects, Community, E
 | earn.html | Student earning programs with category, region and text filters, estimated payout converted to your currency, source link and check date. Buttons open the official site in a new tab | js/data/offersData.js (put your own referral link in `affiliateUrl`) |
 | tools.html#sheet, #doc, #mail | Office tools. **Sheets**: many files, each with up to 20 sheets (tabs), cross-sheet formulas (=Summary!B2), insert/delete rows and columns, formula parser (no eval), opens .xlsx (all sheets)/.csv, saves .xlsx/.csv. **Docs**: many documents; editor that opens .docx/.txt/.html (whitelist-sanitised) and saves .docx/.html/.txt or prints to PDF. **Mail**: templates, drafts and contacts, sends through Outlook on the web, Gmail, the email app, or an .eml draft for Outlook desktop. No mail server: it cannot read an inbox or send by itself | js/tools/sheet.js, doc.js, mail.js, files.js (file list: New, Save, Duplicate, Delete), zip.js |
 | about.html | Mission, what works today, data, contact | – |
-| feedback.html | Feedback, idea, technical issue, feature request or support. Builds an email to supporthumindhub@gmail.com in your own email app, a Gmail web link, or copies the text. Nothing is sent by the site | – |
+| feedback.html | Feedback, idea, technical issue, feature request or support. Builds an email to apnamacrosass@gmail.com in your own email app, a Gmail web link, or copies the text. Nothing is sent by the site | – |
 
 Navigation uses the same seven groups everywhere (home sidebar, the More menu, Explore): Learn, 3D labs, Create, Office and free tools, GPU cloud, Careers and earning, Community and help. The currency picker appears only where prices are shown: Buy tokens (pay in INR, other currencies are estimates) and Earn.
 
@@ -184,3 +184,12 @@ The purpose form never claims to send anything. It prepares the message and offe
 - Voice input works through the claude.ai dictation capability (Chromium browsers and the desktop app). The site does not open the microphone directly.
 - Progress (assembly, connections, quiz) is stored in this browser's localStorage only.
 - Token prices and hardware rates are examples until you set your own. Payments run only on your own server with your Razorpay account; the claude.ai copy cannot take payments.
+
+## Security
+
+- Every page carries a Content Security Policy and a referrer policy in a `<meta>` tag, because GitHub Pages cannot send security headers. Only this site's own scripts run; each page may connect only to the services it needs. **After editing any page, run `python3 tools/security.py`**: it rewrites the policy and the hashes of the page's inline scripts (an inline script you change is otherwise blocked).
+- three.js is served from `js/vendor/three/` (MIT licence), not from a CDN.
+- The Tools page alone allows eval, WebAssembly and inline scripts, because the code playground runs the visitor's code (in workers and a sandboxed frame).
+- No secret keys in the site. Server keys belong in environment variables (see `.env.example`); the server sends nosniff, frame, HSTS and permissions headers.
+- Report problems to apnamacrosass@gmail.com (`.well-known/security.txt`).
+- For the GitHub account itself: turn on two-factor authentication and protect the `main` branch.

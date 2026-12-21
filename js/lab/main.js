@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const zoneOf = id => ZONES.find(z => z.id === id) || { name: id, color: '#888' };
-const EMAIL = 'supporthumindhub@gmail.com', IG = 'apnamacrosass';
+const EMAIL = 'apnamacrosass@gmail.com', IG = 'apnamacrosass';
 const cfg = window.APNAMA_CONFIG || {};
 let story = null, vid = null;   // build sequences and video player, defined further down
 

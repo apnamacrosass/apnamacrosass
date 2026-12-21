@@ -1,0 +1,6 @@
+# Found a security problem on ApNamaCroSasS? Please tell us privately first.
+Contact: mailto:apnamacrosass@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://shankarkolhua-ops.github.io/apnamacrosass/.well-known/security.txt
+Policy: https://shankarkolhua-ops.github.io/apnamacrosass/policy.html#security

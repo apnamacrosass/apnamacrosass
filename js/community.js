@@ -2,7 +2,7 @@
 // Nothing is posted publicly by this site; there is no community server yet.
 import { PROBLEMS } from './data/studio.js';
 
-const TO = 'supporthumindhub@gmail.com';
+const TO = 'apnamacrosass@gmail.com';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.razorpay.com 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-fd1L9VoLn9n9d37pmEAcD6NB3IuW+G2+AVHwhi+biqI=' 'sha256-Psu7HUJXSLSvf0lTdwtDEiP3x0BCA43joPP2CEFTlLw=' 'sha256-9W50FXSb9MUH1wMmp9n8xprmBUVotVf5RkFlBcSnWDg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.razorpay.com; media-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://api.frankfurter.app https://api.razorpay.com https://lumberjack.razorpay.com; worker-src 'self' blob:; frame-src 'self' blob: https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="js/theme.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AMS, ApNamaCroSasS logo"%3E  %3Cdefs%3E    %3ClinearGradient id="amsRing" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#22d3ee"/%3E%3Cstop offset=".5" stop-color="#39e58c"/%3E%3Cstop offset="1" stop-color="#a78bfa"/%3E%3C/linearGradient%3E    %3ClinearGradient id="amsCore" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="#16348a"/%3E%3Cstop offset="1" stop-color="#0a1a45"/%3E%3C/linearGradient%3E    %3CradialGradient id="amsSun" cx=".4" cy=".4" r=".7"%3E%3Cstop offset="0" stop-color="#fde68a"/%3E%3Cstop offset=".6" stop-color="#fbbf24"/%3E%3Cstop offset="1" stop-color="#f97316"/%3E%3C/radialGradient%3E  %3C/defs%3E  %3Cg fill="#7dd3fc"%3E    %3Crect x="20" y="2" width="4" height="7" rx="1.5"/%3E%3Crect x="30" y="2" width="4" height="7" rx="1.5"/%3E%3Crect x="40" y="2" width="4" height="7" rx="1.5"/%3E    %3Crect x="20" y="55" width="4" height="7" rx="1.5"/%3E%3Crect x="30" y="55" width="4" height="7" rx="1.5"/%3E%3Crect x="40" y="55" width="4" height="7" rx="1.5"/%3E    %3Crect x="2" y="20" width="7" height="4" rx="1.5"/%3E%3Crect x="2" y="30" width="7" height="4" rx="1.5"/%3E%3Crect x="2" y="40" width="7" height="4" rx="1.5"/%3E    %3Crect x="55" y="20" width="7" height="4" rx="1.5"/%3E%3Crect x="55" y="30" width="7" height="4" rx="1.5"/%3E%3Crect x="55" y="40" width="7" height="4" rx="1.5"/%3E  %3C/g%3E  %3Crect x="7" y="7" width="50" height="50" rx="13" fill="url(#amsRing)"/%3E  %3Crect x="10.5" y="10.5" width="43" height="43" rx="10" fill="url(#amsCore)"/%3E  %3Ccircle cx="43" cy="21" r="5.2" fill="url(#amsSun)"/%3E  %3Cpath d="M15 27 h9 l3 -3 h6" fill="none" stroke="#39e58c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/%3E  %3Ccircle cx="33.5" cy="24" r="1.6" fill="#39e58c"/%3E  %3Ctext x="32" y="45" text-anchor="middle" font-family="Archivo, Inter, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="-.6" fill="#ffffff"%3EAMS%3C/text%3E  %3Crect x="17" y="48.5" width="30" height="2" rx="1" fill="url(#amsRing)"/%3E%3C/svg%3E">
@@ -639,7 +643,7 @@ footer a{color:var(--yel)}
     <div class="head"><p class="num">Choose a GPU</p><h2 id="gpuH">Which GPU does your AI model need?</h2>
       <p>The amount of GPU memory (VRAM) decides which models a GPU can run. Pick a model and a precision to see how much memory it needs and which of these GPUs can hold it.</p></div>
     <div class="ggrid" id="gpuList" role="group" aria-label="GPUs"></div>
-    <form class="gcalc" id="gForm" onsubmit="return false">
+    <form class="gcalc" id="gForm">
       <label>Model <select id="gModel"></select></label>
       <label>Parameters (billions) <input id="gParams" type="number" min="0.1" max="2000" step="0.1" inputmode="decimal"></label>
       <label>Precision <select id="gPrec"><option value="2">16-bit (FP16 or BF16)</option><option value="1">8-bit (FP8 or INT8)</option><option value="0.5" selected>4-bit (quantised)</option></select></label>
@@ -713,7 +717,7 @@ footer a{color:var(--yel)}
       <div class="wcur"><span>Show prices in</span><span class="cursel"></span><small id="wFx" aria-live="polite"></small></div>
       <p class="msg" id="wMsg" role="status" aria-live="polite"></p>
       <div id="wOff">
-        <p class="warnbox"><b>Online payment is not available on this copy of the site.</b> It works when the site runs on the ApNamaCroSasS server with its payment account connected. Until then, buy tokens by messaging the team: <a href="mailto:supporthumindhub@gmail.com?subject=Buy%20tokens">supporthumindhub@gmail.com</a> or <a href="https://ig.me/m/apnamacrosass" target="_blank" rel="noopener">Instagram @apnamacrosass</a>.</p>
+        <p class="warnbox"><b>Online payment is not available on this copy of the site.</b> It works when the site runs on the ApNamaCroSasS server with its payment account connected. Until then, buy tokens by messaging the team: <a href="mailto:apnamacrosass@gmail.com?subject=Buy%20tokens">apnamacrosass@gmail.com</a> or <a href="https://ig.me/m/apnamacrosass" target="_blank" rel="noopener">Instagram @apnamacrosass</a>.</p>
       </div>
       <form id="wAuth" hidden novalidate>
         <p class="note">Log in or create an account to buy tokens and see your balance.</p>
@@ -1151,7 +1155,7 @@ footer a{color:var(--yel)}
       <p>Every message, payment and password you send is protected by maths. Both demos below run real cryptography inside your browser, the same algorithms that protect HTTPS and secure messaging apps. Nothing you type leaves this page.</p>
     </div>
     <div class="crypto">
-      <form class="cbox" id="hform" onsubmit="return false">
+      <form class="cbox" id="hform">
         <h3>Hashing: a fingerprint for data</h3>
         <p class="note" style="margin:0">SHA-256 turns any input into a 256-bit fingerprint. Change one character and about half the fingerprint changes. It cannot be reversed, which is why sites store password hashes instead of passwords.</p>
         <label for="ha">Text A</label><input type="text" id="ha" name="ha" value="Meet me at 8" autocomplete="off" spellcheck="false">
@@ -1160,7 +1164,7 @@ footer a{color:var(--yel)}
         <p class="hex" id="hbh" aria-live="polite"></p>
         <p id="hdiff" style="margin:0;font-weight:600"></p>
       </form>
-      <form class="cbox" id="eform" onsubmit="return false">
+      <form class="cbox" id="eform">
         <h3>Encryption: what the server sees</h3>
         <p class="note" style="margin:0">AES-256-GCM scrambles a message with a secret key. Without the key the output is noise. With end-to-end encryption only the two phones hold the key, so the server in the middle relays noise.</p>
         <label for="em">Your message</label><input type="text" id="em" name="em" value="The door code is 4471" autocomplete="off" spellcheck="false">
@@ -1276,8 +1280,8 @@ footer a{color:var(--yel)}
     <div class="head"><p class="num">12 · Contact and support</p><h2 id="ctH">Contact and support</h2>
       <p>Questions about the lab, a project you want built, a collaboration or a bug? Reach ApNamaCroSasS directly. This site has no contact backend: messages go through your own email app or Instagram, and nothing is stored here.</p></div>
     <div class="contactgrid">
-      <div class="lcard"><h3>Email</h3><a href="mailto:supporthumindhub@gmail.com?subject=ApNamaCroSasS%20support">supporthumindhub@gmail.com</a>
-        <div class="row"><button type="button" data-copy="supporthumindhub@gmail.com">Copy address</button></div>
+      <div class="lcard"><h3>Email</h3><a href="mailto:apnamacrosass@gmail.com?subject=ApNamaCroSasS%20support">apnamacrosass@gmail.com</a>
+        <div class="row"><button type="button" data-copy="apnamacrosass@gmail.com">Copy address</button></div>
         <p class="note" style="margin:0">If the link does not open your email app, copy the address.</p></div>
       <div class="lcard"><h3>Instagram</h3><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">@apnamacrosass</a>
         <div class="row"><a class="btn" href="https://ig.me/m/apnamacrosass" target="_blank" rel="noopener">Send a direct message</a></div></div>
@@ -1293,15 +1297,15 @@ footer a{color:var(--yel)}
 
 <footer>
   <div class="wrap">
-    <span>ApNamaCroSasS · 3D green energy AI data center lab, plus chips, computers and how things are made · <a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a> · <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a> · <a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a></span>
+    <span>ApNamaCroSasS · 3D green energy AI data center lab, plus chips, computers and how things are made · <a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a> · <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a> · <a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a> · <a href="https://shankarkolhua-ops.github.io/apnamacrosass/">Live site: shankarkolhua-ops.github.io/apnamacrosass</a></span>
     <span><a href="policy.html">Privacy policy and terms</a> · Built with <a href="https://threejs.org">three.js</a>. Figures are typical teaching values; simulation values are simulated.</span>
   </div>
 </footer>
 
 <script src="js/currency.js"></script>
 <script src="js/site.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/vendor/three/three.min.js"></script>
+<script src="js/vendor/three/OrbitControls.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -2704,6 +2708,7 @@ frame();
 </div>
 <div class="drag-ghost" id="dragGhost" hidden></div>
 <script>
+for(const f of document.querySelectorAll('#gForm,#hform,#eform'))f.addEventListener('submit',e=>e.preventDefault());
 (()=>{const side=document.getElementById('side'),tog=document.getElementById('sideTog'),bg=document.getElementById('sideBg'),mq=matchMedia('(min-width:1100px)');
 const set=o=>{side.classList.toggle('open',o);bg.hidden=!o;tog.setAttribute('aria-expanded',o);if(o)side.querySelector('a').focus()};
 tog.addEventListener('click',()=>set(!side.classList.contains('open')));

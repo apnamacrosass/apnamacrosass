@@ -2,7 +2,7 @@
 // mailto: link that opens the person's own email app, addressed to the support inbox.
 // It never claims a message was sent.
 (function () {
-  const TO = 'supporthumindhub@gmail.com';
+  const TO = 'apnamacrosass@gmail.com';
   const LABEL = { feedback: 'Feedback', idea: 'Idea suggestion', bug: 'Technical issue', feature: 'Feature request', support: 'Support request' };
   const $ = id => document.getElementById(id);
   const form = $('fbForm'); if (!form) return;

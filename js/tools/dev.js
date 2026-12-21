@@ -43,7 +43,7 @@ export const TOOLS = {
       return out.join('');
     } },
   regex: { t: 'Regex tester', html: () => `<div class="cvrow" style="grid-template-columns:1fr 120px"><label class="f">Pattern<input type="text" id="dvRe" value="\\b\\w+@\\w+\\.\\w+\\b" spellcheck="false"></label><label class="f">Flags<input type="text" id="dvFl" value="g" maxlength="6"></label></div>
-    <label class="f" style="margin-top:8px">Test text<textarea id="dvIn" spellcheck="false">Write to supporthumindhub@gmail.com or team@example.org</textarea></label>
+    <label class="f" style="margin-top:8px">Test text<textarea id="dvIn" spellcheck="false">Write to apnamacrosass@gmail.com or team@example.org</textarea></label>
     <div class="row" style="margin-top:10px"><button type="button" class="pri" data-dv="test">Test</button></div><div id="dvHi" class="card" style="margin-top:10px;white-space:pre-wrap"></div><pre id="dvOut" class="out" style="margin-top:8px"></pre>`,
     run(k, v) {
       let re; try { const fl = document.getElementById('dvFl').value.replace(/[^gimsuy]/g, ''); re = new RegExp(document.getElementById('dvRe').value, fl.includes('g') ? fl : fl + 'g'); } catch (e) { document.getElementById('dvHi').textContent = ''; return { err: '✗ ' + e.message }; }
