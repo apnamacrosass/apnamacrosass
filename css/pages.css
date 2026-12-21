@@ -299,3 +299,16 @@ table.plain th, table.plain td { text-align: left; padding: 9px 10px; border-bot
 .morelist .mhd:first-child { margin-top: 2px; }
 @media (min-width: 1241px) { .morelist { display: block; columns: 2; column-gap: 6px; width: 460px; } .morelist a { display: block; break-inside: avoid; } }
 .morelist .mg { display: grid; break-inside: avoid; }
+/* Office: file bar, sheet tabs */
+.ofiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border: 1px solid var(--line, rgba(148,163,184,.25)); border-radius: 12px; background: rgba(59,130,246,.06); }
+.ofiles button { min-height: 38px; padding: 0 11px; font-size: 14px; }
+.ofl { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; flex: 1 1 240px; max-width: 380px; }
+.ofl select { flex: 1; min-width: 0; min-height: 38px; }
+.ostamp { font-size: 13px; color: var(--mute); flex: 1 1 200px; }
+.ostamp.bad { color: #dc2626; font-weight: 700; }
+button.danger { color: #dc2626; }
+button.danger:disabled, .stabbar button:disabled { opacity: .45; cursor: not-allowed; }
+.stabbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.stabs { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; flex: 0 1 auto; padding-bottom: 2px; }
+.stabs button, .stabbar > button { min-height: 34px; padding: 0 12px; font-size: 13.5px; white-space: nowrap; }
+.stabs button[aria-selected=true] { border-color: #16a34a; box-shadow: inset 0 -3px 0 #16a34a; font-weight: 800; }

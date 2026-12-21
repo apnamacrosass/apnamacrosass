@@ -94,32 +94,46 @@ mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
   <h2 class="tgh">Office</h2><nav class="tgrid" aria-label="Office tools"><a href="#sheet" style="--tc:#22c55e"><i aria-hidden="true">📊</i><b>Sheets</b><span>Spreadsheet with formulas · opens and saves Excel .xlsx</span></a><a href="#doc" style="--tc:#3b82f6"><i aria-hidden="true">📝</i><b>Docs</b><span>Documents · opens and saves Word .docx</span></a><a href="#mail" style="--tc:#0ea5e9"><i aria-hidden="true">✉️</i><b>Mail</b><span>Write emails · send with Outlook, Gmail or your app</span></a><a href="#drive" style="--tc:#60a5fa"><i aria-hidden="true">🗂️</i><b>My drive</b><span>Files and notes on your device</span></a></nav><h2 class="tgh">Code</h2><nav class="tgrid" aria-label="Code tools"><a href="#dev" style="--tc:#22d3ee"><i aria-hidden="true">🧰</i><b>Developer tools</b><span>JSON, Base64, JWT, regex, hash and more</span></a><a href="#play" style="--tc:#a78bfa"><i aria-hidden="true">▶️</i><b>Code playground</b><span>Run JavaScript, Python and HTML</span></a></nav><h2 class="tgh">Design and media</h2><nav class="tgrid" aria-label="Design and media tools"><a href="#canvas" style="--tc:#f472b6"><i aria-hidden="true">🎨</i><b>Design canvas</b><span>Posts, thumbnails and posters</span></a><a href="#video" style="--tc:#fb923c"><i aria-hidden="true">🎬</i><b>Video editor</b><span>Trim, text, filters, export</span></a><a href="models.html" style="--tc:#38bdf8"><i aria-hidden="true">🧊</i><b>1000 3D models</b><span>Original designs to download</span></a></nav><h2 class="tgh">Money and news</h2><nav class="tgrid" aria-label="Money and news tools"><a href="#sip" style="--tc:#22c55e"><i aria-hidden="true">📈</i><b>SIP calculator</b><span>Plan monthly investing</span></a><a href="#news" style="--tc:#fbbf24"><i aria-hidden="true">📰</i><b>Live tech news</b><span>Top stories, worldwide</span></a></nav>
 </div></section>
 <section class="psec" id="sheet" aria-labelledby="shH"><div class="wrap">
-  <div class="head"><h2 id="shH">📊 Sheets <span class="status live">Works now</span></h2><p>A spreadsheet with formulas like =SUM(B2:B9), =AVERAGE(), =IF(). Open Excel (.xlsx) or CSV files and save back to .xlsx for Excel, Google Sheets or LibreOffice. Your sheet is saved in this browser.</p></div>
+  <div class="head"><h2 id="shH">📊 Sheets <span class="status live">Works now</span></h2><p>A spreadsheet with formulas like =SUM(B2:B9), =AVERAGE(), =IF(). Keep many files, each with many sheets, and read one sheet from another with =Sheet2!A1. Open Excel (.xlsx) or CSV files and save back to .xlsx for Excel, Google Sheets or LibreOffice. Files are saved in this browser.</p></div>
   <div class="card office">
+    <div class="ofiles" role="group" aria-label="Your spreadsheet files">
+      <label class="ofl">My files <select id="shFile"></select></label>
+      <button type="button" id="shNew">＋ New file</button><button type="button" class="pri" id="shSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="shDup">Duplicate</button><button type="button" class="danger" id="shDel">🗑 Delete file</button>
+      <span class="ostamp" id="shStamp" aria-live="polite"></span>
+    </div>
     <div class="otb" role="toolbar" aria-label="Sheet">
-      <input id="shName" class="oname" aria-label="Sheet name" maxlength="60">
-      <button type="button" id="shNew">New</button><button type="button" id="shSample">Example budget</button>
+      <input id="shName" class="oname" aria-label="File name" placeholder="File name" maxlength="60">
+      <button type="button" id="shSample" title="Opens an example budget as a new file">Try an example</button>
       <label class="btn" for="shImport">Open .xlsx / .csv</label><input type="file" id="shImport" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
       <button type="button" id="shBold" aria-pressed="false" title="Bold (Ctrl+B)"><b>B</b></button>
-      <button type="button" class="pri" id="shXlsx">Save as Excel (.xlsx)</button><button type="button" id="shCsv">Save as CSV</button>
+      <span class="osep" aria-hidden="true"></span>
+      <button type="button" id="shInsRow" title="Insert a row above the selected cell">＋ Row</button><button type="button" id="shDelRow" title="Delete the selected row">− Row</button><button type="button" id="shInsCol" title="Insert a column left of the selected cell">＋ Column</button><button type="button" id="shDelCol" title="Delete the selected column">− Column</button><button type="button" id="shClear" title="Clear the selected cell (Delete key)">Clear cell</button>
+      <span class="osep" aria-hidden="true"></span>
+      <button type="button" id="shXlsx">⬇ Excel (.xlsx)</button><button type="button" id="shCsv">⬇ CSV</button>
     </div>
     <div class="fxbar"><span id="shCell" class="fxcell">A1</span><span class="fxi" aria-hidden="true">fx</span><input id="shFx" aria-label="Cell contents or formula" placeholder="Type a value or a formula like =SUM(A1:A5), then Enter" autocomplete="off" spellcheck="false"></div>
     <div class="gridwrap"><table class="sgrid" id="shGrid" aria-label="Spreadsheet cells"></table></div>
+    <div class="stabbar"><div class="stabs" id="shTabs" role="tablist" aria-label="Sheets in this file"></div><button type="button" id="shAddSheet" title="Add a sheet">＋ Sheet</button><button type="button" id="shRenSheet">Rename sheet</button><button type="button" class="danger" id="shDelSheet">Delete sheet</button></div>
     <p class="ostat" id="shStat" aria-live="polite"></p>
     <p class="sr-live" id="shMsg" aria-live="polite"></p>
     <details><summary>How to use, and the formulas it knows</summary>
-      <p>Click a cell and type, then press Enter. Arrow keys move, Delete clears, F2 or double-click edits. Start with = for a formula.</p>
+      <p>Click a cell and type, then press Enter. Arrow keys move, Delete clears, F2 or double-click edits. Start with = for a formula. Ctrl+S saves.</p>
+      <p><b>Files and sheets:</b> “＋ New file” starts another file; switch files with “My files”. Inside a file, use the tabs under the grid: ＋ Sheet adds one, double-click a tab to rename it. Read another sheet with =Summary!B2 or ='My sheet'!A1:A5. Everything is kept in this browser only, so download an .xlsx copy for anything important.</p>
       <p><b>Functions:</b> SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS, SQRT, POWER, MOD, INT, PI, IF, AND, OR, NOT, CONCAT, LEN, UPPER, LOWER, TODAY. <b>Operators:</b> + − * / ^ % &amp; and = &lt;&gt; &lt; &gt; &lt;= &gt;=.</p>
-      <p><b>Limits:</b> one sheet of 26 columns × 100 rows. When you open an Excel file, values and formulas from the first sheet are loaded; charts, colours and other formatting are not.</p>
+      <p><b>Limits:</b> up to 20 sheets per file, each 26 columns × 100 rows. When you open an Excel file, values and formulas of every sheet are loaded; charts, colours and other formatting are not. CSV holds one sheet.</p>
     </details>
   </div>
 </div></section>
 <section class="psec" id="doc" aria-labelledby="docH"><div class="wrap">
-  <div class="head"><h2 id="docH">📝 Docs <span class="status live">Works now</span></h2><p>Write letters, reports, resumes and notes. Open Word (.docx), text or web files and save as a Word document, web page, text or PDF. Your document is saved in this browser.</p></div>
+  <div class="head"><h2 id="docH">📝 Docs <span class="status live">Works now</span></h2><p>Write letters, reports, resumes and notes. Open Word (.docx), text or web files and save as a Word document, web page, text or PDF. Keep as many documents as you need; they are saved in this browser.</p></div>
   <div class="card office">
+    <div class="ofiles" role="group" aria-label="Your document files">
+      <label class="ofl">My documents <select id="docFile"></select></label>
+      <button type="button" id="docNew">＋ New document</button><button type="button" class="pri" id="docSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="docDup">Duplicate</button><button type="button" class="danger" id="docDel">🗑 Delete document</button>
+      <span class="ostamp" id="docStamp" aria-live="polite"></span>
+    </div>
     <div class="otb" role="toolbar" aria-label="Document">
-      <input id="docName" class="oname" aria-label="Document name" maxlength="60" value="My document">
-      <button type="button" id="docNew">New</button>
+      <input id="docName" class="oname" aria-label="Document name" maxlength="60" value="Untitled document">
       <label class="btn" for="docImport">Open .docx / .txt</label><input type="file" id="docImport" accept=".docx,.txt,.html,.htm,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
       <span class="osep" aria-hidden="true"></span>
       <button type="button" data-dcmd="bold" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-dcmd="italic" title="Italic (Ctrl+I)"><i>I</i></button><button type="button" data-dcmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
@@ -127,7 +141,7 @@ mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
       <button type="button" data-dcmd="insertUnorderedList" title="Bullet list">• List</button><button type="button" data-dcmd="insertOrderedList" title="Numbered list">1. List</button>
       <button type="button" data-dcmd="undo" title="Undo">↶</button><button type="button" data-dcmd="redo" title="Redo">↷</button>
       <span class="osep" aria-hidden="true"></span>
-      <button type="button" class="pri" id="docDocx">Save as Word (.docx)</button><button type="button" id="docPrint">Print / PDF</button><button type="button" id="docHtml">.html</button><button type="button" id="docTxt">.txt</button>
+      <button type="button" id="docDocx">⬇ Word (.docx)</button><button type="button" id="docPrint">Print / PDF</button><button type="button" id="docHtml">.html</button><button type="button" id="docTxt">.txt</button>
     </div>
     <div id="docEd" class="docpage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document text" spellcheck="true"></div>
     <p class="ostat" id="docCount"></p>
@@ -300,7 +314,7 @@ else:
   <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
   <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
   <nav aria-label="Tools"><b>Tools and labs</b><a href="tools.html#sheet">Sheets, Docs and Mail</a><a href="tools.html">All free tools</a><a href="models.html">1000 3D models</a><a href="index.html#designlab">3D Design Lab</a><a href="jobs.html">Job portal</a></nav>
-  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Shankar Kumar</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <div><b>Contact</b><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a><a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
 <script type="module" src="js/tools/tools.js"></script>
 </body>

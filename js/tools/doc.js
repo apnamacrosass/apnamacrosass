@@ -4,8 +4,10 @@
 // file can run in the page.
 import { makeZip, readZip, xmlEsc } from './zip.js';
 import { saveBlob, downloadNote } from '../dl.js';
+import { fileStore, fileBar } from './files.js';
 
-const KEY = 'apnama-doc';
+const KEY = 'apnama-docs', OLDKEY = 'apnama-doc';
+const STARTER = '<h1>Untitled document</h1><p>Start writing here. Select text and use the toolbar for bold, headings and lists.</p>';
 const $ = id => document.getElementById(id);
 const ALLOWED = new Set(['P', 'H1', 'H2', 'H3', 'B', 'STRONG', 'I', 'EM', 'U', 'UL', 'OL', 'LI', 'BR', 'DIV', 'BLOCKQUOTE']);
 
@@ -87,12 +89,20 @@ async function fromDocx(file) {
 export function initDoc() {
   const ed = $('docEd'); if (!ed) return;
   const msg = $('docMsg');
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { ed.innerHTML = sanitize(d.html || ''); $('docName').value = d.name || 'My document'; } } catch { /* fresh */ }
-  if (!ed.innerHTML.trim()) ed.innerHTML = '<h1>Untitled document</h1><p>Start writing here. Select text and use the toolbar for bold, headings and lists.</p>';
+  const st = fileStore(KEY, () => {
+    try { const d = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (d && d.html) return { name: d.name || 'My document', html: d.html }; } catch { /* none */ }
+    return null;
+  });
+  const bar = fileBar('doc', st, {
+    what: 'document',
+    blank: () => ({ name: `Document ${st.files.length + 1}`, html: STARTER }),
+    sync: () => { const f = st.current(); if (f) { f.html = ed.innerHTML; f.name = $('docName').value.slice(0, 60) || 'Untitled document'; } },
+    load: f => { ed.innerHTML = sanitize(f.html || '') || STARTER; $('docName').value = f.name || 'Untitled document'; count(); },
+  });
   try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch { /* old browser */ }
-  let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ html: ed.innerHTML, name: $('docName').value })); } catch { msg.textContent = 'This browser is out of storage space. Export your document.'; } }, 400); count(); };
+  const save = () => { bar.changed(); count(); };
   function count() { const text = ed.innerText.trim(); $('docCount').textContent = `${text ? text.split(/\s+/).length : 0} words · ${text.length} characters · about ${Math.max(1, Math.round((text ? text.split(/\s+/).length : 0) / 200))} min read`; }
-  ed.addEventListener('input', save); $('docName').addEventListener('input', save); count();
+  ed.addEventListener('input', save); $('docName').addEventListener('input', () => { bar.changed(); const f = st.current(); if (f) f.name = $('docName').value.slice(0, 60); bar.rename(); });
   ed.addEventListener('paste', e => {
     e.preventDefault();
     const html = e.clipboardData.getData('text/html'), text = e.clipboardData.getData('text/plain');
@@ -102,7 +112,7 @@ export function initDoc() {
     const [cmd, arg] = b.dataset.dcmd.split(':'); ed.focus();
     document.execCommand(cmd, false, arg ? `<${arg}>` : null); save();
   }));
-  ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('docDocx').click(); } });
+  ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('docSave').click(); } });
   const fname = ext => ($('docName').value.replace(/[^\w\- ]+/g, '').trim() || 'document') + ext;
   const clean = () => { const d = document.createElement('div'); d.innerHTML = sanitize(ed.innerHTML); return d; };
 
@@ -128,18 +138,17 @@ export function initDoc() {
     w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${xmlEsc($('docName').value)}</title><style>body{font:16px/1.6 Georgia,serif;margin:30px;color:#000}</style></head><body>${clean().innerHTML}</body></html>`);
     w.document.close(); w.focus(); w.print();
   });
-  $('docNew').addEventListener('click', () => { if (!confirm('Start a new document? Export this one first if you want to keep it.')) return; ed.innerHTML = '<h1>Untitled document</h1><p><br></p>'; $('docName').value = 'My document'; save(); });
   $('docImport').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try {
       let html;
       if (/\.docx$/i.test(f.name)) html = await fromDocx(f);
       else { if (f.size > 5e6) throw new Error('File is larger than 5 MB.'); const text = await f.text(); html = /\.html?$/i.test(f.name) ? text : text.split(/\r?\n\r?\n/).map(p => `<p>${p.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\r?\n/g, '<br>')}</p>`).join(''); }
-      if (ed.innerText.trim().length > 80 && !confirm(`Replace the current document with "${f.name}"?`)) return;
-      ed.innerHTML = sanitize(html); $('docName').value = f.name.replace(/\.\w+$/, '').slice(0, 60); save();
-      msg.textContent = `Opened ${f.name}. Text, headings, bold, italic, underline and lists are kept; images, tables and page layout are not.`;
+      bar.add({ name: f.name.replace(/\.\w+$/, '').slice(0, 60), html: sanitize(html) });
+      msg.textContent = `Opened ${f.name} as a new document; your other documents are unchanged. Text, headings, bold, italic, underline and lists are kept; images, tables and page layout are not.`;
     } catch (err) { msg.textContent = 'Could not open that file: ' + err.message; }
   });
+  bar.start();
 }
 
 export const _test = { sanitize, toDocx };
