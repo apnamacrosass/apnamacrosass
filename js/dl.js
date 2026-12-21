@@ -4,7 +4,7 @@
 // is attached to the page, kept alive for a minute, and a visible fallback link is
 // returned so the person can tap it if the browser blocked the automatic download.
 export const FRAMED = (() => { try { return window.top !== window.self; } catch { return true; } })();
-export const LIVE_URL = 'https://shankarkolhua-ops.github.io/apnamacrosass/';
+export const LIVE_URL = 'https://apnamacrosass.github.io/apnamacrosass/';
 
 export function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob);
