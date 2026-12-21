@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job portal: 600+ tech companies to apply to | ApNamaCroSasS</title>
+<meta name="description" content="Search 600+ real companies in AI, chips, electronics, automation, design, cloud, EV and clean energy, in India and worldwide, and open their official careers and live job searches.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+.jtools { display: grid; grid-template-columns: 2fr 1.3fr 1fr auto; gap: 10px; align-items: end; }
+@media (max-width: 760px) { .jtools { grid-template-columns: 1fr 1fr; } .jtools .q { grid-column: 1 / -1; } }
+.cos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.co { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--cc); border-radius: 12px; padding: 12px; }
+.coi { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font: 800 16px/1 Archivo, sans-serif; color: #0b1020; background: var(--cc); }
+.co h3 { font-size: 16px; }
+.com { font-size: 13px; color: var(--mute); margin: 2px 0 6px; }
+.col { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; font-weight: 600; }
+.cosave { min-height: 38px; width: 38px; padding: 0; font-size: 18px; }
+.cosave[aria-pressed=true] { color: #f59e0b; border-color: #f59e0b; }
+#jSavedOnly[aria-pressed=true] { background: rgba(245,158,11,.15); border-color: #f59e0b; }
+.jbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 14px 0 10px; font-weight: 700; }
+.skills { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 14.5px; }
+.steps3 { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.steps3 li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 14.5px; }
+.steps3 li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--acc2); color: #fff; font-weight: 800; margin-right: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38">ApNamaCroSasS</a>
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="jobs.html" aria-current="page">Job portal</a><a href="tools.html">Tools</a><a href="policy.html">Policy</a></nav>
+  <div class="themesw"></div>
+</div></header>
+<main id="main">
+<section class="phero"><div class="wrap">
+  <p class="kick">Job portal · careers directory</p>
+  <h1><span id="jTotal">600</span>+ companies hiring in tech, worldwide</h1>
+  <p class="lead">AI, chips, electronics, automation and robotics, design and 3D, cloud and data centers, EVs, clean energy, space, security and fintech, in India and around the world. Search, filter, save your shortlist, then open the company's own site or a live job search to see the openings that are open today.</p>
+</div></section>
+
+<section class="psec" aria-labelledby="todayH"><div class="wrap">
+  <div class="head"><h2 id="todayH">Today's 12 companies to explore</h2><p>A new set every day · <span id="jDate"></span></p></div>
+  <ul class="cos" id="jToday"></ul>
+</div></section>
+
+<section class="psec" aria-labelledby="allH"><div class="wrap">
+  <div class="head"><h2 id="allH">Search all companies</h2></div>
+  <div class="jtools">
+    <label class="f q">Search by name or field<input type="search" id="jQ" placeholder="e.g. NVIDIA, robotics, solar" autocomplete="off"></label>
+    <label class="f">Field<select id="jField"></select></label>
+    <label class="f">Country<select id="jCountry"></select></label>
+    <button type="button" id="jSavedOnly" aria-pressed="false">★ Saved (<span id="jSavedN">0</span>)</button>
+  </div>
+  <div class="jbar"><span id="jCount" role="status"></span><span class="note">★ saves a company in this browser only</span></div>
+  <p class="skills" id="jSkills" hidden></p>
+  <ul class="cos" id="jList"></ul>
+  <div class="row" style="justify-content:center;margin-top:14px"><button type="button" id="jMore">Show more companies</button></div>
+</div></section>
+
+<section class="psec" aria-labelledby="howH"><div class="wrap">
+  <div class="head"><h2 id="howH">How to apply well</h2></div>
+  <ol class="steps3">
+    <li>Pick a field, then read "skills employers usually ask for". Learn them in the 3D lab, the Design Lab and the developer tools on this site.</li>
+    <li>Open the company's official site and its careers page. Apply only there or on a trusted job site.</li>
+    <li>Build proof: a GitHub profile, a portfolio or a small project. Use the code playground and design canvas in Tools.</li>
+    <li>Never pay anyone for a job offer. Real companies do not ask for fees. Check the email domain matches the official site.</li>
+  </ol>
+  <p class="note" style="margin-top:14px">This is a directory, not a recruiter. We do not post, verify or guarantee any opening, and we are not affiliated with these companies; their names belong to their owners. Openings, locations and policies change daily, so always check on the company's own site.</p>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap">
+  <span>ApNamaCroSasS · <a href="mailto:supporthumindhub@gmail.com">supporthumindhub@gmail.com</a> · <a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a></span>
+  <span><a href="policy.html">Privacy policy and terms</a></span>
+</div></footer>
+<script type="module" src="js/jobs.js"></script>
+</body>
+</html>

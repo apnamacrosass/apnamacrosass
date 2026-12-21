@@ -492,3 +492,22 @@ header .iglink + .sidetog { margin-left: 10px; }
 @media (max-width: 960px) { .dlgrid { grid-template-columns: 1fr; } .dlview { height: 52vh; min-height: 300px; } }
 @media (max-width: 480px) { .dlsteps { grid-template-columns: 1fr 1fr; } .dlstatus { font-size: 12px; } }
 .dlsteps { margin: 0; padding: 0; }
+
+/* ---------- Background themes (White / Light grey) for the main page ----------
+   The main page was drawn for a dark background. For White and Light grey the whole page is
+   colour-inverted with the hue kept (blue stays blue), and 3D views, photos, videos and logos
+   are inverted back so they keep their real colours. */
+html[data-bg=white] { filter: invert(1) hue-rotate(180deg); background: #0c1d47; }
+html[data-bg=gray] { filter: invert(.88) hue-rotate(180deg); background: #0c1d47; }
+html[data-bg=white] :is(canvas, img, video, iframe, svg, .noinv):not(svg *),
+html[data-bg=gray] :is(canvas, img, video, iframe, svg, .noinv):not(svg *) { filter: invert(1) hue-rotate(180deg); }
+.themesw { display: inline-flex; gap: 4px; padding: 3px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.18); flex: none; }
+.themesw .tsw { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 99px; border: 1px solid transparent; background: transparent; color: inherit; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.themesw .tsw[aria-pressed=true] { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.45); }
+.themesw .tdot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); }
+.tsw-dark .tdot { background: #0c1d47; } .tsw-white .tdot { background: #ffffff; } .tsw-gray .tdot { background: #d4d8df; }
+@media (max-width: 720px) { .themesw .tname { display: none; } .themesw .tsw { padding: 0 9px; } }
+.sideg.sidenew::after { content: "NEW"; margin-left: 6px; padding: 1px 6px; border-radius: 99px; font-size: 10px; background: #22c55e; color: #052e16; vertical-align: middle; }
+.sidebgsw { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; font-size: 13px; font-weight: 700; color: #b0c3e8; }
+@media (max-width: 640px) { header .themesw { display: none; } }
+.sidebgsw .themesw .tname { display: none; }
