@@ -20,3 +20,9 @@ Then open http://localhost:8080.
 
 - Online token payment and live AI answers need a separate Node server; on GitHub Pages the Buy tokens panel offers email and Instagram instead, and the assistant answers from its built-in guide.
 - The 3D engine (three.js r128) loads from public CDNs.
+
+## 3D Design Lab (`#designlab`)
+Five experiments: LED and resistor, solar string, battery pack, cable and breaker, GPU server cooling.
+Each one goes Learn → quick check (Design unlocks after a correct answer) → Design (you choose every value) → Test.
+`js/lab/designlab-data.js` holds the formulas and checks (pure, testable in Node); `js/lab/designlab3d.js` builds the
+3D lab room and rebuilds the apparatus from your design; `js/lab/designlab.js` is the UI. Progress is kept in localStorage only.

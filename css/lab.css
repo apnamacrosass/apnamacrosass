@@ -426,3 +426,69 @@ header .iglink + .sidetog { margin-left: 10px; }
 .sideig a { flex: 1; justify-content: center; margin: 0; }
 @media (max-width: 560px) { header .iglink .igt { display: none; } header .iglink { padding: 0 10px; } header .iglink::before { margin-right: 0; width: 1.5em; height: 1.5em; } }
 .sidetog { white-space: nowrap; flex: none; } header .logo { min-width: 0; }
+
+/* ---------- 3D Design Lab ---------- */
+.dlab { background: linear-gradient(180deg, #0d2160, #13256b 60%, #1a1d5e); }
+.dlprog { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; font-weight: 700; color: #d6e4ff; }
+.dlbar { flex: 1 1 160px; height: 8px; border-radius: 99px; background: var(--gr3); overflow: hidden; }
+.dlbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #39e58c); transition: width .4s; }
+.lsec button.dlclear, .dlclear { min-height: 36px; padding: 0 12px; font-size: 13px; background: transparent; }
+.dlexps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.dlexps button { border-color: color-mix(in srgb, var(--ec) 55%, var(--gr3)); }
+.dlexps button[aria-selected="true"] { background: color-mix(in srgb, var(--ec) 28%, var(--gr2)); border-color: var(--ec); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ec) 40%, transparent); }
+.dlok { color: #39e58c; }
+.dlgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.dlstage { display: grid; gap: 8px; min-width: 0; }
+.dlview { height: min(62vh, 560px); min-height: 340px; background: #0c1a3d; }
+.dlview canvas { display: block; width: 100%; height: 100%; }
+.dllbl { position: absolute; left: 0; top: 0; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; background: rgba(10,20,50,.85); border: 1px solid rgba(34,211,238,.6); color: #eef4ff; pointer-events: none; }
+.dlstatus { position: absolute; left: 10px; top: 10px; margin: 0; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(10,20,50,.88); border: 1px solid var(--gr3); color: #d6e4ff; z-index: 2; max-width: calc(100% - 20px); }
+.dlstatus.pass { border-color: #22c55e; color: #86efac; }
+.dlstatus.fail { border-color: #ef4444; color: #fca5a5; }
+.dltools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dlpanel { background: var(--gr1); border: 1px solid var(--gr3); border-radius: 14px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.dlsteps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lsec .dlsteps button { min-height: 40px; padding: 0 6px; font-size: 13px; }
+.lsec .dlsteps button[aria-current="step"] { background: linear-gradient(135deg, #2563eb, #0891b2); border-color: #3b82f6; color: #fff; }
+.lsec .dlsteps button:disabled { opacity: .5; cursor: not-allowed; }
+.dlbody { display: grid; gap: 10px; }
+.dlbody h3 { margin: 0; font-size: 19px; }
+.dlbody p { margin: 0; color: #d3defa; }
+.dllist { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: #d3defa; }
+.dlsmall { font-size: 13px; color: var(--gmute) !important; }
+.dlform { display: grid; gap: 6px; }
+.dlform code, .dlchecks code { display: block; background: var(--gr0); border: 1px solid var(--gr3); border-radius: 8px; padding: 6px 10px; color: #9be7ff; font-size: 14px; overflow-wrap: anywhere; }
+.dlq { font-weight: 700; color: var(--gink) !important; }
+.dlopts { display: grid; gap: 8px; }
+.lsec .dlopts button { justify-content: flex-start; text-align: left; }
+.lsec .dlopts button.right { background: rgba(34,197,94,.18); border-color: #22c55e; color: #bbf7d0; opacity: 1; }
+.lsec .dlopts button.wrong { background: rgba(239,68,68,.14); border-color: #ef4444; color: #fecaca; text-decoration: line-through; opacity: 1; }
+.dlwhy { display: grid; gap: 8px; }
+.good { color: #86efac !important; font-weight: 600; }
+.badtxt { color: #fca5a5 !important; font-weight: 600; }
+.lsec button.linkbtn { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: #7dd3fc; text-decoration: underline; font: inherit; }
+.dlparams { display: grid; gap: 10px; }
+.dlp { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.dlp output { color: #7dd3fc; font-weight: 800; }
+.dlrange { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center; }
+.dlrange input[type=range] { width: 100%; accent-color: #22d3ee; min-height: 32px; }
+.lsec button.dlstep { padding: 0; font-size: 20px; }
+.dlsum { background: rgba(255,255,255,.04); border: 1px dashed var(--gr3); border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+.dlverdict { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid; }
+.dlverdict b { font-size: 18px; }
+.dlverdict span { font-size: 13px; color: #d3defa; }
+.dlverdict.pass { background: rgba(34,197,94,.14); border-color: #22c55e; color: #bbf7d0; }
+.dlverdict.fail { background: rgba(239,68,68,.12); border-color: #ef4444; color: #fecaca; }
+.dlchecks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dlchecks li { display: grid; gap: 5px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--gr3); border-left: 4px solid; background: rgba(255,255,255,.03); font-size: 14px; }
+.dlchecks li.ok { border-left-color: #22c55e; } .dlchecks li.ok b { color: #86efac; }
+.dlchecks li.bad { border-left-color: #ef4444; } .dlchecks li.bad b { color: #fca5a5; }
+.dlchecks li span { color: #fde2c4; }
+.dlhint { display: grid; gap: 8px; background: rgba(255,179,71,.08); border: 1px solid rgba(255,179,71,.4); border-radius: 10px; padding: 10px 12px; }
+.dlhint b { color: #ffd59a; }
+.dlh4 { margin: 6px 0 0; font-size: 15px; color: var(--gink); }
+.dllog { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 13px; color: #d3defa; }
+.dllog li.ok b { color: #86efac; } .dllog li.bad b { color: #fca5a5; }
+@media (max-width: 960px) { .dlgrid { grid-template-columns: 1fr; } .dlview { height: 52vh; min-height: 300px; } }
+@media (max-width: 480px) { .dlsteps { grid-template-columns: 1fr 1fr; } .dlstatus { font-size: 12px; } }
+.dlsteps { margin: 0; padding: 0; }
