@@ -1,6 +1,6 @@
 // 3D design library UI: thumbnails, filters, saved list, the 3D viewer and downloads.
 import { CATS, PER_CAT, TOTAL, listAll, build, parseId, dispose } from './gen.js';
-import { saveBlob, downloadNote } from '../dl.js';
+import { saveBlob, downloadNote, FRAMED, LIVE_URL } from '../dl.js';
 
 const T = window.THREE;
 const $ = id => document.getElementById(id);
@@ -201,6 +201,7 @@ function open(id, push = true) {
   for (const [k, val] of curRes.specs) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = String(val); dl.append(dt, dd); }
   setStar($('mvStar'), saved.has(id)); $('mvStar').textContent = saved.has(id) ? '★ Saved' : '☆ Save';
   $('mvMsg').textContent = '';
+  if (FRAMED) { const a = $('mvLive'); a.hidden = false; a.href = `${LIVE_URL}models.html#m=${id}`; }
   const dlg = $('mv');
   if (!dlg.open) { dlg.showModal(); }
   v.size(); v.start();
@@ -217,7 +218,8 @@ function step(dir) {
 }
 
 // ---------- export ----------
-const EXP = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/';
+// Exporters are served from this site (MIT-licensed copies of three.js r128), so downloads never depend on a CDN.
+const EXP = 'js/vendor/three/';
 const loaded = {};
 function need(name) {
   if (T[name]) return Promise.resolve();
@@ -238,17 +240,17 @@ async function download(fmt) {
       const wire = $('mvWire').checked; if (wire) setWire(false);
       const ab = await new Promise((ok, bad) => { try { new T.GLTFExporter().parse(obj, ok, { binary: true, onlyVisible: true }); } catch (e) { bad(e); } });
       if (wire) setWire(true);
-      blob = new Blob([ab], { type: 'model/gltf-binary' }); name = base + '.glb';
+      blob = new Blob([ab], { type: 'application/octet-stream' }); name = base + '.glb';
     } else if (fmt === 'stl') {
       await need('STLExporter');
       const dv = new T.STLExporter().parse(obj, { binary: true });
-      blob = new Blob([dv], { type: 'model/stl' }); name = base + '.stl';
+      blob = new Blob([dv], { type: 'application/octet-stream' }); name = base + '.stl';
     } else {
       await need('OBJExporter');
-      blob = new Blob([new T.OBJExporter().parse(obj)], { type: 'text/plain' }); name = base + '.obj';
+      blob = new Blob([new T.OBJExporter().parse(obj)], { type: 'application/octet-stream' }); name = base + '.obj';
     }
     const url = saveBlob(blob, name);
-    downloadNote(msg, url, `${name} (${(blob.size / 1024).toFixed(0)} KB)`);
+    downloadNote(msg, url, `${name} (${(blob.size / 1024).toFixed(0)} KB)`, `${LIVE_URL}models.html#m=${curId}&dl=${fmt}`);
   } catch (e) {
     msg.textContent = 'Download failed: ' + (e.message || e);
   }
@@ -285,7 +287,12 @@ function init() {
   $('mvPrev').addEventListener('click', () => step(-1));
   $('mvNext').addEventListener('click', () => step(1));
   $('mv').addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-  const fromHash = () => { const m = /#m=([a-z]+-\d{3})/.exec(location.hash); if (m && parseId(m[1])) open(m[1], false); };
+  const fromHash = () => {
+    const m = /#m=([a-z]+-\d{3})(?:&dl=(glb|stl|obj|png))?/.exec(location.hash);
+    if (!m || !parseId(m[1])) return;
+    open(m[1], false);
+    if (m[2]) { history.replaceState(null, '', '#m=' + m[1]); setTimeout(() => download(m[2]), 600); }
+  };
   addEventListener('hashchange', fromHash); fromHash();
 }
 init();

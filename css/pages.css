@@ -69,3 +69,4 @@ a[href*="instagram.com"]::before, a[href*="ig.me/"]::before { content: ""; displ
 .ptop .pig { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); white-space: nowrap; }
 .ptop .pig:hover { background: linear-gradient(90deg, rgba(253,89,73,.4), rgba(214,36,159,.4), rgba(40,90,235,.4)); }
 @media (max-width: 900px) { .ptop .pig .igt { display: none; } .ptop .pig { padding: 0 10px; } .ptop .pig::before { margin-right: 0; width: 1.45em; height: 1.45em; } }
+[hidden] { display: none !important; }

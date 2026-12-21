@@ -12,13 +12,14 @@ export function saveBlob(blob, name) {
   a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
-  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
+  setTimeout(() => a.remove(), 60000);
+  setTimeout(() => URL.revokeObjectURL(url), 600000); // the tap-to-save link keeps working for 10 minutes
   return url;
 }
 
 // Fills a status element with a manual "tap here" link plus, inside a preview frame
 // that may block downloads, a pointer to the live site where downloads always work.
-export function downloadNote(el, url, name) {
+export function downloadNote(el, url, name, liveUrl) {
   if (!el) return;
   el.textContent = '';
   const s = document.createElement('span');
@@ -30,7 +31,7 @@ export function downloadNote(el, url, name) {
     const p = document.createElement('span');
     p.textContent = '. In a preview window downloads can be blocked: open the live site ';
     const l = document.createElement('a');
-    l.href = LIVE_URL + location.pathname.split('/').pop() + location.hash; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'in a new tab';
+    l.href = liveUrl || LIVE_URL + location.pathname.split('/').pop() + location.hash; l.target = '_blank'; l.rel = 'noopener'; l.textContent = liveUrl ? 'in a new tab, where this file downloads by itself' : 'in a new tab';
     el.append(p, l, '.');
   }
 }
