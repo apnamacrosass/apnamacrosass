@@ -1,1 +1,22 @@
-# apnamacrosass
+# ApNamaCroSasS (AMS) · 3D Green Energy Data Center
+
+Interactive 3D learning site: solar system, the energy chain from the Sun to every computer, a 3D data center campus, GPU server assembly, simulation, GPU and CPU cloud console, and more.
+
+Live on GitHub Pages: Settings > Pages > Deploy from a branch > `main` / root.
+
+Contact: supporthumindhub@gmail.com · Instagram @apnamacrosass
+
+## Run it locally
+
+ES modules do not load from `file://`, so serve the folder:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://localhost:8080.
+
+## Notes
+
+- Online token payment and live AI answers need a separate Node server; on GitHub Pages the Buy tokens panel offers email and Instagram instead, and the assistant answers from its built-in guide.
+- The 3D engine (three.js r128) loads from public CDNs.
