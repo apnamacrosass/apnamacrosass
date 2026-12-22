@@ -71,6 +71,30 @@
 .rbdep input { flex: none; margin-top: 4px; }
 .rbsteps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .rbgrid { grid-template-columns: minmax(0, 1fr); } .rbleft { top: 0; z-index: 3; position: relative; } #rbStage { height: 46vh; min-height: 300px; } }
+.rbwhy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0; }
+.rbwhy > div { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid #22d3ee; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; }
+.rbwhy > div:nth-child(2) { border-top-color: #39e58c; } .rbwhy > div:nth-child(3) { border-top-color: #fb923c; }
+.rbwhy p { margin: 3px 0 0; }
+.cprog { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-weight: 700; }
+.cprog i { flex: 1; height: 9px; border-radius: 9px; background: var(--line); overflow: hidden; } .cprog i b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #39e58c); transition: width .4s; }
+.cgrid2 { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 14px; align-items: start; }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.clist button { width: 100%; display: flex; gap: 10px; text-align: left; justify-content: flex-start; align-items: center; font-size: 14px; white-space: normal; }
+.clist button[aria-current=step], .mcats button.did[aria-pressed=true] { background: linear-gradient(135deg, #1d4ed8, #0e7490); color: #fff; }
+.clist button.did b::after, .mcats button.did::after { content: " ✅"; }
+.cbox, #dBrief { display: grid; gap: 12px; } .cbox p, #dBrief p { margin: 0; }
+.cfx { margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(34,211,238,.12); border-left: 4px solid #22d3ee; font: 600 16px/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.cins, .dform { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.dform { margin-top: 14px; } .cin input[type=range] { width: 100%; }
+.cres { font-weight: 800; font-size: 18px; } .cpid { width: 100%; border-radius: 10px; }
+.cq { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; } .cq input { width: 150px; }
+.stage3 { height: min(52vh, 470px); min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #12295f; } .stage3 canvas { display: block; width: 100%; height: 100%; }
+#design .rbleft { position: static; }
+.dneeds { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; font-size: 14px; } .dneeds li { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); }
+.dres.old { opacity: .5; } .dres { display: grid; gap: 10px; } .dres h3 { margin: 0; }
+.dchk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; font-size: 14px; }
+.dchk li { display: grid; gap: 2px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid #22c55e; background: var(--panel); } .dchk li.no { border-left-color: #ef4444; } .dchk code { font-size: 12.5px; color: var(--mute); }
+@media (max-width: 900px) { .rbwhy, .cgrid2 { grid-template-columns: minmax(0, 1fr); } .clist { grid-template-columns: 1fr 1fr; } }
 </style>
 <script src="js/vendor/three/three.min.js" defer></script>
 <script src="js/vendor/three/OrbitControls.js" defer></script>
@@ -79,9 +103,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="ptop"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
-  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="create.html#projects">Projects</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><div class="mg"><p class="mhd">3D labs</p><a href="index.html#home3d">Sun to computers in 3D</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="robots.html" aria-current="page">Robotics lab</a><a href="models.html">1000 3D models</a></div><div class="mg"><p class="mhd">Tools</p><a href="tools.html#sheet">Sheets (Excel files)</a><a href="tools.html#doc">Docs (Word files)</a><a href="tools.html#mail">Mail (send with Outlook)</a><a href="tools.html">All free tools</a></div><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">Careers</p><a href="jobs.html">Job portal</a><a href="earn.html">Student earning offers</a></div><div class="mg"><p class="mhd">Help</p><a href="feedback.html">Feedback and support</a><a href="policy.html">Privacy and terms</a></div></div></details></nav>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a></div></div></div></details><details class="more on" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html" aria-current="page">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and games</summary><div class="morelist"><a class="mmain" href="index.html#home3d"><b>🌍 Space and games</b><span>Fly to every planet, visit every country and drive there.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="index.html#home3d">Sun to computers in 3D</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="tools.html#sheet">Sheets: Excel files</a><a href="tools.html#doc">Docs: Word files</a><a href="tools.html#mail">Mail: send with Outlook</a><a href="tools.html#drive">My drive</a></div><div class="mg"><p class="mhd">Developer</p><a href="tools.html#play">Code playground</a><a href="tools.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>Honest ways for students to start earning.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="community.html"><b>👥 Community</b><span>Join in, share ideas, ask for help.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="community.html">Community</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
   <div class="pact">
-    <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
+    <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Founder Shankar Kumar">in</a></span>
     <div class="themesw"></div>
   </div>
   <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
@@ -96,7 +120,8 @@
 
 <section class="psec" id="studio" aria-labelledby="rbName"><div class="wrap">
   <div class="rbhead"><p class="mnum" id="rbNum"></p><h2 id="rbName">Robot</h2><p class="rbfor" id="rbMeta"></p><p><b>Used for:</b> <span id="rbUse"></span>. <span id="rbFact"></span></p>
-    <div class="row"><button type="button" id="rbPrev">← Previous robot</button><button type="button" id="rbNext">Next robot →</button><a class="btn" id="rbSite" target="_blank" rel="noopener noreferrer">Official website ↗</a></div></div>
+    <div class="rbwhy"><div><b>Why it was built</b><p id="rbWhy"></p></div><div><b>Why a robot, not a person</b><p id="rbInstead"></p></div><div><b>What it cannot do well</b><p id="rbLimit"></p></div></div>
+    <div class="row"><button type="button" id="rbPrev">← Previous robot</button><button type="button" id="rbNext">Next robot →</button><button type="button" id="rbSay" class="pri">🔊 Listen</button><a class="btn" id="rbSite" target="_blank" rel="noopener noreferrer">Official website ↗</a></div></div>
   <div class="rbgrid">
     <div class="rbleft"><div id="rbStage"><p id="rbMsg" aria-live="polite"></p><span class="rbhint">Drag to turn · scroll or pinch to zoom</span></div><div class="row" style="margin-top:8px"><button type="button" id="rbView">Reset view</button></div></div>
     <div class="card"><div class="rbtabs" id="rbTabs" role="tablist" aria-label="Robot lab"></div><div id="rbPanel" role="tabpanel"></div></div>
@@ -110,6 +135,20 @@
   <label class="f">Search<input id="rbQ" type="search" placeholder="e.g. Spot, NASA, India, warehouse" autocomplete="off"></label>
   <div class="mbar"><span id="rbCount" aria-live="polite"></span><span id="rbDone" class="note"></span></div>
   <ul class="mgrid" id="rbList"></ul>
+</div></section>
+
+<section class="psec" id="course" aria-labelledby="courseH"><div class="wrap">
+  <div class="head"><h2 id="courseH">🎓 Robotics course</h2><p>Ten lessons with the real formulas. Change the numbers, see the result, then answer one question to pass.</p></div>
+  <div class="cprog"><span id="cProg" aria-live="polite"></span><i><b id="cBar"></b></i></div>
+  <div class="cgrid2"><ol class="clist" id="cList"></ol><div class="card cbox" id="cBox"></div></div>
+</div></section>
+
+<section class="psec" id="design" aria-labelledby="designH"><div class="wrap">
+  <div class="head"><h2 id="designH">📐 Robot Design Studio</h2><p>Design a robot for a real job. You choose the motors, gears, sizes and battery. The studio checks your design with real formulas, and it is not easy to pass.</p></div>
+  <div class="mcats" id="dMis" role="group" aria-label="Mission"></div><p class="note" id="dWon" aria-live="polite" style="margin-bottom:12px"></p>
+  <div class="rbgrid"><div class="rbleft"><div id="dStage" class="stage3"></div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="dTest">▶ Test my design</button><button type="button" id="dReset">Start values</button></div><div id="dOut" aria-live="polite" style="margin-top:12px"></div></div>
+  <div class="card"><div id="dBrief"></div><div id="dForm" class="dform"></div></div></div>
+  <p class="note" style="margin-top:12px">The motors are teaching examples, not products. The formulas are the standard first check. A real robot also needs detailed drawings, safety tests and a prototype.</p>
 </div></section>
 
 <section class="psec" id="start" aria-labelledby="startH"><div class="wrap">
@@ -142,10 +181,10 @@
 </div></section>
 </main>
 <footer class="pfoot"><div class="wrap fcols">
-  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
-  <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
-  <nav aria-label="Tools"><b>Tools and labs</b><a href="tools.html#sheet">Sheets, Docs and Mail</a><a href="tools.html">All free tools</a><a href="robots.html">Robotics lab</a><a href="models.html">1000 3D models</a><a href="index.html#designlab">3D Design Lab</a><a href="jobs.html">Job portal</a></nav>
-  <div><b>Contact</b><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p><p class="fsoc"><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Founder Shankar Kumar</a></p></div>
+  <nav aria-label="Main areas"><b>Main areas</b><a href="learn.html">Learn</a><a href="robots.html">Robotics</a><a href="index.html#gpus">GPU and AI</a><a href="index.html#home3d">Space and games</a><a href="tools.html">Tools</a><a href="jobs.html">Jobs</a><a href="earn.html">Earn</a><a href="community.html">Community</a></nav>
+  <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="index.html#home3d">Sun to computers in 3D</a></nav>
+  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
 <script type="module" src="js/robots/lab.js"></script>
 </body>

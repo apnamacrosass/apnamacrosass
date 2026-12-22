@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""One list of menus for the whole site. Rewrites the top menu and footer of every page, and the
+sidebar and hub tiles of the home page. Edit GROUPS, then run:
+    python3 tools/nav.py && python3 tools/security.py
+Links to pages that do not exist are left out. Safe to run many times.
+"""
+import pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+IG = 'https://www.instagram.com/apnamacrosass/'
+LI = 'https://www.linkedin.com/in/shankar-kumar-a927b3409/'
+
+# id, icon, name, colour, main page, one line, [(column, [(name, link)])]
+GROUPS = [
+    ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
+        ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
+        ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting')])]),
+    ('robotics', '🤖', 'Robotics', '#fb923c', 'robots.html', 'See 50 robots from the inside, take the course and design your own.', [
+        ('Robotics', [('Robotics lab: 50 robots', 'robots.html'), ('Robotics course', 'robots.html#course'), ('Robot design studio', 'robots.html#design'), ('How people learn robotics', 'robots.html#start')]),
+        ('Make', [('Design and innovation studio', 'create.html'), ('My projects', 'create.html#projects'), ('1000 3D models', 'models.html')])]),
+    ('gpu', '🧠', 'GPU and AI', '#38bdf8', 'index.html#gpus', 'Choose a GPU, build a server and see how AI runs.', [
+        ('GPU cloud', [('Choose a GPU', 'index.html#gpus'), ('GPU and CPU cloud', 'index.html#cloud'), ('Buy tokens', 'index.html#wallet')]),
+        ('AI', [('AI and LLMs', 'index.html#ai'), ('Quantum computers', 'index.html#quantum'), ('Assistant', 'index.html#assistant')]),
+        ('3D data center', [('3D lab', 'index.html#lab'), ('Design lab', 'index.html#designlab'), ('Build a server', 'index.html#assembly'), ('Power and network', 'index.html#connections'), ('Cooling', 'index.html#cooling'), ('Simulation', 'index.html#simulation'), ('Renewables', 'index.html#renewables')])]),
+    ('space', '🌍', 'Space and games', '#a78bfa', 'space.html', 'Fly to every planet, visit every country and drive there.', [
+        ('Space', [('Planet explorer', 'space.html'), ('Every country on Earth', 'space.html#earth'), ('Space physics', 'space.html#physics'), ('Sun to computers in 3D', 'index.html#home3d')]),
+        ('Game', [('World Drive 3D', 'drive.html')])]),
+    ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
+        ('Office', [('Sheets: Excel files', 'tools.html#sheet'), ('Docs: Word files', 'tools.html#doc'), ('Mail: send with Outlook', 'tools.html#mail'), ('My drive', 'tools.html#drive')]),
+        ('Developer', [('Code playground', 'tools.html#play'), ('Developer tools', 'tools.html#dev'), ('Live tech news', 'tools.html#news')]),
+        ('Media and money', [('Video editor', 'tools.html#video'), ('Design canvas', 'tools.html#canvas'), ('SIP calculator', 'tools.html#sip')])]),
+    ('jobs', '💼', 'Jobs', '#39e58c', 'jobs.html', 'Career pages of more than 600 companies, with search.', [
+        ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),
+    ('earn', '💰', 'Earn', '#facc15', 'earn.html', 'Honest ways for students to start earning.', [
+        ('Earn', [('Student earning offers', 'earn.html')])]),
+    ('community', '👥', 'Community', '#f87171', 'community.html', 'Join in, share ideas, ask for help.', [
+        ('Together', [('Community', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
+        ('ApNamaCroSasS', [('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
+]
+
+
+def exists(href):
+    page, _, frag = href.partition('#')
+    f = ROOT / page
+    return f.exists() and (not frag or page in ('tools.html',) or f'id="{frag}"' in f.read_text(encoding='utf-8'))
+
+
+def groups():
+    for gid, ico, name, col, main, line, cols in GROUPS:
+        cols = [(h, [(n, u) for n, u in ls if exists(u)]) for h, ls in cols]
+        cols = [(h, ls) for h, ls in cols if ls]
+        if cols:
+            yield gid, ico, name, col, main if exists(main) else cols[0][1][0][1], line, cols
+
+
+SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a>'
+          f'<a class="pli" href="{LI}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Founder Shankar Kumar">in</a></span>')
+
+
+def topnav(page):
+    cur = lambda u: ' aria-current="page"' if u == page else ''
+    out = [f'<nav id="pnav" aria-label="Main"><a href="index.html"{cur("index.html")}>Home</a>']
+    for gid, ico, name, col, main, line, cols in groups():
+        links = [u for _, ls in cols for _, u in ls]
+        on = ' on' if page in links and page == main.split('#')[0] or (page in links and gid in ('community', 'robotics')) else ''
+        body = ''.join(f'<div class="mg"><p class="mhd">{h}</p>' + ''.join(f'<a href="{u}"{cur(u)}>{n}</a>' for n, u in ls) + '</div>' for h, ls in cols)
+        out.append(f'<details class="more{on}" name="pnav" style="--gc:{col}"><summary>{name}</summary><div class="morelist"><a class="mmain" href="{main}"><b>{ico} {name}</b><span>{line}</span></a><div class="mcols">{body}</div></div></details>')
+    return ''.join(out) + '</nav>'
+
+
+def footer():
+    t = lambda gid: next(g for g in groups() if g[0] == gid)
+    col = lambda title, links: f'<nav aria-label="{title}"><b>{title}</b>' + ''.join(f'<a href="{u}">{n}</a>' for n, u in links) + '</nav>'
+    main = [(g[2], g[4]) for g in groups()]
+    labs = [x for gid in ('robotics', 'space') for _, ls in ((c for c in t(gid)[6]) if any(g[0] == gid for g in groups()) else []) for x in ls][:9] if any(g[0] == 'space' for g in groups()) else [x for _, ls in t('robotics')[6] for x in ls]
+    return ('<footer class="pfoot"><div class="wrap fcols">\n  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p>'
+            f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn: Founder Shankar Kumar</a></p></div>\n  '
+            + col('Main areas', main) + '\n  ' + col('Labs and games', labs) +
+            '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>\n</div></footer>')
+
+
+def sidebar():
+    loc = lambda u: u.replace('index.html#', '#')
+    extra = {'learn': [('Compare processes', '#compare'), ('Process picker', '#picker'), ('All explainers', '#top')],
+             'gpu': [('Video tour', '#video'), ('How it is built', '#build'), ('Data center parts', '#datacenter'), ('Library', '#library')],
+             'community': [('Purpose form', '#purpose')]}
+    out = ['<p class="sideg" style="--gc:#4da3ff">Start</p>\n    <ul><li><a href="#home">Home</a></li><li><a href="#why">Why use this website</a></li><li><a href="explore.html">Explore everything</a></li></ul>']
+    for gid, ico, name, col, main, line, cols in groups():
+        ls = [x for _, l in cols for x in l if x[1] not in ('index.html#why', 'explore.html')] + extra.get(gid, [])
+        out.append(f'<p class="sideg" style="--gc:{col}">{ico} {name}</p>\n    <ul>' + ''.join(f'<li><a href="{loc(u)}">{n}</a></li>' for n, u in ls) + '</ul>')
+    return '\n    '.join(out)
+
+
+def hubs():
+    loc = lambda u: u.replace('index.html#', '#')
+    cards = ''
+    for gid, ico, name, col, main, line, cols in groups():
+        ls = [x for _, l in cols for x in l if x[1] != main][:4]
+        cards += (f'<li class="hub hub-{gid}" style="--hc:{col}"><a class="hubmain" href="{loc(main)}"><span class="hubart" aria-hidden="true"><i>{ico}</i></span><b>{name}</b><span>{line}</span></a>'
+                  + '<p class="hublinks">' + ''.join(f'<a href="{loc(u)}">{n}</a>' for n, u in ls) + '</p></li>')
+    return f'<ul class="hubs">{cards}</ul>'
+
+
+def between(s, a, b, new):
+    i = s.index(a) + len(a)
+    return s[:i] + '\n' + new + '\n' + s[s.index(b, i):]
+
+
+for f in sorted(ROOT.glob('*.html')):
+    s = f.read_text(encoding='utf-8')
+    if f.name == 'index.html':
+        s = between(s, '<!-- side: start -->', '<!-- side: end -->', '    ' + sidebar())
+        s = re.sub(r'<nav class="htop".*?</nav>', lambda _: '<nav class="htop" aria-label="Main areas">' + ''.join(f'<a href="{g[4].replace("index.html#", "#")}">{g[2]}</a>' for g in groups()) + '</nav>', s, count=1, flags=re.S)
+        s = between(s, '<!-- hubs: start -->', '<!-- hubs: end -->', hubs())
+    else:
+        s = re.sub(r'<nav id="pnav".*?</details></nav>|<nav id="pnav".*?</nav>(?=\s*<div class="pact">)', lambda _: topnav(f.name), s, count=1, flags=re.S)
+        s = re.sub(r'<div class="pact">\s*(<a class="pig".*?</a>|<span class="socpair">.*?</span>)', lambda _: '<div class="pact">\n    ' + SOCIAL, s, count=1, flags=re.S)
+        s = re.sub(r'<footer class="pfoot">.*?</footer>', lambda _: footer(), s, count=1, flags=re.S)
+    f.write_text(s, encoding='utf-8')
+print('menus written:', ', '.join(g[2] for g in groups()))

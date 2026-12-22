@@ -1,5 +1,9 @@
 // Robotics Lab page: robot list, 3D stage and the Explore / Wiring / Build / Program / Deploy tabs.
 import { ROBOTS, CATS, PARTS, STAGES, DEPLOY, PROGRAMS, ROS, group } from './data.js';
+import { WHY } from './why.js';
+import { say, hush, canSay } from '../say.js';
+import { initCourse } from './course.js';
+import { initDesign } from './design.js';
 import { buildRobot, buildWires, disposeAll, WIRE } from './build3d.js';
 
 const T = window.THREE, $ = id => document.getElementById(id);
@@ -30,7 +34,7 @@ function stage() {
   let down = null; r.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; }); r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 7) return; const b = r.domElement.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam); const see = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }; const hit = ray.intersectObject(world, true).find(h => { if (!see(h.object) || h.object.material.opacity < 0.5) return false; for (let p = h.object; p; p = p.parent) if (p.userData.part) return true; return false; }); if (!hit) return; let p = hit.object; while (!p.userData.part) p = p.parent; pickPart(p.userData.part); });
   loop(); return stage3;
 }
-let phase = 0, amount = 0, heading = 0, pos = null, order = [];
+let booted = false, phase = 0, amount = 0, heading = 0, pos = null, order = [];
 const GROUND = { mars: [0x9a4a2a, 0x7c3a20], moon: [0x8b8f98, 0x6b7078] };
 function load(id, scroll) {
   const r = ROBOTS.find(x => x.id === id) ?? ROBOTS[0], s = stage(); cur = r; stopRun(); if (K) { s.world.clear(); disposeAll(K.root); if (K.env) disposeAll(K.env); if (wires) disposeAll(wires); }
@@ -41,10 +45,10 @@ function load(id, scroll) {
   const g = GROUND[K.ground] ?? (K.space ? [0x050914, 0x050914] : [0x24489c, 0]); s.floor.material.color.set(g[0]).convertSRGBToLinear(); s.scene.background.set(K.ground === 'mars' ? '#5b2f22' : K.ground === 'moon' ? '#05070d' : K.space ? '#040814' : '#12295f'); s.grid.visible = !K.ground && !K.space; s.floor.visible = !K.space;
   s.r.domElement.setAttribute('aria-label', `3D model of ${r.n}. Drag to turn it.`);
   heading = 0; phase = 0; amount = 0; selected = null; checks = new Set(); challenge = null; buildStep = 0; order = [...new Set(K.net.map((_, i) => i))];
-  $('rbName').textContent = r.n; $('rbMeta').textContent = `${r.maker} · ${r.country}`; $('rbUse').textContent = r.use; $('rbFact').textContent = r.fact;
-  const a = $('rbSite'); a.hidden = !r.url; if (r.url) a.href = r.url; $('rbNum').textContent = `Robot ${r.num} of ${ROBOTS.length}`;
+  $('rbName').textContent = r.n; $('rbMeta').textContent = `${r.maker} · ${r.country}`; $('rbUse').textContent = r.use; $('rbFact').textContent = r.fact; const w = WHY[r.id]; $('rbWhy').textContent = w[0]; $('rbInstead').textContent = w[1]; $('rbLimit').textContent = w[2]; hush();
+  const a = $('rbSite'), v = $('rbSay'); v.hidden = !canSay; v.onclick = () => say(`${r.n}, made by ${r.maker}. It is used for this: ${r.use}. ${r.fact} Why was it built? ${w[0]} Why a robot? ${w[1]} What it cannot do well: ${w[2]}`, v); a.hidden = !r.url; if (r.url) a.href = r.url; $('rbNum').textContent = `Robot ${r.num} of ${ROBOTS.length}`;
   document.querySelectorAll('#rbList .open').forEach(b => b.setAttribute('aria-current', b.dataset.id === r.id)); setTab(tab);
-  history.replaceState(null, '', '#r=' + r.id); if (scroll) $('studio').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  if (booted) history.replaceState(null, '', '#r=' + r.id); booted = true; if (scroll) $('studio').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
 function aim(k = 1) { const s = stage(), { c, rad } = K.view, d = rad / Math.sin(T.MathUtils.degToRad(s.cam.fov) / 2) * 1.02 * k * Math.max(1, 0.95 / s.cam.aspect); s.ctl.target.copy(c); s.cam.position.copy(c).add(new T.Vector3(0.62, 0.36, 1).normalize().multiplyScalar(d)); s.ctl.minDistance = d * 0.12; s.ctl.maxDistance = d * 4; s.ctl.autoRotate = !reduce; }
 const eachPart = fn => K.root.traverse(o => { if (o.userData.part) fn(o, o.userData.part, o.userData.stage); });
@@ -102,7 +106,7 @@ function explore() {
   const p = $('rbPanel'); const sw = el('label', { className: 'rbsw' }, el('input', { type: 'checkbox', checked: true, onchange: e => ghost(e.target.checked, 0.2) }), ' See through the covers');
   p.append(el('p', { className: 'rblead', textContent: 'Tap a part here, or tap it on the robot, to see what it does and how it is connected.' }), sw, el('div', { className: 'rbchips', id: 'rbChips' }, ...partIds().map(id => el('button', { type: 'button', textContent: pname(id), 'data-p': id, 'aria-pressed': 'false', onclick: () => { highlight(id); showPart(id); } }))), el('div', { className: 'rbinfo', id: 'rbInfo', 'aria-live': 'polite' })); showPart(partIds().includes('computer') ? 'computer' : partIds()[0]); highlight(selected);
 }
-function showPart(id) { selected = id; const box = $('rbInfo'); if (!box) return; box.textContent = ''; const [n, d, c] = PARTS[id], cnt = K.inst[id].length; box.append(el('h3', { textContent: cnt > 1 && id !== 'cover' && id !== 'frame' ? `${n} × ${cnt}` : n }), el('p', { textContent: d }), el('p', {}, el('b', { textContent: 'Connection: ' }), c)); const rel = K.net.filter(([a, b]) => a === id || b === id); if (rel.length) box.append(el('ul', { className: 'rbrel' }, ...rel.map(([a, b, t]) => el('li', {}, dotOf(t), `${pname(a)} → ${pname(b)} (${WIRE[t].n.toLowerCase()})`)))); document.querySelectorAll('#rbChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === id)); if (selected && tab === 'explore') highlight(id); }
+function showPart(id) { selected = id; const box = $('rbInfo'); if (!box) return; box.textContent = ''; const [n, d, c] = PARTS[id], cnt = K.inst[id].length; const sv = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); sv.onclick = () => say(`${n}. ${d} ${c}`, sv); box.append(sv, el('h3', { textContent: cnt > 1 && id !== 'cover' && id !== 'frame' ? `${n} × ${cnt}` : n }), el('p', { textContent: d }), el('p', {}, el('b', { textContent: 'Connection: ' }), c)); const rel = K.net.filter(([a, b]) => a === id || b === id); if (rel.length) box.append(el('ul', { className: 'rbrel' }, ...rel.map(([a, b, t]) => el('li', {}, dotOf(t), `${pname(a)} → ${pname(b)} (${WIRE[t].n.toLowerCase()})`)))); document.querySelectorAll('#rbChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === id)); if (selected && tab === 'explore') highlight(id); }
 const dotOf = t => el('span', { className: 'wdot', style: `--w:${WIRE[t].css}`, 'aria-hidden': 'true' });
 function wiring() {
   const p = $('rbPanel'), kinds = [...new Set(K.net.map(n => n[2]))]; const old = cur.kind === 'unimate';
@@ -127,7 +131,7 @@ function build() {
   ghost(buildStep === 5, 0.1); eachPart((o, id, s) => { o.visible = s <= buildStep + 1; }); if (buildStep === 6) wires.visible = false;
   p.append(el('div', { className: 'rbsteps', role: 'group', 'aria-label': 'Build steps' }, ...STAGES.map((x, i) => el('button', { type: 'button', textContent: i + 1, 'aria-label': `Step ${i + 1}: ${x.t}`, 'aria-current': i === buildStep ? 'step' : 'false', onclick: () => { buildStep = i; build(); } }))), el('h3', { textContent: `Step ${buildStep + 1}: ${st.t}` }), el('p', { textContent: st.d[g] ?? st.d._ }));
   if (ids.length) p.append(el('p', {}, el('b', { textContent: 'Parts in this step: ' }), ids.map(pname).join(', ') + '.')); p.append(el('p', {}, el('b', { textContent: 'Tools: ' }), st.tool + '.'), el('p', { className: 'note info' }, el('b', { textContent: 'Check before you go on: ' }), st.check));
-  p.append(el('div', { className: 'row' }, el('button', { type: 'button', textContent: '← Back', disabled: buildStep === 0, onclick: () => { buildStep--; build(); } }), el('button', { type: 'button', className: 'pri', textContent: buildStep === 6 ? 'Now program it →' : 'Next step →', onclick: () => { if (buildStep === 6) setTab('program'); else { buildStep++; build(); } } })));
+  p.append(el('div', { className: 'row' }, ((b) => { b.onclick = () => say(`Step ${buildStep + 1}. ${st.t}. ${st.d[g] ?? st.d._} Check before you go on. ${st.check}`, b); b.hidden = !canSay; return b; })(el('button', { type: 'button', textContent: '🔊 Listen' })), el('button', { type: 'button', textContent: '← Back', disabled: buildStep === 0, onclick: () => { buildStep--; build(); } }), el('button', { type: 'button', className: 'pri', textContent: buildStep === 6 ? 'Now program it →' : 'Next step →', onclick: () => { if (buildStep === 6) setTab('program'); else { buildStep++; build(); } } })));
   // new parts drop into place
   if (!reduce) K.root.traverse(o => { if (o.userData.part && o.userData.stage === buildStep + 1) { o.userData.y0 ??= o.position.y; const y0 = o.userData.y0, t0 = performance.now(); const go = () => { const k = ease((performance.now() - t0) / 700); o.position.y = y0 + (1 - k) * 0.35; if (k < 1 && tab === 'build') requestAnimationFrame(go); else o.position.y = y0; }; go(); } });
 }
@@ -173,4 +177,4 @@ function init() {
   const go = d => load(ROBOTS[(ROBOTS.indexOf(cur) + d + ROBOTS.length) % ROBOTS.length].id); $('rbPrev').onclick = () => go(-1); $('rbNext').onclick = () => go(1); $('rbView').onclick = () => aim(tab === 'program' || tab === 'deploy' ? 1.6 : 1);
   list(); load((location.hash.match(/r=([\w-]+)/) || [])[1] ?? 'atlas'); addEventListener('hashchange', () => { const m = location.hash.match(/r=([\w-]+)/); if (m && m[1] !== cur.id) load(m[1]); });
 }
-init();
+init(); initCourse(); initDesign();
