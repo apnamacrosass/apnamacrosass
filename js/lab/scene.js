@@ -60,6 +60,7 @@ export function createStage(host) {
     fly(pos, tgt, ms = 1200) {
       const p0 = camera.position.clone(), t0 = controls.target.clone();
       const p1 = new T.Vector3(...pos), t1 = new T.Vector3(...tgt);
+      p1.sub(t1).multiplyScalar(Math.min(1.7, Math.max(1, 1.25 / (camera.aspect || 1.25)))).add(t1); // views are framed for a wide screen: step back on a phone so nothing is cut off
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) ms = 1;
       const start = performance.now();
       this.tween = now => {
