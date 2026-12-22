@@ -1,0 +1,26 @@
+// Small SVG charts for Sheets: columns, lines and shares. Colours come from a checked, colour-blind-safe set, in a fixed order.
+const COL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'], INK = '#191919', SOFT = '#666666', GRID = '#e5e7eb';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = v => { const a = Math.abs(v), f = (x, s) => String(+x.toFixed(1)) + s; return a >= 1e7 ? f(v / 1e6, 'M') : a >= 1e4 ? f(v / 1e3, 'k') : String(+v.toPrecision(6)); };
+const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+function ticks(lo, hi) { if (lo === hi) hi = lo + 1; const raw = (hi - lo) / 5, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * p).find(s => s >= raw), a = Math.floor(lo / step) * step, out = []; for (let v = a; v < hi + step * 0.999 && out.length < 12; v += step) out.push(+v.toPrecision(12)); return out; }
+
+// d = { title, labels: [text], series: [{ name, values: [number|null] }] }
+export function chartSvg(type, d, W = 640, H = 320) {
+  const S = d.series.slice(0, 8), n = d.labels.length, legend = S.length > 1 && type !== 'pie'; let g = '';
+  const tip = (l, s, v) => `data-tip="${esc(l)}${s ? ' · ' + esc(s) : ''}: ${esc(v.toLocaleString('en-IN', { maximumFractionDigits: 2 }))}"`;
+  if (type === 'pie') {
+    let parts = d.labels.map((l, i) => [l, Math.max(0, S[0].values[i] || 0)]).filter(p => p[1] > 0).sort((a, b) => b[1] - a[1]); const tot = parts.reduce((a, p) => a + p[1], 0); if (!tot) return '';
+    if (parts.length > 6) parts = [...parts.slice(0, 5), ['Other', parts.slice(5).reduce((a, p) => a + p[1], 0)]];
+    const cx = 160, cy = H / 2 + 14, R = 112, r = 64; let a = -Math.PI / 2;
+    parts.forEach(([l, v], i) => { const e = a + Math.min(0.99999, v / tot) * Math.PI * 2, big = e - a > Math.PI ? 1 : 0, P = (q, t) => `${(cx + q * Math.cos(t)).toFixed(1)} ${(cy + q * Math.sin(t)).toFixed(1)}`; g += `<path d="M${P(R, a)}A${R} ${R} 0 ${big} 1 ${P(R, e)}L${P(r, e)}A${r} ${r} 0 ${big} 0 ${P(r, a)}Z" fill="${l === 'Other' ? '#9ca3af' : COL[i]}" stroke="#fff" stroke-width="2" ${tip(l, '', v)}/><rect x="306" y="${58 + i * 34}" width="12" height="12" rx="3" fill="${l === 'Other' ? '#9ca3af' : COL[i]}"/><text x="326" y="${69 + i * 34}" fill="${INK}" font-size="14">${esc(cut(l, 26))}</text><text x="${W - 16}" y="${69 + i * 34}" text-anchor="end" fill="${SOFT}" font-size="14">${(v / tot * 100).toFixed(1)}%</text>`; a = e; });
+  } else {
+    const all = S.flatMap(s => s.values.filter(v => v != null)); if (!all.length || !n) return ''; const T = ticks(Math.min(0, ...all), Math.max(0, ...all)), lo = T[0], hi = T[T.length - 1], L = 62, top = legend ? 66 : 44, bot = H - 40, w = W - L - 16, y = v => bot - (v - lo) / (hi - lo) * (bot - top), band = w / n;
+    for (const t of T) g += `<line x1="${L}" x2="${W - 16}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? '#9ca3af' : GRID}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" fill="${SOFT}" font-size="12">${short(t)}</text>`;
+    const every = Math.ceil(n / Math.max(1, Math.floor(w / 74))); d.labels.forEach((l, i) => { if (i % every === 0) g += `<text x="${L + band * (i + 0.5)}" y="${H - 18}" text-anchor="middle" fill="${SOFT}" font-size="12">${esc(cut(l, Math.max(4, Math.floor(band * every / 7))))}</text>`; });
+    if (type === 'line') S.forEach((s, j) => { let path = '', pen = false; s.values.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${(L + band * (i + 0.5)).toFixed(1)} ${y(v).toFixed(1)}`; pen = true; }); g += `<path d="${path}" fill="none" stroke="${COL[j]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; s.values.forEach((v, i) => { if (v != null) g += `${n <= 40 ? `<circle cx="${L + band * (i + 0.5)}" cy="${y(v)}" r="4" fill="${COL[j]}" stroke="#fff" stroke-width="2"/>` : ''}<circle cx="${L + band * (i + 0.5)}" cy="${y(v)}" r="12" fill="transparent" ${tip(d.labels[i], s.name, v)}/>`; }); });
+    else { const bw = Math.min(24, Math.max(1.5, (band * 0.76 - 2 * (S.length - 1)) / S.length)), tw = bw * S.length + 2 * (S.length - 1); S.forEach((s, j) => s.values.forEach((v, i) => { if (v == null) return; const x = L + band * (i + 0.5) - tw / 2 + j * (bw + 2), a = y(0), b = y(v), k = Math.min(4, bw / 2, Math.abs(a - b)), q = b < a ? k : -k; g += `<path d="M${x} ${a}V${b + q}Q${x} ${b} ${x + k} ${b}H${x + bw - k}Q${x + bw} ${b} ${x + bw} ${b + q}V${a}Z" fill="${COL[j]}"/><rect x="${x - 1}" y="${top}" width="${bw + 2}" height="${bot - top}" fill="transparent" ${tip(d.labels[i], s.name, v)}/>`; })); }
+    if (legend) { let x = L; S.forEach((s, j) => { const t = cut(s.name, 16); g += `<rect x="${x}" y="42" width="12" height="12" rx="3" fill="${COL[j]}"/><text x="${x + 17}" y="53" fill="${INK}" font-size="13">${esc(t)}</text>`; x += 34 + t.length * 7.4; }); }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(d.title)}" font-family="Inter, system-ui, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><text x="16" y="26" font-size="16" font-weight="700" fill="${INK}">${esc(cut(d.title, 64))}</text>${g}</svg>`;
+}

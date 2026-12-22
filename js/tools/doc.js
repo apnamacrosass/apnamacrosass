@@ -1,154 +1,74 @@
-// Docs: a Word-compatible document editor. Saves in this browser; opens .docx, .txt and .html;
-// exports .docx (Word, Google Docs, LibreOffice), .html, .txt, or PDF through Print.
-// Everything loaded or pasted goes through a whitelist sanitizer, so no script or styling from a
-// file can run in the page.
-import { makeZip, readZip, xmlEsc } from './zip.js';
+// Docs: a document editor that opens and saves Word files. The cleaning of pasted text and the Word format are in docx.js.
 import { saveBlob, downloadNote } from '../dl.js';
 import { fileStore, fileBar } from './files.js';
+import { $, esc, fileName, fromAddress, copyToDrive, blanks } from './office.js';
+import { sanitize, toDocx, fromDocx } from './docx.js';
 
-const KEY = 'apnama-docs', OLDKEY = 'apnama-doc';
-const STARTER = '<h1>Untitled document</h1><p>Start writing here. Select text and use the toolbar for bold, headings and lists.</p>';
-const $ = id => document.getElementById(id);
-const ALLOWED = new Set(['P', 'H1', 'H2', 'H3', 'B', 'STRONG', 'I', 'EM', 'U', 'UL', 'OL', 'LI', 'BR', 'DIV', 'BLOCKQUOTE']);
-
-// Keep only safe tags, no attributes at all.
-function sanitize(html) {
-  const src = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html').body;
-  const out = document.createElement('div');
-  (function walk(from, to) {
-    for (const n of from.childNodes) {
-      if (n.nodeType === 3) to.append(n.textContent);
-      else if (n.nodeType === 1) {
-        if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT|SVG|MATH|HEAD|TITLE|META|LINK)$/.test(n.tagName)) continue;
-        if (ALLOWED.has(n.tagName)) { const el = document.createElement(n.tagName === 'DIV' ? 'p' : n.tagName.toLowerCase()); walk(n, el); to.append(el); }
-        else walk(n, to);
-      }
-    }
-  })(src, out);
-  return out.innerHTML;
-}
-
-// DOM -> WordprocessingML paragraphs
-function toDocx(root) {
-  const paras = [];
-  const runs = (node, fmt = {}) => {
-    let x = '';
-    for (const n of node.childNodes) {
-      if (n.nodeType === 3) { if (n.textContent) x += `<w:r>${fmt.b || fmt.i || fmt.u ? `<w:rPr>${fmt.b ? '<w:b/>' : ''}${fmt.i ? '<w:i/>' : ''}${fmt.u ? '<w:u w:val="single"/>' : ''}</w:rPr>` : ''}<w:t xml:space="preserve">${xmlEsc(n.textContent)}</w:t></w:r>`; }
-      else if (n.nodeType === 1) {
-        if (n.tagName === 'BR') x += '<w:r><w:br/></w:r>';
-        else x += runs(n, { b: fmt.b || /^(B|STRONG)$/.test(n.tagName), i: fmt.i || /^(I|EM)$/.test(n.tagName), u: fmt.u || n.tagName === 'U' });
-      }
-    }
-    return x;
-  };
-  const para = (node, pPr = '') => paras.push(`<w:p>${pPr ? `<w:pPr>${pPr}</w:pPr>` : ''}${runs(node)}</w:p>`);
-  for (const n of root.childNodes) {
-    if (n.nodeType === 3) { if (n.textContent.trim()) paras.push(`<w:p><w:r><w:t xml:space="preserve">${xmlEsc(n.textContent)}</w:t></w:r></w:p>`); continue; }
-    if (n.nodeType !== 1) continue;
-    const t = n.tagName;
-    if (/^H[1-3]$/.test(t)) para(n, `<w:pStyle w:val="Heading${t[1]}"/>`);
-    else if (t === 'UL' || t === 'OL') [...n.children].forEach(li => para(li, `<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="${t === 'UL' ? 1 : 2}"/></w:numPr>`));
-    else if (t === 'BLOCKQUOTE') para(n, '<w:pStyle w:val="Quote"/>');
-    else para(n);
-  }
-  return paras.join('') || '<w:p/>';
-}
-const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="24"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${[[1, 40], [2, 32], [3, 28]].map(([n, sz]) => `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="${n - 1}"/></w:pPr><w:rPr><w:b/><w:color w:val="1F3A8A"/><w:sz w:val="${sz}"/></w:rPr></w:style>`).join('')}<w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="720"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="720"/></w:pPr><w:rPr><w:i/></w:rPr></w:style></w:styles>`;
-const NUMBERING = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:abstractNum w:abstractNumId="1"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num></w:numbering>`;
-
-// WordprocessingML -> safe HTML
-async function fromDocx(file) {
-  const z = await readZip(file); if (!z.has('word/document.xml')) throw new Error('This is not a Word document.');
-  const doc = new DOMParser().parseFromString(await z.get('word/document.xml')(), 'application/xml');
-  const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
-  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  let html = '', list = null;
-  for (const p of doc.getElementsByTagNameNS(W, 'p')) {
-    const style = p.getElementsByTagNameNS(W, 'pStyle')[0]?.getAttributeNS(W, 'val') || p.getElementsByTagNameNS(W, 'pStyle')[0]?.getAttribute('w:val') || '';
-    const isList = p.getElementsByTagNameNS(W, 'numPr').length > 0;
-    let inner = '';
-    for (const r of p.getElementsByTagNameNS(W, 'r')) {
-      const pr = r.getElementsByTagNameNS(W, 'rPr')[0];
-      let t = ''; for (const n of r.childNodes) { if (n.localName === 't') t += esc(n.textContent); else if (n.localName === 'br') t += '<br>'; else if (n.localName === 'tab') t += ' '; }
-      if (!t) continue;
-      const on = tag => pr && pr.getElementsByTagNameNS(W, tag)[0] && !/^(0|false)$/.test(pr.getElementsByTagNameNS(W, tag)[0].getAttributeNS(W, 'val') || '');
-      if (on('u')) t = `<u>${t}</u>`; if (on('i')) t = `<i>${t}</i>`; if (on('b')) t = `<b>${t}</b>`;
-      inner += t;
-    }
-    if (isList) { if (!list) { list = 'ul'; html += '<ul>'; } html += `<li>${inner}</li>`; continue; }
-    if (list) { html += `</${list}>`; list = null; }
-    const h = /^(Heading|heading)\s?([1-3])$/.exec(style) || /^Title$/.exec(style) && [0, 0, '1'];
-    html += h ? `<h${h[2]}>${inner}</h${h[2]}>` : `<p>${inner || '<br>'}</p>`;
-    if (html.length > 3e6) throw new Error('Document is too long.');
-  }
-  if (list) html += `</${list}>`;
-  return html;
-}
+const KEY = 'apnama-docs', OLDKEY = 'apnama-doc', STARTER = '<h1>Untitled document</h1><p>Start writing here. Select text and use the toolbar for bold, headings, lists, tables and pictures.</p>';
+const c = (cmd, label, title) => `<button type="button" data-dcmd="${cmd}" title="${title}" aria-label="${title}">${label}</button>`, a = (act, label, title) => `<button type="button" data-dact="${act}" title="${title || label}">${label}</button>`, sep = '<span class="osep" aria-hidden="true"></span>';
+const HTML = `<div class="card office">
+ <div class="ofiles" role="group" aria-label="Your document files"><label class="ofl">My documents <select id="docFile"></select></label><button type="button" id="docNew">＋ New document</button><button type="button" class="pri" id="docSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="docDup">Duplicate</button><button type="button" class="danger" id="docDel">🗑 Delete document</button><span class="ostamp" id="docStamp" aria-live="polite"></span></div>
+ <div class="otb" role="toolbar" aria-label="File"><input id="docName" class="oname" aria-label="Document name" maxlength="60" value="Untitled document"><label class="btn" for="docImport">Open .docx / .txt</label><input type="file" id="docImport" accept=".docx,.txt,.md,.html,.htm,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><a class="btn" href="templates.html#doc">📋 Templates</a>${sep}<button type="button" id="docDocx">⬇ Word (.docx)</button><button type="button" id="docPrint">Print / PDF</button><button type="button" id="docHtml">.html</button><button type="button" id="docTxt">.txt</button><button type="button" id="docDrive">🗂️ Copy to My drive</button><label class="ock"><input type="checkbox" id="docPn" checked> Page numbers</label></div>
+ <div class="otb tight" role="toolbar" aria-label="Text">${a('undo', '↶', 'Undo (Ctrl+Z)')}${a('redo', '↷', 'Redo (Ctrl+Y)')}<select id="docStyle" aria-label="Paragraph style"><option value="p">Text</option><option value="h1">Title</option><option value="h2">Heading</option><option value="h3">Small heading</option><option value="blockquote">Quote</option></select><select id="docSize" aria-label="Text size"><option value="">Size</option>${[9, 10, 11, 12, 14, 16, 18, 24, 32].map(n => `<option>${n}</option>`).join('')}</select>${c('bold', '<b>B</b>', 'Bold (Ctrl+B)')}${c('italic', '<i>I</i>', 'Italic (Ctrl+I)')}${c('underline', '<u>U</u>', 'Underline (Ctrl+U)')}${c('strikeThrough', '<s>S</s>', 'Strike through')}${c('subscript', 'x₂', 'Low text')}${c('superscript', 'x²', 'High text')}<label class="cpick" title="Text colour">A<input type="color" id="docCol" value="#1d4ed8" aria-label="Text colour"></label><label class="cpick" title="Highlight">▧<input type="color" id="docHi" value="#fef08a" aria-label="Highlight"></label>${c('removeFormat', 'Clear format', 'Remove the format')}${sep}${c('justifyLeft', '⇤', 'Left')}${c('justifyCenter', '↔', 'Centre')}${c('justifyRight', '⇥', 'Right')}${c('justifyFull', '☰', 'Both sides')}</div>
+ <div class="otb tight" role="toolbar" aria-label="Insert">${c('insertUnorderedList', '• List', 'Bullet list')}${c('insertOrderedList', '1. List', 'Numbered list')}${c('outdent', '⇠', 'Less indent')}${c('indent', '⇢', 'More indent')}${sep}${a('table', '▦ Table')}<label class="btn" for="docPic">🖼 Picture</label><input type="file" id="docPic" accept="image/*" hidden>${a('link', '🔗 Link')}${a('date', 'Date', 'Insert the date today')}${a('hr', 'Line', 'Insert a line')}${a('pb', 'New page', 'Start a new page here')}${sep}${a('find', 'Find and replace')}${a('fill', '✍ Fill in the blanks', 'Fill in the [brackets] of a template')}${a('outline', 'Outline', 'Jump to a heading')}</div>
+ <div class="otb tight tbar" id="docTb" role="toolbar" aria-label="Table" hidden>${a('rowb', '＋ Row')}${a('colr', '＋ Column')}${a('delrow', '− Row')}${a('delcol', '− Column')}${a('deltable', 'Delete table')}<label class="cpick" title="Cell colour">Cell<input type="color" id="docCell" value="#dbeafe" aria-label="Cell colour"></label></div>
+ <div class="card opanel" id="docPanel" hidden></div>
+ <div id="docEd" class="docpage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document text" spellcheck="true"></div>
+ <p class="ostat" id="docCount"></p><p class="sr-live" id="docMsg" aria-live="polite"></p>
+ <p class="ostat">Word files keep text, headings, lists, tables, pictures, links, colours, sizes and alignment. Headers, columns, comments, tracked changes and text boxes are not loaded. Documents are saved in this browser only.</p></div>`;
 
 export function initDoc() {
-  const ed = $('docEd'); if (!ed) return;
-  const msg = $('docMsg');
-  const st = fileStore(KEY, () => {
-    try { const d = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (d && d.html) return { name: d.name || 'My document', html: d.html }; } catch { /* none */ }
-    return null;
-  });
-  const bar = fileBar('doc', st, {
-    what: 'document',
-    blank: () => ({ name: `Document ${st.files.length + 1}`, html: STARTER }),
-    sync: () => { const f = st.current(); if (f) { f.html = ed.innerHTML; f.name = $('docName').value.slice(0, 60) || 'Untitled document'; } },
-    load: f => { ed.innerHTML = sanitize(f.html || '') || STARTER; $('docName').value = f.name || 'Untitled document'; count(); },
-  });
+  const mount = $('docApp'); if (!mount) return; mount.innerHTML = HTML; const ed = $('docEd'), msg = $('docMsg'), panel = $('docPanel'), say = t => { msg.textContent = t; }; let hist = [], fut = [], last = '', range = null, timer = 0;
+  const st = fileStore(KEY, () => { try { const d = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (d?.html) return { name: d.name || 'My document', html: d.html }; } catch { /* none */ } return null; });
+  const bar = fileBar('doc', st, { what: 'document', blank: () => ({ name: `Document ${st.files.length + 1}`, html: STARTER }), sync: () => { const f = st.current(); if (f) { f.html = ed.innerHTML; f.pn = $('docPn').checked; f.name = $('docName').value.slice(0, 60) || 'Untitled document'; } }, load: f => { ed.innerHTML = sanitize(f.html || '') || STARTER; $('docName').value = f.name || 'Untitled document'; $('docPn').checked = f.pn !== false; hist = []; fut = []; last = ed.innerHTML; range = null; panel.hidden = true; count(); } });
   try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch { /* old browser */ }
-  const save = () => { bar.changed(); count(); };
-  function count() { const text = ed.innerText.trim(); $('docCount').textContent = `${text ? text.split(/\s+/).length : 0} words · ${text.length} characters · about ${Math.max(1, Math.round((text ? text.split(/\s+/).length : 0) / 200))} min read`; }
-  ed.addEventListener('input', save); $('docName').addEventListener('input', () => { bar.changed(); const f = st.current(); if (f) f.name = $('docName').value.slice(0, 60); bar.rename(); });
-  ed.addEventListener('paste', e => {
-    e.preventDefault();
-    const html = e.clipboardData.getData('text/html'), text = e.clipboardData.getData('text/plain');
-    document.execCommand('insertHTML', false, html ? sanitize(html) : text.split(/\n{2,}/).map(p => `<p>${p.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\n/g, '<br>')}</p>`).join(''));
-  });
-  document.querySelectorAll('[data-dcmd]').forEach(b => b.addEventListener('click', () => {
-    const [cmd, arg] = b.dataset.dcmd.split(':'); ed.focus();
-    document.execCommand(cmd, false, arg ? `<${arg}>` : null); save();
-  }));
-  ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('docSave').click(); } });
-  const fname = ext => ($('docName').value.replace(/[^\w\- ]+/g, '').trim() || 'document') + ext;
-  const clean = () => { const d = document.createElement('div'); d.innerHTML = sanitize(ed.innerHTML); return d; };
 
-  $('docDocx').addEventListener('click', () => {
-    const body = toDocx(clean());
-    const blob = makeZip([
-      { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>' },
-      { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
-      { name: 'word/_rels/document.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>' },
-      { name: 'word/document.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>` },
-      { name: 'word/styles.xml', data: STYLES },
-      { name: 'word/numbering.xml', data: NUMBERING },
-    ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-    downloadNote(msg, saveBlob(blob, fname('.docx')), fname('.docx'));
-  });
-  $('docHtml').addEventListener('click', () => {
-    const blob = new Blob([`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${xmlEsc($('docName').value)}</title><style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:40px auto;padding:0 18px;color:#111}</style></head><body>${clean().innerHTML}</body></html>`], { type: 'text/html' });
-    downloadNote(msg, saveBlob(blob, fname('.html')), fname('.html'));
-  });
-  $('docTxt').addEventListener('click', () => { const blob = new Blob([ed.innerText], { type: 'text/plain' }); downloadNote(msg, saveBlob(blob, fname('.txt')), fname('.txt')); });
-  $('docPrint').addEventListener('click', () => {
-    const w = window.open('', '_blank'); if (!w) { msg.textContent = 'Allow pop-ups for this site to print, or export as .docx.'; return; }
-    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${xmlEsc($('docName').value)}</title><style>body{font:16px/1.6 Georgia,serif;margin:30px;color:#000}</style></head><body>${clean().innerHTML}</body></html>`);
-    w.document.close(); w.focus(); w.print();
-  });
-  $('docImport').addEventListener('change', async e => {
-    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try {
-      let html;
-      if (/\.docx$/i.test(f.name)) html = await fromDocx(f);
-      else { if (f.size > 5e6) throw new Error('File is larger than 5 MB.'); const text = await f.text(); html = /\.html?$/i.test(f.name) ? text : text.split(/\r?\n\r?\n/).map(p => `<p>${p.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\r?\n/g, '<br>')}</p>`).join(''); }
-      bar.add({ name: f.name.replace(/\.\w+$/, '').slice(0, 60), html: sanitize(html) });
-      msg.textContent = `Opened ${f.name} as a new document; your other documents are unchanged. Text, headings, bold, italic, underline and lists are kept; images, tables and page layout are not.`;
-    } catch (err) { msg.textContent = 'Could not open that file: ' + err.message; }
-  });
-  bar.start();
+  // Undo: the editor's own list, so tables, pictures and replacements can be undone too.
+  const path = () => { const s = getSelection(); if (!s.rangeCount || !ed.contains(s.anchorNode)) return null; const p = [s.anchorOffset]; let n = s.anchorNode; while (n !== ed) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; };
+  const caret = p => { if (!p) return; let n = ed; for (const i of p.slice(0, -1)) { if (!n.childNodes[i]) break; n = n.childNodes[i]; } const r = document.createRange(); r.setStart(n, Math.min(p.at(-1), n.nodeType === 3 ? n.length : n.childNodes.length)); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  function note() { clearTimeout(timer); timer = 0; if (ed.innerHTML === last) return; hist.push({ h: last, p: path() }); if (hist.length > 80) hist.shift(); while (hist.length > 5 && hist.reduce((n, x) => n + x.h.length, 0) > 2e7) hist.shift(); fut = []; last = ed.innerHTML; }
+  function changed(now) { if (now) note(); else if (!timer) timer = setTimeout(note, 500); bar.changed(); count(); }
+  function back(from, to) { note(); const x = from.pop(); if (!x) return say(from === hist ? 'Nothing more to undo.' : 'Nothing more to redo.'); to.push({ h: ed.innerHTML, p: path() }); ed.innerHTML = last = x.h; ed.focus(); caret(x.p); bar.changed(); count(); }
+  function count() { const t = ed.innerText.trim(), w = t ? t.split(/\s+/).length : 0; $('docCount').textContent = `${w} words · ${t.length} characters · about ${Math.max(1, Math.round(w / 200))} min read${blanks(t).length ? ` · ${blanks(t).length} [blanks] to fill in` : ''}`; }
+
+  // The place of the cursor is remembered, because lists and colour boxes in the toolbar take the focus away.
+  const cellOf = () => { const n = range?.startContainer, e = n && (n.nodeType === 1 ? n : n.parentElement); return e && ed.contains(e) ? e.closest('td, th') : null; };
+  document.addEventListener('selectionchange', () => { const s = getSelection(); if (!s.rangeCount || !ed.contains(s.anchorNode)) return; range = s.getRangeAt(0).cloneRange(); $('docTb').hidden = !cellOf(); let e = range.startContainer; e = e.nodeType === 1 ? e : e.parentElement; const b = e.closest('h1, h2, h3, blockquote, p'); $('docStyle').value = b && ed.contains(b) && b !== ed ? b.tagName.toLowerCase() : 'p'; mount.querySelectorAll('[data-dcmd]').forEach(x => { if (/^(bold|italic|underline|strikeThrough|subscript|superscript|justify\w+)$/.test(x.dataset.dcmd)) { let on = false; try { on = document.queryCommandState(x.dataset.dcmd); } catch { /* not known */ } x.setAttribute('aria-pressed', on); } }); });
+  const here = () => { ed.focus({ preventScroll: true }); const s = getSelection(); if (range && ed.contains(range.startContainer)) { s.removeAllRanges(); s.addRange(range); } else { s.selectAllChildren(ed); s.collapseToEnd(); } }, cmd = (n, v = null, css = false) => { here(); note(); document.execCommand('styleWithCSS', false, css); document.execCommand(n, false, v); changed(true); };
+  const insert = html => { here(); note(); document.execCommand('insertHTML', false, html); changed(true); };
+  // A block (table, line, page break) goes after the paragraph with the cursor, never inside it.
+  const insertBlock = html => { here(); note(); let n = range?.startContainer ?? ed.lastChild; while (n && n.parentNode !== ed) n = n.parentNode; const t = document.createElement('template'); t.innerHTML = html + '<p><br></p>'; const end = t.content.lastChild, first = t.content.querySelector('td, th'); n ? n.after(t.content) : ed.append(t.content); const r = document.createRange(); r.setStart(first ?? end, 0); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); changed(true); };
+  mount.querySelectorAll('.tight button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault())); mount.querySelectorAll('[data-dcmd]').forEach(b => b.addEventListener('click', () => cmd(b.dataset.dcmd)));
+  $('docStyle').addEventListener('change', e => cmd('formatBlock', `<${e.target.value}>`)); $('docCol').addEventListener('change', e => cmd('foreColor', e.target.value, true)); $('docHi').addEventListener('change', e => cmd('hiliteColor', e.target.value, true));
+  $('docSize').addEventListener('change', e => { const z = e.target.value; e.target.value = ''; if (!z) return; here(); if (getSelection().isCollapsed) return say('Select the text first, then choose a size.'); note(); document.execCommand('styleWithCSS', false, false); document.execCommand('fontSize', false, '7'); ed.querySelectorAll('font[size="7"]').forEach(f => { const s = document.createElement('span'); s.style.fontSize = z + 'pt'; s.append(...f.childNodes); f.replaceWith(s); }); changed(true); });
+
+  const open = (name, html) => { if (!panel.hidden && panel.dataset.p === name) { panel.hidden = true; return false; } panel.dataset.p = name; panel.innerHTML = `<div class="row" style="justify-content:flex-end;margin-bottom:-34px"><button type="button" class="px" aria-label="Close">✕</button></div>${html}`; panel.hidden = false; panel.querySelector('.px').onclick = () => { panel.hidden = true; }; return true; };
+  const texts = () => { const w = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode); return l; }, swap = (find, to, fold) => { let n = 0; const re = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), fold ? 'gi' : 'g'); for (const t of texts()) { const v = t.data.replace(re, () => { n++; return to; }); if (v !== t.data) t.data = v; } return n; };
+  function fillPanel() { const l = blanks(ed.innerText).slice(0, 60); if (!l.length) return say('There are no [blanks] left in this document.'); if (!open('fill', `<h3>Fill in the blanks</h3><div class="fillg">${l.map((b, i) => `<label>${esc(b.slice(1, -1))}<input data-b="${i}" autocomplete="off"></label>`).join('')}</div><div class="row"><button type="button" class="pri" id="docFillGo">Put into the document</button></div>`)) return; $('docFillGo').onclick = () => { note(); let n = 0; panel.querySelectorAll('[data-b]').forEach(i => { if (i.value.trim()) n += swap(l[+i.dataset.b], i.value.trim()); }); panel.hidden = true; changed(true); say(n ? `Filled in ${n} place${n > 1 ? 's' : ''}.` : 'Nothing was filled in.'); }; panel.querySelector('input').focus(); }
+  const ACT = {
+    undo: () => back(hist, fut), redo: () => back(fut, hist), hr: () => insertBlock('<hr>'), pb: () => insertBlock('<hr class="pb">'), fill: fillPanel, date: () => insert(esc(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))),
+    table() { if (!open('table', '<h3>Table</h3><div class="row"><label class="ock">Rows <input type="number" id="docTr" min="1" max="60" value="4"></label><label class="ock">Columns <input type="number" id="docTc" min="1" max="12" value="3"></label><button type="button" class="pri" id="docTgo">Insert table</button></div>')) return; $('docTgo').onclick = () => { const r = Math.min(60, Math.max(1, +$('docTr').value || 1)), n = Math.min(12, Math.max(1, +$('docTc').value || 1)); panel.hidden = true; insertBlock(`<table><tbody><tr>${'<th><br></th>'.repeat(n)}</tr>${`<tr>${'<td><br></td>'.repeat(n)}</tr>`.repeat(r - 1)}</tbody></table>`); }; },
+    link() { const txt = range && ed.contains(range.startContainer) ? range.toString() : ''; if (!open('link', `<h3>Link</h3><div class="row"><input id="docLu" type="url" placeholder="https://… or name@example.com" aria-label="Address"><input id="docLt" placeholder="Text to show" aria-label="Text to show" value="${esc(txt)}"><button type="button" class="pri" id="docLgo">Add link</button></div>`)) return; $('docLgo').onclick = () => { let u = $('docLu').value.trim(); if (/^[^\s@]+@[^\s@]+\.\w+$/.test(u)) u = 'mailto:' + u; else if (u && !/^[a-z]+:/i.test(u)) u = 'https://' + u; if (!/^(https?:\/\/[^\s]+\.[^\s]+|mailto:.+)$/i.test(u)) return say('That address does not look right. Use a full web address.'); panel.hidden = true; insert(`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc($('docLt').value.trim() || u.replace(/^mailto:/, ''))}</a>`); }; $('docLu').focus(); },
+    find() { if (!open('find', '<h3>Find and replace</h3><div class="row"><input id="docQ" placeholder="Find" aria-label="Find"><input id="docR" placeholder="Replace with" aria-label="Replace with"></div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="docNext">Find next</button><button type="button" id="docAll">Replace all</button></div>')) return; let at = -1; const next = () => { const q = $('docQ').value.toLowerCase(), h = []; if (!q) return; for (const t of texts()) { let i = -1; while ((i = t.data.toLowerCase().indexOf(q, i + 1)) >= 0) h.push([t, i]); } if (!h.length) return say('Not found.'); at = (at + 1) % h.length; const r = document.createRange(); r.setStart(h[at][0], h[at][1]); r.setEnd(h[at][0], h[at][1] + q.length); const s = getSelection(); s.removeAllRanges(); s.addRange(r); const b = r.getBoundingClientRect(), e = ed.getBoundingClientRect(); ed.scrollTop += b.top - e.top - 120; say(`${at + 1} of ${h.length}.`); }; $('docNext').onclick = next; $('docQ').oninput = () => { at = -1; }; $('docQ').onkeydown = e => { if (e.key === 'Enter') next(); }; $('docAll').onclick = () => { if (!$('docQ').value) return; note(); const n = swap($('docQ').value, $('docR').value, true); changed(true); say(`Replaced ${n}.`); }; $('docQ').focus(); },
+    outline() { const h = [...ed.querySelectorAll('h1, h2, h3')].filter(x => x.textContent.trim()); if (!h.length) return say('This document has no headings yet.'); if (!open('outline', `<h3>Outline</h3><div class="outl">${h.map((x, i) => `<button type="button" data-h="${i}" style="margin-left:${(x.tagName[1] - 1) * 18}px">${esc(x.textContent.trim().slice(0, 80))}</button>`).join('')}</div>`)) return; panel.querySelector('.outl').onclick = e => { const b = e.target.closest('[data-h]'); if (b) ed.scrollTop += h[+b.dataset.h].getBoundingClientRect().top - ed.getBoundingClientRect().top - 16; }; },
+    ...Object.fromEntries(['rowb', 'colr', 'delrow', 'delcol', 'deltable'].map(k => [k, () => { const td = cellOf(); if (!td) return; const tr = td.parentNode, tb = td.closest('table'), i = [...tr.children].indexOf(td), blank = t => { const e = document.createElement(t); e.innerHTML = '<br>'; return e; }; note(); if (k === 'rowb') { const r = document.createElement('tr'); for (const x of tr.children) { const e = blank('td'); if (x.colSpan > 1) e.colSpan = x.colSpan; r.append(e); } tr.after(r); } if (k === 'colr') for (const r of tb.rows) (r.children[i] ?? r.lastElementChild).after(blank(r.children[i]?.tagName ?? 'td')); if (k === 'delrow') tr.remove(); if (k === 'delcol') for (const r of [...tb.rows]) { r.children[i]?.remove(); if (!r.children.length) r.remove(); } if (k === 'deltable' || !tb.rows.length) tb.remove(); range = null; $('docTb').hidden = true; changed(true); }])),
+  };
+  mount.querySelectorAll('[data-dact]').forEach(b => b.addEventListener('click', () => ACT[b.dataset.dact]())); $('docCell').addEventListener('change', e => { const td = cellOf(); if (!td) return; note(); td.style.backgroundColor = e.target.value; changed(true); });
+
+  // Pictures are made smaller before they go in, so documents fit in the browser's storage.
+  async function picture(file) { try { const img = new Image(), u = URL.createObjectURL(file); await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('this picture cannot be read.')); img.src = u; }); URL.revokeObjectURL(u); const k = Math.min(1, 1000 / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k)); const x = cv.getContext('2d'), png = file.type === 'image/png' && file.size < 3e5; if (!png) { x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); } x.drawImage(img, 0, 0, cv.width, cv.height); insert(`<img src="${cv.toDataURL(png ? 'image/png' : 'image/jpeg', 0.82)}" width="${Math.min(560, cv.width)}" alt="${esc(file.name?.replace(/\.\w+$/, '') ?? 'Picture')}">`); } catch (e) { say('Could not add the picture: ' + e.message); } }
+  $('docPic').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) picture(f); });
+  ed.addEventListener('click', e => { if (e.target.tagName === 'IMG') { const w = prompt('Width of the picture in pixels (20 to 1000)', e.target.width); if (w && +w >= 20 && +w <= 1000) { note(); e.target.setAttribute('width', Math.round(+w)); changed(true); } } else if (e.target.closest('a') && (e.ctrlKey || e.metaKey)) window.open(e.target.closest('a').href, '_blank', 'noopener'); });
+  ed.addEventListener('input', () => changed()); ed.addEventListener('paste', e => { e.preventDefault(); const f = [...e.clipboardData.files].find(x => x.type.startsWith('image/')), html = e.clipboardData.getData('text/html'), text = e.clipboardData.getData('text/plain'); if (f && !text) return picture(f); note(); document.execCommand('insertHTML', false, html ? sanitize(html) : para(text, true)); changed(true); });
+  const para = (t, inline) => { const p = t.split(/\r?\n\s*\r?\n/).map(x => esc(x).replace(/\r?\n/g, '<br>')); return inline && p.length === 1 ? p[0] : p.map(x => `<p>${x || '<br>'}</p>`).join(''); };
+  ed.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey) { if (k === 's') { e.preventDefault(); $('docSave').click(); } else if (k === 'z') { e.preventDefault(); e.shiftKey ? ACT.redo() : ACT.undo(); } else if (k === 'y') { e.preventDefault(); ACT.redo(); } else if (k === 'f') { e.preventDefault(); ACT.find(); } else if (k === 'k') { e.preventDefault(); ACT.link(); } } else if (k === 'tab') { const td = cellOf(); if (td) { e.preventDefault(); const l = [...td.closest('table').querySelectorAll('td, th')], n = l[l.indexOf(td) + (e.shiftKey ? -1 : 1)]; if (n) { const s = getSelection(); s.selectAllChildren(n); } else if (!e.shiftKey) ACT.rowb(); } } });
+
+  const fname = x => fileName($('docName').value, 'document') + x, clean = () => { const d = document.createElement('div'); d.innerHTML = sanitize(ed.innerHTML); ed.querySelectorAll('img').forEach((m, i) => { const t = d.querySelectorAll('img')[i]; if (t) { t.setAttribute('data-r', m.naturalHeight / (m.naturalWidth || 1)); Object.defineProperty(t, 'naturalWidth', { value: m.naturalWidth }); Object.defineProperty(t, 'naturalHeight', { value: m.naturalHeight }); } }); return d; }, word = () => toDocx(clean(), $('docName').value, $('docPn').checked);
+  const CSS = 'body{font:11.5pt/1.5 Calibri,Arial,sans-serif;color:#111}h1,h2,h3{color:#1e3a8a;line-height:1.25}table{border-collapse:collapse;width:100%;margin:0 0 12px}td,th{border:1px solid #9ca3af;padding:5px 8px;text-align:left;vertical-align:top}th{background:#e8eefb}img{max-width:100%;height:auto}blockquote{margin:0 0 12px 24px;font-style:italic}hr{border:0;border-top:1px solid #9ca3af}hr.pb{border:0;break-after:page}', page = extra => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc($('docName').value)}</title><style>${CSS}${extra}</style></head><body>${sanitize(ed.innerHTML)}</body></html>`;
+  $('docDocx').addEventListener('click', () => downloadNote(msg, saveBlob(word(), fname('.docx')), fname('.docx'))); $('docDrive').addEventListener('click', () => copyToDrive(word(), fname('.docx'), say)); $('docPn').addEventListener('change', () => bar.changed());
+  $('docHtml').addEventListener('click', () => downloadNote(msg, saveBlob(new Blob([page('body{max-width:760px;margin:40px auto;padding:0 18px}')], { type: 'text/html' }), fname('.html')), fname('.html'))); $('docTxt').addEventListener('click', () => downloadNote(msg, saveBlob(new Blob([ed.innerText], { type: 'text/plain' }), fname('.txt')), fname('.txt')));
+  $('docPrint').addEventListener('click', () => { const w = window.open('', '_blank'); if (!w) return say('Allow pop-ups for this site to print, or save as Word.'); w.document.write(page('@page{margin:18mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}')); w.document.close(); w.focus(); setTimeout(() => w.print(), 250); });
+  async function importFile(f) { try { let html; if (/\.docx$/i.test(f.name)) html = await fromDocx(f); else if (/\.(txt|md|html?|csv|json)$/i.test(f.name)) { if (f.size > 5e6) throw new Error('this file is larger than 5 MB.'); const t = await f.text(); html = /\.html?$/i.test(f.name) ? t : para(t); } else throw new Error('use a .docx, .txt or .html file. Save an old .doc file as .docx first.'); bar.add({ name: f.name.replace(/\.\w+$/, '').slice(0, 60), html: sanitize(html) }); say(`Opened ${f.name} as a new document. Your other documents are unchanged.`); } catch (e) { say('Could not open that file: ' + e.message); } }
+  $('docImport').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); }); $('docName').addEventListener('input', () => { const f = st.current(); if (f) f.name = $('docName').value.slice(0, 60); bar.changed(); bar.rename(); });
+  bar.start(); fromAddress('doc', t => { bar.add({ name: t.name.slice(0, 60), html: sanitize(t.html) }); say(`Opened the template “${t.name}” as a new document.`); if (blanks(ed.innerText).length) fillPanel(); }, importFile, say);
 }
-
-export const _test = { sanitize, toDocx };

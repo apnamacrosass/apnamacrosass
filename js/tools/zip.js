@@ -46,7 +46,7 @@ async function inflate(bytes, limit) {
   return out;
 }
 
-// Returns a Map of entry name -> async () => text. Only reads entries you ask for.
+// Returns a Map of entry name -> async () => text, or async (true) => bytes. Only reads entries you ask for.
 export async function readZip(file) {
   if (file.size > MAX_IN) throw new Error('File is larger than 15 MB.');
   const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
@@ -59,11 +59,11 @@ export async function readZip(file) {
     const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), usize = dv.getUint32(p + 24, true);
     const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
     const name = dec.decode(buf.subarray(p + 46, p + 46 + nlen));
-    entries.set(name, async () => {
+    entries.set(name, async bytes => {
       if (usize > MAX_ENTRY || (total += usize) > MAX_TOTAL) throw new Error('File is too large once unpacked.');
       const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), raw = buf.subarray(start, start + csize);
       const data = method === 0 ? raw : method === 8 ? await inflate(raw, MAX_ENTRY) : (() => { throw new Error('Unsupported compression in this file.'); })();
-      return dec.decode(data);
+      return bytes === true ? data : dec.decode(data);
     });
     p += 46 + nlen + xlen + clen;
   }

@@ -26,8 +26,8 @@ GROUPS = [
         ('Space', [('Planet explorer', 'space.html'), ('Every country on Earth', 'space.html#earth'), ('Space physics', 'space.html#physics'), ('Sun to computers in 3D', 'index.html#home3d')]),
         ('Real world', [('World Explorer: any city', 'drive.html')])]),
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
-        ('Office', [('Sheets: Excel files', 'tools.html#sheet'), ('Docs: Word files', 'tools.html#doc'), ('Mail: send with Outlook', 'tools.html#mail'), ('My drive', 'tools.html#drive')]),
-        ('Developer', [('Code playground', 'tools.html#play'), ('Developer tools', 'tools.html#dev'), ('Live tech news', 'tools.html#news')]),
+        ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html')]),
+        ('Developer', [('Code playground', 'code.html'), ('Developer tools', 'code.html#dev'), ('Live tech news', 'tools.html#news')]),
         ('Media and money', [('Video editor', 'tools.html#video'), ('Design canvas', 'tools.html#canvas'), ('SIP calculator', 'tools.html#sip')])]),
     ('jobs', '💼', 'Jobs', '#39e58c', 'jobs.html', 'Career pages of more than 600 companies, with search.', [
         ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),

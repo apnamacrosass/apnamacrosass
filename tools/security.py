@@ -52,6 +52,8 @@ PAGES = {
     },
 }
 
+PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
+
 INLINE = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)
 
 

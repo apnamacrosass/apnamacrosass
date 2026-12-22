@@ -7,83 +7,21 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools: developer tools, code playground, design, SIP, video, news, drive | ApNamaCroSasS</title>
-<meta name="description" content="Free tools that run in your browser: developer tools, a JavaScript and Python playground, a design canvas, a SIP calculator, a video editor, live tech news, a private drive and a library of 1000 original 3D models.">
+<title>Tools: Sheets, Docs, Mail, templates, code, design, video | ApNamaCroSasS</title>
+<meta name="description" content="Free tools that run in your browser: Sheets for Excel files, Docs for Word files, Mail with calendar, 1,038 work templates, a private drive, a code playground, a design canvas, a video editor, a SIP calculator and live tech news.">
 <link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
-<script src="js/theme.js?v=4ecf901bc4"></script>
+<script src="js/theme.js?v=c4623882ba"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pages.css?v=4ecf901bc4">
-<script src="js/site.js?v=4ecf901bc4" defer></script>
-<style>
-.tgh { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); margin: 20px 0 -8px; }
-.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
-.tgrid a { display: grid; gap: 4px; padding: 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--tc); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
-.tgrid a b { font-size: 15px; } .tgrid a span { font-size: 13px; color: var(--mute); }
-.tgrid a i { font-style: normal; font-size: 22px; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-@media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
-.out { min-height: 140px; }
-.err { color: var(--bad); font-weight: 600; }
-.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14.5px; }
-.kv dt { color: var(--mute); } .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
-/* Playground */
-.ed { min-height: 260px; tab-size: 2; }
-.console { min-height: 180px; max-height: 360px; overflow: auto; background: #050b1c; color: #d7e3ff; border-radius: 10px; padding: 10px 12px; font: 13.5px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); }
-.console .e { color: #fca5a5; } .console .i { color: #7dd3fc; }
-.htmlprev { width: 100%; height: 300px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-/* Canvas editor */
-.cvwrap { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 12px; align-items: start; }
-@media (max-width: 900px) { .cvwrap { grid-template-columns: 1fr; } }
-.cvstage { background: repeating-conic-gradient(#cfd6e4 0 25%, #eef1f6 0 50%) 0 0 / 20px 20px; border-radius: 12px; border: 1px solid var(--line); padding: 12px; display: grid; place-items: center; }
-#cv { max-width: 100%; max-height: 70vh; touch-action: none; box-shadow: 0 6px 24px rgba(0,0,0,.25); cursor: default; }
-.cvside { display: grid; gap: 10px; }
-.cvside .card { display: grid; gap: 8px; }
-.cvrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-/* SIP */
-.sipout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.sipout div { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-.sipout b { display: block; font: 800 22px/1.2 Archivo, sans-serif; }
-.sipout span { font-size: 13px; color: var(--mute); }
-#sipChart { width: 100%; height: 260px; display: block; }
-.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tbl th, .tbl td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-.tbl th:first-child, .tbl td:first-child { text-align: left; }
-.scroll { overflow: auto; max-height: 320px; }
-/* Video */
-#vcv { width: 100%; max-height: 62vh; background: #000; border-radius: 12px; display: block; object-fit: contain; }
-.prog { height: 8px; border-radius: 99px; background: var(--panel2); overflow: hidden; border: 1px solid var(--line); }
-.prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #22c55e); }
-/* News */
-.news { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.news li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 3px; }
-.news a.t { font-weight: 700; color: var(--ink); text-decoration: none; } .news a.t:hover { color: var(--acc); }
-.news .m { font-size: 13px; color: var(--mute); }
-/* Drive */
-.drop { border: 2px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; color: var(--mute); }
-.drop.over { border-color: var(--acc); background: rgba(34,211,238,.08); }
-.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.files li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
-.files .fi { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: var(--panel2); overflow: hidden; }
-.files .fi img { width: 100%; height: 100%; object-fit: cover; }
-.files .fm { font-size: 13px; color: var(--mute); }
-.files .fa { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
-.files .fa button, .files .fa select, .files .fa a { min-height: 36px; font-size: 13px; width: auto; }
-.preview { max-height: 360px; overflow: auto; }
-.preview img { max-width: 100%; border-radius: 8px; }
-/* 3D sites */
-.sites { list-style: none; margin: 0; padding: 0; counter-reset: n; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
-.sites li { counter-increment: n; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 6px; }
-.sites li h3::before { content: counter(n) ". "; color: var(--acc); }
-.sites p { font-size: 14px; color: var(--mute); }
-</style>
+<link rel="stylesheet" href="css/pages.css?v=c4623882ba">
+<link rel="stylesheet" href="css/tools.css?v=c4623882ba">
+<script src="js/site.js?v=c4623882ba" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="ptop"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
-  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and Earth</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and Earth</b><span>Fly to every planet and explore the real streets of any city.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Real world</p><a href="drive.html">World Explorer: any city</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="tools.html#sheet">Sheets: Excel files</a><a href="tools.html#doc">Docs: Word files</a><a href="tools.html#mail">Mail: send with Outlook</a><a href="tools.html#drive">My drive</a></div><div class="mg"><p class="mhd">Developer</p><a href="tools.html#play">Code playground</a><a href="tools.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>Honest ways for students to start earning.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="community.html"><b>👥 Community</b><span>Join in, share ideas, ask for help.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="community.html">Community</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and Earth</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and Earth</b><span>Fly to every planet and explore the real streets of any city.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Real world</p><a href="drive.html">World Explorer: any city</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="sheets.html">Sheets: Excel files</a><a href="docs.html">Docs: Word files</a><a href="mail.html">Mail: send with Outlook</a><a href="mail.html#calendar">Calendar and tasks</a><a href="templates.html">1,038 work templates</a><a href="files.html">My drive</a></div><div class="mg"><p class="mhd">Developer</p><a href="code.html">Code playground</a><a href="code.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>Honest ways for students to start earning.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="community.html"><b>👥 Community</b><span>Join in, share ideas, ask for help.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="community.html">Community</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
   <div class="pact">
     <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Founder Shankar Kumar">in</a></span>
     <div class="themesw"></div>
@@ -95,127 +33,38 @@ mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
   <p class="kick">Free tools · they run in your browser</p>
   <h1>Everything a learner and developer needs, in one place</h1>
   <p class="lead">Office tools that work with Excel and Word files, plus code, design, video, money and news. No sign-up. Your work stays on your device.</p>
-  <h2 class="tgh">Office</h2><nav class="tgrid" aria-label="Office tools"><a href="#sheet" style="--tc:#22c55e"><i aria-hidden="true">📊</i><b>Sheets</b><span>Spreadsheet with formulas · opens and saves Excel .xlsx</span></a><a href="#doc" style="--tc:#3b82f6"><i aria-hidden="true">📝</i><b>Docs</b><span>Documents · opens and saves Word .docx</span></a><a href="#mail" style="--tc:#0ea5e9"><i aria-hidden="true">✉️</i><b>Mail</b><span>Write emails · send with Outlook, Gmail or your app</span></a><a href="#drive" style="--tc:#60a5fa"><i aria-hidden="true">🗂️</i><b>My drive</b><span>Files and notes on your device</span></a></nav><h2 class="tgh">Code</h2><nav class="tgrid" aria-label="Code tools"><a href="#dev" style="--tc:#22d3ee"><i aria-hidden="true">🧰</i><b>Developer tools</b><span>JSON, Base64, JWT, regex, hash and more</span></a><a href="#play" style="--tc:#a78bfa"><i aria-hidden="true">▶️</i><b>Code playground</b><span>Run JavaScript, Python and HTML</span></a></nav><h2 class="tgh">Design and media</h2><nav class="tgrid" aria-label="Design and media tools"><a href="#canvas" style="--tc:#f472b6"><i aria-hidden="true">🎨</i><b>Design canvas</b><span>Posts, thumbnails and posters</span></a><a href="#video" style="--tc:#fb923c"><i aria-hidden="true">🎬</i><b>Video editor</b><span>Trim, text, filters, export</span></a><a href="robots.html">Robotics lab</a><a href="models.html" style="--tc:#38bdf8"><i aria-hidden="true">🧊</i><b>1000 3D models</b><span>Original designs to download</span></a></nav><h2 class="tgh">Money and news</h2><nav class="tgrid" aria-label="Money and news tools"><a href="#sip" style="--tc:#22c55e"><i aria-hidden="true">📈</i><b>SIP calculator</b><span>Plan monthly investing</span></a><a href="#news" style="--tc:#fbbf24"><i aria-hidden="true">📰</i><b>Live tech news</b><span>Top stories, worldwide</span></a></nav>
+  <h2 class="tgh">Office</h2><nav class="tgrid" aria-label="Office tools"><a href="#sheet" style="--tc:#22c55e"><i aria-hidden="true">📊</i><b>Sheets</b><span>Formulas and charts · opens and saves Excel .xlsx</span></a><a href="#doc" style="--tc:#3b82f6"><i aria-hidden="true">📝</i><b>Docs</b><span>Tables and pictures · opens and saves Word .docx</span></a><a href="#mail" style="--tc:#0ea5e9"><i aria-hidden="true">✉️</i><b>Mail</b><span>Write emails · send with Outlook, Gmail or your app</span></a><a href="mail.html#calendar" style="--tc:#f59e0b"><i aria-hidden="true">📅</i><b>Calendar and tasks</b><span>Events, to-do list, .ics files</span></a><a href="templates.html" style="--tc:#16a34a"><i aria-hidden="true">📋</i><b>Templates</b><span>1,038 ready sheets, documents and emails</span></a><a href="#drive" style="--tc:#60a5fa"><i aria-hidden="true">🗂️</i><b>My drive</b><span>Paste files, notes and links to keep them</span></a></nav><h2 class="tgh">Code</h2><nav class="tgrid" aria-label="Code tools"><a href="#dev" style="--tc:#22d3ee"><i aria-hidden="true">🧰</i><b>Developer tools</b><span>JSON, CSV, QR code, regex, compare and more</span></a><a href="#play" style="--tc:#a78bfa"><i aria-hidden="true">▶️</i><b>Code playground</b><span>JavaScript, TypeScript, Python, SQL, C++ basics…</span></a></nav><h2 class="tgh">Design and media</h2><nav class="tgrid" aria-label="Design and media tools"><a href="#canvas" style="--tc:#f472b6"><i aria-hidden="true">🎨</i><b>Design canvas</b><span>Posts, thumbnails and posters</span></a><a href="#video" style="--tc:#fb923c"><i aria-hidden="true">🎬</i><b>Video editor</b><span>Trim, text, filters, export</span></a><a href="robots.html">Robotics lab</a><a href="models.html" style="--tc:#38bdf8"><i aria-hidden="true">🧊</i><b>1000 3D models</b><span>Original designs to download</span></a></nav><h2 class="tgh">Money and news</h2><nav class="tgrid" aria-label="Money and news tools"><a href="#sip" style="--tc:#22c55e"><i aria-hidden="true">📈</i><b>SIP calculator</b><span>Plan monthly investing</span></a><a href="#news" style="--tc:#fbbf24"><i aria-hidden="true">📰</i><b>Live tech news</b><span>Top stories, worldwide</span></a></nav>
 </div></section>
 <section class="psec" id="sheet" aria-labelledby="shH"><div class="wrap">
-  <div class="head"><h2 id="shH">📊 Sheets <span class="status live">Works now</span></h2><p>A spreadsheet with formulas like =SUM(B2:B9), =AVERAGE(), =IF(). Keep many files, each with many sheets, and read one sheet from another with =Sheet2!A1. Open Excel (.xlsx) or CSV files and save back to .xlsx for Excel, Google Sheets or LibreOffice. Files are saved in this browser.</p></div>
-  <div class="card office">
-    <div class="ofiles" role="group" aria-label="Your spreadsheet files">
-      <label class="ofl">My files <select id="shFile"></select></label>
-      <button type="button" id="shNew">＋ New file</button><button type="button" class="pri" id="shSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="shDup">Duplicate</button><button type="button" class="danger" id="shDel">🗑 Delete file</button>
-      <span class="ostamp" id="shStamp" aria-live="polite"></span>
-    </div>
-    <div class="otb" role="toolbar" aria-label="Sheet">
-      <input id="shName" class="oname" aria-label="File name" placeholder="File name" maxlength="60">
-      <button type="button" id="shSample" title="Opens an example budget as a new file">Try an example</button>
-      <label class="btn" for="shImport">Open .xlsx / .csv</label><input type="file" id="shImport" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
-      <button type="button" id="shBold" aria-pressed="false" title="Bold (Ctrl+B)"><b>B</b></button>
-      <span class="osep" aria-hidden="true"></span>
-      <button type="button" id="shInsRow" title="Insert a row above the selected cell">＋ Row</button><button type="button" id="shDelRow" title="Delete the selected row">− Row</button><button type="button" id="shInsCol" title="Insert a column left of the selected cell">＋ Column</button><button type="button" id="shDelCol" title="Delete the selected column">− Column</button><button type="button" id="shClear" title="Clear the selected cell (Delete key)">Clear cell</button>
-      <span class="osep" aria-hidden="true"></span>
-      <button type="button" id="shXlsx">⬇ Excel (.xlsx)</button><button type="button" id="shCsv">⬇ CSV</button>
-    </div>
-    <div class="fxbar"><span id="shCell" class="fxcell">A1</span><span class="fxi" aria-hidden="true">fx</span><input id="shFx" aria-label="Cell contents or formula" placeholder="Type a value or a formula like =SUM(A1:A5), then Enter" autocomplete="off" spellcheck="false"></div>
-    <div class="gridwrap"><table class="sgrid" id="shGrid" aria-label="Spreadsheet cells"></table></div>
-    <div class="stabbar"><div class="stabs" id="shTabs" role="tablist" aria-label="Sheets in this file"></div><button type="button" id="shAddSheet" title="Add a sheet">＋ Sheet</button><button type="button" id="shRenSheet">Rename sheet</button><button type="button" class="danger" id="shDelSheet">Delete sheet</button></div>
-    <p class="ostat" id="shStat" aria-live="polite"></p>
-    <p class="sr-live" id="shMsg" aria-live="polite"></p>
-    <details><summary>How to use, and the formulas it knows</summary>
-      <p>Click a cell and type, then press Enter. Arrow keys move, Delete clears, F2 or double-click edits. Start with = for a formula. Ctrl+S saves.</p>
-      <p><b>Files and sheets:</b> “＋ New file” starts another file; switch files with “My files”. Inside a file, use the tabs under the grid: ＋ Sheet adds one, double-click a tab to rename it. Read another sheet with =Summary!B2 or ='My sheet'!A1:A5. Everything is kept in this browser only, so download an .xlsx copy for anything important.</p>
-      <p><b>Functions:</b> SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND, ABS, SQRT, POWER, MOD, INT, PI, IF, AND, OR, NOT, CONCAT, LEN, UPPER, LOWER, TODAY. <b>Operators:</b> + − * / ^ % &amp; and = &lt;&gt; &lt; &gt; &lt;= &gt;=.</p>
-      <p><b>Limits:</b> up to 20 sheets per file, each 26 columns × 100 rows. When you open an Excel file, values and formulas of every sheet are loaded; charts, colours and other formatting are not. CSV holds one sheet.</p>
-    </details>
-  </div>
+  <div class="head"><h2 id="shH">📊 Sheets <span class="status live">Works now</span></h2><p>Real work with numbers: 114 formula functions, formats, charts, sort, filter, many sheets in one file. Opens and saves Excel (.xlsx) and CSV. Files are saved in this browser.</p></div>
+  <p class="row" style="margin-bottom:12px"><a class="btn" href="sheets.html">↗ Open Sheets on its own page</a><a class="btn" href="templates.html#sheet">📋 Templates</a></p>
+  <div id="sheetApp"></div>
 </div></section>
 <section class="psec" id="doc" aria-labelledby="docH"><div class="wrap">
-  <div class="head"><h2 id="docH">📝 Docs <span class="status live">Works now</span></h2><p>Write letters, reports, resumes and notes. Open Word (.docx), text or web files and save as a Word document, web page, text or PDF. Keep as many documents as you need; they are saved in this browser.</p></div>
-  <div class="card office">
-    <div class="ofiles" role="group" aria-label="Your document files">
-      <label class="ofl">My documents <select id="docFile"></select></label>
-      <button type="button" id="docNew">＋ New document</button><button type="button" class="pri" id="docSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="docDup">Duplicate</button><button type="button" class="danger" id="docDel">🗑 Delete document</button>
-      <span class="ostamp" id="docStamp" aria-live="polite"></span>
-    </div>
-    <div class="otb" role="toolbar" aria-label="Document">
-      <input id="docName" class="oname" aria-label="Document name" maxlength="60" value="Untitled document">
-      <label class="btn" for="docImport">Open .docx / .txt</label><input type="file" id="docImport" accept=".docx,.txt,.html,.htm,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-      <span class="osep" aria-hidden="true"></span>
-      <button type="button" data-dcmd="bold" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-dcmd="italic" title="Italic (Ctrl+I)"><i>I</i></button><button type="button" data-dcmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
-      <button type="button" data-dcmd="formatBlock:h1">Title</button><button type="button" data-dcmd="formatBlock:h2">Heading</button><button type="button" data-dcmd="formatBlock:p">Text</button>
-      <button type="button" data-dcmd="insertUnorderedList" title="Bullet list">• List</button><button type="button" data-dcmd="insertOrderedList" title="Numbered list">1. List</button>
-      <button type="button" data-dcmd="undo" title="Undo">↶</button><button type="button" data-dcmd="redo" title="Redo">↷</button>
-      <span class="osep" aria-hidden="true"></span>
-      <button type="button" id="docDocx">⬇ Word (.docx)</button><button type="button" id="docPrint">Print / PDF</button><button type="button" id="docHtml">.html</button><button type="button" id="docTxt">.txt</button>
-    </div>
-    <div id="docEd" class="docpage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document text" spellcheck="true"></div>
-    <p class="ostat" id="docCount"></p>
-    <p class="sr-live" id="docMsg" aria-live="polite"></p>
-    <p class="ostat">When you open a Word file, text, headings, bold, italic, underline and lists are kept. Images, tables and page layout are not.</p>
-  </div>
+  <div class="head"><h2 id="docH">📝 Docs <span class="status live">Works now</span></h2><p>Letters, reports and resumes with tables, pictures, links and colours. Opens and saves Word (.docx). Documents are saved in this browser.</p></div>
+  <p class="row" style="margin-bottom:12px"><a class="btn" href="docs.html">↗ Open Docs on its own page</a><a class="btn" href="templates.html#doc">📋 Templates</a></p>
+  <div id="docApp"></div>
 </div></section>
 <section class="psec" id="mail" aria-labelledby="mlH"><div class="wrap">
   <div class="head"><h2 id="mlH">✉️ Mail <span class="status live">Works now</span></h2><p>Write a professional email with ready templates, then send it with <b>Outlook</b>, Gmail or your own email app. Drafts and contacts are saved in this browser.</p></div>
+  <p class="row" style="margin-bottom:12px"><a class="btn" href="mail.html">↗ Open Mail with calendar and tasks</a><a class="btn" href="templates.html#mail">📋 Templates</a></p>
   <p class="note" role="note"><b>How sending works:</b> this site has no mail server, so it cannot read your inbox or send email by itself. It hands your finished email to Outlook on the web, Gmail or your email app, where you press Send. "Outlook desktop file" downloads an .eml draft that Outlook opens ready to send.</p>
-  <div class="mailgrid">
-    <form class="card office" id="mlForm" novalidate>
-      <label>Start from a template<select id="mlTpl"><option value="">Choose a template…</option><option value="job">Job application</option><option value="intern">Internship request</option><option value="meet">Meeting request</option><option value="follow">Follow-up</option><option value="thanks">Thank you</option><option value="leave">Leave request</option></select></label>
-      <label>To<input id="mlTo" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com, second@example.com"></label>
-      <details><summary>Cc and Bcc</summary><div class="fgrid" style="margin-top:8px"><label>Cc<input id="mlCc" type="text" inputmode="email"></label><label>Bcc<input id="mlBcc" type="text" inputmode="email"></label></div></details>
-      <label>Subject<input id="mlSub" maxlength="200"></label>
-      <label>Message<textarea id="mlBody" rows="12" maxlength="20000"></textarea></label>
-      <p class="ostat" id="mlInfo"></p>
-      <div class="row">
-        <a class="btn pri" id="mlOutlook" href="#" target="_blank" rel="noopener noreferrer">Send with Outlook (web)</a>
-        <a class="btn" id="mlGmail" href="#" target="_blank" rel="noopener noreferrer">Send with Gmail</a>
-        <a class="btn" id="mlApp" href="#">My email app</a>
-        <button type="button" id="mlEml">Outlook desktop file (.eml)</button>
-      </div>
-      <div class="row"><button type="button" id="mlSave">Save draft</button><button type="button" id="mlCopy">Copy</button><button type="button" id="mlClear">Clear</button></div>
-      <p class="sr-live" id="mlMsg" aria-live="polite"></p>
-    </form>
-    <aside class="card office">
-      <h3>Drafts</h3><ul class="mlist" id="mlDrafts"></ul>
-      <h3 style="margin-top:14px">Contacts</h3>
-      <form id="mlCForm" class="row"><input id="mlCName" placeholder="Name" maxlength="60" aria-label="Contact name"><input id="mlCEmail" placeholder="Email" maxlength="120" aria-label="Contact email"><button type="submit">Add</button></form>
-      <ul class="mlist" id="mlContacts"></ul>
-      <p class="ostat">Tap a contact to add it to To.</p>
-    </aside>
-  </div>
+  <div id="mailApp"></div>
 </div></section>
 <section class="psec" id="drive" aria-labelledby="drH"><div class="wrap">
-  <div class="head"><h2 id="drH">🗂️ My drive</h2><p>Keep files and notes for your studies and projects. They are stored only in this browser, on this device: we never receive them.</p></div>
-  <p class="warnbox" style="margin-bottom:12px"><b>Only on this device.</b> Clearing your browser data deletes these files, and they do not sync to your other devices. Sharing with other people (choosing who can see a file) and chat need accounts and a server; they are planned and not active yet. Until then, the "Who can see it" choice is a label to plan sharing, and nothing is shared.</p>
-  <div class="split">
-    <div style="display:grid;gap:10px">
-      <div class="drop" id="drDrop"><p>Drop files here, or</p><label class="btn pri" style="cursor:pointer;margin-top:8px">⬆ Upload files<input type="file" id="drFile" multiple hidden></label><p class="note" style="margin-top:8px">Up to 50 MB per file.</p></div>
-      <div class="card" style="display:grid;gap:8px"><b>New note</b><input type="text" id="drNoteT" placeholder="Title" maxlength="80"><textarea id="drNote" placeholder="Write your note…" style="font-family:inherit;min-height:110px"></textarea><button type="button" id="drSave">Save note</button></div>
-      <p class="note" id="drUse" role="status"></p>
-    </div>
-    <div style="display:grid;gap:10px;align-content:start">
-      <input type="search" id="drQ" placeholder="Search your files" aria-label="Search your files">
-      <p class="note" id="drMsg" aria-live="polite"></p>
-      <ul class="files" id="drList"></ul>
-      <div class="card preview" id="drPrev" hidden></div>
-    </div>
-  </div>
+  <div class="head"><h2 id="drH">🗂️ My drive</h2><p>Copy a file, a picture, some text or a web address and paste it here to keep it. Everything is stored only in this browser, on this device: we never receive it.</p></div>
+  <p class="row" style="margin-bottom:12px"><a class="btn" href="files.html">↗ Open My drive on its own page</a></p>
+  <div id="driveApp"></div>
 </div></section>
 <section class="psec" id="dev" aria-labelledby="devH"><div class="wrap">
-  <div class="head"><h2 id="devH">🧰 Developer tools</h2><p>Everyday tools for developers. Everything runs in your browser: nothing you paste is sent anywhere.</p></div>
-  <div class="tabs" id="devTabs" role="tablist" aria-label="Developer tool"></div>
-  <div id="devBody" class="card"></div>
+  <div class="head"><h2 id="devH">🧰 Developer tools</h2><p>22 everyday tools for developers. Everything runs in your browser: nothing you paste is sent anywhere.</p></div>
+  <p class="row" style="margin-bottom:12px"><a class="btn" href="code.html#dev">↗ Open on the code page</a></p>
+  <div id="devApp"></div>
 </div></section>
 <section class="psec" id="play" aria-labelledby="playH"><div class="wrap">
-  <div class="head"><h2 id="playH">▶️ Code playground</h2><p>Write code and run it right here. JavaScript and HTML run instantly; Python downloads a real Python interpreter (Pyodide, about 10 MB) the first time you run it.</p></div>
-  <div class="row" style="margin-bottom:10px">
-    <div class="tabs" id="plLang" role="tablist" aria-label="Language" style="margin:0"></div>
-    <label class="f" style="min-width:220px;flex:1">Example<select id="plEx"></select></label>
-  </div>
-  <div class="split">
-    <div style="display:grid;gap:8px"><label class="f">Your code<textarea id="plCode" class="ed" spellcheck="false" aria-describedby="plHelp"></textarea></label>
-      <p class="note" id="plHelp">Tab inserts two spaces. Ctrl+Enter (⌘+Enter on Mac) runs the code. Code that runs longer than 10 seconds is stopped.</p>
-      <div class="row"><button type="button" class="pri" id="plRun">▶ Run</button><button type="button" id="plStop" disabled>■ Stop</button><button type="button" id="plClear">Clear output</button></div></div>
-    <div style="display:grid;gap:8px"><span class="f">Output</span><div class="console" id="plOut" role="log" aria-live="polite"></div><iframe id="plHtml" class="htmlprev" title="HTML preview" sandbox="allow-scripts" hidden></iframe></div>
-  </div>
+  <div class="head"><h2 id="playH">▶️ Code playground</h2><p>Write code and run it right here: JavaScript, TypeScript, Python, HTML, SQL, Lua, basic C++ and Markdown. Your programs are saved in this browser.</p></div>
+  <p class="row" style="margin-bottom:12px"><a class="btn" href="code.html">↗ Open on its own page</a></p>
+  <div id="playApp"></div>
   <div class="card" style="margin-top:14px;display:grid;gap:8px">
     <h3>Use Claude (Anthropic's AI) from your own code</h3>
     <p>Anthropic makes the Claude AI models, which developers call through the Claude API with the official SDKs (Python, TypeScript, Java, Go and others). This is a real Python example. It needs an API key from the Claude Console, so it cannot run in this browser playground: keep the key on your own computer or server, never in a web page.</p>
@@ -320,6 +169,6 @@ else:
   <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a></nav>
   <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
-<script type="module" src="js/tools/tools.js?v=4ecf901bc4"></script>
+<script type="module" src="js/tools/tools.js?v=c4623882ba"></script>
 </body>
 </html>

@@ -1,411 +1,217 @@
-// Sheets: an Excel-compatible spreadsheet that runs in the browser.
-// A file (workbook) holds several sheets; formulas can read other sheets (=Budget!B8).
-// Formulas are parsed by a small expression parser (never eval). Files are saved in this browser;
-// imports CSV and .xlsx (all sheets), exports CSV (current sheet) and .xlsx (all sheets).
-import { makeZip, readZip, xmlEsc } from './zip.js';
+// Sheets: a spreadsheet for the browser that opens and saves Excel files.
+// Formulas: formula.js. Files: xlsx.js. Charts: chart.js. Everything stays in this browser.
 import { saveBlob, downloadNote } from '../dl.js';
 import { fileStore, fileBar } from './files.js';
+import { $, esc, fileName, fromAddress, copyToDrive } from './office.js';
+import { COLS, ROWS, colName, ref, parseRef, quoteSheet, rewriteRefs, moved, compute, literal, autoFormat, formatCode, show, HELP } from './formula.js';
+import { toXlsx, fromXlsx, fromCsv, toCsv, blankSheet, upgrade, used, MAXSHEETS } from './xlsx.js';
+import { chartSvg } from './chart.js';
 
-const COLS = 26, ROWS = 100, MAXSHEETS = 20, KEY = 'apnama-books', OLDKEY = 'apnama-sheet';
-const $ = id => document.getElementById(id);
-const colName = c => String.fromCharCode(65 + c);
-const ref = (r, c) => colName(c) + (r + 1);
-const parseRef = s => { const m = /^\$?([A-Z])\$?(\d{1,3})$/.exec(String(s).toUpperCase()); return m && +m[2] >= 1 ? [+m[2] - 1, m[1].charCodeAt(0) - 65] : null; };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// Sheet names follow Excel's rules so exported files open cleanly.
-const BADNAME = /[\\/?*[\]:]/;
-const quoteSheet = n => (/^[A-Za-z_][A-Za-z0-9_.]*$/.test(n) && !/^[A-Za-z]{1,3}\d+$/.test(n) ? n : `'${n.replace(/'/g, "''")}'`);
-const unquote = s => (s[0] === "'" ? s.slice(1, -1).replace(/''/g, "'") : s);
+const KEY = 'apnama-books', OLDKEY = 'apnama-sheet', RH = 26, CW = 104, HW = 46;
+const NUMFMT = [['', 'Automatic'], ['#,##0', '1,234'], ['#,##0.00', '1,234.00'], ['"₹"#,##0.00', '₹ Rupee'], ['"$"#,##0.00', '$ Dollar'], ['"€"#,##0.00', '€ Euro'], ['"£"#,##0.00', '£ Pound'], ['0%', '12%'], ['0.00%', '12.34%'], ['dd-mmm-yyyy', '05-Jan-2026'], ['dd/mm/yyyy', '05/01/2026'], ['hh:mm', '14:30'], ['0.00E+00', '']].filter(x => x[1]);
+const btn = (id, label, title) => `<button type="button" id="${id}" title="${title}" aria-label="${title}">${label}</button>`, sep = '<span class="osep" aria-hidden="true"></span>';
+const HTML = `<div class="card office">
+ <div class="ofiles" role="group" aria-label="Your spreadsheet files"><label class="ofl">My files <select id="shFile"></select></label>
+  <button type="button" id="shNew">＋ New file</button><button type="button" class="pri" id="shSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="shDup">Duplicate</button><button type="button" class="danger" id="shDel">🗑 Delete file</button><span class="ostamp" id="shStamp" aria-live="polite"></span></div>
+ <div class="otb" role="toolbar" aria-label="File"><input id="shName" class="oname" aria-label="File name" placeholder="File name" maxlength="60">
+  <label class="btn" for="shImport">Open .xlsx / .csv</label><input type="file" id="shImport" accept=".xlsx,.csv,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+  <a class="btn" href="templates.html#sheet">📋 Templates</a><button type="button" id="shSample" title="Opens an example budget as a new file">Try an example</button>${sep}
+  <button type="button" id="shXlsx">⬇ Excel (.xlsx)</button><button type="button" id="shCsv">⬇ CSV</button><button type="button" id="shPrint">Print / PDF</button><button type="button" id="shDrive">🗂️ Copy to My drive</button></div>
+ <div class="otb tight" role="toolbar" aria-label="Edit and format">${btn('shUndo', '↶', 'Undo (Ctrl+Z)')}${btn('shRedo', '↷', 'Redo (Ctrl+Y)')}${btn('shCopy', 'Copy', 'Copy (Ctrl+C)')}${btn('shPaste', 'Paste', 'Paste (Ctrl+V)')}${sep}
+  ${btn('shBold', '<b>B</b>', 'Bold (Ctrl+B)')}${btn('shItal', '<i>I</i>', 'Italic (Ctrl+I)')}${btn('shUnder', '<u>U</u>', 'Underline (Ctrl+U)')}${btn('shStrike', '<s>S</s>', 'Strike through')}
+  <select id="shSize" aria-label="Text size" title="Text size">${[8, 9, 10, 11, 12, 14, 16, 18, 24].map(n => `<option${n === 11 ? ' selected' : ''}>${n}</option>`).join('')}</select>
+  <label class="cpick" title="Text colour">A<input type="color" id="shCol" value="#111827" aria-label="Text colour"></label><label class="cpick" title="Cell colour">▧<input type="color" id="shFill" value="#fef08a" aria-label="Cell colour"></label>${btn('shNoFill', '▢', 'No cell colour')}${btn('shBorder', '⊞', 'Borders on or off')}${sep}
+  ${btn('shAl', '⇤', 'Left')}${btn('shAc', '↔', 'Centre')}${btn('shAr', '⇥', 'Right')}<select id="shNum" aria-label="Number format" title="Number format">${NUMFMT.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>${btn('shPlain', 'Clear format', 'Remove the format, keep the contents')}</div>
+ <div class="otb tight" role="toolbar" aria-label="Data"><button type="button" id="shSum" title="Adds the numbers above or beside the cell">Σ Sum</button><button type="button" id="shFns">ƒ Functions</button><button type="button" id="shChart">📊 Chart</button><button type="button" id="shSortA" title="Sort by the selected column, smallest first">Sort A→Z</button><button type="button" id="shSortZ" title="Sort by the selected column, largest first">Sort Z→A</button><button type="button" id="shFilter">Filter</button><button type="button" id="shFind">Find and replace</button><button type="button" id="shFreeze" aria-pressed="false" title="Keep the rows above the selected cell in view">Freeze rows</button>${sep}
+  <button type="button" id="shInsRow">＋ Row</button><button type="button" id="shDelRow">− Row</button><button type="button" id="shInsCol">＋ Column</button><button type="button" id="shDelCol">− Column</button><button type="button" id="shClear" title="Delete key">Clear cells</button></div>
+ <div class="card opanel" id="shPanel" hidden></div>
+ <div class="fxbar"><span id="shCell" class="fxcell">A1</span><span class="fxi" aria-hidden="true">fx</span><input id="shFx" aria-label="Cell contents or formula" placeholder="Type a value or a formula like =SUM(A1:A5), then Enter" autocomplete="off" spellcheck="false"></div>
+ <div class="gridwrap noinv" id="shWrap" tabindex="0" role="group" aria-label="Spreadsheet. Arrow keys move, type to edit."><div class="gridin" id="shIn"><table class="sgrid" id="shGrid" aria-label="Spreadsheet cells"></table><div class="selbox" id="shBox" hidden><i id="shHandle" title="Drag to fill"></i></div><input class="celled" id="shEdit" aria-label="Edit cell" autocomplete="off" spellcheck="false" hidden></div></div>
+ <div class="stabbar"><div class="stabs" id="shTabs" role="tablist" aria-label="Sheets in this file"></div><button type="button" id="shAddSheet">＋ Sheet</button><button type="button" id="shCopySheet">Copy sheet</button><button type="button" id="shRenSheet">Rename sheet</button><button type="button" class="danger" id="shDelSheet">Delete sheet</button></div>
+ <p class="ostat" id="shStat" aria-live="polite"></p><p class="sr-live" id="shMsg" aria-live="polite"></p>
+ <div class="charts noinv" id="shCharts"></div>
+ <details><summary>How to use</summary><p>Click a cell and type, then press Enter. Drag to select many cells. Drag the small green square to fill down or across. Start with = for a formula, and click cells to add them to it. Ctrl+C, Ctrl+X and Ctrl+V work inside Sheets and with Excel or Google Sheets.</p>
+  <p><b>Sheets in a file:</b> add up to ${MAXSHEETS}. Read another sheet with =Summary!B2 or ='My sheet'!A1:A5. Drag the edge of a column letter to change its width; double-click it to fit.</p>
+  <p><b>Dates:</b> type 25/12/2026 or 2026-12-25. <b>Limits:</b> ${COLS} columns and ${ROWS} rows in each sheet. An Excel file keeps values, formulas, colours, number formats, column widths and frozen rows. Merged cells, pictures, pivot tables, macros and Excel's own charts are not loaded, and charts made here are saved as pictures, not inside the Excel file.</p>
+  <p>Files are kept in this browser only, so download an .xlsx copy of anything important.</p></details></div>`;
 
-// ---------- Formula engine ----------
-class FErr extends Error {}
-const ERR = { div: '#DIV/0!', ref: '#REF!', name: '#NAME?', val: '#VALUE!', circ: '#CIRC!', parse: '#ERROR!' };
-const SHEETREF = /^(?:'((?:[^']|'')+)'|([A-Za-z_][A-Za-z0-9_.]*))!(\$?[A-Za-z]\$?\d{1,3}(?::\$?[A-Za-z]\$?\d{1,3})?)/;
+const newBook = name => ({ name, sheets: [blankSheet('Sheet1')], active: 0 });
+let book = newBook('Untitled sheet');
+const S = () => book.sheets[book.active], sheetIndex = n => book.sheets.findIndex(s => s.name.toUpperCase() === String(n).toUpperCase());
 
-function tokenize(src) {
-  const t = []; let i = 0;
-  while (i < src.length) {
-    const ch = src[i], rest = src.slice(i);
-    if (/\s/.test(ch)) { i++; continue; }
-    if (rest.toUpperCase().startsWith('#REF!')) { t.push({ k: 'err' }); i += 5; continue; }
-    if (/[0-9.]/.test(ch)) { const m = /^\d*\.?\d+(?:[eE][+-]?\d+)?/.exec(rest); if (!m) throw new FErr(ERR.parse); t.push({ k: 'num', v: +m[0] }); i += m[0].length; continue; }
-    if (ch === '"') { let j = i + 1, s = ''; while (j < src.length && !(src[j] === '"' && src[j + 1] !== '"')) { if (src[j] === '"') j++; s += src[j++]; } if (j >= src.length) throw new FErr(ERR.parse); t.push({ k: 'str', v: s }); i = j + 1; continue; }
-    const sm = SHEETREF.exec(rest);
-    if (sm) { const v = sm[3].toUpperCase().replace(/\$/g, ''); t.push({ k: v.includes(':') ? 'range' : 'ref', v, sh: sm[1] != null ? sm[1].replace(/''/g, "'") : sm[2] }); i += sm[0].length; continue; }
-    const m = /^\$?[A-Za-z]\$?\d{1,3}(?::\$?[A-Za-z]\$?\d{1,3})?|^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest);
-    if (m) { const w = m[0]; i += w.length; if (/^\$?[A-Za-z]\$?\d/.test(w)) t.push({ k: w.includes(':') ? 'range' : 'ref', v: w.toUpperCase().replace(/\$/g, '') }); else t.push({ k: 'id', v: w.toUpperCase() }); continue; }
-    const two = src.slice(i, i + 2);
-    if (['<=', '>=', '<>'].includes(two)) { t.push({ k: 'op', v: two }); i += 2; continue; }
-    if ('+-*/^(),:<>=&%'.includes(ch)) { t.push({ k: 'op', v: ch }); i++; continue; }
-    throw new FErr(ERR.parse);
-  }
-  return t;
+// Insert or delete n rows (axis 0) or columns (axis 1) at k, and mend every formula and chart that points there.
+function shiftSheet(si, axis, k, n, del) {
+  const sh = book.sheets[si], max = axis ? COLS : ROWS, mv = x => (del ? (x >= k && x < k + n ? null : x >= k + n ? x - n : x) : x >= k ? x + n : x), one = x => { const y = mv(x); return y == null || y >= max ? null : y; };
+  const span = (a, b) => { if (del) { if (a >= k && b < k + n) return null; const lo = a < k ? a : Math.max(k, a - n), hi = b < k ? b : b < k + n ? k - 1 : b - n; return [Math.min(lo, hi), hi]; } return [a >= k ? a + n : a, Math.min(max - 1, b >= k ? b + n : b)]; };
+  for (const part of ['cells', 'fmt']) { const out = {}; for (const [a, v] of Object.entries(sh[part])) { const p = parseRef(a); if (!p) continue; const y = one(p[axis]); if (y == null) continue; p[axis] = y; out[ref(...p)] = v; } sh[part] = out; }
+  if (axis) { const w = {}; for (const c in sh.w) { const y = one(+c); if (y != null) w[y] = sh.w[c]; } sh.w = w; } else if (k < sh.freeze) sh.freeze = Math.max(0, Math.min(10, sh.freeze + (del ? -Math.min(n, sh.freeze - k) : n)));
+  const fix = (f, j) => rewriteRefs(f, t => { if ((t.sh == null ? j : sheetIndex(t.sh)) !== si) return t; const K = axis ? 'c' : 'r'; if (t[K + 1] == null) return t; if (t[K + 2] == null) { const y = one(t[K + 1]); if (y == null) return null; t[K + 1] = y; return t; } const s = span(Math.min(t[K + 1], t[K + 2]), Math.max(t[K + 1], t[K + 2])); if (!s) return null; [t[K + 1], t[K + 2]] = s; return t; });
+  book.sheets.forEach((s, j) => { for (const [a, v] of Object.entries(s.cells)) if (v[0] === '=') s.cells[a] = '=' + fix(v.slice(1), j); }); sh.charts = sh.charts.map(c => ({ ...c, range: fix(c.range, si) })).filter(c => !c.range.includes('#'));
 }
 
-const FN = {
-  SUM: a => flat(a).filter(isNum).reduce((x, y) => x + y, 0),
-  AVERAGE: a => { const n = flat(a).filter(isNum); if (!n.length) throw new FErr(ERR.div); return n.reduce((x, y) => x + y, 0) / n.length; },
-  MIN: a => { const n = flat(a).filter(isNum); return n.length ? Math.min(...n) : 0; },
-  MAX: a => { const n = flat(a).filter(isNum); return n.length ? Math.max(...n) : 0; },
-  COUNT: a => flat(a).filter(isNum).length,
-  COUNTA: a => flat(a).filter(v => v !== '' && v != null).length,
-  ROUND: a => { const p = 10 ** num(a[1] ?? 0); return Math.round(num(a[0]) * p) / p; },
-  ABS: a => Math.abs(num(a[0])), SQRT: a => { const v = num(a[0]); if (v < 0) throw new FErr(ERR.val); return Math.sqrt(v); },
-  POWER: a => num(a[0]) ** num(a[1]), MOD: a => { const d = num(a[1]); if (!d) throw new FErr(ERR.div); return num(a[0]) - d * Math.floor(num(a[0]) / d); },
-  INT: a => Math.floor(num(a[0])), PI: () => Math.PI,
-  IF: a => (truthy(a[0]) ? a[1] : a[2] ?? false),
-  AND: a => flat(a).every(truthy), OR: a => flat(a).some(truthy), NOT: a => !truthy(a[0]),
-  CONCAT: a => flat(a).map(str).join(''), LEN: a => str(a[0]).length, UPPER: a => str(a[0]).toUpperCase(), LOWER: a => str(a[0]).toLowerCase(),
-  TODAY: () => new Date().toISOString().slice(0, 10),
-};
-FN.AVG = FN.AVERAGE; FN.CONCATENATE = FN.CONCAT;
-const isNum = v => typeof v === 'number' && Number.isFinite(v);
-const flat = a => a.flat(Infinity);
-const num = v => { if (Array.isArray(v)) v = v[0]; if (v === '' || v == null) return 0; if (typeof v === 'boolean') return +v; const n = typeof v === 'number' ? v : Number(v); if (!Number.isFinite(n)) throw new FErr(ERR.val); return n; };
-const str = v => (v == null ? '' : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v));
-const truthy = v => (typeof v === 'string' ? v !== '' && v.toUpperCase() !== 'FALSE' : !!v);
-
-// get(row, col, sheetName|undefined) returns a cell value; sheetName undefined means this sheet.
-function evaluate(src, get) {
-  const t = tokenize(src); let i = 0;
-  const peek = () => t[i], eat = v => { if (t[i] && t[i].k === 'op' && t[i].v === v) { i++; return true; } return false; };
-  const need = v => { if (!eat(v)) throw new FErr(ERR.parse); };
-  function cmp() {
-    let a = concat();
-    for (;;) { const o = peek(); if (o && o.k === 'op' && ['=', '<>', '<', '>', '<=', '>='].includes(o.v)) { i++; const b = concat();
-      const x = typeof a === 'number' && typeof b === 'number' ? [a, b] : [str(a).toUpperCase(), str(b).toUpperCase()];
-      a = { '=': x[0] === x[1], '<>': x[0] !== x[1], '<': x[0] < x[1], '>': x[0] > x[1], '<=': x[0] <= x[1], '>=': x[0] >= x[1] }[o.v]; } else return a; }
-  }
-  function concat() { let a = add(); while (eat('&')) a = str(a) + str(add()); return a; }
-  function add() { let a = mul(); for (;;) { if (eat('+')) a = num(a) + num(mul()); else if (eat('-')) a = num(a) - num(mul()); else return a; } }
-  function mul() { let a = pow(); for (;;) { if (eat('*')) a = num(a) * num(pow()); else if (eat('/')) { const b = num(pow()); if (b === 0) throw new FErr(ERR.div); a = num(a) / b; } else return a; } }
-  function pow() { let a = unary(); while (eat('^')) a = num(a) ** num(unary()); return a; }
-  function unary() { if (eat('-')) return -num(unary()); if (eat('+')) return num(unary()); let v = atom(); if (eat('%')) v = num(v) / 100; return v; }
-  function atom() {
-    const x = t[i++]; if (!x) throw new FErr(ERR.parse);
-    if (x.k === 'num' || x.k === 'str') return x.v;
-    if (x.k === 'err') throw new FErr(ERR.ref);
-    if (x.k === 'ref') { const rc = parseRef(x.v); if (!rc || rc[0] >= ROWS) throw new FErr(ERR.ref); return get(rc[0], rc[1], x.sh); }
-    if (x.k === 'range') {
-      const [a, b] = x.v.split(':').map(parseRef); if (!a || !b) throw new FErr(ERR.ref);
-      const out = []; for (let r = Math.min(a[0], b[0]); r <= Math.min(ROWS - 1, Math.max(a[0], b[0])); r++) for (let c = Math.min(a[1], b[1]); c <= Math.max(a[1], b[1]); c++) out.push(get(r, c, x.sh));
-      return out;
-    }
-    if (x.k === 'id') {
-      if (x.v === 'TRUE') return true; if (x.v === 'FALSE') return false;
-      const f = FN[x.v]; if (!f) throw new FErr(ERR.name);
-      need('('); const args = [];
-      if (!eat(')')) { do args.push(cmp()); while (eat(',')); need(')'); }
-      return f(args);
-    }
-    if (x.v === '(') { const v = cmp(); need(')'); return v; }
-    throw new FErr(ERR.parse);
-  }
-  const v = cmp(); if (i < t.length) throw new FErr(ERR.parse);
-  return Array.isArray(v) ? v[0] : v;
+export function exampleBook() {
+  const cells = { A1: 'Monthly budget', A3: 'Item', B3: 'Planned', C3: 'Actual', D3: 'Difference', A4: 'Rent', B4: '8000', C4: '8000', A5: 'Food', B5: '4000', C5: '4650', A6: 'Travel', B6: '1500', C6: '1200', A7: 'Courses', B7: '1000', C7: '499', A8: 'Savings', B8: '3000', C8: '3000', A9: 'Total', B9: '=SUM(B4:B8)', C9: '=SUM(C4:C8)', D9: '=SUM(D4:D8)', A11: 'Status', B11: '=IF(C9<=B9,"Within budget","Over budget")' }, fmt = { A1: { b: 1, z: 16 } }; for (let r = 4; r <= 8; r++) cells['D' + r] = `=B${r}-C${r}`;
+  for (const c of 'ABCD') { fmt[c + 3] = { b: 1, c: '#ffffff', g: '#1e3a8a' }; fmt[c + 9] = { b: 1, g: '#dbeafe' }; if (c !== 'A') for (let r = 4; r <= 9; r++) fmt[c + r] = { ...fmt[c + r], n: '#,##0' }; }
+  return { name: 'Example budget', active: 0, sheets: [{ ...blankSheet('Budget'), cells, fmt, w: { 0: 150 }, freeze: 3, charts: [{ type: 'column', range: 'A3:C8', title: 'Planned and actual' }] }, { ...blankSheet('Summary'), cells: { A1: 'Summary (reads the Budget sheet)', A3: 'Planned total', B3: '=Budget!B9', A4: 'Spent', B4: '=Budget!C9', A5: 'Left over', B5: '=B3-B4', A6: 'Left over %', B6: '=IFERROR(B5/B3,0)' }, fmt: { A1: { b: 1 }, B6: { n: '0.0%' } }, w: { 0: 170 } }] };
 }
 
-// Rewrites every cell reference in a formula (outside "strings").
-// fn({ sh, r1, c1, r2, c2 }) returns the new reference, or null for one that no longer exists (#REF!).
-const REF_RE = /(?<![A-Za-z0-9_.$'#])(?:('(?:[^']|'')+'|[A-Za-z_][A-Za-z0-9_.]*)!)?(\$?)([A-Za-z])(\$?)(\d{1,3})(?::(\$?)([A-Za-z])(\$?)(\d{1,3}))?(?![A-Za-z0-9_(!])/g;
-function rewriteRefs(src, fn) {
-  return src.split(/("(?:[^"]|"")*")/).map((part, n) => (n % 2 ? part : part.replace(REF_RE, (m, sh, d1, c1, d2, r1, d3, c2, d4, r2) => {
-    const t = { sh: sh ? unquote(sh) : undefined, c1: c1.toUpperCase().charCodeAt(0) - 65, r1: +r1 - 1 };
-    if (c2) { t.c2 = c2.toUpperCase().charCodeAt(0) - 65; t.r2 = +r2 - 1; }
-    const o = fn(t); if (!o) return '#REF!';
-    const pre = o.sh ? quoteSheet(o.sh) + '!' : '';
-    return pre + d1 + colName(o.c1) + d2 + (o.r1 + 1) + (c2 ? ':' + d3 + colName(o.c2) + d4 + (o.r2 + 1) : '');
-  }))).join('');
-}
-
-// ---------- Workbook model ----------
-const blankSheet = name => ({ name, cells: {}, bold: {} });
-const blankBook = (name = 'Untitled sheet') => ({ name, sheets: [blankSheet('Sheet1')], active: 0 });
-let book = blankBook();
-const S = () => book.sheets[book.active];
-const sheetIndex = name => book.sheets.findIndex(s => s.name.toUpperCase() === String(name).toUpperCase());
-
-// Values of every sheet: vals[sheetIndex][A1] = number | string | boolean | {err}
-function compute() {
-  const val = book.sheets.map(() => ({})), state = book.sheets.map(() => ({}));
-  const cell = (si, r, c) => {
-    const k = ref(r, c), V = val[si]; if (k in V) { if (V[k] && V[k].err) throw new FErr(V[k].err); return V[k]; }
-    if (state[si][k]) throw new FErr(ERR.circ);
-    const raw = book.sheets[si].cells[k]; if (raw == null || raw === '') return '';
-    if (raw[0] !== '=') { const n = Number(raw); return (V[k] = raw.trim() !== '' && Number.isFinite(n) ? n : raw); }
-    state[si][k] = 1;
-    try { V[k] = evaluate(raw.slice(1), (r2, c2, sh) => { const j = sh == null ? si : sheetIndex(sh); if (j < 0) throw new FErr(ERR.ref); return cell(j, r2, c2); }); }
-    catch (e) { V[k] = { err: e instanceof FErr ? e.message : ERR.parse }; }
-    state[si][k] = 0; if (V[k] && V[k].err) throw new FErr(V[k].err);
-    return V[k];
-  };
-  book.sheets.forEach((s, si) => { for (const k of Object.keys(s.cells)) { const rc = parseRef(k); if (!rc) continue; try { cell(si, rc[0], rc[1]); } catch (e) { if (!(k in val[si])) val[si][k] = { err: e.message }; } } });
-  return val;
-}
-const show = v => (v == null || v === '' ? '' : v.err ? v.err : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : String(+v.toPrecision(12))) : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v));
-
-// Insert (del=false) or delete (del=true) row/column k of sheet si, moving cells and fixing formulas
-// in every sheet that point at it. axis 0 = rows, 1 = columns.
-function shiftSheet(si, axis, k, del) {
-  const sh = book.sheets[si], max = axis ? COLS : ROWS;
-  const mv = x => (del ? (x === k ? null : x > k ? x - 1 : x) : x >= k ? x + 1 : x);
-  for (const part of ['cells', 'bold']) {
-    const out = {};
-    for (const [a, v] of Object.entries(sh[part])) { const rc = parseRef(a); if (!rc) continue; const n = mv(rc[axis]); if (n == null || n >= max) continue; rc[axis] = n; out[ref(...rc)] = v; }
-    sh[part] = out;
-  }
-  const one = x => { const n = mv(x); return n == null || n >= max ? null : n; };
-  const span = (a, b) => {
-    const lo = Math.min(a, b), hi = Math.max(a, b);
-    if (del) { if (lo === k && hi === k) return null; return [lo > k ? lo - 1 : lo, hi >= k ? hi - 1 : hi]; }
-    return [lo >= k ? lo + 1 : lo, Math.min(max - 1, hi >= k ? hi + 1 : hi)];
-  };
-  book.sheets.forEach((s, j) => {
-    for (const [a, v] of Object.entries(s.cells)) {
-      if (v[0] !== '=') continue;
-      s.cells[a] = '=' + rewriteRefs(v.slice(1), t => {
-        if ((t.sh == null ? j : sheetIndex(t.sh)) !== si) return t;
-        const R = axis ? 'c' : 'r';
-        if (t[R + '2'] == null) { const n = one(t[R + '1']); if (n == null) return null; t[R + '1'] = n; return t; }
-        const sp = span(t[R + '1'], t[R + '2']); if (!sp) return null; [t[R + '1'], t[R + '2']] = sp; return t;
-      });
-    }
-  });
-}
-
-// ---------- .xlsx ----------
-function toXlsx(vals) {
-  const sheetXml = (s, V) => {
-    let mr = -1, mc = -1; for (const k of Object.keys(s.cells)) { const rc = parseRef(k); if (rc && s.cells[k] !== '') { mr = Math.max(mr, rc[0]); mc = Math.max(mc, rc[1]); } }
-    let rows = '';
-    for (let r = 0; r <= mr; r++) {
-      let cx = '';
-      for (let c = 0; c <= mc; c++) {
-        const k = ref(r, c), raw = s.cells[k]; if (raw == null || raw === '') continue;
-        const v = V[k], st = s.bold[k] ? ' s="1"' : '';
-        const f = raw[0] === '=' ? `<f>${xmlEsc(raw.slice(1))}</f>` : '';
-        if (typeof v === 'number') cx += `<c r="${k}"${st}>${f}<v>${v}</v></c>`;
-        else if (typeof v === 'boolean') cx += `<c r="${k}"${st} t="b">${f}<v>${v ? 1 : 0}</v></c>`;
-        else if (v && v.err) cx += `<c r="${k}"${st} t="e">${f}<v>${xmlEsc(v.err === ERR.circ || v.err === ERR.parse ? '#VALUE!' : v.err)}</v></c>`;
-        else if (f) cx += `<c r="${k}"${st} t="str">${f}<v>${xmlEsc(show(v))}</v></c>`;
-        else cx += `<c r="${k}"${st} t="inlineStr"><is><t xml:space="preserve">${xmlEsc(show(v))}</t></is></c>`;
-      }
-      if (cx) rows += `<row r="${r + 1}">${cx}</row>`;
-    }
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;
-  };
-  const n = book.sheets.length, H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  return makeZip([
-    { name: '[Content_Types].xml', data: `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${book.sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
-    { name: '_rels/.rels', data: `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
-    { name: 'xl/workbook.xml', data: `${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView activeTab="${book.active}"/></bookViews><sheets>${book.sheets.map((s, i) => `<sheet name="${xmlEsc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr fullCalcOnLoad="1"/></workbook>` },
-    { name: 'xl/_rels/workbook.xml.rels', data: `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${book.sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${n + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>` },
-    { name: 'xl/styles.xml', data: `${H}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` },
-    ...book.sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s, vals[i]) })),
-  ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-}
-
-async function fromXlsx(file) {
-  const z = await readZip(file), P = new DOMParser();
-  const xml = async p => P.parseFromString(await z.get(p)(), 'application/xml');
-  const strings = z.has('xl/sharedStrings.xml') ? [...(await xml('xl/sharedStrings.xml')).getElementsByTagName('si')].map(si => [...si.getElementsByTagName('t')].map(t => t.textContent).join('')) : [];
-  // Sheet names and order come from workbook.xml; fall back to the worksheet files in name order.
-  let list = [];
-  if (z.has('xl/workbook.xml') && z.has('xl/_rels/workbook.xml.rels')) {
-    const rels = {}; for (const r of (await xml('xl/_rels/workbook.xml.rels')).getElementsByTagName('Relationship')) rels[r.getAttribute('Id')] = r.getAttribute('Target');
-    for (const s of (await xml('xl/workbook.xml')).getElementsByTagName('sheet')) {
-      const id = s.getAttribute('r:id') || [...s.attributes].find(a => a.localName === 'id')?.value; let tgt = rels[id]; if (!tgt) continue;
-      tgt = tgt.startsWith('/') ? tgt.slice(1) : 'xl/' + tgt.replace(/^\.\//, '');
-      if (z.has(tgt)) list.push([s.getAttribute('name') || `Sheet${list.length + 1}`, tgt]);
-    }
-  }
-  if (!list.length) list = [...z.keys()].filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/))).map((p, i) => [`Sheet${i + 1}`, p]);
-  if (!list.length) throw new Error('No worksheet found in this file.');
-  const sheets = [], seen = new Set();
-  for (const [nm, path] of list.slice(0, MAXSHEETS)) {
-    let name = nm.replace(BADNAME, '').slice(0, 31) || `Sheet${sheets.length + 1}`;
-    while (seen.has(name.toUpperCase())) name = (name.slice(0, 28) + ' ' + (sheets.length + 1));
-    seen.add(name.toUpperCase());
-    const sh = blankSheet(name);
-    for (const c of (await xml(path)).getElementsByTagName('c')) {
-      const k = c.getAttribute('r'), rc = k && parseRef(k); if (!rc || rc[0] >= ROWS) continue;
-      const f2 = c.getElementsByTagName('f')[0], v = c.getElementsByTagName('v')[0], t = c.getAttribute('t');
-      let raw;
-      if (f2 && f2.textContent) raw = '=' + f2.textContent;
-      else if (t === 's') raw = strings[+(v?.textContent)] ?? '';
-      else if (t === 'inlineStr') raw = [...c.getElementsByTagName('t')].map(x => x.textContent).join('');
-      else if (t === 'b') raw = v?.textContent === '1' ? 'TRUE' : 'FALSE';
-      else raw = v?.textContent ?? '';
-      if (raw !== '') sh.cells[ref(...rc)] = raw.slice(0, 2000);
-    }
-    sheets.push(sh);
-  }
-  return { sheets, skipped: Math.max(0, list.length - MAXSHEETS) };
-}
-
-function fromCsv(text) {
-  text = text.replace(/^\uFEFF/, '');
-  const first = text.split('\n')[0], sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
-  const cells = {}; let r = 0, c = 0, cur = '', q = false;
-  const put = () => { if (cur !== '' && r < ROWS && c < COLS) cells[ref(r, c)] = cur.slice(0, 2000); cur = ''; };
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
-    else if (ch === '"') q = true; else if (ch === sep) { put(); c++; } else if (ch === '\n') { put(); r++; c = 0; } else if (ch !== '\r') cur += ch;
-  }
-  put(); return cells;
-}
-
-function exampleBook() {
-  const cells = { A1: 'Monthly budget', A2: 'Item', B2: 'Planned', C2: 'Actual', D2: 'Difference', A3: 'Rent', B3: '8000', C3: '8000', A4: 'Food', B4: '4000', C4: '4650', A5: 'Travel', B5: '1500', C5: '1200', A6: 'Courses', B6: '1000', C6: '499', A7: 'Savings', B7: '3000', C7: '3000', A8: 'Total', B8: '=SUM(B3:B7)', C8: '=SUM(C3:C7)', D8: '=SUM(D3:D7)', A10: 'Status', B10: '=IF(C8<=B8,"Within budget","Over budget")' };
-  for (let r = 3; r <= 7; r++) cells['D' + r] = `=B${r}-C${r}`;
-  return {
-    name: 'Example budget', active: 0, sheets: [
-      { name: 'Budget', cells, bold: { A1: 1, A2: 1, B2: 1, C2: 1, D2: 1, A8: 1, B8: 1, C8: 1, D8: 1 } },
-      { name: 'Summary', cells: { A1: 'Summary (reads the Budget sheet)', A2: 'Planned total', B2: '=Budget!B8', A3: 'Spent', B3: '=Budget!C8', A4: 'Left over', B4: '=B2-B3', A5: 'Left over %', B5: '=ROUND(B4/B2*100,1)' }, bold: { A1: 1 } },
-    ],
-  };
-}
-
-// ---------- UI ----------
 export function initSheet() {
-  const grid = $('shGrid'); if (!grid) return;
-  const fx = $('shFx'), cellLab = $('shCell'), msg = $('shMsg'), tabs = $('shTabs');
-  let sel = [0, 0], vals = [{}];
-  const st = fileStore(KEY, () => {
-    try { const d = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (d && d.cells && Object.keys(d.cells).length) return { name: d.name || 'My sheet', sheets: [{ name: 'Sheet1', cells: d.cells, bold: d.bold || {} }], active: 0 }; } catch { /* none */ }
-    return null;
-  });
-  const bar = fileBar('sh', st, {
-    what: 'file',
-    blank: () => blankBook(`Sheet file ${st.files.length + 1}`),
-    sync: () => {}, // edits go straight into the current file object
-    load: f => { book = f; if (!book.sheets?.length) book.sheets = [blankSheet('Sheet1')]; book.active = Math.min(book.active || 0, book.sheets.length - 1); $('shName').value = book.name || ''; renderTabs(); select(0, 0, false); },
-  });
+  const mount = $('sheetApp'); if (!mount) return; mount.innerHTML = HTML;
+  const wrap = $('shWrap'), grid = $('shGrid'), box = $('shBox'), edit = $('shEdit'), fx = $('shFx'), msg = $('shMsg'), tabs = $('shTabs'), panel = $('shPanel'), say = t => { msg.textContent = t; };
+  let A = [0, 0], B = [0, 0], vals = [{}], editing = null, filter = null, view = null, clip = null, undo = [], redo = [], drag = null, win = null;
+  const st = fileStore(KEY, () => { try { const d = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (d?.cells && Object.keys(d.cells).length) return { name: d.name || 'My sheet', sheets: [{ name: 'Sheet1', cells: d.cells, bold: d.bold || {} }], active: 0 }; } catch { /* none */ } return null; });
+  const bar = fileBar('sh', st, { what: 'file', blank: () => newBook(`Sheet file ${st.files.length + 1}`), sync: () => {}, load: f => { book = f; if (!Array.isArray(book.sheets) || !book.sheets.length) book.sheets = [blankSheet('Sheet1')]; book.sheets.forEach(upgrade); book.active = Math.min(book.active || 0, book.sheets.length - 1); undo = []; redo = []; $('shName').value = book.name || ''; home(); } });
 
-  grid.innerHTML = `<thead><tr><th class="corner"></th>${Array.from({ length: COLS }, (_, c) => `<th scope="col">${colName(c)}</th>`).join('')}</tr></thead><tbody>${
-    Array.from({ length: ROWS }, (_, r) => `<tr><th scope="row">${r + 1}</th>${Array.from({ length: COLS }, (_, c) => `<td data-k="${ref(r, c)}" tabindex="-1"></td>`).join('')}</tr>`).join('')}</tbody>`;
-  const td = k => grid.querySelector(`td[data-k="${k}"]`);
-  const changed = () => bar.changed();
+  // ---------- change, undo ----------
+  const snap = () => JSON.stringify({ sheets: book.sheets, active: book.active });
+  function change(fn) { undo.push(snap()); redo = []; let size = 0; for (let i = undo.length - 1; i >= 0; i--) { size += undo[i].length; if (size > 6e6 || undo.length - i > 60) { undo = undo.slice(i + 1); break; } } fn(S()); refresh(); bar.changed(); }
+  function step(from, to) { if (!from.length) return say('Nothing more to ' + (from === undo ? 'undo.' : 'redo.')); to.push(snap()); Object.assign(book, JSON.parse(from.pop())); renderTabs(); refresh(); bar.changed(); }
+  function refresh() { vals = compute(book.sheets); if (filter) applyFilter(); layout(); paint(); mark(false); charts(); }
+  function home() { filter = view = null; closeEdit(); renderTabs(); vals = compute(book.sheets); wrap.scrollTop = wrap.scrollLeft = 0; A = B = [0, 0]; layout(); paint(); mark(false); charts(); }
 
+  // ---------- drawing: only the rows in view are in the page ----------
+  const width = c => S().w[c] || CW, rowAt = i => (view ? view[i] : i), rowCount = () => (view ? view.length : ROWS), posOf = r => (view ? view.indexOf(r) : r);
+  let left = [0]; function layout() { left = [HW]; for (let c = 0; c < COLS; c++) left.push(left[c] + width(c)); grid.style.width = left[COLS] + 'px'; }
+  const text = (k, V = vals[book.active], s = S()) => { const v = V[k]; if (typeof v !== 'number') return show(v); const f = s.fmt[k]?.n || autoFormat(s.cells[k]); return f ? formatCode(v, f) : show(v); };
+  function rowHtml(r) {
+    const s = S(), V = vals[book.active]; let h = `<tr${r < s.freeze ? ` class="fz" style="--t:${RH * (r + 1)}px"` : ''}><th scope="row" data-r="${r}">${r + 1}</th>`;
+    for (let c = 0; c < COLS; c++) {
+      const k = ref(r, c), v = V[k], f = s.fmt[k]; if (v === undefined && !f) { h += `<td data-k="${k}"></td>`; continue; }
+      let css = '', t = text(k), cls = typeof v === 'number' ? 'n' : v?.err ? 'e' : ''; if (f) { if (f.b) css += 'font-weight:700;'; if (f.i) css += 'font-style:italic;'; if (f.u || f.s) css += `text-decoration:${f.u ? 'underline ' : ''}${f.s ? 'line-through' : ''};`; if (f.c) css += `color:${f.c};`; if (f.g) css += `background-color:${f.g};`; if (f.z) css += `font-size:${Math.min(20, Math.round(f.z * 1.24))}px;`; if (f.a) css += `text-align:${{ l: 'left', c: 'center', r: 'right' }[f.a]};`; if (f.o) cls += ' o'; }
+      if (typeof v === 'number' && t.length * 8.1 > width(c) + 6) t = '#'.repeat(Math.max(2, Math.floor((width(c) - 12) / 9)));
+      let inner = esc(t); if (typeof v === 'string' && v && (!f?.a || f.a === 'l') && t.length * 7 * Math.max(1, (f?.z || 11) / 11) * (f?.b ? 1.1 : 1) > width(c) - 12) { let w = width(c), j = c + 1; while (j < COLS && j < c + 14) { const n = ref(r, j); if (s.cells[n]) break; w += width(j++); } inner = `<span class="sp" style="width:${w - 12}px">${inner}</span>`; }
+      h += `<td data-k="${k}"${cls ? ` class="${cls}"` : ''}${css ? ` style="${css}"` : ''}>${inner}</td>`;
+    }
+    return h + '</tr>';
+  }
   function paint() {
-    vals = compute(); const V = vals[book.active], s = S();
-    grid.querySelectorAll('td[data-k]').forEach(el => {
-      const k = el.dataset.k, v = V[k]; el.textContent = show(v);
-      el.classList.toggle('n', typeof v === 'number'); el.classList.toggle('e', !!(v && v.err)); el.classList.toggle('b', !!s.bold[k]);
-    });
-    const nums = []; // status bar: sum and average of the selected column's numbers
-    for (let r = 0; r < ROWS; r++) { const v = V[ref(r, sel[1])]; if (typeof v === 'number') nums.push(v); }
-    $('shStat').textContent = `${s.name} · ` + (nums.length ? `Column ${colName(sel[1])}: count ${nums.length} · sum ${show(nums.reduce((a, b) => a + b, 0))} · average ${show(nums.reduce((a, b) => a + b, 0) / nums.length)}` : `Column ${colName(sel[1])}: no numbers`);
+    const n = rowCount(), fz = view ? 0 : S().freeze, from = Math.max(fz, Math.floor(wrap.scrollTop / RH) - 6), to = Math.min(n, from + Math.ceil((wrap.clientHeight || 460) / RH) + 14); win = [from, to]; let h = '';
+    for (let i = 0; i < fz; i++) h += rowHtml(i); if (from > fz) h += `<tr class="pad" style="height:${(from - fz) * RH}px"></tr>`; for (let i = from; i < to; i++) h += rowHtml(rowAt(i)); if (to < n) h += `<tr class="pad" style="height:${(n - to) * RH}px"></tr>`;
+    grid.innerHTML = `<colgroup><col style="width:${HW}px">${Array.from({ length: COLS }, (_, c) => `<col style="width:${width(c)}px">`).join('')}</colgroup><thead><tr><th class="corner" data-all="1" title="Select all"></th>${Array.from({ length: COLS }, (_, c) => `<th scope="col" data-c="${c}">${colName(c)}<i data-w="${c}"></i></th>`).join('')}</tr></thead><tbody>${h}</tbody>`; heads();
   }
-  function select(r, c, focus = true) {
-    sel = [Math.max(0, Math.min(ROWS - 1, r)), Math.max(0, Math.min(COLS - 1, c))];
-    grid.querySelector('td.sel')?.classList.remove('sel');
-    const k = ref(...sel), el = td(k); el.classList.add('sel'); if (focus) el.focus({ preventScroll: false });
-    if (focus) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    cellLab.textContent = k; fx.value = S().cells[k] ?? ''; $('shBold').setAttribute('aria-pressed', !!S().bold[k]);
-    paint();
+  let raf = 0; wrap.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; const f = Math.floor(wrap.scrollTop / RH), v = Math.ceil(wrap.clientHeight / RH); if (win && (f < win[0] && win[0] > (view ? 0 : S().freeze) || f + v > win[1] && win[1] < rowCount())) paint(); }); }, { passive: true });
+  const rect = () => [Math.min(A[0], B[0]), Math.min(A[1], B[1]), Math.max(A[0], B[0]), Math.max(A[1], B[1])];
+  function heads() { const [r1, c1, r2, c2] = rect(); grid.querySelectorAll('th[data-c]').forEach(t => t.classList.toggle('on', +t.dataset.c >= c1 && +t.dataset.c <= c2)); grid.querySelectorAll('th[data-r]').forEach(t => t.classList.toggle('on', +t.dataset.r >= r1 && +t.dataset.r <= r2)); }
+  function mark(scroll = true) {
+    const [r1, c1, r2, c2] = rect(), k = ref(...A), f = S().fmt[k] || {}, i1 = Math.max(0, posOf(r1)), i2 = Math.max(i1, posOf(r2)); box.hidden = false; box.style.cssText = `left:${left[c1]}px;top:${(i1 + 1) * RH}px;width:${left[c2 + 1] - left[c1]}px;height:${(i2 - i1 + 1) * RH}px`;
+    if (scroll) { const i = posOf(B[0]), y = (i + 1) * RH, fz = (view ? 0 : S().freeze) * RH; if (i >= (view ? 0 : S().freeze)) { if (y < wrap.scrollTop + RH + fz) wrap.scrollTop = y - RH - fz; else if (y + RH > wrap.scrollTop + wrap.clientHeight - 14) wrap.scrollTop = y + RH - wrap.clientHeight + 14; } const x = left[B[1]]; if (x < wrap.scrollLeft + HW) wrap.scrollLeft = x - HW; else if (x + width(B[1]) > wrap.scrollLeft + wrap.clientWidth - 14) wrap.scrollLeft = x + width(B[1]) - wrap.clientWidth + 14; }
+    $('shCell').textContent = r1 === r2 && c1 === c2 ? k : `${ref(r1, c1)}:${ref(r2, c2)}`; if (!editing) fx.value = S().cells[k] ?? '';
+    for (const [id, p] of [['shBold', 'b'], ['shItal', 'i'], ['shUnder', 'u'], ['shStrike', 's'], ['shBorder', 'o']]) $(id).setAttribute('aria-pressed', !!f[p]); for (const [id, a] of [['shAl', 'l'], ['shAc', 'c'], ['shAr', 'r']]) $(id).setAttribute('aria-pressed', f.a === a); $('shSize').value = f.z && [...$('shSize').options].some(o => +o.value === f.z) ? f.z : 11; $('shNum').value = NUMFMT.some(n => n[0] === f.n) ? f.n : ''; $('shFreeze').setAttribute('aria-pressed', !!S().freeze); $('shUndo').disabled = !undo.length; $('shRedo').disabled = !redo.length; heads(); stat();
   }
-  // editK: the cell whose text is being typed in the formula bar, so a late "change" event
-  // (fired when focus leaves the bar after Enter) can never write into the next cell.
-  let editK = null;
-  function commit(v, k = ref(...sel)) { editK = null; if (v === '') { delete S().cells[k]; delete S().bold[k]; } else S().cells[k] = v.slice(0, 2000); changed(); paint(); }
+  function stat() { const V = vals[book.active], [r1, c1, r2, c2] = rect(), n = [], one = r1 === r2 && c1 === c2; let cnt = 0; for (const k in V) { const p = parseRef(k); if (!p || p[1] < c1 || p[1] > c2 || !one && (p[0] < r1 || p[0] > r2) || view && !view.includes(p[0])) continue; if (V[k] !== '') cnt++; if (typeof V[k] === 'number') n.push(V[k]); } const s = n.reduce((a, b) => a + b, 0), f = v => v.toLocaleString('en-IN', { maximumFractionDigits: 2 }), err = V[ref(...A)]?.err; $('shStat').textContent = (err ? `${ref(...A)}: ${WHY[err] || err}. ` : '') + `${S().name} · ${one ? `column ${colName(c1)}` : 'selection'}: ${n.length ? `count ${cnt} · sum ${f(s)} · average ${f(s / n.length)} · smallest ${f(n.reduce((a, b) => Math.min(a, b)))} · largest ${f(n.reduce((a, b) => Math.max(a, b)))}` : `${cnt} filled, no numbers`}`; }
+  const WHY = { '#DIV/0!': 'this divides by zero or by an empty cell', '#REF!': 'this points at a cell or sheet that does not exist', '#NAME?': 'this function or word is not known; check the spelling and put texts in "quotes"', '#VALUE!': 'a text is used where a number is needed', '#N/A': 'the value was not found', '#NUM!': 'the number is not possible here', '#CIRC!': 'this formula uses its own cell', '#ERROR!': 'the formula is not complete; check brackets and commas' };
+  function select(a, b = a, scroll = true) { const lim = p => [Math.max(0, Math.min(ROWS - 1, p[0])), Math.max(0, Math.min(COLS - 1, p[1]))]; A = lim(a); B = lim(b); mark(scroll); }
 
-  // Sheet tabs
-  function renderTabs() {
-    tabs.innerHTML = book.sheets.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === book.active}" title="Double-click to rename">${esc(s.name)}</button>`).join('');
-    $('shDelSheet').disabled = book.sheets.length < 2;
-    $('shAddSheet').disabled = book.sheets.length >= MAXSHEETS;
+  // ---------- typing in a cell ----------
+  function openEdit(v, byKey) { const s = S(), [r, c] = A; select(A); editing = { k: ref(r, c), sheet: book.active, byKey }; edit.hidden = false; edit.style.cssText = `left:${left[c]}px;top:${(Math.max(0, posOf(r)) + 1) * RH}px;width:${Math.max(width(c), 120)}px`; edit.value = v ?? s.cells[ref(r, c)] ?? ''; fx.value = edit.value; edit.focus({ preventScroll: true }); edit.setSelectionRange(edit.value.length, edit.value.length); grow(); }
+  const grow = () => { edit.style.width = Math.max(width(A[1]), Math.min(420, edit.value.length * 8.4 + 24)) + 'px'; };
+  function closeEdit() { editing = null; edit.hidden = true; }
+  function put(k, v) { if ((S().cells[k] ?? '') === v) return; change(s => { if (v === '') delete s.cells[k]; else s.cells[k] = v.slice(0, 4000); }); }
+  function commit(v) { const e = editing; closeEdit(); if (e && e.sheet === book.active) put(e.k, v); }
+  function move(dr, dc, extend) { const from = extend ? B : A; let r = from[0]; if (view) { const i = Math.max(0, Math.min(view.length - 1, posOf(r) + dr)); r = view[i] ?? r; } else r += dr; const to = [Math.max(0, r), from[1] + dc]; extend ? select(A, to) : select(to); }
+  const inFormula = v => v[0] === '=' && /[=(,;:+\-*/^&<>]\s*$/.test(v);
+  for (const el of [edit, fx]) {
+    el.addEventListener('input', () => { if (!editing) editing = { k: ref(...A), sheet: book.active }; (el === edit ? fx : edit).value = el.value; if (el === edit) grow(); });
+    el.addEventListener('keydown', e => { const go = { Enter: [e.shiftKey ? -1 : 1, 0], Tab: [0, e.shiftKey ? -1 : 1] }[e.key] || (el === edit && editing?.byKey && edit.value[0] !== '=' && { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]); if (go) { e.preventDefault(); if (editing) commit(el.value); wrap.focus({ preventScroll: true }); move(...go); } else if (e.key === 'Escape') { closeEdit(); mark(false); wrap.focus({ preventScroll: true }); } e.stopPropagation(); });
+    el.addEventListener('blur', () => { setTimeout(() => { if (editing && document.activeElement !== edit && document.activeElement !== fx) commit(el.value); }, 0); });
   }
-  function goSheet(i) { book.active = i; renderTabs(); select(0, 0, false); changed(); }
-  function askName(cur) {
-    const n = prompt('Sheet name (up to 31 characters, not \\ / ? * [ ] :)', cur); if (n == null) return null;
-    const v = n.trim().slice(0, 31);
-    if (!v) { msg.textContent = 'A sheet needs a name.'; return null; }
-    if (BADNAME.test(v) || v.startsWith("'") || v.endsWith("'")) { msg.textContent = 'Sheet names cannot use \\ / ? * [ ] : or start or end with an apostrophe.'; return null; }
-    if (book.sheets.some(s => s.name.toUpperCase() === v.toUpperCase() && s.name !== cur)) { msg.textContent = `There is already a sheet called “${v}”.`; return null; }
-    return v;
+  fx.addEventListener('focus', () => { if (!editing) fx.value = S().cells[ref(...A)] ?? ''; });
+
+  // ---------- mouse and touch ----------
+  const cellAt = e => { const b = grid.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let c = 0; while (c < COLS - 1 && left[c + 1] <= x) c++; const wb = wrap.getBoundingClientRect(), fz = view ? 0 : S().freeze, top = Math.floor((e.clientY - wb.top) / RH) - 1; const i = top >= 0 && top < fz ? top : Math.floor(y / RH) - 1; return [rowAt(Math.max(0, Math.min(rowCount() - 1, i))) ?? 0, c]; };
+  wrap.addEventListener('pointerdown', e => {
+    if (e.target === edit || e.button) return; const t = e.target;
+    if (t.dataset.w) { const c = +t.dataset.w; drag = { kind: 'w', c, x: e.clientX, w: width(c), snap: snap() }; wrap.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+    if (t.id === 'shHandle') { drag = { kind: 'fill', from: rect() }; wrap.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+    if (t.closest('th')) { const h = t.closest('th'); if (editing) commit(document.activeElement === fx ? fx.value : edit.value); if (h.dataset.all) { const [mr, mc] = used(S()); select([0, 0], [Math.max(0, mr), Math.max(0, mc)], false); } else if (h.dataset.c) { const c = +h.dataset.c; select(e.shiftKey ? [0, A[1]] : [0, c], [ROWS - 1, c], false); } else if (h.dataset.r) { const r = +h.dataset.r; select(e.shiftKey ? [A[0], 0] : [r, 0], [r, COLS - 1], false); } wrap.focus({ preventScroll: true }); return; }
+    if (!t.closest('td') && t !== box) return; const p = cellAt(e), live = document.activeElement === fx ? fx : edit;
+    if (editing && inFormula(live.value)) { e.preventDefault(); live.value += ref(...p); (live === fx ? edit : fx).value = live.value; live.focus(); return; }
+    if (editing) commit(live.value); select(e.shiftKey ? A : p, p, false); if (e.pointerType === 'mouse') { drag = { kind: 'sel' }; wrap.setPointerCapture(e.pointerId); e.preventDefault(); } wrap.focus({ preventScroll: true });
+  });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; if (drag.kind === 'w') { S().w[drag.c] = Math.max(30, Math.min(500, Math.round(drag.w + e.clientX - drag.x))); layout(); paint(); mark(false); return; } const p = cellAt(e); if (drag.kind === 'sel') { if (p[0] !== B[0] || p[1] !== B[1]) select(A, p); } else { const [r1, c1, r2, c2] = drag.from, down = Math.max(p[0] - r2, r1 - p[0]), side = Math.max(p[1] - c2, c1 - p[1]); drag.to = down <= 0 && side <= 0 ? null : down >= side ? [r1, c1, Math.max(r2, p[0]), c2] : [r1, c1, r2, Math.max(c2, p[1])]; const q = drag.to || drag.from; A = [q[0], q[1]]; B = [q[2], q[3]]; mark(); } });
+  wrap.addEventListener('pointerup', () => { const d = drag; drag = null; if (!d) return; if (d.kind === 'w') { undo.push(d.snap); redo = []; bar.changed(); } if (d.kind === 'fill' && d.to) { fill(d.from, d.to); } }); wrap.addEventListener('pointercancel', () => { drag = null; });
+  wrap.addEventListener('dblclick', e => { if (e.target.dataset.w) { const c = +e.target.dataset.w; change(s => { let w = 40; for (const k in s.cells) { const p = parseRef(k); if (p?.[1] === c) w = Math.max(w, Math.min(500, text(k).length * 8 + 20)); } s.w[c] = w; }); } else if (e.target.closest('td') || e.target === box) openEdit(); });
+  let tap = 0; wrap.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' || !e.target.closest?.('td')) return; const now = Date.now(); if (now - tap < 350) openEdit(); tap = now; });
+  function fill([r1, c1, r2, c2], [, , R2, C2]) {
+    change(s => { const down = R2 > r2, n = down ? r2 - r1 + 1 : c2 - c1 + 1; for (let o = down ? c1 : r1; o <= (down ? c2 : r2); o++) { const src = Array.from({ length: n }, (_, i) => (down ? ref(r1 + i, o) : ref(o, c1 + i))), raw = src.map(k => s.cells[k] ?? ''), num = raw.map(x => (x && x[0] !== '=' ? literal(x) : null)), date = raw.map(x => autoFormat(x)), seq = num.every(x => typeof x === 'number') && (n > 1 || date[0] && !date[0].includes('%')), d = n > 1 ? num[1] - num[0] : 1, even = seq && num.every((x, i) => i === 0 || Math.abs(x - num[i - 1] - d) < 1e-9);
+      for (let i = n; i <= (down ? R2 - r1 : C2 - c1); i++) { const j = i % n, k = down ? ref(r1 + i, o) : ref(o, c1 + i); let v = raw[j]; if (v[0] === '=') v = moved(v, down ? i - j : 0, down ? 0 : i - j); else if (even) { const x = +(num[0] + d * i).toPrecision(14); v = date[0] && !date[0].includes('%') ? formatCode(x, 'yyyy-mm-dd') : String(x); } else if (typeof num[j] === 'string') { const m = /^(.*?)(\d{1,9})$/.exec(v); if (m && m[1]) v = m[1] + String(+m[2] + Math.floor(i / n) * n).padStart(m[2].length, '0'); } if (v === '') delete s.cells[k]; else s.cells[k] = v; if (s.fmt[src[j]]) s.fmt[k] = { ...s.fmt[src[j]] }; else delete s.fmt[k]; } } }); select([r1, c1], [R2, C2], false); }
+
+  // ---------- copy and paste ----------
+  const each = (fn, q = rect()) => { for (let r = q[0]; r <= q[2]; r++) if (!view || view.includes(r)) for (let c = q[1]; c <= q[3]; c++) fn(ref(r, c), r - q[0], c - q[1]); }, small = () => { const q = rect(), [mr, mc] = used(S()); return [q[0], q[1], Math.max(q[0], Math.min(q[2], mr)), Math.max(q[1], Math.min(q[3], mc))]; };
+  const cell = t => (/["\t\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+  function take(cutting) { const q = small(), rows = [], cells = []; for (let r = q[0]; r <= q[2]; r++) { if (view && !view.includes(r)) continue; const line = [], raw = []; for (let c = q[1]; c <= q[3]; c++) { const k = ref(r, c); line.push(cell(text(k))); raw.push([S().cells[k] ?? '', S().fmt[k], r, c]); } rows.push(line.join('\t')); cells.push(raw); } clip = { text: rows.join('\n'), cells, cut: cutting ? { q, sheet: book.active } : null }; say(`${cutting ? 'Cut' : 'Copied'} ${cells.length * cells[0].length} cell${cells.length * cells[0].length > 1 ? 's' : ''}.`); return clip.text; }
+  function parseTsv(t) { const rows = [[]]; let cur = '', q = false; t = t.replace(/\r\n?/g, '\n').replace(/\n$/, ''); for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"' && cur === '') q = true; else if (ch === '\t') { rows.at(-1).push(cur); cur = ''; } else if (ch === '\n') { rows.at(-1).push(cur); cur = ''; rows.push([]); } else cur += ch; } rows.at(-1).push(cur); return rows; }
+  function paste(t) {
+    if (!t) return; const same = clip && t.replace(/\r\n?/g, '\n').replace(/\n$/, '') === clip.text, src = same ? clip.cells : parseTsv(t).map(r => r.map(v => [v, null])), h = src.length, w = Math.max(...src.map(r => r.length)), q = rect(), H = Math.max(h, (q[2] - q[0] + 1) % h === 0 ? q[2] - q[0] + 1 : h), W = Math.max(w, (q[3] - q[1] + 1) % w === 0 ? q[3] - q[1] + 1 : w); let lost = 0;
+    change(s => { if (same && clip.cut && book.sheets[clip.cut.sheet]) { const o = book.sheets[clip.cut.sheet]; each(k => { delete o.cells[k]; delete o.fmt[k]; }, clip.cut.q); } for (let i = 0; i < H; i++) for (let j = 0; j < W; j++) { const x = src[i % h][j % w], r = q[0] + i, c = q[1] + j; if (!x) continue; if (r >= ROWS || c >= COLS) { if (x[0]) lost++; continue; } const k = ref(r, c); let v = x[0]; if (same && !clip.cut) v = moved(v, r - x[2], c - x[3]); if (v === '') delete s.cells[k]; else s.cells[k] = v.slice(0, 4000); if (same) { if (x[1]) s.fmt[k] = { ...x[1] }; else delete s.fmt[k]; } } }); if (same && clip.cut) clip = null;
+    select([q[0], q[1]], [q[0] + H - 1, q[1] + W - 1], false); say(`Pasted ${h * w} cell${h * w > 1 ? 's' : ''}.${lost ? ` ${lost} did not fit in ${ROWS} rows and ${COLS} columns.` : ''}`);
   }
-  function renameSheet(i) {
-    const old = book.sheets[i].name, v = askName(old); if (!v || v === old) return;
-    for (const s of book.sheets) for (const [a, f] of Object.entries(s.cells)) if (f[0] === '=') s.cells[a] = '=' + rewriteRefs(f.slice(1), t => { if (t.sh && t.sh.toUpperCase() === old.toUpperCase()) t.sh = v; return t; });
-    book.sheets[i].name = v; renderTabs(); paint(); changed(); msg.textContent = `Renamed to “${v}”. Formulas that pointed at “${old}” were updated.`;
-  }
-  tabs.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) goSheet(+b.dataset.i); });
-  tabs.addEventListener('dblclick', e => { const b = e.target.closest('[data-i]'); if (b) renameSheet(+b.dataset.i); });
-  tabs.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); goSheet((book.active + d + book.sheets.length) % book.sheets.length); tabs.querySelector('[aria-selected=true]').focus(); } });
-  $('shAddSheet').addEventListener('click', () => {
-    if (book.sheets.length >= MAXSHEETS) return;
-    let n = book.sheets.length + 1; while (sheetIndex('Sheet' + n) >= 0) n++;
-    book.sheets.push(blankSheet('Sheet' + n)); goSheet(book.sheets.length - 1); msg.textContent = `Added “Sheet${n}”. Read it from another sheet with =Sheet${n}!A1.`;
-  });
-  $('shRenSheet').addEventListener('click', () => renameSheet(book.active));
-  $('shDelSheet').addEventListener('click', () => {
-    if (book.sheets.length < 2) return;
-    const s = S(); if (Object.keys(s.cells).length && !confirm(`Delete the sheet “${s.name}” and everything on it? Formulas on other sheets that use it will show #REF!.`)) return;
-    book.sheets.splice(book.active, 1); goSheet(Math.max(0, book.active - 1)); msg.textContent = `Deleted the sheet “${s.name}”.`;
-  });
+  wrap.addEventListener('copy', e => { if (e.target === edit) return; e.preventDefault(); e.clipboardData.setData('text/plain', take(false)); }); wrap.addEventListener('cut', e => { if (e.target === edit) return; e.preventDefault(); e.clipboardData.setData('text/plain', take(true)); }); wrap.addEventListener('paste', e => { if (e.target === edit) return; e.preventDefault(); paste(e.clipboardData.getData('text/plain')); });
+  $('shCopy').addEventListener('click', async () => { const t = take(false); try { await navigator.clipboard.writeText(t); } catch { say('Copied inside Sheets. The browser did not allow copying to other apps; use Ctrl+C for that.'); } }); $('shPaste').addEventListener('click', async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { t = clip?.text ?? ''; if (!t) return say('The browser did not allow reading the clipboard. Select a cell and press Ctrl+V.'); } paste(t); wrap.focus({ preventScroll: true }); });
 
-  // Rows and columns
-  const lastUsed = axis => Object.keys(S().cells).some(k => { const rc = parseRef(k); return rc && rc[axis] === (axis ? COLS : ROWS) - 1; });
-  function rowcol(axis, del) {
-    const k = sel[axis], label = axis ? `column ${colName(k)}` : `row ${k + 1}`;
-    if (!del && lastUsed(axis) && !confirm(`The last ${axis ? 'column (Z)' : 'row (100)'} has data, and inserting will push it off the sheet. Continue?`)) return;
-    if (del && Object.keys(S().cells).some(a => parseRef(a)?.[axis] === k) && !confirm(`Delete ${label} and its contents?`)) return;
-    shiftSheet(book.active, axis, k, del); changed(); select(...sel);
-    msg.textContent = del ? `Deleted ${label}. Formulas that used it show #REF!.` : `Inserted a new ${axis ? 'column' : 'row'} at ${label}.`;
-  }
-  $('shInsRow').addEventListener('click', () => rowcol(0, false));
-  $('shDelRow').addEventListener('click', () => rowcol(0, true));
-  $('shInsCol').addEventListener('click', () => rowcol(1, false));
-  $('shDelCol').addEventListener('click', () => rowcol(1, true));
-  $('shClear').addEventListener('click', () => { commit(''); fx.value = ''; select(...sel); });
+  mount.querySelectorAll('.tight').forEach(t => t.addEventListener('mousedown', e => { if (e.target.closest('button') && document.activeElement === wrap) e.preventDefault(); })); // keep the keyboard in the grid
 
-  grid.addEventListener('click', e => { const el = e.target.closest('td[data-k]'); if (el) { const rc = parseRef(el.dataset.k); select(rc[0], rc[1]); } });
-  grid.addEventListener('dblclick', () => fx.focus());
-  grid.addEventListener('keydown', e => {
-    const [r, c] = sel, mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [1, 0], Tab: [0, e.shiftKey ? -1 : 1] }[e.key];
-    if (mv) { e.preventDefault(); select(r + mv[0], c + mv[1]); return; }
-    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); commit(''); fx.value = ''; return; }
-    if (e.key === 'F2') { e.preventDefault(); fx.focus(); return; }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); $('shBold').click(); return; }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('shSave').click(); return; }
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); editK = ref(...sel); fx.value = e.key; fx.focus(); }
+  // ---------- keys ----------
+  wrap.addEventListener('keydown', e => {
+    const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), mv = { arrowup: [-1, 0], arrowdown: [1, 0], arrowleft: [0, -1], arrowright: [0, 1], pageup: [-14, 0], pagedown: [14, 0] }[k];
+    if (mv) { e.preventDefault(); if (ctrl) { const s = S(), full = (r, c) => (s.cells[ref(r, c)] ?? '') !== ''; let [r, c] = e.shiftKey ? B : A; const inside = () => r + mv[0] >= 0 && r + mv[0] < ROWS && c + mv[1] >= 0 && c + mv[1] < COLS, run = inside() && full(r, c) && full(r + mv[0], c + mv[1]); while (inside()) { if (run && !full(r + mv[0], c + mv[1])) break; r += mv[0]; c += mv[1]; if (!run && full(r, c)) break; } select(e.shiftKey ? A : [r, c], [r, c]); } else move(...mv, e.shiftKey); return; }
+    if (k === 'enter' || k === 'tab') { e.preventDefault(); move(k === 'enter' ? (e.shiftKey ? -1 : 1) : 0, k === 'tab' ? (e.shiftKey ? -1 : 1) : 0); return; } if (k === 'home') { e.preventDefault(); select([ctrl ? 0 : A[0], 0]); return; } if (k === 'end') { e.preventDefault(); const [r, c] = used(S()); select([ctrl ? Math.max(0, r) : A[0], Math.max(0, c)]); return; }
+    if (k === 'delete' || k === 'backspace') { e.preventDefault(); clear(); return; } if (k === 'f2') { e.preventDefault(); openEdit(); return; }
+    if (ctrl && !e.altKey) { const id = { b: 'shBold', i: 'shItal', u: 'shUnder', s: 'shSave', z: e.shiftKey ? 'shRedo' : 'shUndo', y: 'shRedo', f: 'shFind' }[k]; if (id) { e.preventDefault(); $(id).click(); } else if (k === 'a') { e.preventDefault(); const [r, c] = used(S()); select([0, 0], [Math.max(0, r), Math.max(0, c)], false); } else if (k === 'd' || k === 'r') { e.preventDefault(); const q = rect(), one = q[k === 'd' ? 2 : 3] === q[k === 'd' ? 0 : 1]; if (one && q[k === 'd' ? 0 : 1] > 0) { if (k === 'd') fill([q[0] - 1, q[1], q[0] - 1, q[3]], q); else fill([q[0], q[1] - 1, q[2], q[1] - 1], q); } else if (!one) fill(k === 'd' ? [q[0], q[1], q[0], q[3]] : [q[0], q[1], q[2], q[1]], q); } return; }
+    if (e.key.length === 1 && !e.altKey) { e.preventDefault(); openEdit(e.key, true); }
   });
-  fx.addEventListener('input', () => { editK = ref(...sel); });
-  fx.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); commit(fx.value); select(sel[0] + (e.key === 'Enter' ? 1 : 0), sel[1] + (e.key === 'Tab' ? 1 : 0)); }
-    else if (e.key === 'Escape') { editK = null; fx.value = S().cells[ref(...sel)] ?? ''; select(...sel); }
-  });
-  fx.addEventListener('change', () => { if (editK && editK === ref(...sel)) commit(fx.value, editK); });
-  $('shName').addEventListener('input', e => { book.name = e.target.value.slice(0, 60) || 'Untitled sheet'; bar.rename(); changed(); });
-  $('shBold').addEventListener('click', () => { const k = ref(...sel), b = S().bold; if (b[k]) delete b[k]; else b[k] = 1; changed(); select(...sel); });
-  $('shSample').addEventListener('click', () => { bar.add(exampleBook()); select(7, 1, false); msg.textContent = 'Opened the example as a new file with two sheets, Budget and Summary. The Summary sheet reads numbers from Budget.'; });
+  const clear = () => change(s => each(k => { delete s.cells[k]; }, small())); $('shClear').addEventListener('click', clear); $('shUndo').addEventListener('click', () => step(undo, redo)); $('shRedo').addEventListener('click', () => step(redo, undo));
 
-  const fname = ext => (book.name.replace(/[^\w\- ]+/g, '').trim() || 'sheet') + ext;
-  $('shCsv').addEventListener('click', () => {
-    const s = S(), V = vals[book.active]; let mr = -1, mc = -1;
-    for (const k of Object.keys(s.cells)) { const rc = parseRef(k); if (rc) { mr = Math.max(mr, rc[0]); mc = Math.max(mc, rc[1]); } }
-    const rows = [];
-    for (let r = 0; r <= mr; r++) { const row = []; for (let c = 0; c <= mc; c++) { const t = show(V[ref(r, c)]); row.push(/[",\n\r;]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t); } rows.push(row.join(',')); }
-    const name = (book.name.replace(/[^\w\- ]+/g, '').trim() || 'sheet') + (book.sheets.length > 1 ? ' - ' + s.name.replace(/[^\w\- ]+/g, '') : '') + '.csv';
-    downloadNote(msg, saveBlob(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv' }), name), name + (book.sheets.length > 1 ? ' (CSV holds only this sheet; use .xlsx for all sheets)' : ''));
-  });
-  $('shXlsx').addEventListener('click', () => { const blob = toXlsx(compute()); downloadNote(msg, saveBlob(blob, fname('.xlsx')), fname('.xlsx')); });
+  // ---------- format ----------
+  const style = fn => { const q = rect(), whole = q[2] - q[0] > 400 ? [q[0], q[1], Math.max(q[0], used(S())[0]), q[3]] : q; change(s => each(k => { const f = { ...s.fmt[k] }; fn(f); if (Object.keys(f).length) s.fmt[k] = f; else delete s.fmt[k]; }, whole)); wrap.focus({ preventScroll: true }); }, flip = p => { const on = !S().fmt[ref(...A)]?.[p]; style(f => { if (on) f[p] = 1; else delete f[p]; }); };
+  for (const [id, p] of [['shBold', 'b'], ['shItal', 'i'], ['shUnder', 'u'], ['shStrike', 's'], ['shBorder', 'o']]) $(id).addEventListener('click', () => flip(p)); for (const [id, a] of [['shAl', 'l'], ['shAc', 'c'], ['shAr', 'r']]) $(id).addEventListener('click', () => { const on = S().fmt[ref(...A)]?.a !== a; style(f => { if (on) f.a = a; else delete f.a; }); });
+  $('shCol').addEventListener('change', e => style(f => { f.c = e.target.value; })); $('shFill').addEventListener('change', e => style(f => { f.g = e.target.value; })); $('shNoFill').addEventListener('click', () => style(f => { delete f.g; })); $('shSize').addEventListener('change', e => style(f => { if (+e.target.value === 11) delete f.z; else f.z = +e.target.value; })); $('shNum').addEventListener('change', e => style(f => { if (e.target.value) f.n = e.target.value; else delete f.n; })); $('shPlain').addEventListener('click', () => style(f => { for (const k in f) delete f[k]; }));
 
-  $('shImport').addEventListener('change', async e => {
-    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try {
-      let sheets, skipped = 0;
-      if (/\.xlsx$/i.test(f.name)) ({ sheets, skipped } = await fromXlsx(f));
-      else { if (f.size > 5e6) throw new Error('CSV is larger than 5 MB.'); sheets = [{ name: 'Sheet1', cells: fromCsv(await f.text()), bold: {} }]; }
-      bar.add({ name: f.name.replace(/\.\w+$/, '').slice(0, 60), sheets, active: 0 });
-      const n = sheets.reduce((a, s) => a + Object.keys(s.cells).length, 0);
-      msg.textContent = `Opened ${f.name} as a new file: ${sheets.length} sheet${sheets.length > 1 ? 's' : ''}, ${n} cells.${skipped ? ` ${skipped} more sheets were left out (limit ${MAXSHEETS}).` : ''} Up to ${COLS} columns and ${ROWS} rows per sheet are loaded; formatting other than values and formulas is not kept.`;
-    } catch (err) { msg.textContent = 'Could not open that file: ' + err.message; }
-  });
-  bar.start();
+  // ---------- rows, columns, sort, filter, freeze ----------
+  function rowcol(axis, del) { const q = rect(), k = q[axis], n = Math.min(q[axis + 2] - k + 1, 100), what = axis ? (n > 1 ? 'columns' : 'column') : n > 1 ? 'rows' : 'row'; if (filter) return say('Turn the filter off first.'); if (!del && used(S())[axis] + n >= (axis ? COLS : ROWS)) return say(`There is no room for ${n} more ${what}.`); change(() => shiftSheet(book.active, axis, k, n, del)); select([axis ? A[0] : k, axis ? k : A[1]]); say(`${del ? 'Deleted' : 'Added'} ${n} ${what}. Undo brings it back.`); }
+  $('shInsRow').addEventListener('click', () => rowcol(0, false)); $('shDelRow').addEventListener('click', () => rowcol(0, true)); $('shInsCol').addEventListener('click', () => rowcol(1, false)); $('shDelCol').addEventListener('click', () => rowcol(1, true));
+  // The filled block around the active cell, and whether its first row looks like headings.
+  function block() { const s = S(), full = (r, c) => (s.cells[ref(r, c)] ?? '') !== ''; let q = rect(); if (q[0] === q[2] && q[1] === q[3]) { let [r1, c1, r2, c2] = q, more = true; const any = (a, b, c, d) => { for (let r = a; r <= c; r++) for (let x = b; x <= d; x++) if (full(r, x)) return true; return false; }; while (more) { more = false; if (r1 > 0 && any(r1 - 1, c1, r1 - 1, c2)) { r1--; more = true; } if (r2 < ROWS - 1 && any(r2 + 1, c1, r2 + 1, c2)) { r2++; more = true; } if (c1 > 0 && any(r1, c1 - 1, r2, c1 - 1)) { c1--; more = true; } if (c2 < COLS - 1 && any(r1, c2 + 1, r2, c2 + 1)) { c2++; more = true; } } q = [r1, c1, r2, c2]; } else { const u = used(s); q = [q[0], q[1], Math.max(q[0], Math.min(q[2], u[0])), Math.max(q[1], Math.min(q[3], u[1]))]; } return q; }
+  const headed = q => { const V = vals[book.active]; let t = 0, n = 0, other = 0; for (let c = q[1]; c <= q[3]; c++) { const a = V[ref(q[0], c)]; if (typeof a === 'string' && a !== '') t++; else if (a !== undefined && a !== '') n++; if (typeof V[ref(q[0] + 1, c)] === 'number' && typeof a === 'string') other++; } return t > 0 && n === 0 && (other > 0 || !!S().fmt[ref(q[0], q[1])]?.b || q[0] < S().freeze); };
+  function sort(dir) { if (filter) return say('Turn the filter off first.'); const q = block(), r0 = q[0] + (headed(q) ? 1 : 0), V = vals[book.active], c = A[1]; let end = q[2]; while (end > r0 && /^=\s*(SUM|AVERAGE|COUNT|MIN|MAX)\(/i.test(Object.values({ x: S().cells[ref(end, c)] ?? '', ...Array.from({ length: q[3] - q[1] + 1 }, (_, i) => S().cells[ref(end, q[1] + i)] ?? '') }).find(x => /^=/.test(x)) ?? '')) end--; if (end <= r0) return say('Select a cell in the column to sort by, inside a table.');
+    const rank = v => (v === undefined || v === '' ? 3 : typeof v === 'number' ? 0 : typeof v === 'string' ? 1 : 2), rows = Array.from({ length: end - r0 + 1 }, (_, i) => r0 + i).sort((a, b) => { const x = V[ref(a, c)], y = V[ref(b, c)], d = rank(x) - rank(y); if (rank(x) === 3 || rank(y) === 3) return d; return (d || (typeof x === 'number' ? x - y : String(x?.err ?? x).localeCompare(String(y?.err ?? y), undefined, { numeric: true, sensitivity: 'base' }))) * dir || a - b; });
+    change(s => { const cells = { ...s.cells }, fmt = { ...s.fmt }; rows.forEach((from, i) => { for (let x = q[1]; x <= q[3]; x++) { const a = ref(from, x), k = ref(r0 + i, x), v = cells[a]; if (v == null) delete s.cells[k]; else s.cells[k] = v[0] === '=' ? '=' + rewriteRefs(v.slice(1), t => { if (!t.sh && !t.cols && t.r1 === from && !t.abs[1] && (t.r2 == null || t.r2 === from)) { t.r1 = r0 + i; if (t.r2 != null) t.r2 = r0 + i; } return t; }) : v; if (fmt[a]) s.fmt[k] = fmt[a]; else delete s.fmt[k]; } }); }); say(`Sorted ${rows.length} rows by column ${colName(c)}.`); }
+  $('shSortA').addEventListener('click', () => sort(1)); $('shSortZ').addEventListener('click', () => sort(-1));
+  function applyFilter() { const V = vals[book.active], [mr] = used(S()), t = filter.q.toLowerCase(), m = /^(<=|>=|<>|=|<|>)\s*(-?[\d.]+)$/.exec(t); view = []; for (let r = 0; r <= mr; r++) { const k = ref(r, filter.c), v = V[k]; let ok = r <= filter.head; if (!ok) { if (m && typeof v === 'number') ok = { '=': v === +m[2], '<>': v !== +m[2], '<': v < +m[2], '>': v > +m[2], '<=': v <= +m[2], '>=': v >= +m[2] }[m[1]]; else ok = !m && text(k).toLowerCase().includes(t); } if (ok) view.push(r); } if (!view.length) view = [0]; }
+  const show1 = (html, name) => { if (!panel.hidden && panel.dataset.p === name) { panel.hidden = true; return false; } panel.dataset.p = name; panel.innerHTML = `<div class="row" style="justify-content:flex-end;margin-bottom:-34px"><button type="button" class="px" aria-label="Close">✕</button></div>` + html; panel.hidden = false; panel.querySelector('.px').onclick = () => { panel.hidden = true; wrap.focus({ preventScroll: true }); }; return true; };
+  $('shFilter').addEventListener('click', () => { const q = block(), c = A[1], head = headed(q) ? q[0] : q[0] - 1; if (!show1(`<h3>Filter column ${colName(c)}${head >= 0 && head === q[0] ? ` · ${esc(text(ref(head, c)))}` : ''}</h3><div class="row"><input id="shFq" placeholder="Text to look for, or &gt;500" aria-label="Show rows that contain"><button type="button" class="pri" id="shFgo">Show</button><button type="button" id="shFoff">Show all rows</button></div><p class="ostat">Rows that do not match are hidden, not deleted.</p>`, 'filter')) return; const go = () => { const v = $('shFq').value.trim(); filter = v ? { c, q: v, head } : null; view = null; if (filter) applyFilter(); wrap.scrollTop = 0; paint(); select([rowAt(0) ?? 0, c], undefined, false); say(filter ? `Showing ${view.filter(r => r > head).length} matching rows.` : 'Showing all rows.'); }; $('shFgo').onclick = go; $('shFq').onkeydown = e => { if (e.key === 'Enter') go(); }; $('shFoff').onclick = () => { $('shFq').value = ''; go(); }; $('shFq').focus(); });
+  $('shFreeze').addEventListener('click', () => { const r = Math.min(10, A[0] || 1), on = !S().freeze; change(s => { s.freeze = on ? r : 0; }); say(on ? `The first ${r} row${r > 1 ? 's' : ''} stay in view.` : 'Rows are no longer frozen.'); });
+
+  // ---------- find, functions, sum, charts ----------
+  $('shFind').addEventListener('click', () => { if (!show1('<h3>Find and replace</h3><div class="row"><input id="shQ" placeholder="Find" aria-label="Find"><input id="shR" placeholder="Replace with" aria-label="Replace with"></div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="shNext">Find next</button><button type="button" id="shRepl">Replace all in this sheet</button></div>', 'find')) return; const hits = () => { const q = $('shQ').value.toLowerCase(); return q ? Object.keys(S().cells).map(parseRef).filter(p => p && (S().cells[ref(...p)].toLowerCase().includes(q) || text(ref(...p)).toLowerCase().includes(q))).sort((a, b) => a[0] - b[0] || a[1] - b[1]) : []; }; const next = () => { const h = hits(); if (!h.length) return say('Not found.'); const i = h.findIndex(p => p[0] > A[0] || p[0] === A[0] && p[1] > A[1]); select(h[i < 0 ? 0 : i]); say(`${(i < 0 ? 0 : i) + 1} of ${h.length}.`); }; $('shNext').onclick = next; $('shQ').onkeydown = e => { if (e.key === 'Enter') next(); }; $('shRepl').onclick = () => { const q = $('shQ').value, re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), rep = $('shR').value; let n = 0; if (!q) return; change(s => { for (const k in s.cells) { const v = s.cells[k].replace(re, () => { n++; return rep; }); if (v === '') delete s.cells[k]; else s.cells[k] = v; } }); say(`Replaced ${n}.`); }; $('shQ').focus(); });
+  $('shFns').addEventListener('click', () => { const groups = [...new Set(HELP.map(h => h.group))]; if (!show1(`<h3>${HELP.length} functions</h3><div class="row"><input id="shFnQ" type="search" placeholder="Search: loan, date, look up, average…" aria-label="Search functions"><select id="shFnG" aria-label="Group"><option value="">All groups</option>${groups.map(g => `<option>${g}</option>`).join('')}</select></div><div class="fnlist" id="shFnL"></div>`, 'fn')) return; const draw = () => { const q = $('shFnQ').value.toLowerCase(), g = $('shFnG').value; $('shFnL').innerHTML = HELP.filter(h => (!g || h.group === g) && (!q || (h.n + ' ' + h.what + ' ' + h.group).toLowerCase().includes(q))).map(h => `<button type="button" data-fn="${h.n}"><b>${h.n}</b>(${esc(h.args)})<small>${esc(h.what)}</small></button>`).join('') || '<p class="ostat">No function matches.</p>'; }; draw(); $('shFnQ').oninput = draw; $('shFnG').onchange = draw; $('shFnL').onclick = e => { const b = e.target.closest('[data-fn]'); if (b) { panel.hidden = true; openEdit(`=${b.dataset.fn}(`); } }; });
+  $('shSum').addEventListener('click', () => { const q = rect(), V = vals[book.active], num = (r, c) => typeof V[ref(r, c)] === 'number'; if (q[0] !== q[2]) { change(s => { for (let c = q[1]; c <= q[3]; c++) if (q[2] + 1 < ROWS) s.cells[ref(q[2] + 1, c)] = `=SUM(${ref(q[0], c)}:${ref(q[2], c)})`; }); return select([Math.min(ROWS - 1, q[2] + 1), q[1]]); } let r = A[0] - 1, c = A[1] - 1; while (r >= 0 && num(r, A[1])) r--; if (r + 1 < A[0]) return put(ref(...A), `=SUM(${ref(r + 1, A[1])}:${ref(A[0] - 1, A[1])})`); while (c >= 0 && num(A[0], c)) c--; if (c + 1 < A[1]) return put(ref(...A), `=SUM(${ref(A[0], c + 1)}:${ref(A[0], A[1] - 1)})`); say('There are no numbers just above or to the left of this cell.'); });
+  function chartData(ch) { const [a, b] = ch.range.split(':').map(x => parseRef(x)); if (!a || !b) return null; const V = vals[book.active]; let [r1, c1] = a, [r2, c2] = b; const isN = (r, c) => typeof V[ref(r, c)] === 'number'; let lab = false; for (let r = r1 + 1; r <= r2; r++) { const k = ref(r, c1), v = V[k]; if (typeof v === 'string' && v || /[dmy]/.test(S().fmt[k]?.n || autoFormat(S().cells[k]) || '')) lab = true; } if (c1 === c2) lab = false; const cs = lab ? c1 + 1 : c1, hd = Array.from({ length: c2 - cs + 1 }, (_, i) => !isN(r1, cs + i)).every(Boolean), rs = hd ? r1 + 1 : r1, labels = [], series = []; for (let r = rs; r <= r2; r++) labels.push(lab ? text(ref(r, c1)) || ' ' : String(r - rs + 1)); for (let c = cs; c <= c2; c++) { const values = labels.map((_, i) => (isN(rs + i, c) ? V[ref(rs + i, c)] : null)); if (values.some(v => v != null)) series.push({ name: hd ? text(ref(r1, c)) || colName(c) : colName(c), values }); } return series.length ? { title: ch.title, labels, series } : null; }
+  const NAMES = { column: 'Columns', line: 'Line', pie: 'Shares' };
+  function charts() { $('shCharts').innerHTML = S().charts.map((c, i) => { const d = chartData(c), svg = d && chartSvg(c.type, d); return `<figure data-i="${i}">${svg || `<p class="ostat">${esc(c.title)}: no numbers in ${esc(c.range)}.</p>`}<figcaption><span>${esc(c.range)}</span><select data-ct aria-label="Chart type">${Object.entries(NAMES).map(([k, n]) => `<option value="${k}"${k === c.type ? ' selected' : ''}>${n}</option>`).join('')}</select><button type="button" data-cd>⬇ Picture</button><button type="button" data-cx class="danger">Remove</button></figcaption></figure>`; }).join(''); }
+  $('shChart').addEventListener('click', () => { const q = block(); if (S().charts.length >= 6) return say('A sheet can have 6 charts. Remove one first.'); const c = { type: q[2] - q[0] > 14 ? 'line' : 'column', range: `${ref(q[0], q[1])}:${ref(q[2], q[3])}`, title: S().name }; if (!chartData(c)) return say('Select a table with some numbers first, then press Chart.'); const head = headed(q) ? text(ref(q[0], q[3])) : ''; c.title = head ? `${head} · ${S().name}` : S().name; change(s => s.charts.push(c)); say('The chart is below the sheet. It changes with the numbers.'); $('shCharts').lastElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  $('shCharts').addEventListener('change', e => { if (e.target.matches('[data-ct]')) { const i = +e.target.closest('figure').dataset.i, v = e.target.value; change(s => { s.charts[i].type = v; }); } });
+  $('shCharts').addEventListener('click', e => { const f = e.target.closest('figure'); if (!f) return; const i = +f.dataset.i; if (e.target.matches('[data-cx]')) change(s => s.charts.splice(i, 1)); if (e.target.matches('[data-cd]')) { const svg = f.querySelector('svg'); if (!svg) return; const img = new Image(); img.onload = () => { const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 640; cv.getContext('2d').drawImage(img, 0, 0, 1280, 640); cv.toBlob(b => downloadNote(msg, saveBlob(b, 'chart.png'), 'chart.png')); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML); } });
+  const tip = document.createElement('div'); tip.className = 'ctip'; tip.hidden = true; document.body.append(tip); $('shCharts').addEventListener('pointermove', e => { const t = e.target.dataset?.tip; tip.hidden = !t; if (t) { tip.textContent = t; tip.style.left = Math.min(innerWidth - 220, e.clientX + 12) + 'px'; tip.style.top = e.clientY + 14 + 'px'; } }); $('shCharts').addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  // ---------- sheets in the file ----------
+  function renderTabs() { tabs.innerHTML = book.sheets.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === book.active}" title="Double-click to rename">${esc(s.name)}</button>`).join(''); $('shDelSheet').disabled = book.sheets.length < 2; $('shAddSheet').disabled = $('shCopySheet').disabled = book.sheets.length >= MAXSHEETS; }
+  function goSheet(i) { if (editing) commit(document.activeElement === fx ? fx.value : edit.value); book.active = i; home(); bar.changed(); }
+  function rename(i) { const old = book.sheets[i].name, n = prompt('Sheet name (up to 31 characters, not \\ / ? * [ ] :)', old)?.trim().slice(0, 31); if (n == null || n === old) return; if (!n || /[\\/?*[\]:]/.test(n) || /^'|'$/.test(n)) return say('That name cannot be used. Leave out \\ / ? * [ ] : and apostrophes at the ends.'); if (book.sheets.some((s, j) => j !== i && s.name.toUpperCase() === n.toUpperCase())) return say(`There is already a sheet called “${n}”.`); change(() => { for (const s of book.sheets) for (const [a, f] of Object.entries(s.cells)) if (f[0] === '=') s.cells[a] = '=' + rewriteRefs(f.slice(1), t => { if (t.sh?.toUpperCase() === old.toUpperCase()) t.sh = n; return t; }); book.sheets[i].name = n; }); renderTabs(); say(`Renamed to “${n}”. Formulas that used “${old}” were updated.`); }
+  const free = base => { let n = base, i = 2; while (sheetIndex(n) >= 0) n = `${base.slice(0, 27)} ${i++}`; return n; };
+  tabs.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && +b.dataset.i !== book.active) goSheet(+b.dataset.i); }); tabs.addEventListener('dblclick', e => { const b = e.target.closest('[data-i]'); if (b) rename(+b.dataset.i); }); tabs.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); goSheet((book.active + d + book.sheets.length) % book.sheets.length); tabs.querySelector('[aria-selected=true]').focus(); } });
+  const addSheet = s => { change(() => { book.sheets.push(s); book.active = book.sheets.length - 1; }); home(); };
+  $('shAddSheet').addEventListener('click', () => { const n = free('Sheet' + (book.sheets.length + 1)); addSheet(blankSheet(n)); say(`Added “${n}”. Read it from another sheet with =${quoteSheet(n)}!A1.`); }); $('shCopySheet').addEventListener('click', () => { const c = structuredClone(S()); c.name = free(c.name.slice(0, 25) + ' copy'); addSheet(c); say(`Made “${c.name}”.`); }); $('shRenSheet').addEventListener('click', () => rename(book.active)); $('shDelSheet').addEventListener('click', () => { if (book.sheets.length < 2) return; const n = S().name; change(() => { book.sheets.splice(book.active, 1); book.active = Math.max(0, book.active - 1); }); home(); say(`Deleted “${n}”. Undo brings it back.`); });
+
+  // ---------- files ----------
+  $('shName').addEventListener('input', e => { book.name = e.target.value.slice(0, 60) || 'Untitled sheet'; bar.rename(); bar.changed(); });
+  $('shSample').addEventListener('click', () => { bar.add(exampleBook()); say('Opened the example as a new file, with two sheets and a chart. Summary reads its numbers from Budget.'); });
+  const xl = () => toXlsx(book.sheets, compute(book.sheets), book.active), fname = x => fileName(book.name, 'sheet') + x;
+  $('shXlsx').addEventListener('click', () => downloadNote(msg, saveBlob(xl(), fname('.xlsx')), fname('.xlsx'))); $('shDrive').addEventListener('click', () => copyToDrive(xl(), fname('.xlsx'), say));
+  $('shCsv').addEventListener('click', () => { const n = fileName(book.sheets.length > 1 ? `${book.name} - ${S().name}` : book.name, 'sheet') + '.csv'; downloadNote(msg, saveBlob(new Blob([toCsv(S(), vals[book.active], text)], { type: 'text/csv' }), n), n + (book.sheets.length > 1 ? ' (a CSV holds only this sheet)' : '')); });
+  $('shPrint').addEventListener('click', () => { const w = window.open('', '_blank'); if (!w) return say('Allow pop-ups for this site to print.'); const s = S(), [mr, mc] = used(s); let h = ''; for (let r = 0; r <= mr; r++) { h += '<tr>'; for (let c = 0; c <= mc; c++) { const k = ref(r, c), f = s.fmt[k] || {}, v = vals[book.active][k]; h += `<td style="${f.b ? 'font-weight:700;' : ''}${f.i ? 'font-style:italic;' : ''}${f.c ? `color:${f.c};` : ''}${f.g ? `background:${f.g};` : ''}${f.z ? `font-size:${f.z}pt;` : ''}text-align:${{ l: 'left', c: 'center', r: 'right' }[f.a] || (typeof v === 'number' ? 'right' : 'left')}">${esc(text(k))}</td>`; } h += '</tr>'; } w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(book.name)}</title><style>body{font:11pt Calibri,Arial,sans-serif;margin:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}table{border-collapse:collapse}td{border:1px solid #ccc;padding:3px 7px}svg{max-width:100%;height:auto;margin-top:16px}</style></head><body><table>${h}</table>${[...$('shCharts').querySelectorAll('svg')].map(x => x.outerHTML).join('')}</body></html>`); w.document.close(); w.focus(); setTimeout(() => w.print(), 200); });
+  async function importFile(f) { try { let sheets, skipped = 0, cut = 0; if (/\.xlsx$/i.test(f.name)) ({ sheets, skipped, cut } = await fromXlsx(f)); else if (/\.(csv|tsv|txt)$/i.test(f.name)) { if (f.size > 5e6) throw new Error('this file is larger than 5 MB.'); const x = fromCsv(await f.text()); cut = x.cut; sheets = [{ ...blankSheet('Sheet1'), cells: x.cells }]; } else throw new Error('use an .xlsx or .csv file. Save an old .xls file as .xlsx first.'); bar.add({ name: f.name.replace(/\.\w+$/, '').slice(0, 60), sheets, active: 0 }); say(`Opened ${f.name} as a new file: ${sheets.length} sheet${sheets.length > 1 ? 's' : ''}, ${sheets.reduce((a, s) => a + Object.keys(s.cells).length, 0)} filled cells.${skipped ? ` ${skipped} more sheets were left out (limit ${MAXSHEETS}).` : ''}${cut ? ` ${cut} cells beyond column ${colName(COLS - 1)} or row ${ROWS} were left out.` : ''}`); } catch (e) { say('Could not open that file: ' + e.message); } }
+  $('shImport').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); }); wrap.addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); }); wrap.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); importFile(f); } });
+  bar.start(); new ResizeObserver(() => paint()).observe(wrap);
+  fromAddress('sheet', t => { bar.add({ name: t.name.slice(0, 60), sheets: t.sheets.map(upgrade), active: 0 }); say(`Opened the template “${t.name}” as a new file. Change the example values to your own.`); }, importFile, say);
 }
-
-export const _test = { evaluate, tokenize, rewriteRefs };

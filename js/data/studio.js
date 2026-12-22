@@ -15,7 +15,7 @@ export const TOOLS = [
   { href: 'robots.html#design', icon: '📐', title: 'Robot Design Studio', status: 'live', text: 'Choose motors, gears, sizes and battery for nine real jobs. Physics decides if your robot works.', c: '#fb923c' },
   { href: 'models.html', icon: '🧊', title: '1000 3D models', status: 'live', text: 'Original 3D designs to view, recolour and download as GLB, STL, OBJ or PNG.', c: '#a78bfa' },
   { href: 'tools.html#canvas', icon: '🎨', title: 'Design canvas', status: 'live', text: 'Sketch diagrams and product ideas, then export a PNG.', c: '#f472b6' },
-  { href: 'tools.html#play', icon: '⌨', title: 'Code playground', status: 'live', text: 'Prototype in HTML, JavaScript or Python right in the browser.', c: '#60a5fa' },
+  { href: 'code.html', icon: '⌨', title: 'Code playground', status: 'live', text: 'Prototype in HTML, JavaScript, Python and five more languages in the browser.', c: '#60a5fa' },
   { href: 'index.html#simulation', icon: '📊', title: 'Data center simulation', status: 'live', text: 'Run a solar-powered campus through a day and see where energy goes.', c: '#22d3ee' },
   { href: '#projects', icon: '📋', title: 'Project dashboard', status: 'local', text: 'Plan projects with milestones. Export and import as a file.', c: '#38bdf8' },
   { href: '#ideas', icon: '💡', title: 'Idea development', status: 'local', text: 'Shape an idea into problem, solution and test, then make it a project.', c: '#facc15' },

@@ -1,93 +1,76 @@
+// My drive: files, notes and web links stored in this browser's IndexedDB. Nothing is uploaded to a server.
 import { saveBlob, downloadNote } from '../dl.js';
-// My drive: files and notes stored in this browser's IndexedDB. Nothing is uploaded to a server.
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const MAX = 50 * 1024 * 1024;
+import { makeZip } from './zip.js';
+import { $, esc, fileName } from './office.js';
+const MAX = 50 * 1024 * 1024, LINK = 'text/x-link';
 const VIS = { private: '🔒 Only me', link: '🔗 Anyone with the link (planned)', public: '🌍 Everyone (planned)' };
-const size = n => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`;
-const icon = t => /^image\//.test(t) ? '🖼️' : /^video\//.test(t) ? '🎬' : /^audio\//.test(t) ? '🎵' : /pdf/.test(t) ? '📕' : /^text\//.test(t) ? '📝' : /zip|compressed/.test(t) ? '🗜️' : '📄';
+const size = n => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(1)} GB`;
+const isSheet = f => /\.(xlsx|csv|tsv)$/i.test(f.name), isDoc = f => /\.(docx|txt|md|html?)$/i.test(f.name), isCode = f => /\.(js|mjs|ts|py|html?|sql|cpp|cc|c|lua|md)$/i.test(f.name);
+const kindOf = f => f.type === LINK ? 'link' : /^image\//.test(f.type) ? 'image' : isSheet(f) ? 'sheet' : /^(video|audio)\//.test(f.type) ? 'media' : isDoc(f) || /pdf/.test(f.type) ? 'doc' : isCode(f) ? 'code' : 'other';
+const KINDS = { '': 'All', doc: 'Documents', sheet: 'Sheets', image: 'Pictures', link: 'Links', code: 'Code', media: 'Video and sound', other: 'Other' };
+const icon = f => ({ link: '🔗', image: '🖼️', sheet: '📊', code: '💻' }[kindOf(f)] ?? (/^video\//.test(f.type) ? '🎬' : /^audio\//.test(f.type) ? '🎵' : /pdf/.test(f.type) ? '📕' : /zip|compressed/.test(f.type) ? '🗜️' : '📝'));
+const webLink = t => { try { const u = new URL(/^https?:\/\//i.test(t) ? t : /^(www\.)?[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(t) ? 'https://' + t : ''); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
 
-function db() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open('apnama-drive', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'id' });
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
-}
-async function tx(mode, fn) { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('files', mode); const s = t.objectStore('files'); const out = fn(s); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); }
-const all = () => tx('readonly', s => s.getAll());
-const put = f => tx('readwrite', s => s.put(f));
-const del = id => tx('readwrite', s => s.delete(id));
+function db() { return new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error('this browser does not allow saving files.')); const r = indexedDB.open('apnama-drive', 1); r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function tx(mode, fn) { const d = await db(); try { return await new Promise((res, rej) => { const t = d.transaction('files', mode), out = fn(t.objectStore('files')); t.oncomplete = () => res(out?.result); t.onerror = t.onabort = () => rej(t.error ?? new Error('storage is full.')); }); } finally { d.close(); } }
+const all = () => tx('readonly', s => s.getAll()), put = f => tx('readwrite', s => s.put(f)), del = id => tx('readwrite', s => s.delete(id));
+export const driveGet = id => tx('readonly', s => s.get(id));
+export async function driveAdd(blob, name) { if (blob.size > MAX) throw new Error('it is larger than 50 MB.'); const f = { id: crypto.randomUUID(), name: String(name).slice(0, 160) || 'File', type: blob.type || 'application/octet-stream', size: blob.size, blob: blob instanceof File ? new Blob([blob], { type: blob.type }) : blob, created: Date.now(), vis: 'private' }; await put(f); dispatchEvent(new Event('apnama-drive')); return f; }
+
+const HTML = `<p class="warnbox" style="margin-bottom:12px"><b>Only on this device.</b> Clearing your browser data deletes these files, and they do not sync to your other devices. Sharing with other people needs accounts and a server; that is planned and not active yet. Until then, "Who can see it" is only a label, and nothing is shared.</p>
+ <div class="split"><div style="display:grid;gap:10px;align-content:start">
+  <div class="drop" id="drDrop"><p><b>Copy anything, then paste it here</b><br>files, pictures, text or a web address</p><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="pri" id="drPaste">📋 Paste</button><label class="btn" style="cursor:pointer">⬆ Upload files<input type="file" id="drFile" multiple hidden></label></div><textarea id="drBox" rows="2" aria-label="Paste here" placeholder="Or press Ctrl+V (on a phone: hold here and choose Paste)" style="margin-top:10px;font-family:inherit;min-height:56px"></textarea><p class="note" style="margin-top:8px">You can also drop files here. Up to 50 MB per file.</p></div>
+  <form class="card" id="drLinkF" style="display:grid;gap:8px"><b>Save a website link</b><input id="drUrl" placeholder="https://…" aria-label="Web address" inputmode="url" autocomplete="off"><input id="drUrlT" placeholder="Name (optional)" aria-label="Name of the link" maxlength="100"><button type="submit">Save link</button></form>
+  <div class="card" style="display:grid;gap:8px"><b>New note</b><input type="text" id="drNoteT" placeholder="Title" aria-label="Title of the note" maxlength="80"><textarea id="drNote" aria-label="Your note" placeholder="Write your note…" style="font-family:inherit;min-height:110px"></textarea><button type="button" id="drSave">Save note</button></div>
+  <p class="note" id="drUse" role="status"></p></div>
+ <div style="display:grid;gap:10px;align-content:start"><div class="row"><input type="search" id="drQ" placeholder="Search your files" aria-label="Search your files" style="flex:1;min-width:150px"><select id="drSort" aria-label="Order" style="width:auto"><option value="new">Newest first</option><option value="name">By name</option><option value="size">Largest first</option></select></div><div class="tabs" id="drKinds" role="group" aria-label="Kind of file" style="margin:0"></div>
+  <p class="note" id="drMsg" aria-live="polite"></p><ul class="files" id="drList"></ul><div class="card preview" id="drPrev" hidden></div><div class="row"><button type="button" id="drZip">⬇ Download all (.zip)</button></div></div></div>`;
 
 export function initDrive() {
-  const $ = id => document.getElementById(id); const list = $('drList'); if (!list) return;
+  const mount = $('driveApp'); if (!mount) return; mount.innerHTML = HTML; const list = $('drList'), prev = $('drPrev'), say = t => { $('drMsg').textContent = t; }; let files = [], urls = [], kind = '';
   if (!window.indexedDB) { list.innerHTML = '<li class="empty">This browser does not allow saving files (private mode?).</li>'; return; }
-  let files = [], urls = [];
+  const link = (blob, u = URL.createObjectURL(blob)) => { urls.push(u); return u; };
   async function refresh() {
-    try { files = (await all()).sort((a, b) => b.created - a.created); } catch { list.innerHTML = '<li class="empty">This browser blocked file storage. Private or incognito windows often do.</li>'; return; }
-    render(); usage();
-  }
-  async function usage() {
-    const used = files.reduce((s, f) => s + f.size, 0);
-    let t = `${files.length} item${files.length === 1 ? '' : 's'} · ${size(used)}`;
-    try { const e = await navigator.storage.estimate(); if (e.quota) t += ` · your browser allows this site about ${size(e.quota)}`; } catch { }
-    $('drUse').textContent = t;
+    try { files = await all(); } catch { list.innerHTML = '<li class="empty">This browser blocked file storage. Private or incognito windows often do.</li>'; return; } render();
+    let t = `${files.length} item${files.length === 1 ? '' : 's'} · ${size(files.reduce((s, f) => s + f.size, 0))}`; try { const e = await navigator.storage.estimate(); if (e.quota) t += ` · your browser allows this site about ${size(e.quota)}`; } catch { /* not known */ } $('drUse').textContent = t;
   }
   function render() {
-    urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-    const q = $('drQ').value.trim().toLowerCase();
-    const r = files.filter(f => !q || f.name.toLowerCase().includes(q));
-    list.innerHTML = r.map(f => {
-      let th = icon(f.type);
-      if (/^image\//.test(f.type) && f.size < 15 * 1048576) { const u = URL.createObjectURL(f.blob); urls.push(u); th = `<img src="${u}" alt="">`; }
-      return `<li data-id="${f.id}"><span class="fi" aria-hidden="true">${th}</span>
-        <div><b>${esc(f.name)}</b><div class="fm">${size(f.size)} · ${new Date(f.created).toLocaleDateString()}</div></div>
-        <div class="fa"><select data-vis aria-label="Who can see ${esc(f.name)}">${Object.entries(VIS).map(([k, v]) => `<option value="${k}" ${f.vis === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-        <button type="button" data-act="open">Open</button><button type="button" data-act="get">⬇</button><button type="button" data-act="ren" aria-label="Rename">✎</button><button type="button" data-act="del" aria-label="Delete">🗑</button></div></li>`;
-    }).join('') || `<li class="empty">${q ? 'Nothing matches your search.' : 'No files yet. Upload a file or save a note.'}</li>`;
+    if (prev.hidden) { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; }
+    const q = $('drQ').value.trim().toLowerCase(), by = $('drSort').value, n = k => files.filter(f => !k || kindOf(f) === k).length; if (kind && !n(kind)) kind = '';
+    $('drKinds').innerHTML = files.length ? Object.entries(KINDS).filter(([k]) => n(k)).map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${t} ${n(k)}</button>`).join('') : '';
+    const r = files.filter(f => (!kind || kindOf(f) === kind) && (!q || f.name.toLowerCase().includes(q))).sort((a, b) => (by === 'name' ? a.name.localeCompare(b.name, undefined, { numeric: true }) : by === 'size' ? b.size - a.size : b.created - a.created));
+    list.innerHTML = r.map(f => { const th = kindOf(f) === 'image' && f.size < 15 * 1048576 ? `<img src="${link(f.blob)}" alt="">` : icon(f), N = esc(f.name), app = isSheet(f) ? ['sheets.html', 'Edit in Sheets'] : /\.docx$/i.test(f.name) || f.type === 'text/plain' && /\.txt$/i.test(f.name) ? ['docs.html', 'Edit in Docs'] : isCode(f) ? ['code.html', 'Open as code'] : null;
+      return `<li data-id="${f.id}"><span class="fi" aria-hidden="true">${th}</span><div><b>${N}</b><div class="fm">${f.type === LINK ? 'Web link' : size(f.size)} · ${new Date(f.created).toLocaleDateString()}</div></div><div class="fa"><select data-vis aria-label="Who can see ${N}">${Object.entries(VIS).map(([k, v]) => `<option value="${k}"${f.vis === k ? ' selected' : ''}>${v}</option>`).join('')}</select><button type="button" data-act="open">Open</button>${app ? `<a class="btn" href="${app[0]}#d=${f.id}">${app[1]}</a>` : ''}<button type="button" data-act="copy" aria-label="Copy ${N}">Copy</button><button type="button" data-act="get" aria-label="Download ${N}">⬇</button><button type="button" data-act="ren" aria-label="Rename ${N}">✎</button><button type="button" data-act="del" aria-label="Delete ${N}">🗑</button></div></li>`; }).join('') || `<li class="empty">${files.length ? 'Nothing matches your search.' : 'No files yet. Copy something and press Paste, or upload a file.'}</li>`;
   }
-  async function add(fileList) {
-    const skipped = [];
-    for (const f of fileList) {
-      if (f.size > MAX) { skipped.push(f.name); continue; }
-      try { await put({ id: crypto.randomUUID(), name: f.name, type: f.type || 'application/octet-stream', size: f.size, blob: f, created: Date.now(), vis: 'private' }); }
-      catch { skipped.push(f.name); }
-    }
-    $('drUse').textContent = skipped.length ? `Not saved (over 50 MB or storage full): ${skipped.join(', ')}` : '';
-    await refresh();
-  }
-  $('drFile').addEventListener('change', e => { add([...e.target.files]); e.target.value = ''; });
-  const drop = $('drDrop');
-  ['dragenter', 'dragover'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', e => add([...e.dataTransfer.files]));
-  $('drSave').addEventListener('click', async () => {
-    const t = $('drNote').value; if (!t.trim()) { $('drNote').focus(); return; }
-    const name = ($('drNoteT').value.trim() || 'Note ' + new Date().toLocaleString()).replace(/[\\/:*?"<>|]/g, '-') + '.txt';
-    const blob = new Blob([t], { type: 'text/plain' });
-    await put({ id: crypto.randomUUID(), name, type: 'text/plain', size: blob.size, blob, created: Date.now(), vis: 'private' });
-    $('drNote').value = ''; $('drNoteT').value = ''; refresh();
-  });
-  $('drQ').addEventListener('input', render);
-  list.addEventListener('change', async e => {
-    if (!e.target.matches('[data-vis]')) return;
-    const f = files.find(x => x.id === e.target.closest('li').dataset.id); f.vis = e.target.value; await put(f);
-  });
+  const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}.${p(d.getMinutes())}.${p(d.getSeconds())}`; };
+  async function add(l) { const bad = [], ok = []; for (const [b, n] of l) { try { await driveAdd(b, n); ok.push(n); } catch (e) { bad.push(`${n} (${e?.message || 'storage is full'})`); } } say([ok.length ? `Saved ${ok.length === 1 ? `“${ok[0]}”` : ok.length + ' items'} on this device.` : '', bad.length ? 'Not saved: ' + bad.join(', ') : ''].filter(Boolean).join(' ')); }
+  const files2 = l => [...l].map((f, i) => [f, /^image\.(png|jpe?g)$/i.test(f.name) ? `Pasted picture ${stamp()}${i ? ' ' + (i + 1) : ''}.${f.type === 'image/jpeg' ? 'jpg' : 'png'}` : f.name || 'File']);
+  const saveLink = (u, name) => { const h = new URL(u); return add([[new Blob([u], { type: LINK }), name || (h.host.replace(/^www\./, '') + (h.pathname.length > 1 ? decodeURIComponent(h.pathname.replace(/%(?![0-9a-f]{2})/gi, '%25')) : '')).slice(0, 100)]]); };
+  // Text that is only web addresses becomes links; any other text becomes a note.
+  async function text(t) { t = t.trim(); if (!t) return say('There was nothing to paste. Copy something first.'); const l = t.split(/\s*\n\s*/).filter(Boolean), u = l.map(webLink); if (u.length <= 50 && u.every(Boolean)) { for (const x of u) await saveLink(x).catch(() => {}); say(u.length === 1 ? 'Saved the web link.' : `Saved ${u.length} web links.`); return; } await add([[new Blob([t], { type: 'text/plain' }), `${fileName(l[0].slice(0, 40), 'Note')} ${stamp()}.txt`]]); }
+  function onPaste(e) { const c = e.clipboardData; if (!c) return; if (c.files.length) { e.preventDefault(); add(files2(c.files)); } else if (c.getData('text/plain')) { e.preventDefault(); text(c.getData('text/plain')); } }
+  $('drBox').addEventListener('paste', onPaste); $('drBox').addEventListener('change', e => { const t = e.target.value; e.target.value = ''; if (t.trim()) text(t); });
+  document.addEventListener('paste', e => { if (e.defaultPrevented || e.target.closest?.('input, textarea, select, [contenteditable=true], .sgrid')) return; const r = mount.getBoundingClientRect(); if (r.top < innerHeight * 0.7 && r.bottom > innerHeight * 0.3) onPaste(e); });
+  $('drPaste').addEventListener('click', async () => { try { if (!navigator.clipboard?.read) return await text(await navigator.clipboard.readText()); const l = [], T = []; for (const it of await navigator.clipboard.read()) { const im = it.types.find(t => /^image\//.test(t)); if (im) l.push([await it.getType(im), `Pasted picture ${stamp()}.${im.split('/')[1].replace('jpeg', 'jpg')}`]); else if (it.types.includes('text/plain')) T.push(await (await it.getType('text/plain')).text()); } if (l.length) await add(l); else await text(T.join('\n')); } catch { $('drBox').focus(); say('Your browser did not allow the button to read what you copied. Press Ctrl+V now, or hold in the box and choose Paste. Files copied from a folder also need Ctrl+V.'); } });
+  $('drFile').addEventListener('change', e => { add(files2(e.target.files)); e.target.value = ''; }); const drop = $('drDrop');
+  ['dragenter', 'dragover'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.add('over'); })); ['dragleave', 'drop'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.remove('over'); })); drop.addEventListener('drop', e => { if (e.dataTransfer.files.length) add(files2(e.dataTransfer.files)); else text(e.dataTransfer.getData('text/plain')); });
+  $('drLinkF').addEventListener('submit', async e => { e.preventDefault(); const u = webLink($('drUrl').value.trim()); if (!u) { say('That does not look like a web address. Example: https://example.com'); $('drUrl').focus(); return; } await saveLink(u, $('drUrlT').value.trim()); e.target.reset(); });
+  $('drSave').addEventListener('click', async () => { const t = $('drNote').value; if (!t.trim()) { $('drNote').focus(); return say('Write something in the note first.'); } await add([[new Blob([t], { type: 'text/plain' }), fileName($('drNoteT').value, 'Note ' + stamp()) + '.txt']]); if ($('drMsg').textContent.startsWith('Saved')) { $('drNote').value = ''; $('drNoteT').value = ''; } });
+  $('drQ').addEventListener('input', render); $('drSort').addEventListener('change', render); $('drKinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; render(); } });
+  $('drZip').addEventListener('click', async () => { if (!files.length) return say('There are no files yet.'); if (files.reduce((s, f) => s + f.size, 0) > 4e8) return say('Together the files are larger than 400 MB. Download them one by one.'); const seen = new Map(), out = []; for (const f of files) { let n = fileName(f.name, 'file') + (f.type === LINK ? '.url' : ''); const k = seen.get(n.toLowerCase()) ?? 0; seen.set(n.toLowerCase(), k + 1); if (k) n = n.replace(/(\.\w+)?$/, x => ` (${k + 1})${x}`); out.push({ name: n, data: f.type === LINK ? `[InternetShortcut]\r\nURL=${await f.blob.text()}\r\n` : new Uint8Array(await f.blob.arrayBuffer()) }); } downloadNote($('drMsg'), saveBlob(makeZip(out), 'my-drive.zip'), 'my-drive.zip'); });
+  list.addEventListener('change', async e => { if (!e.target.matches('[data-vis]')) return; const f = files.find(x => x.id === e.target.closest('li').dataset.id); f.vis = e.target.value; await put(f); });
   list.addEventListener('click', async e => {
-    const b = e.target.closest('[data-act]'); if (!b) return;
-    const f = files.find(x => x.id === b.closest('li').dataset.id), prev = $('drPrev');
-    if (b.dataset.act === 'get') downloadNote($('drMsg'), saveBlob(f.blob, f.name), f.name);
-    if (b.dataset.act === 'del' && confirm(`Delete "${f.name}" from this browser?`)) { await del(f.id); prev.hidden = true; refresh(); }
-    if (b.dataset.act === 'ren') { const n = prompt('New name', f.name); if (n && n.trim()) { f.name = n.trim().slice(0, 120); await put(f); render(); } }
-    if (b.dataset.act === 'open') {
-      prev.hidden = false;
-      const head = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${esc(f.name)}</b><button type="button" id="drClose">Close</button></div>`;
-      if (/^image\//.test(f.type)) { const u = URL.createObjectURL(f.blob); urls.push(u); prev.innerHTML = head + `<img src="${u}" alt="${esc(f.name)}">`; }
-      else if (/^(text\/|application\/json)/.test(f.type) || /\.(txt|md|csv|json|js|py|html|css)$/i.test(f.name)) { prev.innerHTML = head + `<pre>${esc((await f.blob.text()).slice(0, 200000))}</pre>`; }
-      else if (/^(video|audio)\//.test(f.type)) { const u = URL.createObjectURL(f.blob); urls.push(u); prev.innerHTML = head + `<${f.type.split('/')[0]} src="${u}" controls style="width:100%"></${f.type.split('/')[0]}>`; }
-      else prev.innerHTML = head + '<p class="note">No preview for this type. Use ⬇ to download it.</p>';
-      prev.querySelector('#drClose').onclick = () => { prev.hidden = true; };
-      prev.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const b = e.target.closest('[data-act]'); if (!b) return; const f = files.find(x => x.id === b.closest('li').dataset.id), a = b.dataset.act, lk = f.type === LINK;
+    if (a === 'get') { const n = lk ? fileName(f.name, 'link') + '.url' : f.name; downloadNote($('drMsg'), saveBlob(lk ? new Blob([`[InternetShortcut]\r\nURL=${await f.blob.text()}\r\n`]) : f.blob, n), n); }
+    if (a === 'del' && confirm(`Delete "${f.name}" from this browser?`)) { await del(f.id); prev.hidden = true; await refresh(); say(`Deleted “${f.name}”.`); }
+    if (a === 'ren') { const n = prompt('New name', f.name); if (n?.trim()) { f.name = n.trim().slice(0, 160); await put(f); render(); } }
+    if (a === 'copy') { try { if (/^image\/png$/.test(f.type)) await navigator.clipboard.write([new ClipboardItem({ 'image/png': f.blob })]); else if (lk || /^text\//.test(f.type) || isCode(f) || /\.(csv|json|txt)$/i.test(f.name)) await navigator.clipboard.writeText(await f.blob.text()); else return say('Browsers can copy only text, links and PNG pictures. Use ⬇ for this file.'); say(`Copied “${f.name}”. You can paste it anywhere.`); } catch { say('This browser blocked copying.'); } }
+    if (a === 'open') {
+      if (lk) { const u = webLink(await f.blob.text()); if (u) window.open(u, '_blank', 'noopener,noreferrer'); else say('This link is not valid.'); return; }
+      prev.hidden = false; const T = f.type.split('/')[0]; let body = '<p class="note">No preview for this kind of file. Use ⬇ to download it.</p>';
+      if (T === 'image') body = `<img src="${link(f.blob)}" alt="${esc(f.name)}">`; else if (/pdf/.test(f.type)) body = `<p><a class="btn" href="${link(f.blob)}" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>`; else if (T === 'video' || T === 'audio') body = `<${T} src="${link(f.blob)}" controls style="width:100%"></${T}>`; else if (T === 'text' || /json|javascript|xml/.test(f.type) || isCode(f) || /\.(csv|json|txt)$/i.test(f.name)) body = `<pre>${esc((await f.blob.slice(0, 200000).text()))}</pre>${f.size > 200000 ? '<p class="note">Only the first part is shown.</p>' : ''}`;
+      prev.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${esc(f.name)}</b><button type="button" id="drClose">Close</button></div>${body}`; prev.querySelector('#drClose').onclick = () => { prev.hidden = true; prev.innerHTML = ''; }; prev.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   });
-  refresh();
+  addEventListener('apnama-drive', refresh); refresh();
 }
