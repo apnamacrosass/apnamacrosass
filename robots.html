@@ -22,6 +22,7 @@
 .mcats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .mcats button { min-height: 40px; font-size: 14px; }
 .mcats button[aria-pressed=true], .rbtabs button[aria-selected=true], .rbchips button[aria-pressed=true] { background: linear-gradient(135deg, #1d4ed8, #0e7490); color: #fff; border-color: #3b82f6; }
+.mbar .note:empty { display: none; }
 .mbar { font-weight: 700; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
 .mgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 @media (max-width: 520px) { .mgrid { grid-template-columns: 1fr 1fr; gap: 8px; } }
