@@ -24,6 +24,9 @@ The site is static (HTML, CSS, JavaScript, three.js). It needs no build step and
 | Robotics lab (`robots.html`) | 50 robots as original 3D learning models. Tap parts, follow colour-coded wires, a wiring quiz, seven build steps, a small command language that moves the robot, a deployment checklist and a practice mission. Wiring is typical for each robot type, not the maker's own drawings. Data in `js/robots/data.js`, models in `js/robots/build3d.js` |
 | Robotics course (`robots.html#course`) | Ten lessons (`js/robots/course.js`): each has an idea, a formula with a live calculator, a check question and a Listen button. Progress stays in the browser. |
 | Robot Design Studio (`robots.html#design`) | Nine missions for mobile robots, arms and drones. Physics in `js/robots/design-calc.js`: torque, grip, tipping, beam sag, stress, thrust and battery time. Motors are generic teaching parts. |
+| Space (`space.html`) | Planet explorer, 3D globe with 250 countries and places, ten physics lessons. Planet sounds are data turned into sound (`js/space/sound.js`). No border lines are drawn. Earth, night, cloud and Moon maps come from NASA imagery (via three-globe and three.js examples, MIT); the other planet pictures are original. |
+| World Drive (`drive.html`) | A 3D driving game built in `js/drive/`. `world.js` makes a road, land, town, coast and landmark for each country; `game.js` has the car, traffic, auto drive and questions. The worlds are not maps of real streets. |
+| Country data (`js/data/countries.js`) | Reduced copy of mledoze/countries (world-countries 5.1.0), Open Database License 1.0. |
 | Menus (`tools/nav.py`) | One list of areas writes the menu and footer of every page, plus the home sidebar and area tiles. Run it before `tools/security.py`. |
 | 12 Contact | apnamacrosass@gmail.com and Instagram @apnamacrosass |
 

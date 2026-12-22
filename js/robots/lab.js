@@ -2,7 +2,8 @@
 import { ROBOTS, CATS, PARTS, STAGES, DEPLOY, PROGRAMS, ROS, group } from './data.js';
 import { WHY } from './why.js';
 import { say, hush, canSay } from '../say.js';
-import { initCourse } from './course.js';
+import { LESSONS, pidSim } from './course.js';
+import { initCourse } from '../course-ui.js';
 import { initDesign } from './design.js';
 import { buildRobot, buildWires, disposeAll, WIRE } from './build3d.js';
 
@@ -177,4 +178,4 @@ function init() {
   const go = d => load(ROBOTS[(ROBOTS.indexOf(cur) + d + ROBOTS.length) % ROBOTS.length].id); $('rbPrev').onclick = () => go(-1); $('rbNext').onclick = () => go(1); $('rbView').onclick = () => aim(tab === 'program' || tab === 'deploy' ? 1.6 : 1);
   list(); load((location.hash.match(/r=([\w-]+)/) || [])[1] ?? 'atlas'); addEventListener('hashchange', () => { const m = location.hash.match(/r=([\w-]+)/); if (m && m[1] !== cur.id) load(m[1]); });
 }
-init(); initCourse(); initDesign();
+init(); initCourse({ lessons: LESSONS, key: 'apnama-robot-course', plot: v => pidSim(v).pts, foot: l => [el('a', { className: 'btn', href: '#r=' + l.use, textContent: 'See it in a real robot', onclick: () => $('studio').scrollIntoView() }), el('a', { className: 'btn', href: '#design', textContent: 'Design a robot' })] }); initDesign();

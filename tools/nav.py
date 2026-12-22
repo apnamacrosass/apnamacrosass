@@ -96,7 +96,7 @@ def hubs():
     cards = ''
     for gid, ico, name, col, main, line, cols in groups():
         ls = [x for _, l in cols for x in l if x[1] != main][:4]
-        cards += (f'<li class="hub hub-{gid}" style="--hc:{col}"><a class="hubmain" href="{loc(main)}"><span class="hubart" aria-hidden="true"><i>{ico}</i></span><b>{name}</b><span>{line}</span></a>'
+        cards += (f'<li class="hub hub-{gid}" style="--hc:{col}"><a class="hubmain" href="{loc(main)}"><span class="hubart noinv" aria-hidden="true" style="background-image:url(assets/home/{gid}.webp)"></span><b>{name}</b><span>{line}</span></a>'
                   + '<p class="hublinks">' + ''.join(f'<a href="{loc(u)}">{n}</a>' for n, u in ls) + '</p></li>')
     return f'<ul class="hubs">{cards}</ul>'
 

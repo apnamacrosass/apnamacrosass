@@ -1,0 +1,16 @@
+// Shared 3D stage: one canvas with orbit controls that only draws while it is on screen.
+const T = window.THREE;
+export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) a in e && a !== 'list' ? e[a] = v : e.setAttribute(a, v); e.append(...k); return e; };
+const loader = new T.TextureLoader();
+export const tex = n => { const t = loader.load(`assets/space/${n}.webp`); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t; };
+export function stage(box, label, fov = 42) {
+  const r = new T.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; const cv = r.domElement; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', label); cv.style.touchAction = 'pan-y'; box.prepend(cv);
+  const scene = new T.Scene(); scene.background = new T.Color('#050a1c'); const cam = new T.PerspectiveCamera(fov, 1, 0.01, 4000), ctl = new T.OrbitControls(cam, cv); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.enablePan = false; ctl.enableZoom = true;
+  const n = 2600, p = new Float32Array(n * 3), c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = new T.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).setLength(1500); p.set([v.x, v.y, v.z], i * 3); const k = 0.35 + Math.random() * 0.65, w = Math.random(); c.set([k, k * (0.85 + w * 0.15), k * (0.75 + (1 - w) * 0.25)], i * 3); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); const stars = new T.Points(g, new T.PointsMaterial({ size: 1.7, sizeAttenuation: false, vertexColors: true, depthWrite: false })); scene.add(stars);
+  const s = { r, scene, cam, ctl, cv, stars, tick: null, w: 1, h: 1 }; const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; s.w = w; s.h = h; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); s.resized?.(); }; new ResizeObserver(size).observe(box); size();
+  let vis = false; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(box); const k = new T.Clock(); (function loop() { requestAnimationFrame(loop); const dt = Math.min(0.05, k.getDelta()); if (!vis || document.hidden) return; s.tick?.(dt); ctl.update(); stars.position.copy(cam.position); r.render(scene, cam); })(); return s;
+}
+// Soft light around a ball, like air seen from space
+export const glow = (R, col, k = 1.09, pow = 3.2, str = 1) => new T.Mesh(new T.SphereGeometry(R * k, 64, 48), new T.ShaderMaterial({ uniforms: { c: { value: new T.Color(col) }, p: { value: pow }, s: { value: str } }, vertexShader: 'varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix * normal); vec4 m = modelViewMatrix * vec4(position,1.); v = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'uniform vec3 c; uniform float p; uniform float s; varying vec3 n; varying vec3 v; void main(){ float a = pow(clamp(dot(n, -v), 0., 1.) * 2.4, p); gl_FragColor = vec4(c, clamp(a * s, 0., .85)); }', side: T.BackSide, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+export const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;

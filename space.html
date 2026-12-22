@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security: end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space: planets in 3D with sound, every country on Earth, and physics | ApNamaCroSasS</title>
+<meta name="description" content="Zoom in on every planet in 3D, hear a sound for each one, look inside, visit 250 countries on a 3D globe and learn space physics with real formulas.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/course.css">
+<link rel="stylesheet" href="css/space.css">
+<script src="js/site.js" defer></script>
+<script src="js/vendor/three/three.min.js" defer></script>
+<script src="js/vendor/three/OrbitControls.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more on" name="pnav" style="--gc:#a78bfa"><summary>Space and games</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and games</b><span>Fly to every planet, visit every country and drive there.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html" aria-current="page">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Game</p><a href="drive.html">World Drive 3D</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="tools.html#sheet">Sheets: Excel files</a><a href="tools.html#doc">Docs: Word files</a><a href="tools.html#mail">Mail: send with Outlook</a><a href="tools.html#drive">My drive</a></div><div class="mg"><p class="mhd">Developer</p><a href="tools.html#play">Code playground</a><a href="tools.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>Honest ways for students to start earning.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="community.html"><b>👥 Community</b><span>Join in, share ideas, ask for help.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="community.html">Community</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
+  <div class="pact">
+    <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Founder Shankar Kumar">in</a></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="phero"><div class="wrap">
+  <p class="kick">ApNamaCroSasS Space</p>
+  <h1>Fly to every planet. Visit every country.</h1>
+  <p class="lead">Zoom in on the Sun, eight planets and the Moon, hear a different sound for each one, and look inside. Then open 250 countries and places on Earth, and learn the physics that moves them all.</p>
+  <div class="row" style="margin-top:14px"><a class="btn pri" href="#planets">Start with the planets</a><a class="btn" href="#earth">Every country on Earth</a><a class="btn" href="#physics">Learn the physics</a></div>
+</div></section>
+
+<section class="psec" id="planets" aria-labelledby="plH"><div class="wrap">
+  <div class="head"><h2 id="plH">🪐 Planet explorer</h2><p>Choose a world or tap it. Drag to turn it, and use the wheel, two fingers or + and − to zoom.</p></div>
+  <div class="plist" id="pList" role="group" aria-label="Worlds"></div>
+  <div class="spgrid">
+    <div class="spstage" id="pStage"><div class="spzoom"><button type="button" id="pPlus" aria-label="Zoom in">+</button><button type="button" id="pMinus" aria-label="Zoom out">−</button></div></div>
+    <div class="card spcard">
+      <div id="pHint"><h3>The whole family</h3><p>From left to right: the Sun, Mercury, Venus, Earth, the Moon, Mars, Jupiter, Saturn, Uranus and Neptune.</p><p class="rbfor">Sizes are squeezed so that you can see the small ones. Real distances are far larger: if the Sun were a football, Earth would be a small seed about 24 metres away.</p></div>
+      <div id="pCard" hidden><h3><span id="pName"></span> <span id="pHi" lang="hi"></span></h3><p id="pText"></p>
+        <div class="row"><button type="button" class="pri" id="pSnd" aria-pressed="false">🎵 Play its sound</button><button type="button" id="pEn">🔊 Listen</button><button type="button" id="pHin" lang="hi">🔊 हिंदी में सुनें</button></div>
+        <p class="rbfor" id="pSndNote"></p>
+        <dl class="pfacts" id="pFacts"></dl></div>
+      <div id="pTools" hidden><button type="button" id="pIn" aria-pressed="false">🔪 Look inside</button><ul class="players" id="pLayers" hidden></ul>
+        <h4>Jump test</h4><canvas id="pJump" width="420" height="230" role="img" aria-label="The same jump on Earth and on this world"></canvas><p class="rbfor" id="pJumpT"></p></div>
+    </div>
+  </div>
+  <div class="card squiz"><div><h3>🎧 Guess the planet by its sound</h3><p class="rbfor" id="sqMsg" aria-live="polite">Press start, listen, and choose.</p></div><div class="row"><button type="button" class="pri" id="sqGo">Start or next sound</button><span class="row" id="sqOpts"></span><b id="sqScore" aria-live="polite"></b></div></div>
+  <p class="note" style="margin-top:12px">Earth and the Moon use photo maps made from NASA images. The other planets are our own paintings, based on what spacecraft saw. Want a real recording? NASA has <a href="https://www.nasa.gov/sounds-from-beyond/" target="_blank" rel="noopener">real sounds from Mars</a>, recorded by the Perseverance rover.</p>
+</div></section>
+
+<section class="psec" id="earth" aria-labelledby="eaH"><div class="wrap">
+  <div class="head"><h2 id="eaH">🌍 Every country on Earth</h2><p>Each dot is a country or territory. Tap one to fly there, then see its facts and real videos of its streets.</p></div>
+  <form class="row efind" id="eForm"><label class="f">Find a country or capital<input id="eFind" list="eNames" autocomplete="off" placeholder="For example India or Tokyo"></label><datalist id="eNames"></datalist><button class="pri">Go</button><button type="button" id="eRand">🎲 A new place</button><button type="button" id="ePlay">🎮 Play: find the country</button></form>
+  <p id="eMsg" class="rbfor" aria-live="polite"></p>
+  <div class="egame card" id="eGame" aria-live="polite" hidden></div>
+  <div class="spgrid">
+    <div class="spstage" id="eStage"><div class="elabels" id="eLabels" aria-hidden="true"></div><div class="spzoom"><button type="button" id="ePlus" aria-label="Zoom in">+</button><button type="button" id="eMinus" aria-label="Zoom out">−</button><button type="button" id="eOut" aria-label="Show the whole Earth">🌐</button><button type="button" id="eNight" aria-pressed="false" aria-label="City lights at night">🌙</button></div></div>
+    <div class="card spcard"><div id="eCard"></div><div class="epass"><b id="ePass"></b><i><b id="ePassBar"></b></i></div></div>
+  </div>
+  <p class="note" style="margin-top:12px">We draw no border lines, because some borders are disputed. A dot only marks the middle of a place, and the list does not take a position on any claim. Country facts come from the open <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">mledoze/countries</a> data set (Open Database License).</p>
+</div></section>
+
+<section class="psec" id="physics" aria-labelledby="phH"><div class="wrap">
+  <div class="head"><h2 id="phH">🧮 Space physics</h2><p>Ten lessons with the real formulas. Change the numbers, see the result, then answer one question to pass.</p></div>
+  <div class="cprog"><span id="cProg" aria-live="polite"></span><i><b id="cBar"></b></i></div>
+  <div class="cgrid2"><ol class="clist" id="cList"></ol><div class="card cbox" id="cBox"></div></div>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p><p class="fsoc"><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Founder Shankar Kumar</a></p></div>
+  <nav aria-label="Main areas"><b>Main areas</b><a href="learn.html">Learn</a><a href="robots.html">Robotics</a><a href="index.html#gpus">GPU and AI</a><a href="space.html">Space and games</a><a href="tools.html">Tools</a><a href="jobs.html">Jobs</a><a href="earn.html">Earn</a><a href="community.html">Community</a></nav>
+  <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a></nav>
+  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+</div></footer>
+<script type="module" src="js/space/main.js"></script>
+</body>
+</html>

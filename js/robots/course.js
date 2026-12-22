@@ -1,5 +1,4 @@
 // Robotics course: ten lessons. Each has an idea, a formula with a live calculator, a check question and voice.
-import { say, canSay } from '../say.js';
 const g = 9.81, rad = d => d * Math.PI / 180, f = (n, d = 2) => Number.isFinite(n) ? n.toLocaleString('en', { maximumFractionDigits: d }) : '–';
 // inputs: [key, label, unit, start, min, max, step]
 export const LESSONS = [
@@ -16,25 +15,3 @@ export const LESSONS = [
 ];
 // Position of a joint with inertia and friction under PID, target = 1
 export function pidSim({ kp, ki, kd }) { let x = 0, v = 0, s = 0, last = 0, max = 0; const pts = [], dt = 0.004; for (let i = 0; i < 1000; i++) { const e = 1 - x; s += e * dt; const u = kp * e + ki * s - kd * v; v += (u - 1.2 * v) * dt; x += v * dt; if (Math.abs(x) > 5) { x = 5 * Math.sign(x); v = 0; } max = Math.max(max, x); if (Math.abs(1 - x) > 0.05) last = i * dt; if (i % 8 === 0) pts.push(x); } return { pts, over: Math.max(0, (max - 1) * 100), settle: last < 3.9 ? last : 0 }; }
-
-const KEY = 'apnama-robot-course'; let done = new Set(); try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { /* private mode */ }
-const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) a in e && a !== 'list' ? e[a] = v : e.setAttribute(a, v); e.append(...k); return e; };
-export function initCourse() {
-  const nav = document.getElementById('cList'), box = document.getElementById('cBox'), prog = document.getElementById('cProg'); if (!nav) return; let cur = 0;
-  const bar = () => { prog.textContent = `${done.size} of ${LESSONS.length} lessons passed`; document.getElementById('cBar').style.width = done.size / LESSONS.length * 100 + '%'; nav.querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-current', i === cur ? 'step' : 'false'); b.classList.toggle('did', done.has(i)); }); };
-  LESSONS.forEach((l, i) => nav.append(el('li', {}, el('button', { type: 'button', onclick: () => open(i) }, el('b', { textContent: i + 1 }), el('span', { textContent: l.t })))));
-  function open(i) {
-    cur = i; const l = LESSONS[i]; box.textContent = ''; const vals = Object.fromEntries(l.in.map(x => [x[0], x[3]])), res = el('p', { className: 'cres', 'aria-live': 'polite' }), tip = el('p', { className: 'rbfor' }), cv = l.pid ? el('canvas', { width: 640, height: 220, className: 'cpid', role: 'img', 'aria-label': 'Joint position over 4 seconds' }) : null;
-    const calc = () => { const [a, b] = l.out(vals); res.textContent = a; tip.textContent = b; if (cv) draw(cv, pidSim(vals).pts); };
-    const inp = l.in.map(([k, n, u, s, lo, hi, st]) => { const num = el('input', { type: 'number', value: s, min: lo, max: hi, step: 'any' }), r = el('input', { type: 'range', min: lo, max: hi, step: st, value: s, 'aria-label': n + ' slider' }); const set = (v, from) => { v = Number(v); if (!Number.isFinite(v)) return; v = Math.min(hi, Math.max(lo, v)); vals[k] = v; if (from !== num) num.value = v; if (from !== r) r.value = v; calc(); }; num.oninput = () => num.value !== '' && set(num.value, num); r.oninput = () => set(r.value, r); return el('div', { className: 'cin' }, el('label', { className: 'f' }, `${n}${u ? ` (${u})` : ''}`, num), r); });
-    const ans = el('input', { type: 'number', step: 'any', 'aria-label': 'Your answer' }), msg = el('p', { className: 'rbans', 'aria-live': 'polite' });
-    const chk = e => { e.preventDefault(); if (ans.value === '') { msg.textContent = 'Type a number first.'; return; } const ok = Math.abs(Number(ans.value) - l.a) <= l.tol; if (ok) { done.add(i); try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* ignore */ } bar(); } msg.textContent = ok ? `✅ Correct. ${l.why}` : 'Not yet. Use the formula above, or try the numbers in the calculator.'; };
-    const v = el('button', { type: 'button', textContent: '🔊 Listen', 'aria-pressed': 'false' }); v.onclick = () => say(`${l.t}. ${l.x}`, v); v.hidden = !canSay;
-    box.append(el('div', { className: 'row', style: 'justify-content:space-between' }, el('h3', { textContent: `${i + 1}. ${l.t}` }), v), el('p', { textContent: l.x }), el('pre', { className: 'cfx', textContent: l.fx }), el('div', { className: 'cins' }, ...inp), ...(cv ? [cv] : []), el('div', { className: 'note info' }, res, tip),
-      el('form', { className: 'cq', onsubmit: chk }, el('p', {}, el('b', { textContent: 'Check yourself: ' }), l.q), el('div', { className: 'row' }, ans, el('button', { className: 'pri', textContent: 'Check answer' })), msg),
-      el('div', { className: 'row' }, el('a', { className: 'btn', href: '#r=' + l.use, textContent: 'See it in a real robot', onclick: () => document.getElementById('studio').scrollIntoView() }), ...(i < LESSONS.length - 1 ? [el('button', { type: 'button', textContent: 'Next lesson →', onclick: () => open(i + 1) })] : [el('a', { className: 'btn', href: '#design', textContent: 'Now design a robot →' })])));
-    calc(); bar();
-  }
-  open(Math.max(0, LESSONS.findIndex((_, i) => !done.has(i))));
-}
-function draw(c, pts) { const x = c.getContext('2d'), w = c.width, h = c.height, Y = v => h - 24 - v * (h - 60) / 1.6; x.fillStyle = '#0a1740'; x.fillRect(0, 0, w, h); x.strokeStyle = '#fbbf24'; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(0, Y(1)); x.lineTo(w, Y(1)); x.stroke(); x.setLineDash([]); x.fillStyle = '#fde68a'; x.font = '14px Arial'; x.fillText('Target', 8, Y(1) - 6); x.fillStyle = '#cfe0ff'; x.fillText('0 s', 6, h - 6); x.fillText('4 s', w - 30, h - 6); x.strokeStyle = '#22d3ee'; x.lineWidth = 3; x.beginPath(); pts.forEach((p, i) => x.lineTo(i / (pts.length - 1) * w, Math.max(2, Math.min(h, Y(p))))); x.stroke(); }

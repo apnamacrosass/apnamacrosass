@@ -1,0 +1,16 @@
+/* Course screen (js/course-ui.js) and design forms */
+.cprog { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-weight: 700; }
+.cprog i { flex: 1; height: 9px; border-radius: 9px; background: var(--line); overflow: hidden; } .cprog i b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #39e58c); transition: width .4s; }
+.cgrid2 { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 14px; align-items: start; }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.clist button { width: 100%; display: flex; gap: 10px; text-align: left; justify-content: flex-start; align-items: center; font-size: 14px; white-space: normal; }
+.clist button[aria-current=step], .mcats button.did[aria-pressed=true] { background: linear-gradient(135deg, #1d4ed8, #0e7490); color: #fff; }
+.clist button.did b::after, .mcats button.did::after { content: " ✅"; }
+.cbox, #dBrief { display: grid; gap: 12px; } .cbox p, #dBrief p { margin: 0; }
+.cfx { margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(34,211,238,.12); border-left: 4px solid #22d3ee; font: 600 16px/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.cins, .dform { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.dform { margin-top: 14px; } .cin input[type=range] { width: 100%; }
+.cres { font-weight: 800; font-size: 18px; } .cpid { width: 100%; border-radius: 10px; }
+.cq { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; } .cq input { width: 150px; }
+.cpre button { min-height: 38px; font-size: 14px; }
+@media (max-width: 900px) { .cgrid2 { grid-template-columns: minmax(0, 1fr); } .clist { grid-template-columns: 1fr 1fr; } }
