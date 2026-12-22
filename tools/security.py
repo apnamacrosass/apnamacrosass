@@ -37,6 +37,12 @@ PAGES = {
         'img-src': ['https://cdn.razorpay.com'],
     },
     'earn.html': {'connect-src': CURRENCY},
+    # World Explorer: map, search, weather, places and photos, straight from public services
+    'drive.html': {
+        'connect-src': ['https://tiles.openfreemap.org', 'https://photon.komoot.io', 'https://api.open-meteo.com', 'https://air-quality-api.open-meteo.com', 'https://en.wikipedia.org', 'https://commons.wikimedia.org'],
+        'img-src': ['https://tiles.openfreemap.org', 'https://upload.wikimedia.org'],
+        'frame-src': ['https://www.youtube-nocookie.com'],
+    },
     # The code playground runs the visitor's own JavaScript and Python (Pyodide from jsDelivr)
     # inside workers and a sandboxed frame, which inherit this page's policy; that needs eval,
     # WebAssembly and inline scripts here, and only here.

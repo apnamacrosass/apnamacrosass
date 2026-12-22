@@ -22,9 +22,9 @@ GROUPS = [
         ('GPU cloud', [('Choose a GPU', 'index.html#gpus'), ('GPU and CPU cloud', 'index.html#cloud'), ('Buy tokens', 'index.html#wallet')]),
         ('AI', [('AI and LLMs', 'index.html#ai'), ('Quantum computers', 'index.html#quantum'), ('Assistant', 'index.html#assistant')]),
         ('3D data center', [('3D lab', 'index.html#lab'), ('Design lab', 'index.html#designlab'), ('Build a server', 'index.html#assembly'), ('Power and network', 'index.html#connections'), ('Cooling', 'index.html#cooling'), ('Simulation', 'index.html#simulation'), ('Renewables', 'index.html#renewables')])]),
-    ('space', '🌍', 'Space and games', '#a78bfa', 'space.html', 'Fly to every planet, visit every country and drive there.', [
+    ('space', '🌍', 'Space and Earth', '#a78bfa', 'space.html', 'Fly to every planet and explore the real streets of any city.', [
         ('Space', [('Planet explorer', 'space.html'), ('Every country on Earth', 'space.html#earth'), ('Space physics', 'space.html#physics'), ('Sun to computers in 3D', 'index.html#home3d')]),
-        ('Game', [('World Drive 3D', 'drive.html')])]),
+        ('Real world', [('World Explorer: any city', 'drive.html')])]),
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
         ('Office', [('Sheets: Excel files', 'tools.html#sheet'), ('Docs: Word files', 'tools.html#doc'), ('Mail: send with Outlook', 'tools.html#mail'), ('My drive', 'tools.html#drive')]),
         ('Developer', [('Code playground', 'tools.html#play'), ('Developer tools', 'tools.html#dev'), ('Live tech news', 'tools.html#news')]),

@@ -335,3 +335,5 @@ button.danger:disabled, .stabbar button:disabled { opacity: .45; cursor: not-all
 @media (max-width: 560px) { .ptop .pig, .pli { width: 38px; } .socpair { gap: 4px; } }
 .morelist .mmain { display: grid; }
 @media (max-width: 1240px) { #pnav { background: rgb(10,24,66); max-height: calc(100vh - 66px); overflow: auto; } }
+
+html { overflow-x: clip; }

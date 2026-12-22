@@ -10,7 +10,7 @@ export const TOOLS = [
   { href: 'space.html', icon: '🪐', title: 'Planet explorer', status: 'live', text: 'The Sun, eight planets and the Moon in 3D: zoom, look inside, sounds, voice and a jump test.', c: '#a78bfa' },
   { href: 'space.html#earth', icon: '🌍', title: 'Every country on Earth', status: 'live', text: '250 countries and places on a 3D globe, with facts, a passport and a find-the-country game.', c: '#38bdf8' },
   { href: 'space.html#physics', icon: '🧮', title: 'Space physics', status: 'live', text: 'Ten lessons on gravity, orbits, light and rockets, with calculators and questions.', c: '#facc15' },
-  { href: 'drive.html', icon: '🚗', title: 'World Drive', status: 'live', text: 'A 3D driving game for every country: correct side, landmarks, auto drive and questions.', c: '#f87171' },
+  { href: 'drive.html', icon: '🌍', title: 'World Explorer', status: 'live', text: 'Walk, ride or drive on the real streets of any city, with live time and weather and real places to find.', c: '#f87171' },
   { href: 'robots.html#course', icon: '🎓', title: 'Robotics course', status: 'live', text: 'Ten lessons with real formulas, live calculators, voice and a check question each.', c: '#39e58c' },
   { href: 'robots.html#design', icon: '📐', title: 'Robot Design Studio', status: 'live', text: 'Choose motors, gears, sizes and battery for nine real jobs. Physics decides if your robot works.', c: '#fb923c' },
   { href: 'models.html', icon: '🧊', title: '1000 3D models', status: 'live', text: 'Original 3D designs to view, recolour and download as GLB, STL, OBJ or PNG.', c: '#a78bfa' },
