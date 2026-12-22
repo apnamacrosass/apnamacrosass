@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security: end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotics Lab: 50 robots in 3D with parts, wiring, building, programming and deployment | ApNamaCroSasS</title>
+<meta name="description" content="Explore 50 famous robots in 3D: Atlas, Spot, Unitree Go2, Perseverance, da Vinci, TAARA, Daksh and more. See every part and wire, build them step by step, program them and practise deployment.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/site.js" defer></script>
+<style>
+.mcats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.mcats button { min-height: 40px; font-size: 14px; }
+.mcats button[aria-pressed=true], .rbtabs button[aria-selected=true], .rbchips button[aria-pressed=true] { background: linear-gradient(135deg, #1d4ed8, #0e7490); color: #fff; border-color: #3b82f6; }
+.mbar { font-weight: 700; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
+.mgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .mgrid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+.mcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.mcard .open { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.mcard .open[aria-current=true] { box-shadow: inset 0 0 0 3px #3b82f6; }
+.mthumb { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; background: #1a3a80; }
+.mcap { display: grid; gap: 2px; padding: 9px 11px 11px; }
+.mnum { font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.mname { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.did .mname::after { content: " ✅"; }
+.rbfor { font-size: 13px; color: var(--mute); line-height: 1.35; }
+.rbgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr); gap: 14px; align-items: start; }
+.rbgrid > * { min-width: 0; }
+.rbleft { position: sticky; top: 78px; }
+#rbStage { position: relative; height: min(62vh, 580px); min-height: 360px; border-radius: 16px; overflow: hidden; background: #12295f; border: 1px solid var(--line); }
+#rbStage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.rbhint { position: absolute; left: 10px; bottom: 8px; font-size: 12.5px; color: #e2ecff; background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 8px; pointer-events: none; }
+#rbMsg { position: absolute; left: 10px; right: 10px; top: 10px; font-size: 14px; color: #fff; pointer-events: none; }
+#rbMsg:not(:empty) { background: rgba(3,8,25,.72); padding: 7px 10px; border-radius: 10px; }
+.rbhead { display: grid; gap: 4px; margin: 0 0 12px; }
+.rbhead h2 { font-size: clamp(24px, 3.4vw, 34px); }
+.rbtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.rbtabs button { min-height: 42px; font-size: 13.5px; padding: 6px 9px; }
+#rbPanel { display: grid; gap: 11px; }
+#rbPanel > * { min-width: 0; margin: 0; }
+#rbPanel h3 { font-size: 18px; margin: 0; }
+.rbchips, .rbopts { display: flex; flex-wrap: wrap; gap: 6px; }
+.rbchips button { min-height: 36px; font-size: 13.5px; padding: 4px 10px; }
+.rbopts { display: grid; grid-template-columns: 1fr 1fr; margin: 8px 0; }
+.rbinfo { border-left: 4px solid #3b82f6; padding: 2px 0 2px 12px; display: grid; gap: 6px; }
+.rbinfo p, #rbWires p { margin: 0; }
+.rbrel { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 14px; }
+.wdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--w); margin-right: 7px; border: 1px solid rgba(0,0,0,.35); vertical-align: -1px; }
+.rbkey { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14.5px; }
+.rbkey label, .rbsw { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+#rbWires { display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+.rbtab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rbtab th, .rbtab td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.rbw { min-height: 34px; font-size: 13px; padding: 3px 8px; white-space: nowrap; }
+.rbsteps { display: flex; gap: 6px; flex-wrap: wrap; }
+.rbsteps button { width: 42px; min-height: 42px; padding: 0; font-weight: 700; }
+.rbsteps button[aria-current=step] { background: linear-gradient(135deg, #1d4ed8, #0e7490); color: #fff; }
+#rbCode { width: 100%; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.rbhelp { font-size: 13.5px; color: var(--mute); }
+.rbans { font-weight: 600; min-height: 1.4em; }
+.rbpre { overflow: auto; max-height: 340px; font-size: 13px; background: var(--code); padding: 12px; border-radius: 10px; }
+.rbdep { padding-left: 22px; margin: 0; display: grid; gap: 7px; font-size: 14.5px; }
+.rbdep label { display: flex; gap: 9px; align-items: flex-start; }
+.rbdep input { flex: none; margin-top: 4px; }
+.rbsteps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .rbgrid { grid-template-columns: minmax(0, 1fr); } .rbleft { top: 0; z-index: 3; position: relative; } #rbStage { height: 46vh; min-height: 300px; } }
+</style>
+<script src="js/vendor/three/three.min.js" defer></script>
+<script src="js/vendor/three/OrbitControls.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="create.html#projects">Projects</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><details class="more"><summary>More</summary><div class="morelist"><div class="mg"><p class="mhd">3D labs</p><a href="index.html#home3d">Sun to computers in 3D</a><a href="index.html#lab">3D data center lab</a><a href="index.html#designlab">3D Design Lab</a><a href="robots.html" aria-current="page">Robotics lab</a><a href="models.html">1000 3D models</a></div><div class="mg"><p class="mhd">Tools</p><a href="tools.html#sheet">Sheets (Excel files)</a><a href="tools.html#doc">Docs (Word files)</a><a href="tools.html#mail">Mail (send with Outlook)</a><a href="tools.html">All free tools</a></div><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">Careers</p><a href="jobs.html">Job portal</a><a href="earn.html">Student earning offers</a></div><div class="mg"><p class="mhd">Help</p><a href="feedback.html">Feedback and support</a><a href="policy.html">Privacy and terms</a></div></div></details></nav>
+  <div class="pact">
+    <a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"><span class="igt">@apnamacrosass</span></a>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="phero"><div class="wrap">
+  <p class="kick">ApNamaCroSasS Robotics Lab</p>
+  <h1>See how 50 famous robots work, down to the last wire</h1>
+  <p class="lead">Pick a robot and open it in 3D. Look at each part, follow every wire, build it in seven steps, program it, and practise putting it to work.</p>
+  <div class="row" style="margin-top:14px"><a class="btn pri" href="#studio">Open the lab</a><a class="btn" href="#robots">See all 50 robots</a></div>
+</div></section>
+
+<section class="psec" id="studio" aria-labelledby="rbName"><div class="wrap">
+  <div class="rbhead"><p class="mnum" id="rbNum"></p><h2 id="rbName">Robot</h2><p class="rbfor" id="rbMeta"></p><p><b>Used for:</b> <span id="rbUse"></span>. <span id="rbFact"></span></p>
+    <div class="row"><button type="button" id="rbPrev">← Previous robot</button><button type="button" id="rbNext">Next robot →</button><a class="btn" id="rbSite" target="_blank" rel="noopener noreferrer">Official website ↗</a></div></div>
+  <div class="rbgrid">
+    <div class="rbleft"><div id="rbStage"><p id="rbMsg" aria-live="polite"></p><span class="rbhint">Drag to turn · scroll or pinch to zoom</span></div><div class="row" style="margin-top:8px"><button type="button" id="rbView">Reset view</button></div></div>
+    <div class="card"><div class="rbtabs" id="rbTabs" role="tablist" aria-label="Robot lab"></div><div id="rbPanel" role="tabpanel"></div></div>
+  </div>
+  <p class="note" style="margin-top:12px">These are our own learning models. They show the usual parts and wiring for each type of robot, not the maker's secret drawings. Real companies do not share their full wiring. Robot names belong to their makers, and we are not connected with them.</p>
+</div></section>
+
+<section class="psec" id="robots" aria-labelledby="robotsH"><div class="wrap">
+  <div class="head"><h2 id="robotsH">🤖 All 50 robots</h2><p>Choose a group or search by name, maker or country.</p></div>
+  <div class="mcats" id="rbCats" role="group" aria-label="Robot group"></div>
+  <label class="f">Search<input id="rbQ" type="search" placeholder="e.g. Spot, NASA, India, warehouse" autocomplete="off"></label>
+  <div class="mbar"><span id="rbCount" aria-live="polite"></span><span id="rbDone" class="note"></span></div>
+  <ul class="mgrid" id="rbList"></ul>
+</div></section>
+
+<section class="psec" id="start" aria-labelledby="startH"><div class="wrap">
+  <div class="head"><h2 id="startH">How people learn to build robots</h2><p>Nobody starts with a humanoid. This is a good order for a beginner.</p></div>
+  <div class="rbsteps3">
+    <div class="card"><h3>1. Light and motors</h3><p>Use an Arduino or similar board with a small battery. Blink a light, then turn one motor. You learn power, ground and signal wires.</p></div>
+    <div class="card"><h3>2. A two-wheel robot</h3><p>Add a motor driver and a distance sensor. Make it drive and stop before a wall. This is a small version of a warehouse robot.</p></div>
+    <div class="card"><h3>3. Python and ROS 2</h3><p>Move to a small computer such as a Raspberry Pi. Learn Python, then ROS 2, which many real robots use.</p></div>
+    <div class="card"><h3>4. Simulation</h3><p>Use a free simulator such as Gazebo to test walking and arm movements. Falling over costs nothing there.</p></div>
+    <div class="card"><h3>5. An arm or a robot dog</h3><p>Build or use a small arm or four-legged kit. Learn joint angles, balance and safety.</p></div>
+    <div class="card"><h3>6. A real job</h3><p>Pick one real problem, such as carrying boxes in a school. Test, deploy, watch and improve.</p></div>
+  </div>
+  <p class="note info" style="margin-top:14px"><b>Stay safe:</b> start with low-voltage batteries. Never open a lithium battery, and never wire mains power without a trained electrician.</p>
+  <div class="row" style="margin-top:12px"><a class="btn pri" href="learn.html#subjects">Go to the learning center</a><a class="btn" href="https://docs.ros.org" target="_blank" rel="noopener noreferrer">ROS 2 documentation ↗</a><a class="btn" href="https://gazebosim.org" target="_blank" rel="noopener noreferrer">Gazebo simulator ↗</a></div>
+</div></section>
+
+<section class="psec" id="src" aria-labelledby="srcH"><div class="wrap">
+  <details><summary><b id="srcH">Where the facts come from</b></summary><ul>
+    <li>TAARA: <a href="https://analyticsindiamag.com/ai-news/general-autonomy-shows-humanoid-robot-taara-at-army-house-event-ahead-of-vijay-diwas" target="_blank" rel="noopener noreferrer">Analytics India Magazine</a></li>
+    <li>Daksh: <a href="https://drdo.gov.in/robotics" target="_blank" rel="noopener noreferrer">DRDO</a> and <a href="https://www.army-technology.com/projects/remotely-operated-vehicle-rov-daksh/" target="_blank" rel="noopener noreferrer">Army Technology</a></li>
+    <li>DR02: <a href="https://deeprobotics.cn/en/wap/dr02.html" target="_blank" rel="noopener noreferrer">DEEP Robotics</a></li>
+    <li>Svan M2: <a href="https://iitk.ac.in/svan-m2-a-quadruped-robot-research-platform" target="_blank" rel="noopener noreferrer">IIT Kanpur</a></li>
+    <li>Vyommitra: <a href="https://en.wikipedia.org/wiki/Gaganyaan-1" target="_blank" rel="noopener noreferrer">Gaganyaan-1</a></li>
+    <li>IRA 2.0: <a href="https://www.deccanherald.com/city/humanoid-robot-help-bank-clients-666907.html" target="_blank" rel="noopener noreferrer">Deccan Herald</a></li>
+    <li>Unimate: <a href="https://spectrum.ieee.org/unimation-robot" target="_blank" rel="noopener noreferrer">IEEE Spectrum</a></li>
+    <li>AutoStore R5: <a href="https://www.autostoresystem.com/system/robot-r5" target="_blank" rel="noopener noreferrer">AutoStore</a></li>
+    <li>Robonaut 2: <a href="https://www.space.com/40524-robonaut-returns-earth-after-seven-years.html" target="_blank" rel="noopener noreferrer">Space.com</a></li>
+    <li>M-2000iA: <a href="https://www.fanucamerica.com/products/robot/m-2000ia-2300" target="_blank" rel="noopener noreferrer">FANUC</a></li>
+  </ul><p class="note">The other robot notes are general knowledge. Check the maker's website before you rely on a number.</p></details>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p></div>
+  <nav aria-label="Platform"><b>Platform</b><a href="learn.html">Learn</a><a href="explore.html">Explore</a><a href="create.html">Create</a><a href="community.html">Community</a><a href="earn.html">Earn</a><a href="about.html">About</a></nav>
+  <nav aria-label="Tools"><b>Tools and labs</b><a href="tools.html#sheet">Sheets, Docs and Mail</a><a href="tools.html">All free tools</a><a href="robots.html">Robotics lab</a><a href="models.html">1000 3D models</a><a href="index.html#designlab">3D Design Lab</a><a href="jobs.html">Job portal</a></nav>
+  <div><b>Contact</b><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="feedback.html">Feedback and support</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn: Co-founder Shankar Kumar</a><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+</div></footer>
+<script type="module" src="js/robots/lab.js"></script>
+</body>
+</html>

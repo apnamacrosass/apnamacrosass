@@ -21,6 +21,7 @@ The site is static (HTML, CSS, JavaScript, three.js). It needs no build step and
 | 11 Library | All 47 components, with search and zone filters |
 | GPU and CPU cloud | 54 GPUs and CPUs with a 3D model and a 30-second design video each, a server builder priced in tokens per hour, saved servers, compare, and a request by email or Instagram |
 | Buy tokens | Token packs. With the server: account, balance, history and payment through Razorpay. Without it: example packs and an email or Instagram link |
+| Robotics lab (`robots.html`) | 50 robots as original 3D learning models. Tap parts, follow colour-coded wires, a wiring quiz, seven build steps, a small command language that moves the robot, a deployment checklist and a practice mission. Wiring is typical for each robot type, not the maker's own drawings. Data in `js/robots/data.js`, models in `js/robots/build3d.js` |
 | 12 Contact | apnamacrosass@gmail.com and Instagram @apnamacrosass |
 
 ## Learn, create, community and earn pages

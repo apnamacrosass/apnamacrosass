@@ -6,6 +6,7 @@
 export const TOOLS = [
   { href: 'index.html#designlab', icon: '🛠️', title: '3D Design Lab', status: 'live', text: 'Build LED, solar, battery, cooling and cable setups in 3D. The lab checks your design with real formulas.', c: '#39e58c' },
   { href: '#lab3d', icon: '☀️', title: 'Solar and wind experiments', status: 'live', text: 'Tilt a 3D solar panel against the sun and size a wind turbine with real physics.', c: '#facc15' },
+  { href: 'robots.html', icon: '🤖', title: 'Robotics lab', status: 'live', text: '50 famous robots in 3D: parts, wiring, building, programming and deployment.', c: '#22d3ee' },
   { href: 'models.html', icon: '🧊', title: '1000 3D models', status: 'live', text: 'Original 3D designs to view, recolour and download as GLB, STL, OBJ or PNG.', c: '#a78bfa' },
   { href: 'tools.html#canvas', icon: '🎨', title: 'Design canvas', status: 'live', text: 'Sketch diagrams and product ideas, then export a PNG.', c: '#f472b6' },
   { href: 'tools.html#play', icon: '⌨', title: 'Code playground', status: 'live', text: 'Prototype in HTML, JavaScript or Python right in the browser.', c: '#60a5fa' },
