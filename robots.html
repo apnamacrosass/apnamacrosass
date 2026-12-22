@@ -10,12 +10,14 @@
 <title>Robotics Lab: 50 robots in 3D with parts, wiring, building, programming and deployment | ApNamaCroSasS</title>
 <meta name="description" content="Explore 50 famous robots in 3D: Atlas, Spot, Unitree Go2, Perseverance, da Vinci, TAARA, Daksh and more. See every part and wire, build them step by step, program them and practise deployment.">
 <link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
-<script src="js/theme.js?v=c4623882ba"></script>
+<script src="js/theme.js?v=2347c860cb"></script>
+<link rel="stylesheet" href="css/views.css?v=2347c860cb">
+<script src="js/views.js?v=2347c860cb"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pages.css?v=c4623882ba">
-<link rel="stylesheet" href="css/course.css?v=c4623882ba">
-<script src="js/site.js?v=c4623882ba" defer></script>
+<link rel="stylesheet" href="css/pages.css?v=2347c860cb">
+<link rel="stylesheet" href="css/course.css?v=2347c860cb">
+<script src="js/site.js?v=2347c860cb" defer></script>
 <style>
 .mcats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .mcats button { min-height: 40px; font-size: 14px; }
@@ -85,8 +87,8 @@
 .dchk li { display: grid; gap: 2px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid #22c55e; background: var(--panel); } .dchk li.no { border-left-color: #ef4444; } .dchk code { font-size: 12.5px; color: var(--mute); }
 @media (max-width: 900px) { .rbwhy { grid-template-columns: minmax(0, 1fr); } }
 </style>
-<script src="js/vendor/three/three.min.js?v=c4623882ba" defer></script>
-<script src="js/vendor/three/OrbitControls.js?v=c4623882ba" defer></script>
+<script src="js/vendor/three/three.min.js?v=2347c860cb" defer></script>
+<script src="js/vendor/three/OrbitControls.js?v=2347c860cb" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,7 +109,8 @@
   <div class="row" style="margin-top:14px"><a class="btn pri" href="#studio">Open the lab</a><a class="btn" href="#robots">See all 50 robots</a></div>
 </div></section>
 
-<section class="psec" id="studio" aria-labelledby="rbName"><div class="wrap">
+<nav id="vnav" aria-label="Topics"></nav>
+<section class="psec" id="studio" aria-labelledby="rbName" data-view="" data-t="🤖 Robot in 3D" data-home data-hash="^r="><div class="wrap">
   <div class="rbhead"><p class="mnum" id="rbNum"></p><h2 id="rbName">Robot</h2><p class="rbfor" id="rbMeta"></p><p><b>Used for:</b> <span id="rbUse"></span>. <span id="rbFact"></span></p>
     <div class="rbwhy"><div><b>Why it was built</b><p id="rbWhy"></p></div><div><b>Why a robot, not a person</b><p id="rbInstead"></p></div><div><b>What it cannot do well</b><p id="rbLimit"></p></div></div>
     <div class="row"><button type="button" id="rbPrev">← Previous robot</button><button type="button" id="rbNext">Next robot →</button><button type="button" id="rbSay" class="pri">🔊 Listen</button><a class="btn" id="rbSite" target="_blank" rel="noopener noreferrer">Official website ↗</a></div></div>
@@ -118,7 +121,7 @@
   <p class="note" style="margin-top:12px">These are our own learning models. They show the usual parts and wiring for each type of robot, not the maker's secret drawings. Real companies do not share their full wiring. Robot names belong to their makers, and we are not connected with them.</p>
 </div></section>
 
-<section class="psec" id="robots" aria-labelledby="robotsH"><div class="wrap">
+<section class="psec" id="robots" aria-labelledby="robotsH" data-view="" data-t="📋 All 50 robots"><div class="wrap">
   <div class="head"><h2 id="robotsH">🤖 All 50 robots</h2><p>Choose a group or search by name, maker or country.</p></div>
   <div class="mcats" id="rbCats" role="group" aria-label="Robot group"></div>
   <label class="f">Search<input id="rbQ" type="search" placeholder="e.g. Spot, NASA, India, warehouse" autocomplete="off"></label>
@@ -126,13 +129,13 @@
   <ul class="mgrid" id="rbList"></ul>
 </div></section>
 
-<section class="psec" id="course" aria-labelledby="courseH"><div class="wrap">
+<section class="psec" id="course" aria-labelledby="courseH" data-view="" data-t="🎓 Course"><div class="wrap">
   <div class="head"><h2 id="courseH">🎓 Robotics course</h2><p>Ten lessons with the real formulas. Change the numbers, see the result, then answer one question to pass.</p></div>
   <div class="cprog"><span id="cProg" aria-live="polite"></span><i><b id="cBar"></b></i></div>
   <div class="cgrid2"><ol class="clist" id="cList"></ol><div class="card cbox" id="cBox"></div></div>
 </div></section>
 
-<section class="psec" id="design" aria-labelledby="designH"><div class="wrap">
+<section class="psec" id="design" aria-labelledby="designH" data-view="" data-t="📐 Design studio"><div class="wrap">
   <div class="head"><h2 id="designH">📐 Robot Design Studio</h2><p>Design a robot for a real job. You choose the motors, gears, sizes and battery. The studio checks your design with real formulas, and it is not easy to pass.</p></div>
   <div class="mcats" id="dMis" role="group" aria-label="Mission"></div><p class="note" id="dWon" aria-live="polite" style="margin-bottom:12px"></p>
   <div class="rbgrid"><div class="rbleft"><div id="dStage" class="stage3"></div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="dTest">▶ Test my design</button><button type="button" id="dReset">Start values</button></div><div id="dOut" aria-live="polite" style="margin-top:12px"></div></div>
@@ -140,7 +143,7 @@
   <p class="note" style="margin-top:12px">The motors are teaching examples, not products. The formulas are the standard first check. A real robot also needs detailed drawings, safety tests and a prototype.</p>
 </div></section>
 
-<section class="psec" id="start" aria-labelledby="startH"><div class="wrap">
+<section class="psec" id="start" aria-labelledby="startH" data-view="" data-t="🚀 How to start"><div class="wrap">
   <div class="head"><h2 id="startH">How people learn to build robots</h2><p>Nobody starts with a humanoid. This is a good order for a beginner.</p></div>
   <div class="rbsteps3">
     <div class="card"><h3>1. Light and motors</h3><p>Use an Arduino or similar board with a small battery. Blink a light, then turn one motor. You learn power, ground and signal wires.</p></div>
@@ -175,6 +178,6 @@
   <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a></nav>
   <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
-<script type="module" src="js/robots/lab.js?v=c4623882ba"></script>
+<script type="module" src="js/robots/lab.js?v=2347c860cb"></script>
 </body>
 </html>
