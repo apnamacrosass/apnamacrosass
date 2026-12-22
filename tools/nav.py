@@ -4,7 +4,7 @@ sidebar and hub tiles of the home page. Edit GROUPS, then run:
     python3 tools/nav.py && python3 tools/security.py
 Links to pages that do not exist are left out. Safe to run many times.
 """
-import pathlib, re
+import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IG = 'https://www.instagram.com/apnamacrosass/'
@@ -106,8 +106,16 @@ def between(s, a, b, new):
     return s[:i] + '\n' + new + '\n' + s[s.index(b, i):]
 
 
+# A version made from the content of every style and script. It goes on the links in each page, so a
+# browser never shows an old design from its cache after an update.
+h = hashlib.sha256()
+for f in sorted([*ROOT.glob('css/*.css'), *(x for x in ROOT.glob('js/**/*.js'))]):
+    h.update(f.read_bytes())
+VERSION = h.hexdigest()[:10]
+
 for f in sorted(ROOT.glob('*.html')):
     s = f.read_text(encoding='utf-8')
+    s = re.sub(r'((?:src|href)="(?:js|css)/[^"?]+\.(?:js|css))(?:\?v=\w+)?"', rf'\1?v={VERSION}"', s)
     if f.name == 'index.html':
         s = between(s, '<!-- side: start -->', '<!-- side: end -->', '    ' + sidebar())
         s = re.sub(r'<nav class="htop".*?</nav>', lambda _: '<nav class="htop" aria-label="Main areas">' + ''.join(f'<a href="{g[4].replace("index.html#", "#")}">{g[2]}</a>' for g in groups()) + '</nav>', s, count=1, flags=re.S)

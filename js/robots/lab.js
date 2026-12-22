@@ -5,6 +5,7 @@ import { say, hush, canSay } from '../say.js';
 import { LESSONS, pidSim } from './course.js';
 import { initCourse } from '../course-ui.js';
 import { initDesign } from './design.js';
+import { JOBS, startWork } from './work.js';
 import { buildRobot, buildWires, disposeAll, WIRE } from './build3d.js';
 
 const T = window.THREE, $ = id => document.getElementById(id);
@@ -15,7 +16,7 @@ const DONE = 'apnama-robots-done';
 let done = new Set(); try { done = new Set(JSON.parse(localStorage.getItem(DONE) || '[]')); } catch { /* private mode */ }
 const saveDone = () => { try { localStorage.setItem(DONE, JSON.stringify([...done])); } catch { /* ignore */ } };
 
-let cur = null, K = null, wires = null, tab = 'explore', stage3 = null, selected = null, buildStep = 0, blocked = false, mission = false, runner = null, challenge = null, checks = new Set(), wireOn = { power: true, data: true, sensor: true, safety: true };
+let cur = null, K = null, wires = null, tab = 'work', stage3 = null, selected = null, buildStep = 0, blocked = false, mission = false, runner = null, challenge = null, checks = new Set(), wireOn = { power: true, data: true, sensor: true, safety: true };
 
 // ---------- 3D stage ----------
 const lights = s => { s.add(new T.HemisphereLight(0xe0ecff, 0x2a3350, 0.95)); const a = new T.DirectionalLight(0xffffff, 1.35); a.position.set(4, 8, 6); const b = new T.DirectionalLight(0xbcd2ff, 0.5); b.position.set(-6, 4, -5); s.add(a, b); };
@@ -35,14 +36,19 @@ function stage() {
   let down = null; r.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; }); r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 7) return; const b = r.domElement.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam); const see = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }; const hit = ray.intersectObject(world, true).find(h => { if (!see(h.object) || h.object.material.opacity < 0.5) return false; for (let p = h.object; p; p = p.parent) if (p.userData.part) return true; return false; }); if (!hit) return; let p = hit.object; while (!p.userData.part) p = p.parent; pickPart(p.userData.part); });
   loop(); return stage3;
 }
+let job = null, paused = false, rate = 1;
 let booted = false, phase = 0, amount = 0, heading = 0, pos = null, order = [];
 const GROUND = { mars: [0x9a4a2a, 0x7c3a20], moon: [0x8b8f98, 0x6b7078] };
-function load(id, scroll) {
-  const r = ROBOTS.find(x => x.id === id) ?? ROBOTS[0], s = stage(); cur = r; stopRun(); if (K) { s.world.clear(); disposeAll(K.root); if (K.env) disposeAll(K.env); if (wires) disposeAll(wires); }
+// Builds the 3D robot from its parts. Also used to get a clean robot back after it has worked.
+function model(r) {
+  const s = stage(); if (job) { job.stop(); job = null; } halo = null; if (K) { s.world.clear(); disposeAll(K.root); if (K.env) disposeAll(K.env); if (wires) disposeAll(wires); }
   K = buildRobot(r.kind, r.opts); K.root.scale.setScalar(r.opts.scale ?? 1); pos = new T.Group(); pos.add(K.root); s.world.add(pos); if (K.env) s.world.add(K.env);
   // every part instance keeps its own rest position, for the exploded view
   K.root.updateMatrixWorld(true); wires = buildWires(K); K.root.add(wires); wires.visible = false;
   const bx = new T.Box3().setFromObject(K.env ? s.world : K.root), c = bx.getCenter(new T.Vector3()), rad = bx.getBoundingSphere(new T.Sphere()).radius; K.view = { c, rad }; aim();
+}
+function load(id, scroll) {
+  const r = ROBOTS.find(x => x.id === id) ?? ROBOTS[0], s = stage(); cur = r; if (!job) stopRun(); model(r);
   const g = GROUND[K.ground] ?? (K.space ? [0x050914, 0x050914] : [0x24489c, 0]); s.floor.material.color.set(g[0]).convertSRGBToLinear(); s.scene.background.set(K.ground === 'mars' ? '#5b2f22' : K.ground === 'moon' ? '#05070d' : K.space ? '#040814' : '#12295f'); s.grid.visible = !K.ground && !K.space; s.floor.visible = !K.space;
   s.r.domElement.setAttribute('aria-label', `3D model of ${r.n}. Drag to turn it.`);
   heading = 0; phase = 0; amount = 0; selected = null; checks = new Set(); challenge = null; buildStep = 0; order = [...new Set(K.net.map((_, i) => i))];
@@ -59,11 +65,11 @@ function highlight(id) {
   if (halo) { halo.forEach(h => { h.parent?.remove(h); h.geometry.dispose(); h.material.dispose(); }); halo = null; } selected = id; if (!id || !K.inst[id]) return;
   halo = K.inst[id].map(o => { const inv = o.matrixWorld.clone(); o.updateWorldMatrix(true, true); inv.copy(o.matrixWorld).invert(); const b = new T.Box3(); o.traverse(m => { if (m.isMesh && !m.userData.halo) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(inv))); } }); const sz = b.getSize(new T.Vector3()).addScalar(0.014), h = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(sz.x, sz.y, sz.z)), new T.LineBasicMaterial({ color: 0xfde047, depthTest: false, transparent: true })); b.getCenter(h.position); h.renderOrder = 9; o.add(h); return h; });
 }
-function pickPart(id) { if (tab === 'program' || tab === 'deploy') return; highlight(id); if (tab === 'explore') showPart(id); else if (tab === 'wiring' && !challenge) { drawWireRows(id); } else $('rbMsg').textContent = `${pname(id)}: ${PARTS[id][1]}`; }
+function pickPart(id) { if (tab === 'program' || tab === 'deploy' || tab === 'work') return; highlight(id); if (tab === 'explore') showPart(id); else if (tab === 'wiring' && !challenge) { drawWireRows(id); } else $('rbMsg').textContent = `${pname(id)}: ${PARTS[id][1]}`; }
 
 // ---------- animation ----------
 function tick(dt, time) {
-  if (!K) return; const s = stage3;
+  if (!K) return; if (job) { if (!paused) job.tick(dt * rate); return; } const s = stage3;
   if (wires.visible) wires.children.forEach(w => { if (w.visible) { const { curve, dot, ph } = w.userData; dot.position.copy(curve.getPoint(reduce ? 0.5 : (time * 0.45 + ph) % 1)); } });
   if (runner && !(blocked && mission)) { const more = runner(dt); if (!more) { runner = null; endRun(); } }
   const want = runner && !(blocked && mission) ? (runner.move ?? 1) : 0; amount += (want - amount) * Math.min(1, dt * 6); if (amount > 0.002) phase += dt * (K.stride ?? 6);
@@ -97,10 +103,20 @@ function stopRun() { runner = null; mission = false; blocked = false; if (stage3
 function endRun() { const m = $('rbRunMsg'); if (m) m.textContent = mission ? 'Mission finished. The robot is back in place.' : 'Program finished.'; if (mission) { mission = false; stage3.person.visible = false; blocked = false; const b = $('rbPerson'); if (b) { b.disabled = true; b.textContent = `Put ${who()} in the way`; } done.add(cur.id); saveDone(); progress(); } }
 
 // ---------- tabs ----------
-const TABS = [['explore', '🔍 Parts'], ['wiring', '🔌 Wiring'], ['build', '🛠️ Build it'], ['program', '⌨️ Program'], ['deploy', '🚀 Deploy']];
+const TABS = [['work', '🎬 See it work'], ['explore', '🔍 Parts'], ['wiring', '🔌 Wiring'], ['build', '🛠️ Build it'], ['program', '⌨️ Program'], ['deploy', '🚀 Deploy']];
 function setTab(t) {
-  tab = t; stopRun(); highlight(null); challenge = null; document.querySelectorAll('#rbTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-  eachPart(o => { o.visible = true; }); wires.visible = t === 'wiring'; ghost(t === 'explore' || t === 'wiring', t === 'wiring' ? 0.1 : 0.2); if (K.env) K.env.visible = t !== 'wiring' && t !== 'explore' && t !== 'build'; $('rbPanel').textContent = ''; $('rbPanel').setAttribute('aria-labelledby', 'tab-' + t); $('rbMsg').textContent = ''; aim(t === 'program' || t === 'deploy' ? (K.fixed || K.noRoam ? 1.2 : 1.9) : 1); ({ explore, wiring, build, program, deploy })[t]();
+  if (job) model(cur); stage3.grid.visible = !K.ground && !K.space; tab = t; stopRun(); highlight(null); challenge = null; document.querySelectorAll('#rbTabs button').forEach(b => { const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  eachPart(o => { o.visible = true; }); wires.visible = t === 'wiring'; ghost(t === 'explore' || t === 'wiring', t === 'wiring' ? 0.1 : 0.2); if (K.env) K.env.visible = t !== 'wiring' && t !== 'explore' && t !== 'build'; $('rbPanel').textContent = ''; $('rbPanel').setAttribute('aria-labelledby', 'tab-' + t); $('rbMsg').textContent = ''; aim(t === 'program' || t === 'deploy' ? (K.fixed || K.noRoam ? 1.2 : 1.9) : 1); ({ work, explore, wiring, build, program, deploy })[t]();
+}
+// The robot does its real job in its real workplace
+function frame() { const s = stage3, [x, y, z, R] = job.view, d = R / Math.sin(T.MathUtils.degToRad(s.cam.fov) / 2) * 0.95 * Math.max(1, 1.15 / s.cam.aspect); s.ctl.target.set(x, y, z); s.cam.position.set(x, y, z).add(new T.Vector3(...job.dir).normalize().multiplyScalar(d)); s.ctl.minDistance = d * 0.15; s.ctl.maxDistance = d * 3; s.ctl.autoRotate = false; }
+function work() {
+  const p = $('rbPanel'), J = JOBS[cur.id], li = J.steps.map(t => el('li', { textContent: t })), num = el('b', { textContent: '0' }), play = el('button', { type: 'button', className: 'pri' }), slow = el('button', { type: 'button' }), read = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }), pick = el('select', { id: 'rbJob' }, ...ROBOTS.map(r => el('option', { value: r.id, textContent: `${JOBS[r.id].title} · ${r.n}`, selected: r === cur })));
+  const show = () => { play.textContent = paused ? '▶ Start work' : '⏸ Pause'; slow.textContent = `Speed ${rate}×`; }; paused = reduce;
+  const begin = () => { if (job) model(cur); ghost(false); wires.visible = false; if (K.env) K.env.visible = true; stage3.grid.visible = false; num.textContent = '0'; job = startWork(cur.id, K, pos, stage3.world, { step: (i, extra) => { li.forEach((x, j) => x.classList.toggle('on', j === i)); const t = extra ?? J.steps[i]; if ($('rbMsg').textContent !== t) $('rbMsg').textContent = t; }, count: n => { num.textContent = n; } }); };
+  play.onclick = () => { paused = !paused; show(); }; slow.onclick = () => { rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1; show(); }; read.onclick = () => say(`${cur.n}. ${J.title}. ${J.steps.join('. ')}.`, read); pick.onchange = () => load(pick.value);
+  p.append(el('h3', { textContent: J.title }), el('p', { className: 'rbcount' }, num, ' ' + J.unit), el('ol', { className: 'rbdo' }, ...li), el('div', { className: 'row' }, play, slow, el('button', { type: 'button', textContent: '↻ Start again', onclick: () => { begin(); paused = false; show(); } }), read), el('p', {}, el('b', { textContent: 'Why a robot does this: ' }), WHY[cur.id][1]), el('label', { className: 'f' }, 'Choose another job', pick), el('div', { className: 'row' }, el('button', { type: 'button', textContent: '🛠️ Build this robot', onclick: () => { buildStep = 0; setTab('build'); } })), el('p', { className: 'rbhelp', textContent: 'This is a teaching animation. It shows the order of the work, not the exact speed or control of the real robot.' }));
+  show(); begin(); frame();
 }
 const partIds = () => K.parts.filter(p => PARTS[p]);
 function explore() {
@@ -132,7 +148,7 @@ function build() {
   ghost(buildStep === 5, 0.1); eachPart((o, id, s) => { o.visible = s <= buildStep + 1; }); if (buildStep === 6) wires.visible = false;
   p.append(el('div', { className: 'rbsteps', role: 'group', 'aria-label': 'Build steps' }, ...STAGES.map((x, i) => el('button', { type: 'button', textContent: i + 1, 'aria-label': `Step ${i + 1}: ${x.t}`, 'aria-current': i === buildStep ? 'step' : 'false', onclick: () => { buildStep = i; build(); } }))), el('h3', { textContent: `Step ${buildStep + 1}: ${st.t}` }), el('p', { textContent: st.d[g] ?? st.d._ }));
   if (ids.length) p.append(el('p', {}, el('b', { textContent: 'Parts in this step: ' }), ids.map(pname).join(', ') + '.')); p.append(el('p', {}, el('b', { textContent: 'Tools: ' }), st.tool + '.'), el('p', { className: 'note info' }, el('b', { textContent: 'Check before you go on: ' }), st.check));
-  p.append(el('div', { className: 'row' }, ((b) => { b.onclick = () => say(`Step ${buildStep + 1}. ${st.t}. ${st.d[g] ?? st.d._} Check before you go on. ${st.check}`, b); b.hidden = !canSay; return b; })(el('button', { type: 'button', textContent: '🔊 Listen' })), el('button', { type: 'button', textContent: '← Back', disabled: buildStep === 0, onclick: () => { buildStep--; build(); } }), el('button', { type: 'button', className: 'pri', textContent: buildStep === 6 ? 'Now program it →' : 'Next step →', onclick: () => { if (buildStep === 6) setTab('program'); else { buildStep++; build(); } } })));
+  p.append(el('div', { className: 'row' }, ((b) => { b.onclick = () => say(`Step ${buildStep + 1}. ${st.t}. ${st.d[g] ?? st.d._} Check before you go on. ${st.check}`, b); b.hidden = !canSay; return b; })(el('button', { type: 'button', textContent: '🔊 Listen' })), el('button', { type: 'button', textContent: '← Back', disabled: buildStep === 0, onclick: () => { buildStep--; build(); } }), el('button', { type: 'button', className: 'pri', textContent: buildStep === 6 ? '⚡ Switch it on and see it work →' : 'Next step →', onclick: () => { if (buildStep === 6) setTab('work'); else { buildStep++; build(); } } })));
   // new parts drop into place
   if (!reduce) K.root.traverse(o => { if (o.userData.part && o.userData.stage === buildStep + 1) { o.userData.y0 ??= o.position.y; const y0 = o.userData.y0, t0 = performance.now(); const go = () => { const k = ease((performance.now() - t0) / 700); o.position.y = y0 + (1 - k) * 0.35; if (k < 1 && tab === 'build') requestAnimationFrame(go); else o.position.y = y0; }; go(); } });
 }
@@ -175,7 +191,7 @@ function init() {
   const cats = $('rbCats'); const mk = (id, n) => el('button', { type: 'button', textContent: n, 'aria-pressed': String(cat === id), onclick: e => { cat = id; cats.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); list(); } }); cats.append(mk('all', `All ${ROBOTS.length}`), ...CATS.map(c => mk(c.id, `${c.i} ${c.n}`)));
   $('rbQ').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); list(); });
   const tb = $('rbTabs'); TABS.forEach(([t, n]) => tb.append(el('button', { type: 'button', role: 'tab', id: 'tab-' + t, 'data-t': t, 'aria-controls': 'rbPanel', textContent: n, onclick: () => setTab(t) }))); tb.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const i = (TABS.findIndex(x => x[0] === tab) + d + TABS.length) % TABS.length; setTab(TABS[i][0]); $('tab-' + tab).focus(); });
-  const go = d => load(ROBOTS[(ROBOTS.indexOf(cur) + d + ROBOTS.length) % ROBOTS.length].id); $('rbPrev').onclick = () => go(-1); $('rbNext').onclick = () => go(1); $('rbView').onclick = () => aim(tab === 'program' || tab === 'deploy' ? 1.6 : 1);
+  const go = d => load(ROBOTS[(ROBOTS.indexOf(cur) + d + ROBOTS.length) % ROBOTS.length].id); $('rbPrev').onclick = () => go(-1); $('rbNext').onclick = () => go(1); $('rbView').onclick = () => job ? frame() : aim(tab === 'program' || tab === 'deploy' ? 1.6 : 1);
   list(); load((location.hash.match(/r=([\w-]+)/) || [])[1] ?? 'atlas'); addEventListener('hashchange', () => { const m = location.hash.match(/r=([\w-]+)/); if (m && m[1] !== cur.id) load(m[1]); });
 }
 init(); initCourse({ lessons: LESSONS, key: 'apnama-robot-course', plot: v => pidSim(v).pts, foot: l => [el('a', { className: 'btn', href: '#r=' + l.use, textContent: 'See it in a real robot', onclick: () => $('studio').scrollIntoView() }), el('a', { className: 'btn', href: '#design', textContent: 'Design a robot' })] }); initDesign();
