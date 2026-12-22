@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <!-- security: start -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tiles.openfreemap.org https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org https://photon.komoot.io https://api.open-meteo.com https://air-quality-api.open-meteo.com https://en.wikipedia.org https://commons.wikimedia.org; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tiles.openfreemap.org https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://zsnltxufxeqgdlpdgrsk.supabase.co https://tiles.openfreemap.org https://photon.komoot.io https://api.open-meteo.com https://air-quality-api.open-meteo.com https://en.wikipedia.org https://commons.wikimedia.org; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- security: end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World Explorer: walk, ride or drive in any real city | ApNamaCroSasS</title>
 <meta name="description" content="Choose any city in the world and walk, ride or drive on its real streets. See the live time, weather and air, real photos of the spot, and real places to find.">
 <link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
-<script src="js/theme.js?v=90fafb9274"></script>
+<script src="js/theme.js?v=4ecf901bc4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pages.css?v=90fafb9274">
-<link rel="stylesheet" href="css/space.css?v=90fafb9274">
-<link rel="stylesheet" href="js/vendor/maplibre/maplibre-gl.css?v=90fafb9274">
-<link rel="stylesheet" href="css/explore.css?v=90fafb9274">
-<script src="js/site.js?v=90fafb9274" defer></script>
+<link rel="stylesheet" href="css/pages.css?v=4ecf901bc4">
+<link rel="stylesheet" href="css/space.css?v=4ecf901bc4">
+<link rel="stylesheet" href="js/vendor/maplibre/maplibre-gl.css?v=4ecf901bc4">
+<link rel="stylesheet" href="css/explore.css?v=4ecf901bc4">
+<script src="js/site.js?v=4ecf901bc4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,24 +32,26 @@
 </div></header>
 <main id="main">
 <section class="psec" id="drive" aria-labelledby="exH"><div class="wrap">
-  <div class="head"><h1 id="exH" class="exh1">🌍 World Explorer</h1><p>Choose any city in the world and move along its real streets. See its live time and weather, real photos of the spot, and find real places on the way.</p></div>
+  <div class="head"><h1 id="exH" class="exh1">🌍 World Explorer</h1><p>Choose any city in the world and move along its real streets. See its live time and weather, real photos of the spot, find real places on the way, and meet real people who are exploring now.</p></div>
   <div class="extop"><form id="exForm" role="search"><label for="exQ">City, village, street or famous place<input id="exQ" type="search" autocomplete="off" placeholder="For example Mumbai, Eiffel Tower, Patna"></label><ul class="exhits" id="exHits" hidden></ul></form><label>Capital city<select id="exCountry"><option value="">Choose a country</option></select></label><button type="button" class="pri" id="exLive" aria-pressed="false">📍 My live location</button><button type="button" id="exRand">🎲 Surprise me</button></div>
   <div class="exchips" id="exChips" role="group" aria-label="Popular cities"></div>
   <div class="exgrid">
     <div class="exwrap" id="exWrap" tabindex="0" role="application" aria-label="Real street map. Use the arrow keys to move."><div id="exMap"></div><div class="exnight noinv" id="exNight" hidden></div>
       <div class="exhud" aria-live="off"><span id="exTitle"></span><b id="exStreet">Loading streets…</b><span id="exArea"></span><span id="exSpeed"></span><span id="exPos"></span><span id="exScore"></span></div>
       <div class="exmodes" role="group" aria-label="How you move"><button type="button" id="exm-walk" aria-label="Walk" aria-pressed="true">🚶 <span>Walk</span></button><button type="button" id="exm-ride" aria-label="Ride" aria-pressed="false">🚲 <span>Ride</span></button><button type="button" id="exm-drive" aria-label="Drive" aria-pressed="false">🚗 <span>Drive</span></button><button type="button" id="exRate">Time ×5</button><button type="button" id="exB" aria-label="Show buildings" aria-pressed="false">🏢 <span>Buildings</span></button><button type="button" id="exFull" aria-label="Full screen">⛶ <span>Full</span></button></div>
+      <button type="button" id="exOn" aria-pressed="false">👥 Go online</button><button type="button" id="exSharing" hidden></button>
       <button type="button" id="exBack" hidden>◎ Back to me</button>
       <div class="exhelp" id="exHelp"><p>Press <b>Go</b> to move, <b>◀</b> or <b>▶</b> to turn at the next street, or <b>Auto</b> to look around by itself.</p></div>
       <figure class="exshot" id="exShot" hidden><button type="button" id="exShotBtn" aria-label="More photos from here"><img id="exShotImg" alt=""></button><figcaption><span id="exShotCap"></span><a id="exShotBy" target="_blank" rel="noopener"></a><button type="button" id="exNext" aria-label="Next photo">▸</button></figcaption></figure>
       <p class="exmsg" id="exMsg" role="status" hidden></p>
       <div class="exbar"><button type="button" id="exL" aria-label="Turn left at the next street" aria-pressed="false">◀ Left</button><button type="button" class="pri" id="exGo" aria-pressed="false">▶ Go</button><button type="button" id="exR" aria-label="Turn right at the next street" aria-pressed="false">Right ▶</button><button type="button" id="exU">↩ Turn round</button><button type="button" id="exAuto" aria-pressed="false">🧭 Auto</button><a class="btn" id="exSV" href="https://www.google.com/maps" target="_blank" rel="noopener">👁 Street View ↗</a></div>
       <p class="exattr">© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+      <div class="exask" id="exAsk" role="alertdialog" aria-label="Someone asks you" hidden></div>
       <div class="excard" id="exCard" role="dialog" aria-label="Place" hidden></div><div class="exload" id="exLoad" role="status">Loading the real map…</div></div>
     <div class="card exside"><div class="extabs" id="exTabs" role="tablist" aria-label="About this place"></div><div class="exbody" id="exBody" role="tabpanel" tabindex="0"></div></div>
   </div>
-  <p class="note" style="margin-top:12px"><b>What is live:</b> the time, the weather, the air quality and your own location if you allow it. <b>What is not live:</b> the map, the photos and most videos. No free service shows live video of every street. For live cameras, open Videos.</p>
-  <p class="note" style="margin-top:8px"><b>Your privacy:</b> the position on the map goes to the map, search, weather and Wikipedia services, so that they can answer. This includes your own location if you turn it on. We do not store it.</p>
+  <p class="note" style="margin-top:12px"><b>What is live:</b> the time, the weather, the air quality, the people who are online and your own location if you allow it. <b>What is not live:</b> the map, the photos and most videos. No free service shows live video of every street. For live cameras, open Videos.</p>
+  <p class="note" style="margin-top:8px"><b>Your privacy:</b> the position on the map goes to the map, search, weather and Wikipedia services, so that they can answer. This includes your own location if you turn it on. We do not store it. If you press “Go online”, other online people see your game name and your place in the game, not your real location. That is deleted within about two minutes after you leave.</p>
   <p class="note" style="margin-top:8px">Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Search: <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>. Weather and air: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Places: Wikipedia. Photos: Wikimedia Commons, by the people named on each photo.</p>
 </div></section>
 </main>
@@ -59,6 +61,6 @@
   <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a></nav>
   <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
-<script type="module" src="js/explore/main.js?v=90fafb9274"></script>
+<script type="module" src="js/explore/main.js?v=4ecf901bc4"></script>
 </body>
 </html>

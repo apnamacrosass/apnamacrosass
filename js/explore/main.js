@@ -5,12 +5,14 @@ import { find, where, weather, sunUp, places, photos } from './live.js';
 import { CITIES, VIDEOS } from './cities.js';
 import { COUNTRIES } from '../data/countries.js';
 import { say, canSay } from '../say.js';
+import { People } from './people.js';
 
 const $ = id => document.getElementById(id), el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k.filter(x => x != null)); return n; };
 const KEY = 'ams-explorer', load = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } }, book = { km: 0, found: {}, cities: {}, ...load() }, save = () => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch { /* private mode: progress lasts for this visit */ } };
+if (!book.v) { for (const n in book.cities) { const c = book.cities[n], k = CITIES.find(x => x.n === n); c.lat = k?.lat ?? Math.round(c.lat * 100) / 100; c.lng = k?.lng ?? Math.round(c.lng * 100) / 100; } book.v = 1; save(); } // older passports could hold an exact own location
 const MODE = { walk: ['🚶', 17.4, 5], ride: ['🚲', 16.9, 5], drive: ['🚗', 16.3, 2] }, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const metres = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
-let map, me, roads = null, st = null, mode = 'walk', rate = 5, going = false, auto = false, want = null, follow = true, pos = [72.8347, 18.922], head = 0, bear = 0, city = null, dirty = false, built = 0, last = 0, spot = [], pics = [], pic = 0, lastPic = null, lastPlaces = null, lastWhere = null, wx = null, target = null, path = null, gps = null, trail = [], token = 0, tab = 'live', seen = new Map(), hudAt = 0, kmSave = 0, begun = 0, failed = { places: false, photos: false };
+let map, me, roads = null, st = null, mode = 'walk', rate = 5, going = false, auto = false, want = null, follow = true, pos = [72.8347, 18.922], head = 0, bear = 0, city = null, dirty = false, built = 0, last = 0, spot = [], pics = [], pic = 0, lastPic = null, lastPlaces = null, lastWhere = null, wx = null, target = null, path = null, gps = null, trail = [], token = 0, tab = 'live', seen = new Map(), hudAt = 0, kmSave = 0, begun = 0, failed = { places: false, photos: false }, people = null, real = false, lastFound = null;
 
 const msg = (t, ms = 5000) => { const m = $('exMsg'); m.textContent = t; m.hidden = !t; clearTimeout(msg.t); if (t && ms) msg.t = setTimeout(() => { m.hidden = true; }, ms); };
 const press = (id, on) => $(id).setAttribute('aria-pressed', on);
@@ -41,7 +43,7 @@ function tick(now) {
     if (!trail.length || away(trail.at(-1), pos) > 12) { trail.push(pos); if (trail.length > 1500) trail.shift(); line(); }
   }
   me?.setLngLat(pos); const dh = turn(bear, head); bear += dh * Math.min(1, dt * (reduce ? 60 : 3.2)); me?.getElement().style.setProperty('--h', (follow && !gps ? head - bear : head - map.getBearing()) + 'deg');
-  if (follow) map.jumpTo({ center: pos, bearing: gps ? 0 : bear }); if (now - hudAt > 350) { hudAt = now; hud(); near(); }
+  people?.frame(now); if (follow) map.jumpTo({ center: pos, bearing: gps ? 0 : bear }); if (now - hudAt > 350) { hudAt = now; hud(); near(); }
 }
 function hud() {
   const v = going && !gps && st && roads ? roads.limit(st, mode) : 0, n = roads?.name(pos); $('exStreet').textContent = n || (!roads ? 'Loading streets…' : { path: 'Footpath', service: 'Small side road', track: 'Track' }[st?.c] ?? 'Street without a name'); $('exArea').textContent = city?.area && city.area !== city.n ? city.area : '';
@@ -52,9 +54,9 @@ const clock = () => new Date(Date.now() + wx.off * 1000).toLocaleTimeString('en-
 
 // ---------- what is near ----------
 function near() {
-  if (!city) return; const now = performance.now();
+  if (!city || people?.isViewing()) return; const now = performance.now();
   for (const p of spot) if (!book.found[p.id] && away(pos, [p.lng, p.lat]) < 70) { discover(p); break; }
-  if (target && away(pos, [target.lng, target.lat]) < 70 || target && path && path.length < 2 && !dirty && target.end < 250) { const t = target; stopTarget(); go(false); msg(`You have arrived near ${t.n}.`); if (!book.found[t.id]) discover(t); }
+  if (target && away(pos, [target.lng, target.lat]) < 70 || target && path && path.length < 2 && !dirty && target.end < 250) { const t = target; stopTarget(); go(false); if (t.person) return; msg(`You have arrived near ${t.n}.`); if (!book.found[t.id]) discover(t); }
   if (!lastPlaces || away(pos, lastPlaces) > 2200) getPlaces(); if ((!lastPic || away(pos, lastPic) > 130) && now - (getPics.t ?? -1e9) > 7000) getPics(); if (lastWhere && away(pos, lastWhere) > 500 && now - (area.t ?? 0) > 9000) area();
   if (tab === 'places' && now - (near.t ?? 0) > 2000) { near.t = now; list(); }
 }
@@ -63,18 +65,19 @@ async function getPlaces() { lastPlaces = pos; const my = token; try { const p =
 function pins() { for (const p of spot) { const b = el('button', { type: 'button', className: 'expin noinv' + (book.found[p.id] ? ' got' : ''), textContent: book.found[p.id] ? '★' : '?', title: book.found[p.id] ? p.n : 'A place to find' }); b.setAttribute('aria-label', p.n); b.onclick = e => { e.stopPropagation(); card(p); }; p.pin = b; p.mark = new ML.Marker({ element: b }).setLngLat([p.lng, p.lat]).addTo(map); } }
 async function getPics() { getPics.t = performance.now(); lastPic = pos; const my = token; try { let p = await photos(pos, 400); if (p.length < 3) p = await photos(pos, 2500); if (my !== token) return; failed.photos = false; pics = p; pic = 0; } catch { if (my === token) { failed.photos = true; pics = []; getPics.t += 50000; } } shot(); if (tab === 'photos') gallery(); }
 function shot() { const p = pics[pic], b = $('exShot'); b.hidden = !p; if (!p) return; const i = $('exShotImg'); i.src = p.src; i.alt = p.n; $('exShotCap').textContent = `Real photo, ${metres(away(pos, p.at))} from you${p.year ? ', ' + p.year : ''}`; const c = $('exShotBy'); c.textContent = `${p.by}${p.lic ? ', ' + p.lic : ''}`; c.href = p.url; }
-function discover(p) { book.found[p.id] = { n: p.n, c: city.n, cc: city.cc, t: Date.now() }; save(); p.pin?.classList.add('got'); if (p.pin) p.pin.textContent = '★'; card(p, true); score(); }
+function discover(p) { book.found[p.id] = { n: p.n, c: city.n, cc: city.cc, t: Date.now() }; lastFound = p.id; save(); p.pin?.classList.add('got'); if (p.pin) p.pin.textContent = '★'; card(p, true); score(); }
 function card(p, fresh) {
   $('exHelp').hidden = true;
   const c = $('exCard'), d = away(pos, [p.lng, p.lat]), listen = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); listen.onclick = () => say(`${p.n}. ${p.about}`, listen); if (fresh) go(false);
   c.replaceChildren(el('button', { type: 'button', className: 'x', textContent: '✕', ariaLabel: 'Close', onclick: () => { c.hidden = true; $('exWrap').focus(); } }), ...(p.img ? [el('img', { src: p.img, alt: p.n, className: 'exbig' })] : []), el('h3', { textContent: (fresh ? '★ You found: ' : '') + p.n }), el('p', { textContent: p.about || p.what || 'No description yet.' }), el('div', { className: 'row' }, fresh ? el('button', { type: 'button', className: 'pri', textContent: 'Keep exploring', onclick: () => { c.hidden = true; go(true); $('exWrap').focus(); } }) : el('button', { type: 'button', className: 'pri', textContent: `Go there (${metres(d)})`, onclick: () => goTo(p) }), listen, el('a', { className: 'btn', href: p.url, target: '_blank', rel: 'noopener', textContent: 'Wikipedia ↗' }))); c.hidden = false;
 }
-function goTo(p) { if (gps) live(false); target = p; seen.clear(); $('exCard').hidden = true; plan(); go(true); follow = true; back(); msg(`On the way to ${p.n}. Follow the yellow line.`); $('exWrap').scrollIntoView({ block: 'nearest' }); $('exWrap').focus({ preventScroll: true }); }
+function chase(p) { target = p; plan(); if (path?.length > 1) { if (!going) go(true); } else stopTarget(); }
+function goTo(p) { people?.unmate(); if (gps) live(false); target = p; seen.clear(); $('exCard').hidden = true; plan(); go(true); follow = true; back(); msg(`On the way to ${p.n}. Follow the yellow line.`); $('exWrap').scrollIntoView({ block: 'nearest' }); $('exWrap').focus({ preventScroll: true }); }
 function stopTarget() { target = null; path = null; line(); }
 
 // ---------- side panel ----------
-const TABS = [['live', '🕒 Live now'], ['places', '📍 Places'], ['photos', '📷 Photos'], ['videos', '🎬 Videos'], ['book', '🛂 Passport']];
-function show(t) { tab = t; for (const [k] of TABS) $('ext-' + k).setAttribute('aria-selected', k === t); const b = $('exBody'); b.replaceChildren(); b.setAttribute('aria-labelledby', 'ext-' + t); ({ live: now, places: list, photos: gallery, videos, book: passport })[t](); }
+const TABS = [['live', '🕒 Live now'], ['people', '👥 People'], ['places', '📍 Places'], ['photos', '📷 Photos'], ['videos', '🎬 Videos'], ['book', '🛂 Passport']];
+function show(t) { tab = t; people?.hide(); for (const [k] of TABS) $('ext-' + k).setAttribute('aria-selected', k === t); const b = $('exBody'); b.replaceChildren(); b.setAttribute('aria-labelledby', 'ext-' + t); ({ live: now, places: list, photos: gallery, videos, book: passport, people: () => people?.panel() })[t](); }
 const facts = rows => el('dl', { className: 'pfacts' }, ...rows.filter(r => r[1] != null && r[1] !== '').flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', {}, v)]));
 function now() {
   const b = $('exBody'), c = city && COUNTRIES.find(x => x.id === city.cc?.toUpperCase()); if (tab !== 'live') return;
@@ -95,19 +98,20 @@ function videos() {
   b.replaceChildren(el('h3', { textContent: `Real video from ${n}` }), v.length ? el('div', { className: 'exvl' }, ...v.map(x => el('button', { type: 'button', textContent: '▶ ' + x[1], onclick: () => play(x) }))) : el('p', { textContent: 'We have no checked video for this city yet. These searches open YouTube.' }), box, el('p', {}, el('b', { textContent: 'Search on YouTube' })), el('div', { className: 'row' }, a('🔴 Live cameras', yt(`${n} live camera`) + '&sp=EgJAAQ%253D%253D'), a('🚗 Driving', yt(`driving in ${n} 4K`)), a('🚶 Walking', yt(`${n} walking tour 4K`)), a('🚲 Riding', yt(`${n} cycling ride 4K`))), el('p', { className: 'note', textContent: 'Videos are recordings, except the ones that YouTube marks as live. A video plays in this page only after you press it.' }));
 }
 function passport() { const f = Object.values(book.found), cs = Object.entries(book.cities).sort((a, b) => b[1].t - a[1].t); $('exBody').replaceChildren(el('h3', { textContent: 'Your passport' }), el('div', { className: 'exnums' }, ...[[f.length, 'places found'], [cs.length, 'cities visited'], [new Set(cs.map(c => c[1].cc).filter(Boolean)).size, 'countries'], [book.km.toFixed(1), 'km travelled']].map(([n, t]) => el('p', {}, el('b', { textContent: n }), t))), el('ul', { className: 'exstamps' }, ...cs.slice(0, 40).map(([n, c]) => el('li', {}, el('button', { type: 'button', textContent: `${n} · ${f.filter(x => x.c === n).length} found`, onclick: () => start({ n, ...c }) })))), el('p', { className: 'note', textContent: 'Saved only in this browser.' }), el('button', { type: 'button', textContent: 'Clear my passport', onclick: e => { if (e.target.dataset.sure) { Object.assign(book, { km: 0, found: {}, cities: {} }); save(); score(); passport(); } else { e.target.dataset.sure = 1; e.target.textContent = 'Press again to clear everything'; } } })); }
-const score = () => { $('exScore').textContent = `★ ${Object.keys(book.found).length} found`; }, stamp = () => { if (city?.n) { book.cities[city.n] = { lng: city.lng, lat: city.lat, cc: city.cc, sub: city.sub, t: Date.now() }; save(); } };
+const score = () => { $('exScore').textContent = `★ ${Object.keys(book.found).length} found`; }, stamp = () => { if (city?.n) { const r = x => real ? Math.round(x * 10) / 10 : x; book.cities[city.n] = { lng: r(city.lng), lat: r(city.lat), cc: city.cc, sub: city.sub, t: Date.now() }; save(); } };
 
 // ---------- control ----------
-function go(on) { going = on; $('exGo').textContent = on ? '⏸ Stop' : '▶ Go'; press('exGo', on); if (on) { if (gps) live(false); $('exHelp').hidden = true; } }
-function setAuto(on) { auto = on; press('exAuto', on); if (on) { stopTarget(); go(true); } }
+function go(on) { if (on && people?.isViewing()) { msg('Choose a city first, then you can move.'); return; } going = on; $('exGo').textContent = on ? '⏸ Stop' : '▶ Go'; press('exGo', on); if (on) { if (gps) live(false); $('exHelp').hidden = true; } }
+function setAuto(on) { if (on) people?.unmate(); auto = on; press('exAuto', on); if (on) { stopTarget(); go(true); } }
 function setMode(m) { mode = m; for (const k in MODE) press('exm-' + k, k === m); me.getElement().querySelector('b').textContent = MODE[m][0]; setRate(MODE[m][2]); map.easeTo({ zoom: MODE[m][1], duration: 0 }); build(); }
 function setRate(r) { rate = r; $('exRate').textContent = `Time ×${r}`; }
-function ask(w) { want = want === w ? null : w; press('exL', want === 'left'); press('exR', want === 'right'); if (want && target) { stopTarget(); } if (want && !going) go(true); }
+function ask(w) { people?.unmate(); want = want === w ? null : w; press('exL', want === 'left'); press('exR', want === 'right'); if (want && target) { stopTarget(); } if (want && !going) go(true); }
 function back() { follow = true; $('exBack').hidden = true; if (map.getZoom() < 14) map.jumpTo({ zoom: MODE[mode][1] }); }
 function start(p) {
-  token++; begun = performance.now(); failed.places = failed.photos = list.ready = false; city = { ...p }; if (gps && !p.live) live(false); pos = [p.lng, p.lat]; roads = st = path = target = wx = null; trail = []; pics = []; lastPic = lastPlaces = null; lastWhere = pos; want = null; seen.clear(); spot.forEach(x => x.mark?.remove()); spot = []; $('exShot').hidden = $('exCard').hidden = true; go(false); setAuto(false); follow = true; $('exBack').hidden = true; bear = 0; $('exHits').hidden = true;
-  map.jumpTo({ center: pos, zoom: MODE[mode][1] }); dirty = true; line(); area(); sky(); if (!p.live) stamp(); show(tab); $('exTitle').textContent = p.n; history.replaceState(null, '', `#at=${p.lat.toFixed(5)},${p.lng.toFixed(5)}&n=${encodeURIComponent(p.n)}`);
+  token++; begun = performance.now(); failed.places = failed.photos = list.ready = false; city = { ...p }; real = !!(p.live || p.quiet); if (!p.quiet) people?.unwatch(); me.getElement().hidden = !!p.quiet; if (gps && !p.live) live(false); pos = [p.lng, p.lat]; roads = st = path = target = wx = null; trail = []; pics = []; lastPic = lastPlaces = null; lastWhere = pos; want = null; seen.clear(); spot.forEach(x => x.mark?.remove()); spot = []; $('exShot').hidden = $('exCard').hidden = true; go(false); setAuto(false); follow = !p.quiet; $('exBack').hidden = true; bear = 0; $('exHits').hidden = true;
+  map.jumpTo({ center: pos, zoom: MODE[mode][1] }); dirty = true; line(); if (!p.quiet) { area(); sky(); } if (!real) stamp(); people?.moved(); show(tab); $('exTitle').textContent = p.n; if (!p.quiet) history.replaceState(null, '', real ? location.pathname : `#at=${p.lat.toFixed(5)},${p.lng.toFixed(5)}&n=${encodeURIComponent(p.n)}`);
 }
+const friend = () => new URLSearchParams(location.hash.slice(1)).get('f');
 function live(on) {
   if (!on) { if (gps) navigator.geolocation.clearWatch(gps.id); gps = null; press('exLive', false); $('exLive').textContent = '📍 My live location'; dirty = true; return; }
   if (!navigator.geolocation) { msg('This browser cannot give a location.'); return; } msg('Waiting for your location. Your browser asks you first.', 0); let first = true;
@@ -126,7 +130,7 @@ async function fromHash() {
 }
 
 async function init() {
-  const p = await fromHash(); pos = [p.lng, p.lat];
+  const link = friend(), p = await fromHash(); pos = [p.lng, p.lat];
   map = new ML.Map({ container: 'exMap', style: 'https://tiles.openfreemap.org/styles/liberty', center: pos, zoom: MODE.walk[1], pitch: 45, maxPitch: 60, keyboard: false, attributionControl: false, fadeDuration: 100 }); window.__exmap = map;
   const m = el('div', { className: 'exme noinv' }, el('i'), el('b', { textContent: '🚶' })); me = new ML.Marker({ element: m }).setLngLat(pos).addTo(map);
   map.on('style.load', () => { for (const l of map.getStyle().layers) if (l.type === 'fill-extrusion') map.setLayoutProperty(l.id, 'visibility', 'none'); const E = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }; map.addSource('extrail', E); map.addSource('exway', E); map.addLayer({ id: 'extrail', type: 'line', source: 'extrail', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2563eb', 'line-width': 5, 'line-opacity': 0.55 } }); map.addLayer({ id: 'exway', type: 'line', source: 'exway', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#facc15', 'line-width': 8, 'line-opacity': 0.9 } }); $('exLoad').hidden = true; });
@@ -136,11 +140,12 @@ async function init() {
   $('exGo').onclick = () => go(!going); $('exAuto').onclick = () => setAuto(!auto); $('exL').onclick = () => ask('left'); $('exR').onclick = () => ask('right'); $('exU').onclick = around; $('exBack').onclick = back; $('exLive').onclick = () => live(!gps); $('exRate').onclick = () => setRate({ 1: 2, 2: 5, 5: 10, 10: 20, 20: 1 }[rate]); for (const k in MODE) $('exm-' + k).onclick = () => setMode(k);
   $('exB').onclick = () => { const on = $('exB').getAttribute('aria-pressed') !== 'true'; press('exB', on); for (const l of map.getStyle().layers) if (l.type === 'fill-extrusion') map.setLayoutProperty(l.id, 'visibility', on ? 'visible' : 'none'); };
   $('exFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('exWrap').requestFullscreen?.(); $('exNext').onclick = () => { pic = (pic + 1) % pics.length; shot(); }; $('exShotBtn').onclick = () => show('photos');
-  $('exRand').onclick = () => start(CITIES[Math.random() * CITIES.length | 0]); $('exChips').append(...CITIES.slice(0, 14).map(c => el('button', { type: 'button', textContent: c.n, onclick: () => start(c) })));
+  $('exRand').onclick = () => start(CITIES[Math.random() * CITIES.length | 0]); $('exChips').append(...CITIES.slice(0, 14).map(c => { const b = el('button', { type: 'button', textContent: c.n, onclick: () => start(c) }); b.dataset.n = c.n; return b; }));
   const sel = $('exCountry'); sel.append(...COUNTRIES.filter(c => c.cap).map(c => el('option', { value: c.id, textContent: `${c.n}: ${c.cap}` }))); sel.onchange = async () => { const id = sel.value; sel.selectedIndex = 0; location.hash = 'c=' + id; };
   let t; $('exQ').oninput = e => { clearTimeout(t); t = setTimeout(() => search(e.target.value), 450); }; $('exForm').onsubmit = async e => { e.preventDefault(); clearTimeout(t); const l = await search($('exQ').value); if (l?.[0]) { $('exQ').value = ''; start(l[0]); } }; document.addEventListener('click', e => { if (!e.target.closest('#exForm')) $('exHits').hidden = true; });
-  addEventListener('hashchange', async () => { if (/[#&](c|at)=/.test(location.hash)) start(await fromHash()); });
+  addEventListener('hashchange', async () => { if (friend()) { people.watch(friend()); return; } if (/[#&](c|at)=/.test(location.hash)) start(await fromHash()); });
   $('exWrap').addEventListener('keydown', e => { if (e.target.closest('input, a, select') || e.ctrlKey || e.metaKey || e.altKey) return; const k = { ArrowUp: () => going || go(true), w: () => going || go(true), ArrowDown: () => going ? go(false) : around(), s: () => going ? go(false) : around(), ArrowLeft: () => ask('left'), a: () => ask('left'), ArrowRight: () => ask('right'), d: () => ask('right'), 1: () => setMode('walk'), 2: () => setMode('ride'), 3: () => setMode('drive') }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k && !e.repeat) k(); if (k) e.preventDefault(); });
   setInterval(() => { if (!document.hidden) sky(); }, 15 * 60e3); addEventListener('pagehide', save); score(); show('live'); setRate(5); press('exm-walk', true); start(p); requestAnimationFrame(tick);
+  people = People({ map, el, $, msg, start, chase, open: () => show('people'), title: () => city?.n ?? 'this place', state: () => ({ pos, head, going, real, follow, mode: ['walk', 'ride', 'drive'].indexOf(mode), found: lastFound, street: q => roads?.name(q), place: id => spot.find(x => x.id === id)?.n }) }); if (link) people.watch(link);
 }
 init().catch(e => { console.error(e); $('exLoad').textContent = 'The map could not start. Your browser may have graphics (WebGL) turned off.'; });

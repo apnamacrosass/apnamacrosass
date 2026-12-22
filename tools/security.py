@@ -39,7 +39,7 @@ PAGES = {
     'earn.html': {'connect-src': CURRENCY},
     # World Explorer: map, search, weather, places and photos, straight from public services
     'drive.html': {
-        'connect-src': ['https://tiles.openfreemap.org', 'https://photon.komoot.io', 'https://api.open-meteo.com', 'https://air-quality-api.open-meteo.com', 'https://en.wikipedia.org', 'https://commons.wikimedia.org'],
+        'connect-src': ['https://zsnltxufxeqgdlpdgrsk.supabase.co', 'https://tiles.openfreemap.org', 'https://photon.komoot.io', 'https://api.open-meteo.com', 'https://air-quality-api.open-meteo.com', 'https://en.wikipedia.org', 'https://commons.wikimedia.org'],
         'img-src': ['https://tiles.openfreemap.org', 'https://upload.wikimedia.org'],
         'frame-src': ['https://www.youtube-nocookie.com'],
     },
