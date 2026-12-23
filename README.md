@@ -45,6 +45,7 @@ All pages share one header (Home, Learn, Explore, Create, Projects, Community, E
 | explore.html | One page linking every existing feature | scratchpad generator (static HTML) |
 | community.html | Guidelines, share an idea, problem, research, collaboration request or project by email, open problem board, live-vs-planned table | js/data/studio.js (problems) |
 | safety.html | 12 dangerous situations step by step in 15 languages, emergency numbers by country, women's safety and rights, 13 lessons, 12 martial arts with a coach, loud alarm, location message | js/data/sos, js/data/emergency.js, js/data/safety.js, js/data/safety.hi.js, js/data/artsMore.js, js/data/safetyMedia.js |
+| install.html | Installs the site as an app from the browser, steps for Android, iPhone and computer, share link and QR code | js/install.js |
 | shop.html | Opens one product search in the shops of a country, compares price per kilo or litre, grocery list, price list. Shows no prices of its own | js/data/shops.js |
 | earn.html (work, hours) | 50 kinds of part-time work with a ready message, hourly pay planner, shift clock. No pay figures and no invented openings | js/data/work.js |
 | earn.html | Student earning programs with category, region and text filters, estimated payout converted to your currency, source link and check date. Buttons open the official site in a new tab | js/data/offersData.js (put your own referral link in `affiliateUrl`) |

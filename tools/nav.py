@@ -40,8 +40,11 @@ GROUPS = [
     ('community', '👥', 'Community', '#f87171', 'feed.html', 'HumindHub: share photos, videos and ideas with everyone.', [
         ('Together', [('📸 HumindHub: photos and videos', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
         ('Contact', [('HumindHub: humindhub@gmail.com', 'mailto:humindhub@gmail.com'), ('Website: apnamacrosass@gmail.com', 'mailto:apnamacrosass@gmail.com'), ('@apnamacrosass on Instagram', IG), ('LinkedIn', LI)]),
-        ('ApNamaCroSasS', [('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
+        ('ApNamaCroSasS', [('⬇ Install the free app', 'install.html'), ('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
 ]
+
+
+APPS = [('android', '🤖 Android'), ('mac', '🖥 Mac'), ('iphone', '🍎 iPhone'), ('windows', '💻 Windows')]
 
 
 def exists(href):
@@ -83,7 +86,7 @@ def footer():
     return ('<footer class="pfoot"><div class="wrap fcols">\n  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p>'
             f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>\n  '
             + col('Main areas', main) + '\n  ' + col('Labs and games', labs) +
-            '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>\n</div></footer>')
+            '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>\n</div></footer>')
 
 
 def sidebar():
@@ -96,6 +99,7 @@ def sidebar():
         ls = [x for _, l in cols for x in l if x[1] not in ('index.html#why', 'explore.html')] + extra.get(gid, [])
         out.append(f'<details class="sided" name="side" style="--gc:{col}"><summary>{ico} {name}</summary><ul>' + ''.join(f'<li><a href="{loc(u)}">{n}</a></li>' for n, u in ls) + '</ul></details>')
     out.append('<ul class="sideend"><li><a href="#why">Why use this website</a></li><li><a href="explore.html">Explore everything</a></li></ul>')
+    out.append('<div class="getapp"><b>⬇ Get the free app</b><p>' + ''.join(f'<a href="install.html#{i}">{n}</a>' for i, n in APPS) + '</p></div>')
     return '\n    '.join(out)
 
 
