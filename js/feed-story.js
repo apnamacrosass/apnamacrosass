@@ -1,6 +1,8 @@
 // Stories: the row of circles and the full-screen viewer. A story is live for 24 hours; the server decides when it ends.
 import { playSong, stopSong, player, nameOf, srcOf } from './feed-song.js';
+import { open, show as put, fill, stamp } from './feed-safe.js';
 const SEC = 6, FEELS = ['#1d4ed8,#db2777', '#0f766e,#1d4ed8', '#7c2d12,#be185d', '#4338ca,#0891b2', '#166534,#0f766e', '#6b21a8,#1e3a8a'];
+// one video element for a whole visit: it is opened inside the press on a circle, so a phone allows the sound of every clip that follows
 export function stories(o) {
   const { el, B } = o, row = document.getElementById('fdStories'); let groups = [];
   const seenAll = g => g.list.every(s => s.seen);
@@ -13,8 +15,8 @@ export function stories(o) {
     const me = o.me()?.pub, rank = g => (g.by.pub === me ? 0 : 4) + (seenAll(g) ? 2 : 0) + (g.friend ? 0 : 1); groups = [...m.values()].sort((a, b) => rank(a) - rank(b) || new Date(b.list.at(-1).at) - new Date(a.list.at(-1).at)); draw();
   }
   function view(g) {
-    let i = 0, raf = 0, spent = 0, then = 0, held = false, turn = 0, video = null, ready = false, muted = false; const url = {}, bars = el('div', { className: 'fdbars' }), top = el('div', { className: 'fdstop' }), stage = el('div', { className: 'fdstage' }), foot = el('div', { className: 'fdfoot' }), hold = y => { held = y; if (y) { video?.pause(); player.pause(); } else { if (video) video.play().catch(() => {}); else if (now().tune || now().sound) player.play().catch(() => {}); } };
-    const now = () => groups[g].list[i], list = groups, step = n => { i += n; if (i < 0) { if (g > 0) { g--; i = list[g].list.length - 1; } else i = 0; } else if (i >= list[g].list.length) { if (g + 1 < list.length && list[g].by.pub !== o.me()?.pub) { g++; i = 0; } else { d.close(); return; } } show(); };
+    let i = 0, raf = 0, spent = 0, then = 0, held = false, turn = 0, video = null, ready = false, muted = false; const url = {}, clip = el('video', { playsInline: true, disablePictureInPicture: true, disableRemotePlayback: true }), bars = el('div', { className: 'fdbars' }), top = el('div', { className: 'fdstop' }), stage = el('div', { className: 'fdstage' }), foot = el('div', { className: 'fdfoot' }), hold = y => { held = y; if (y) { video?.pause(); player.pause(); } else { if (video) video.play().catch(() => {}); else if (now().tune || now().sound) player.play().catch(() => {}); } };
+    stopSong(); player.load(); clip.load(); const now = () => groups[g].list[i], list = groups, step = n => { i += n; if (i < 0) { if (g > 0) { g--; i = list[g].list.length - 1; } else i = 0; } else if (i >= list[g].list.length) { if (g + 1 < list.length && list[g].by.pub !== o.me()?.pub) { g++; i = 0; } else { d.close(); return; } } show(); };
     const prev = B('', () => step(-1), 'fdprevs', { ariaLabel: 'Story before' }), next = B('', () => step(1), 'fdnext', { ariaLabel: 'Next story' }), d = el('dialog', { className: 'fdstory', ariaLabel: 'Stories' }, stage, prev, next, bars, top, foot);
     async function show() {
       const s = now(), id = ++turn; ready = false; spent = 0; held = false; video?.pause(); video = null; stopSong(); bars.replaceChildren(...list[g].list.map((_, n) => el('i', {}, el('b', { style: `width:${n < i ? 100 : 0}%` })))); const mine = s.mine, sound = el('button', { type: 'button', textContent: muted ? '🔇' : '🔊', ariaLabel: 'Sound on or off', onclick: () => { muted = !muted; sound.textContent = muted ? '🔇' : '🔊'; player.muted = muted; if (video) video.muted = muted; } });
@@ -25,12 +27,16 @@ export function stories(o) {
       stage.replaceChildren(el('p', { textContent: 'Loading…' })); stage.style.background = '#000'; const paths = [...s.files.map(f => f.path), ...(s.sound ? [s.sound] : [])].filter(p => !url[p]); try { if (paths.length) Object.assign(url, await o.links(paths)); } catch { /* said below */ } if (id !== turn || !d.open) return;
       const fail = () => { if (id !== turn) return; stage.replaceChildren(el('p', { textContent: 'This story could not be loaded.' })); ready = true; }, go = () => { if (id !== turn) return; ready = true; then = performance.now(); if (!s.seen && !mine) { s.seen = true; o.rpc('seen', { k: o.key(), id: s.id }).catch(() => {}); } if (!video && (s.tune || s.sound)) playSong(srcOf(s, url), null, true); player.muted = muted; };
       if (s.kind === 'text') { stage.style.background = `linear-gradient(150deg, ${FEELS[parseInt(s.id.slice(0, 4), 16) % FEELS.length]})`; stage.replaceChildren(el('p', { className: 'fdbigtext', textContent: s.body })); go(); }
-      else if (s.kind === 'photo') { const im = el('img', { alt: s.body || `Story by ${s.by.name}`, onload: go, onerror: fail }); stage.replaceChildren(im); im.src = url[s.files[0].path] ?? 'data:,'; }
-      else { const v = el('video', { playsInline: true, muted, poster: url[s.files[1]?.path] ?? '', onerror: fail, onended: () => id === turn && step(1), ariaLabel: `Story by ${s.by.name}` }); video = v; stage.replaceChildren(v); v.onloadeddata = go; v.src = url[s.files[0].path] ?? 'data:,'; v.play().catch(() => { if (id !== turn) return; hold(true); pause.textContent = '▶'; }); }
+      else {
+        let file; try { file = await open(s.files[0].path, url[s.files[0].path], s.seal); } catch { fail(); return; } if (id !== turn || !d.open) return;
+        if (s.kind === 'photo') { const im = el('img', { alt: s.body || `Story by ${s.by.name}`, draggable: false, onload: go, onerror: fail }); stage.replaceChildren(im, stamp(s, true)); put(im, file); return; }
+        clip.muted = muted; clip.ariaLabel = `Story by ${s.by.name}`; clip.onended = () => id === turn && step(1); try { await fill(clip, file); } catch { fail(); return; } if (id !== turn || !d.open) return;
+        video = clip; stage.replaceChildren(clip, stamp(s)); go(); clip.play().catch(() => { if (id !== turn) return; hold(true); pause.textContent = '▶'; });
+      }
     }
     const tick = t => { raf = requestAnimationFrame(tick); const dt = Math.min(.25, (t - then) / 1000); then = t; if (!ready || held || document.hidden) return; let q; if (video) q = video.duration ? video.currentTime / video.duration : 0; else { spent += dt; q = spent / SEC; } const b = bars.children[i]?.firstChild; if (b) b.style.width = `${Math.min(1, q) * 100}%`; if (!video && q >= 1) step(1); };
     let at = 0, x0 = 0, y0 = 0; for (const b of [prev, next]) { b.onpointerdown = e => { at = performance.now(); x0 = e.clientX; y0 = e.clientY; hold(true); }; b.onpointerup = b.onpointercancel = e => { hold(false); if (e.clientY - y0 > 90) d.close(); }; const f = b.onclick; b.onclick = e => { if (e.detail && performance.now() - at > 350) return; f(e); }; }
-    d.onkeydown = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }; d.onclose = () => { turn++; cancelAnimationFrame(raf); video?.pause(); stopSong(); player.muted = false; d.remove(); draw(); }; document.body.append(d); d.showModal(); show(); raf = requestAnimationFrame(tick);
+    d.onkeydown = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }; d.onclose = () => { turn++; cancelAnimationFrame(raf); clip.pause(); clip.removeAttribute('src'); clip.load(); stopSong(); player.muted = false; d.remove(); draw(); }; document.body.append(d); d.showModal(); show(); raf = requestAnimationFrame(tick);
   }
   return { load, draw };
 }

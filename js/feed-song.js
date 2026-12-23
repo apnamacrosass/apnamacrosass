@@ -1,14 +1,16 @@
 // Songs of the community: the tunes of this site, or a sound of your own. One player for the whole page, so only one song plays.
+import { address } from './feed-safe.js';
 export const TUNES = { 'morning-walk': ['🌅', 'Morning walk'], 'study-lofi': ['📚', 'Study lo-fi'], 'festival-dhol': ['🪘', 'Festival dhol'], 'tabla-groove': ['🥁', 'Tabla groove'], 'calm-piano': ['🎹', 'Calm piano'], 'night-drive': ['🌃', 'Night drive'], 'rain-and-flute': ['🌧', 'Rain and flute'], 'big-win': ['🏆', 'Big win'], 'space-float': ['🪐', 'Space float'], 'street-beat': ['🛹', 'Street beat'], 'raga-evening': ['🌇', 'Raga evening'], 'happy-kids': ['🎈', 'Happy kids'] };
 export const tuneUrl = t => TUNES[t] ? `assets/tunes/${t}.mp3` : '', MAX = 30;
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) a in e ? e[a] = v : e.setAttribute(a, v); e.append(...k); return e; }, RATE = 24000;
 export const player = new Audio(); player.preload = 'none'; let paint = null, turn = 0;
 export function stopSong() { turn++; player.pause(); paint?.(false); paint = null; }
-// plays a song; draw(true or false) tells the button what to show
-export async function playSong(src, draw, loop = false) { stopSong(); if (!src) return false; const id = turn; document.querySelectorAll('.fdmedia video').forEach(v => v.pause()); paint = draw; player.loop = loop; player.src = src; draw?.(true); try { await player.play(); return true; } catch { if (id === turn) stopSong(); return false; } }
+// plays a song (an address, or a function that opens a locked one); draw(true or false) tells the button what to show
+let lent = null;
+export async function playSong(src, draw, loop = false) { stopSong(); if (!src) return false; const id = turn; document.querySelectorAll('.fdmedia video').forEach(v => v.pause()); paint = draw; player.loop = loop; draw?.(true); try { if (typeof src === 'function') { player.removeAttribute('src'); player.load(); /* inside the press, so that a phone allows the sound later */ const u = await src(); if (id !== turn) { URL.revokeObjectURL(u); return false; } if (lent) URL.revokeObjectURL(lent); src = lent = u; } player.src = src; await player.play(); return true; } catch { if (id === turn) stopSong(); return false; } }
 player.onended = stopSong; document.addEventListener('play', e => e.target instanceof HTMLVideoElement && e.target.closest('.fdmedia') && stopSong(), true); document.addEventListener('visibilitychange', () => document.hidden && stopSong());
 export const nameOf = p => p.title || TUNES[p.tune]?.[1] || 'Song';
-export const srcOf = (p, url) => p.sound ? url[p.sound] : tuneUrl(p.tune);
+export const srcOf = (p, url) => p.sound ? (p.seal ? () => address(p.sound, url[p.sound], p.seal) : url[p.sound]) : tuneUrl(p.tune);
 export function songOf(p, url) {
   if (!p.tune && !p.sound) return null; const i = el('span', { className: 'fdplay', textContent: '▶', ariaHidden: 'true' }), b = el('button', { type: 'button', className: 'fdsong', ariaPressed: 'false', ariaLabel: `Play song: ${nameOf(p)}` }, i, el('span', { textContent: `🎵 ${nameOf(p)}` })); let on = false;
   b.onclick = () => on ? stopSong() : playSong(srcOf(p, url), y => { on = y; i.textContent = y ? '❚❚' : '▶'; b.ariaPressed = String(y); }); return b;

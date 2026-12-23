@@ -13,12 +13,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="js/theme.js?v=09cdd3c44e"></script>
+<script src="js/theme.js?v=74152bfe2e"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pages.css?v=09cdd3c44e">
-<link rel="stylesheet" href="css/feed.css?v=09cdd3c44e">
-<script src="js/site.js?v=09cdd3c44e" defer></script>
+<link rel="stylesheet" href="css/pages.css?v=74152bfe2e">
+<link rel="stylesheet" href="css/feed.css?v=74152bfe2e">
+<script src="js/site.js?v=74152bfe2e" defer></script>
 </head>
 <body data-nofab>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +34,7 @@
 <main id="main">
 <section class="psec" id="feed" aria-labelledby="feed-h"><div class="wrap"><div class="fdwrap">
   <div class="head"><h1 id="feed-h">📸 HumindHub</h1><p>The photo, video, story and song community. Make a free account, share what you learn and make, follow people and react.</p></div>
+  <div class="card fdsafe"><span aria-hidden="true">🔒</span><p><b>Watch here, share the link, do not take the file.</b> Nobody may download, record or post these photos and videos anywhere else without the owner’s permission. <a href="policy.html#copying">Read the copying policy</a></p></div>
   <div class="fdstories" id="fdStories" role="group" aria-label="Stories, live for 24 hours"></div>
   <div class="card fdme" id="fdMe"></div>
   <div class="card" id="fdBoss" hidden><div class="row"><b>HumindHub team</b><button type="button" class="pri" id="fdLook">Reports and waiting</button><button type="button" id="fdReview" aria-pressed="false">Check first: OFF</button></div></div>
@@ -46,6 +47,7 @@
     <div class="row"><label class="btn">📷 Photos<input class="sr" type="file" id="fdPhoto" accept="image/*" multiple></label><label class="btn">🎬 Video<input class="sr" type="file" id="fdVideo" accept="video/*"></label><label class="btn">🤳 Camera<input class="sr" type="file" id="fdCam" accept="image/*" capture="environment"></label><button type="button" id="fdSong">🎵 Song</button></div>
     <small id="fdSongNo" hidden>A video keeps its own sound, so no song is added.</small>
     <label class="fdok" id="fdOkRow" hidden><input type="checkbox" id="fdOk"><span>This is mine to share, and everyone who can be recognised in it agreed. It is not a film song or the song of another singer. For a child, a parent agreed.</span></label>
+    <small id="fdLock" hidden>🔒 Your name is printed on it, also inside the video, and others get no download.</small>
     <div class="fdprog" id="fdProg" hidden role="status"><span id="fdProgT"></span><progress id="fdProgB" max="1" value="0" aria-label="Progress"></progress></div>
     <div class="last"><small id="fdCount">0 / 1000</small><button type="submit" class="pri" id="fdPost">Post</button></div>
   </form>
@@ -61,8 +63,9 @@
     <li>A story is live for 24 hours from the moment it is published. Then it disappears for everyone and its files are deleted within about two hours. You see how many people looked, not who.</li>
     <li>A song can be a tune of this website, or up to 30 seconds that you made yourself or may share. Film songs and songs of other singers need a licence, so they are deleted.</li>
     <li>Posts, stories, songs and profile photos appear at once, without a check before. The HumindHub team deletes what breaks these rules and blocks people who do it. If there is a lot of misuse, the team can make new posts wait for a check.</li>
+    <li>What you post stays yours. Nobody may download it, record it or post it anywhere else without your permission, and you may post only what is yours. If someone does it: <a href="policy.html#stolen">what you can do</a>.</li>
     <li>Be kind. No nudity, hate, violence, spam, links, phone numbers or addresses.</li>
-    <li>A post holds up to 4 photos, or one video. Videos are cut at 60 seconds and made smaller. This happens on your device, takes about as long as the video, and leaves out hidden details such as where it was filmed.</li>
+    <li>A post holds up to 4 photos, or one video. Videos are cut at 60 seconds and made smaller. This happens on your device, takes about as long as the video, prints your name on it, and leaves out hidden details such as where it was filmed. Then the file is locked, so that download apps cannot open it. No website can stop a screen recorder; your name stays in such a recording.</li>
     <li>You can delete your posts and comments at any time. With an account you can do this from any phone, and Settings has Delete account, which deletes everything. A name without an account belongs to this browser only: if you clear its data, you start as a new person. For help write to <a href="mailto:humindhub@gmail.com">humindhub@gmail.com</a>.</li>
     <li>Questions, or something to report? Write to <a href="mailto:humindhub@gmail.com">humindhub@gmail.com</a>. Three reports hide a post until it has been checked. One report about nudity or the safety of a child hides it at once.</li></ul></details>
 </div></div></section>
@@ -74,6 +77,6 @@
   <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a></nav>
   <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
-<script type="module" src="js/feed.js?v=09cdd3c44e"></script>
+<script type="module" src="js/feed.js?v=74152bfe2e"></script>
 </body>
 </html>

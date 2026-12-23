@@ -370,3 +370,6 @@ main summary { min-height: 32px; align-content: center; }
 .docpage { position: relative; } .docpage.blank::before { content: attr(data-ph); position: absolute; color: #6b7280; pointer-events: none; }
 /* on a phone the button sits at the end of the page, so it never covers an answer */
 @media (max-width: 700px) { body > .fbfab { position: static; width: max-content; margin: 0 auto 16px; } .fbfab b { display: inline; } .fbfab { font-size: 15px; } }
+
+/* a link to a part of a page: the heading stays below the fixed menu */
+main :is(h2, h3)[id] { scroll-margin-top: 84px; }
