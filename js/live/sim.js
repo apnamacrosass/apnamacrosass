@@ -15,17 +15,19 @@ const IND = ['car', 'car', 'suv', 'auto', 'auto', 'auto', 'bike', 'bike', 'bike'
 export const LANE = 3.3, AMB = { l: 5.8, w: 2.1 }, TOP = 25;
 const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-export function game(city, run, seed = 1) {
-  const R = RUNS[run], [lanes, busy, care, humps] = ROADS[city.n], rnd = rng(seed * 7919 + run * 131 + city.n.length * 17 + city.n.charCodeAt(0)), mix = ['IN', 'TH'].includes(city.cc) ? IND : WEST, kerb = city.side === 'L' ? -1 : 1;
+// what the garage sells: engine, siren, medical care and green signals, three steps each
+export const UP = { engine: ['Engine', '🏎️', 'Higher top speed and faster start'], horn: ['Siren', '🚨', 'Drivers make way sooner'], care: ['Medical care', '🫀', 'The patient stays strong for longer'], green: ['Green corridor', '🚦', 'One more use in every run'] }, PRICE = [120, 260, 480];
+export function game(city, run, seed = 1, up = {}) {
+  const lv = k => Math.max(0, Math.min(3, up[k] | 0)), fast = TOP * (1 + lv('engine') * .05), R = RUNS[run], [lanes, busy, care0, humps] = ROADS[city.n], care = Math.min(1, care0 + lv('horn') * .09), rnd = rng(seed * 7919 + run * 131 + city.n.length * 17 + city.n.charCodeAt(0)), mix = ['IN', 'TH'].includes(city.cc) ? IND : WEST, kerb = city.side === 'L' ? -1 : 1;
   const dens = R.dens * busy, cx = l => (l - (lanes - 1) / 2) * LANE, pick = a => a[Math.floor(rnd() * a.length)];
-  const g = { city, run: R, lanes, kerb, y: 0, x: cx(lanes >> 1), lane: lanes >> 1, v: 0, patient: 100, t: 0, siren: false, call: 0, over: null, cars: [], cross: [], marks: [], log: [], gas: false, brake: false, crashes: 0, hold: 0, helped: 0 };
+  const g = { city, run: R, lanes, kerb, y: 0, x: cx(lanes >> 1), lane: lanes >> 1, v: 0, patient: 100, t: 0, siren: false, call: 0, over: null, cars: [], cross: [], marks: [], log: [], gas: false, brake: false, crashes: 0, hold: 0, helped: 0, greens: 1 + lv('green'), greenT: 0 };
   const say = (k, text) => g.log.push({ k, text });
   // The road: signals, crossings for people, speed breakers.
   for (let y = 230 + rnd() * 80; y < R.dist - 90; y += 260 + rnd() * 160) g.marks.push({ k: 'signal', y, off: rnd() * 20, len: 20 });
   for (let y = 120 + rnd() * 60; y < R.dist - 60; y += 300 + rnd() * 220) if (g.marks.every(m => Math.abs(m.y - y) > 45)) g.marks.push({ k: 'zebra', y, who: null });
   for (let i = 0, n = Math.round(humps * R.dist / 1000); i < n; i++) { const y = 80 + rnd() * (R.dist - 160); if (g.marks.every(m => Math.abs(m.y - y) > 35)) g.marks.push({ k: 'hump', y, done: false }); }
   g.marks.sort((a, b) => a.y - b.y);
-  const red = m => (g.t + m.off) % m.len < m.len * R.red; g.isRed = red;
+  const red = m => !(g.greenT > 0 && m.y > g.y - 15 && m.y - g.y < 420) && (g.t + m.off) % m.len < m.len * R.red; g.isRed = red;
   const add = (lane, y) => { const kind = pick(mix), [l, w, s] = KINDS[kind], c = { kind, l, w, lane, x: cx(lane) + (kind === 'bike' ? (rnd() - .5) * .9 : 0), y, v: R.flow * s * .6, max: R.flow * s * (.85 + rnd() * .35), hue: Math.floor(rnd() * 8), think: 0, slow: .5 + (1 - care) * 2.6 * rnd(), side: 0 }; if (g.cars.every(o => o.lane !== lane || Math.abs(o.y - y) > (o.l + l) / 2 + 2.5)) { g.cars.push(c); return true; } return false; };
   for (let l = 0; l < lanes; l++) for (let y = 16 + rnd() * 12; y < 130; y += 9 + rnd() * 16 / dens) add(l, y);
   const home = c => cx(c.lane) + c.side * LANE * .3;
@@ -37,13 +39,14 @@ export function game(city, run, seed = 1) {
     g.lane = to; return true;
   };
   g.announce = () => { if (g.call > 0 || g.over) return false; g.call = 12; let n = 0; for (const c of g.cars) if (c.y > g.y && c.y - g.y < 60 && Math.abs(c.lane - g.lane) <= 1) { c.think += 9; n++; } say('call', n ? 'Announcement: please give way to the ambulance' : 'Announcement made'); return true; };
+  g.green = () => { if (!g.greens || g.greenT > 0 || g.over) return false; g.greens--; g.greenT = 14; say('call', 'Green corridor: the signals ahead are green for you'); return true; };
   const hurt = (n, why, text) => { g.patient -= n; say(why, text); };
 
   g.step = dt => {
-    if (g.over) return; g.t += dt; g.call = Math.max(0, g.call - dt); g.hold = Math.max(0, g.hold - dt);
-    g.patient -= dt * 100 / (R.dist / R.need);
+    if (g.over) return; g.t += dt; g.call = Math.max(0, g.call - dt); g.hold = Math.max(0, g.hold - dt); g.greenT = Math.max(0, g.greenT - dt);
+    g.patient -= dt * 100 / (R.dist / R.need) * (1 - lv('care') * .06);
     // --- the ambulance ---
-    let want = g.hold > 0 ? 0 : g.brake ? 0 : g.gas ? TOP : 0, acc = g.brake || g.hold > 0 ? -9 : g.gas ? 4.2 : -1.6;
+    let want = g.hold > 0 ? 0 : g.brake ? 0 : g.gas ? fast : 0, acc = g.brake || g.hold > 0 ? -9 : g.gas ? 4.2 + lv('engine') * .5 : -1.6;
     const ahead = g.cars.filter(c => c.y > g.y && Math.abs(c.x - g.x) < (c.w + AMB.w) / 2 - .15).sort((a, b) => a.y - b.y)[0];
     if (ahead) { // the driver brakes softly behind traffic, but closing in fast is still a crash
       const gap = ahead.y - g.y - (ahead.l + AMB.l) / 2, dv = g.v - ahead.v;

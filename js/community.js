@@ -1,5 +1,5 @@
 // Community page: builds an email (mailto) to the team and lists open problems.
-// Nothing is posted publicly by this site; there is no community server yet.
+// Public posts live on feed.html (js/feed.js); this page itself posts nothing.
 import { PROBLEMS } from './data/studio.js';
 
 const TO = 'apnamacrosass@gmail.com';

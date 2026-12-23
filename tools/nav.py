@@ -35,13 +35,16 @@ GROUPS = [
         ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),
     ('earn', '💰', 'Earn', '#facc15', 'earn.html', 'Honest ways for students to start earning.', [
         ('Earn', [('Student earning offers', 'earn.html')])]),
-    ('community', '👥', 'Community', '#f87171', 'community.html', 'Join in, share ideas, ask for help.', [
-        ('Together', [('Community', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
+    ('community', '👥', 'Community', '#f87171', 'feed.html', 'Share photos, videos and ideas, and meet the founder.', [
+        ('Together', [('📸 Photo and video posts', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
+        ('Founder', [('Shankar Kumar, founder', 'about.html#founder'), ('Shankar Kumar on LinkedIn', LI), ('@apnamacrosass on Instagram', IG)]),
         ('ApNamaCroSasS', [('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
 ]
 
 
 def exists(href):
+    if href.startswith('https:'):
+        return True
     page, _, frag = href.partition('#')
     f = ROOT / page
     return f.exists() and (not frag or page in ('tools.html',) or f'id="{frag}"' in f.read_text(encoding='utf-8'))
@@ -86,10 +89,11 @@ def sidebar():
     extra = {'learn': [('Compare processes', '#compare'), ('Process picker', '#picker'), ('All explainers', '#top')],
              'gpu': [('Video tour', '#video'), ('How it is built', '#build'), ('Data center parts', '#datacenter'), ('Library', '#library')],
              'community': [('Purpose form', '#purpose')]}
-    out = ['<p class="sideg" style="--gc:#4da3ff">Start</p>\n    <ul><li><a href="#home">Home</a></li><li><a href="#why">Why use this website</a></li><li><a href="explore.html">Explore everything</a></li></ul>']
+    out = ['<a class="sidetop" href="#home">🏠 Home</a>']
     for gid, ico, name, col, main, line, cols in groups():
         ls = [x for _, l in cols for x in l if x[1] not in ('index.html#why', 'explore.html')] + extra.get(gid, [])
-        out.append(f'<p class="sideg" style="--gc:{col}">{ico} {name}</p>\n    <ul>' + ''.join(f'<li><a href="{loc(u)}">{n}</a></li>' for n, u in ls) + '</ul>')
+        out.append(f'<details class="sided" name="side" style="--gc:{col}"><summary>{ico} {name}</summary><ul>' + ''.join(f'<li><a href="{loc(u)}">{n}</a></li>' for n, u in ls) + '</ul></details>')
+    out.append('<ul class="sideend"><li><a href="#why">Why use this website</a></li><li><a href="explore.html">Explore everything</a></li></ul>')
     return '\n    '.join(out)
 
 
@@ -104,6 +108,7 @@ def hubs():
 
 
 def between(s, a, b, new):
+    new = re.sub(r'<a href="(https:[^"]+)">', r'<a href="\1" target="_blank" rel="noopener noreferrer">', new)
     i = s.index(a) + len(a)
     return s[:i] + '\n' + new + '\n' + s[s.index(b, i):]
 

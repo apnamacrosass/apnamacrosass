@@ -29,6 +29,7 @@ The site is static (HTML, CSS, JavaScript, three.js). It needs no build step and
 | Ambulance Run (`ambulance.html`) | 3D game, 20 cities × 3 runs. `js/live/sim.js` is the traffic game (no page code, so it can be tested alone), `cities.js` holds the cities, `js/world/street.js` builds the street of each city and `traffic.js` shows the vehicles. |
 | Drive and Listen (`listen.html`) | An endless 3D drive through 25 cities with local stations from the Radio Browser service (`js/live/listen.js`, `radio.js`). |
 | Last Zone India (`battle.html`) | Third-person 3D battle game against computer players, 20 levels in 4 places. `js/live/zone-sim.js` is the match, `js/world/arena.js` the places, `js/world/fighter.js` the characters. Characters in `assets/people`: Low Poly Characters by kayquer, CC0. |
+| Community feed (`feed.html`) | Photo, video and text posts with reactions, comments, reports and founder review. `js/feed.js` is the page, `db/community_feed.sql` the database (closed tables, only `feed_*` functions are public) and `server/feed-files` the edge function that signs and removes files. |
 | Country data (`js/data/countries.js`) | Reduced copy of mledoze/countries (world-countries 5.1.0), Open Database License 1.0. |
 | Menus (`tools/nav.py`) | One list of areas writes the menu and footer of every page, plus the home sidebar and area tiles. Run it before `tools/security.py`. |
 | 12 Contact | apnamacrosass@gmail.com and Instagram @apnamacrosass |
@@ -54,7 +55,7 @@ Navigation uses the same seven groups everywhere (home sidebar, the More menu, E
 
 Shared scripts: `js/currency.js` (18 currencies, daily rates from open.er-api.com with Frankfurter as backup, 12-hour cache, labelled fallback rates), `js/progress.js` (learning progress, projects and badges in localStorage), `js/site.js` (mobile menu, feedback button, card tilt, reveal on scroll).
 
-**Needs a backend before it can exist (not built):** accounts and sync across devices, public community posts and comments, the community showcase gallery, real-time collaboration, a server-side email form, and live job openings.
+**Needs a backend before it can exist (not built):** accounts and sync across devices, the community showcase gallery, real-time collaboration, a server-side email form, and live job openings.
 
 ## Files
 

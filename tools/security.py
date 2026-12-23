@@ -56,6 +56,8 @@ PAGES = {
 PAGES['ambulance.html'] = PAGES['battle.html'] = {'connect-src': ['blob:']}
 # Live radio: stations send their sound from their own servers, so any https address may play.
 PAGES['listen.html'] = {'media-src': ['https:'], 'connect-src': ['blob:', *(f'https://{h}.api.radio-browser.info' for h in ('de1', 'de2', 'fi1', 'nl1', 'at1'))]}
+FEED = 'https://zsnltxufxeqgdlpdgrsk.supabase.co'
+PAGES['feed.html'] = {k: [FEED] for k in ('connect-src', 'img-src', 'media-src')}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
 
 INLINE = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)
