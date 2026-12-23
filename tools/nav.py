@@ -24,8 +24,8 @@ GROUPS = [
         ('3D data center', [('3D lab', 'index.html#lab'), ('Design lab', 'index.html#designlab'), ('Build a server', 'index.html#assembly'), ('Power and network', 'index.html#connections'), ('Cooling', 'index.html#cooling'), ('Simulation', 'index.html#simulation'), ('Renewables', 'index.html#renewables')])]),
     ('space', '🌍', 'Space and Earth', '#a78bfa', 'space.html', 'Fly to every planet and explore the real streets of any city.', [
         ('Space', [('Planet explorer', 'space.html'), ('Every country on Earth', 'space.html#earth'), ('Space physics', 'space.html#physics'), ('Sun to computers in 3D', 'index.html#home3d')]),
-        ('Real world', [('World Explorer: any city', 'drive.html'), ('Drive and Listen: city videos and radio', 'listen.html')])]),
-    ('games', '🎮', 'Games', '#fb7185', 'ambulance.html', 'Games with real city videos and real photos of India.', [
+        ('Real world', [('World Explorer: any city', 'drive.html'), ('Drive and Listen: 3D drives and radio', 'listen.html')])]),
+    ('games', '🎮', 'Games', '#fb7185', 'ambulance.html', 'Full 3D games: city traffic and a battle for the last zone.', [
         ('Games', [('Ambulance Run: 20 cities', 'ambulance.html'), ('Last Zone India', 'battle.html')])]),
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
         ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html')]),

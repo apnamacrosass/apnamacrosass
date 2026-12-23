@@ -75,7 +75,7 @@ export function game(city, run, seed = 1) {
     // --- signals, people, speed breakers ---
     for (const m of g.marks) {
       const d = m.y - g.y;
-      if (m.k === 'signal' && d < 110 && d > -25 && red(m) && rnd() < dt * 1.1 * busy) { const dir = rnd() < .5 ? 1 : -1, kind = pick(mix), [l, w] = KINDS[kind]; if (!g.cross.some(c => c.m === m && c.dir === dir && Math.abs(c.x + dir * (lanes * LANE / 2 + 14)) < 12)) g.cross.push({ m, dir, kind, l, w, hue: Math.floor(rnd() * 8), x: -dir * (lanes * LANE / 2 + 14), y: m.y + 5 - dir * kerb * 2.2, v: 8 }); }
+      if (m.k === 'signal' && d < 110 && d > -25 && red(m) && rnd() < dt * 1.1 * busy) { const dir = rnd() < .5 ? 1 : -1, kind = pick(mix), [l, w] = KINDS[kind]; if (!g.cross.some(c => c.m === m && c.dir === dir && Math.abs(c.x + dir * (lanes * LANE / 2 + 24)) < 12)) g.cross.push({ m, dir, kind, l, w, hue: Math.floor(rnd() * 8), x: -dir * (lanes * LANE / 2 + 24), y: m.y + 5 - dir * kerb * 2.2, v: 9 }); }
       if (m.k === 'zebra' && !m.who && !m.used && d < 75 && d > 45) { m.used = true; if (rnd() < .75) m.who = { x: -(lanes * LANE / 2 + 2), n: 2 + Math.floor(rnd() * 4), wait: g.siren && rnd() < care }; }
       if (m.k === 'zebra' && m.who) {
         const w = m.who, half = lanes * LANE / 2; if (!w.wait || d < -6) w.x += dt * 1.9; if (w.x > half + 7) { m.who = null; continue; }
@@ -87,7 +87,7 @@ export function game(city, run, seed = 1) {
       const near = g.siren && c.m.y - g.y < 40 && c.m.y - g.y > -12 && g.v < 11 && Math.abs(c.x) > lanes * LANE / 2 - 1 && c.x * c.dir < 0; c.v += Math.max(-14, Math.min(4, (near ? 0 : 9) - c.v)) * Math.min(1, dt * 4); c.x += c.v * c.dir * dt;
       if (!c.hit && Math.abs(c.x - g.x) < (c.l + AMB.w) / 2 && Math.abs(c.y - g.y) < (c.w + AMB.l) / 2) { c.hit = true; g.crashes++; hurt(12, 'crash', 'Crash at the red signal! Slow down before you cross'); g.hold = 1.6; }
     }
-    g.cross = g.cross.filter(c => Math.abs(c.x) < lanes * LANE / 2 + 20 && c.m.y > g.y - 40);
+    g.cross = g.cross.filter(c => Math.abs(c.x) < lanes * LANE / 2 + 30 && c.m.y > g.y - 40);
     if (g.patient <= 0) { g.patient = 0; g.over = 'late'; } else if (g.y >= R.dist) { g.over = 'saved'; g.stars = g.patient >= 45 ? 3 : g.patient >= 22 ? 2 : 1; }
   };
   return g;

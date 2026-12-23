@@ -1,72 +1,84 @@
 // Last Zone India: the match. No page code here, so every level can be played by a test without a browser.
-// Metres and seconds on flat ground. The player and the robots all try to be the last one inside the shrinking zone.
+// Metres and seconds. x is right, z is forward, y is up. The last one inside the shrinking zone wins.
 export const GUNS = {
-  pistol: { n: 'Pistol', dmg: 17, rate: .3, mag: 12, load: 1.1, spread: .012, range: 45 },
-  smg: { n: 'SMG', dmg: 11, rate: .085, mag: 32, load: 1.7, spread: .035, range: 32 },
-  rifle: { n: 'Rifle', dmg: 22, rate: .15, mag: 30, load: 1.9, spread: .016, range: 60 },
-  shotgun: { n: 'Shotgun', dmg: 62, rate: .85, mag: 6, load: 2.1, spread: .07, range: 15 },
-  sniper: { n: 'Sniper', dmg: 95, rate: 1.25, mag: 5, load: 2.4, spread: .002, range: 90 },
+  pistol: { n: 'Pistol', dmg: 18, rate: .28, mag: 12, load: 1.1, spread: .012, range: 60, kick: .012 }, smg: { n: 'SMG', dmg: 12, rate: .085, mag: 32, load: 1.7, spread: .03, range: 45, kick: .007 },
+  rifle: { n: 'Rifle', dmg: 23, rate: .14, mag: 30, load: 1.9, spread: .013, range: 95, kick: .012 }, shotgun: { n: 'Shotgun', dmg: 78, rate: .85, mag: 6, load: 2.1, spread: .05, range: 18, kick: .04 }, sniper: { n: 'Sniper', dmg: 96, rate: 1.25, mag: 5, load: 2.4, spread: .001, range: 170, kick: .05 },
 };
 // kind: [energy, speed, width, height, height above the ground]
-export const BOTS = { g1: [70, 2.6, .75, 1.45, 0], dog: [55, 4, .9, .85, 0], drone: [40, 3.6, .95, .5, 2.1], tank: [130, 1.7, 1.15, 1.05, 0] };
-const NAMES = ['First Drop', 'Morning Patrol', 'Dog Pack', 'Dust Road', 'Evening Shift', 'Drone Hour', 'Golden Hour', 'Night Watch', 'Heavy Metal', 'Monsoon', 'Fog Bank', 'Swarm', 'Hot Zone', 'Blackout', 'Storm Front', 'No Mercy', 'Iron Rain', 'Last Light', 'Red Night', 'Champion'];
-const LIGHT = ['day', 'day', 'day', 'dust', 'dusk', 'day', 'dusk', 'night', 'day', 'rain', 'fog', 'dusk', 'dust', 'night', 'rain', 'day', 'rain', 'dusk', 'night', 'night'];
-const KINDS = [['g1'], ['g1', 'dog'], ['dog'], ['g1', 'dog'], ['g1', 'g1', 'dog'], ['drone', 'g1'], ['g1', 'dog', 'drone'], ['g1', 'dog'], ['tank', 'g1'], ['g1', 'dog', 'drone'], ['dog', 'g1', 'tank'], ['drone'], ['g1', 'tank', 'drone'], ['g1', 'dog', 'drone'], ['tank', 'dog', 'g1'], ['g1', 'dog', 'drone', 'tank'], ['tank', 'drone'], ['g1', 'dog', 'drone', 'tank'], ['g1', 'dog', 'drone', 'tank'], ['g1', 'tank', 'dog', 'drone']];
-export const LEVELS = NAMES.map((n, i) => ({ n, light: LIGHT[i], kinds: KINDS[i], bots: Math.min(24, 5 + i), aim: .3 + i * .017, hit: 6 + i * .75, tough: .9 + i * .05, wake: 1.5 - i * .045, zone: 62 - i, turn: i * 1.7 % 6.28 }));
-export const R0 = 34, EYE = 1.6;
+export const BOTS = { man: [70, 3.1, .62, 1.78, 0], runner: [55, 4.6, .6, 1.74, 0], heavy: [140, 2.3, .75, 1.86, 0], drone: [40, 4, 1.1, .6, 2.7] };
+export const PLACES = ['Bazaar', 'Port', 'Desert fort', 'Village'];
+// houses of each place: floors, windows across, depth
+export const HOUSES = [[[2, 3, 10], [3, 3, 8], [1, 4, 8], [4, 3, 10], [2, 4, 8], [1, 3, 8]], [[1, 5, 12], [2, 3, 10], [1, 4, 12], [3, 3, 10], [1, 5, 10], [2, 4, 10]], [[1, 3, 8], [2, 3, 8], [1, 4, 10], [3, 2, 6], [2, 4, 8], [1, 2, 8]], [[1, 3, 8], [1, 4, 8], [2, 3, 8], [1, 2, 6], [1, 3, 10], [2, 2, 6]]];
+const NAMES = ['First Drop', 'Dockside', 'Hot Sand', 'Green Fields', 'Market Rush', 'Drone Hour', 'Dust Storm', 'Harvest', 'Night Bazaar', 'Monsoon Port', 'Fort at Dusk', 'Fog on the Farm', 'Rooftop Rain', 'Black Water', 'Mirage', 'Swarm', 'No Mercy', 'Steel City', 'Red Night', 'Champion'];
+const SKY = ['day', 'day', 'day', 'morning', 'dusk', 'day', 'dust', 'dusk', 'night', 'rain', 'dusk', 'fog', 'rain', 'night', 'dust', 'day', 'dusk', 'rain', 'night', 'dusk'];
+const KINDS = [['man'], ['man'], ['man', 'runner'], ['man', 'man', 'runner'], ['man', 'runner'], ['man', 'drone'], ['man', 'runner', 'man', 'drone'], ['man', 'heavy', 'runner'], ['man', 'runner'], ['man', 'heavy', 'drone']];
+export const LEVELS = NAMES.map((n, i) => ({ n, place: i % 4, light: SKY[i], kinds: KINDS[i] ?? ['man', 'runner', 'heavy', 'man', 'drone'], bots: Math.min(26, 6 + i), aim: .24 + i * .021, hit: 6 + i * .62, tough: .9 + i * .035, wake: 1.7 - i * .06, zone: 20 - i * .3, turn: i * 1.7 % 6.28 }));
+export const R0 = 70;
+const CALL = ['Viper', 'Raka', 'Falcon', 'Bijli', 'Shadow', 'Toofan', 'Cobra', 'Jugnu', 'Hawk', 'Sher', 'Blaze', 'Rocky', 'Storm', 'Cheetah', 'Ghost', 'Baaz', 'Bullet', 'Kaala', 'Wolf', 'Mirchi', 'Ace', 'Golu', 'Titan', 'Chhota', 'Rebel', 'Tiger'];
 const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, H = Math.hypot;
 
+// everything you cannot walk through: x, z, width, depth, height
+function plan(place, rnd) {
+  const out = [], ok = (x, z, w, d, gap) => H(x, z) > 7 + Math.max(w, d) / 2 && out.every(o => Math.abs(o.x - x) > (o.w + w) / 2 + gap || Math.abs(o.z - z) > (o.d + d) / 2 + gap), road = (x, z, w, d) => place !== 2 && (Math.abs(x) < w / 2 + 5 || Math.abs(z) < d / 2 + 5);
+  const lay = (k, n, size, gap, r = R0 - 4, off) => { for (let i = 0, t = 0; i < n && t < n * 30; t++) { const a = rnd() * 6.283, q = Math.sqrt(rnd()) * r, x = Math.sin(a) * q, z = Math.cos(a) * q, rot = rnd() < .5 ? 1 : 0, v = Math.floor(rnd() * 6), [w0, d0, h] = size(v), w = rot ? d0 : w0, d = rot ? w0 : d0; if (!ok(x, z, w, d, gap) || (off && road(x, z, w, d))) continue; out.push({ k, x, z, w, d, h, rot, v, face: rnd() < .5 ? 1 : 0 }); i++; } };
+  const HS = HOUSES[place]; lay('house', [20, 9, 15, 13][place], v => [HS[v][1] * 3, HS[v][2], HS[v][0] * 3.2 + .8], 3.4, R0 - 7, true);
+  if (place === 1) { lay('container', 30, () => [6.1, 2.44, 2.6], 1.7); lay('stack', 7, () => [6.1, 2.44, 5.2], 2.2); }
+  lay('car', [12, 6, 3, 4][place], () => [4.3, 1.85, 1.45], 1.5); lay('truck', [2, 5, 2, 2][place], () => [8, 2.4, 3], 2); lay('box', [16, 18, 12, 10][place], () => [1.3, 1.3, 1.3], 1); lay('wall', [14, 6, 20, 16][place], () => [4.2, .4, 1.15], 1.2); lay('bags', [8, 8, 12, 6][place], () => [2.8, .8, 1], 1); lay('rock', [2, 0, 14, 10][place], v => [2 + v * .25, 1.8 + v * .2, 1.5 + v * .22], 1.2); if (place === 3) lay('hay', 12, () => [1.7, 1.5, 1.5], 1); lay('tree', [22, 4, 12, 44][place], () => [.5, .5, 5], 1.4);
+  return out;
+}
 export function match(level, seed = 1) {
-  const L = LEVELS[level], rnd = rng(seed * 6271 + level * 97), log = [];
-  const p = { x: 0, z: 0, yaw: L.turn, pitch: 0, hp: 100, vest: 0, kits: 1, walls: 2, guns: { pistol: 12 }, gun: 'pistol', cool: 0, load: 0, heal: 0, shots: 0, hits: 0, kos: 0, mx: 0, mz: 0, fire: false };
-  const m = { L, p, bots: [], crates: [], walls: [], beams: [], t: 0, zone: { x: 0, z: 0, r: R0, nx: 0, nz: 0, nr: R0, phase: 0, wait: 16, move: 0 }, over: null, log, assist: .012 };
-  const say = (k, text, more) => log.push({ k, text, ...more });
-  for (let i = 0; i < L.bots; i++) { const a = rnd() * 6.283, d = 13 + rnd() * 19, kind = L.kinds[i % L.kinds.length], [hp, sp, w, h, up] = BOTS[kind]; m.bots.push({ id: i, kind, x: Math.sin(a) * d, z: Math.cos(a) * d, hp: hp * L.tough, max: hp * L.tough, sp, w, h, up, aim: 0, cool: 2 + rnd() * 3 + L.wake, dir: rnd() * 6.283, turn: rnd() * 2, foe: null, hurt: 0, seen: false, step: rnd() * 9 }); }
-  const drops = ['smg', 'rifle', 'kit', 'vest', 'shotgun', 'wall', 'sniper', 'kit', 'vest', 'rifle'];
-  for (let i = 0; i < 8 + (level >> 2); i++) { const a = i === 0 ? L.turn : rnd() * 6.283, d = i === 0 ? 5 : 5 + rnd() * 20; m.crates.push({ what: drops[i % drops.length], x: Math.sin(a) * d, z: Math.cos(a) * d }); }
+  const L = LEVELS[level], rnd = rng(seed * 6271 + level * 97), log = [], solids = plan(L.place, rng(level * 131 + 9));
+  const p = { x: 0, z: 0, y: 48, vy: 0, yaw: L.turn, pitch: -.1, hp: 100, vest: 0, kits: 1, walls: 2, nades: 1, guns: { pistol: 12 }, gun: 'pistol', cool: 0, load: 0, heal: 0, shots: 0, hits: 0, kos: 0, mx: 0, mz: 0, fire: false, run: false, low: false, drop: true, last: 0 };
+  const m = { L, p, bots: [], crates: [], solids, beams: [], nades: [], t: 0, zone: { x: 0, z: 0, r: R0, nx: 0, nz: 0, nr: R0, phase: 0, wait: L.zone + 12, move: 0 }, over: null, log, assist: .1 };
+  const say = (k, text, more) => log.push({ k, text, ...more }), inside = (x, z, r) => solids.some(o => Math.abs(o.x - x) < o.w / 2 + r && Math.abs(o.z - z) < o.d / 2 + r), spot = (a, d) => { for (let i = 0; i < 40; i++) { const x = Math.sin(a) * d, z = Math.cos(a) * d; if (!inside(x, z, .8)) return [x, z]; a += .37; d = Math.max(4, d - .4); } return [0, 3]; };
+  for (let i = 0; i < L.bots; i++) { const [x, z] = spot(i / L.bots * 6.283 + rnd() * .5, 24 + rnd() * 41), kind = L.kinds[i % L.kinds.length], [hp, sp, w, h, up] = BOTS[kind]; m.bots.push({ id: i, name: kind === 'drone' ? 'Drone ' + (i + 1) : CALL[i % 26], kind, x, z, hp: hp * L.tough, max: hp * L.tough, sp, w, h, up, aim: 0, cool: 2 + rnd() * 3 + L.wake, dir: rnd() * 6.283, face: rnd() * 6.283, turn: rnd() * 2, foe: null, hurt: 0, going: 0 }); }
+  const drops = ['smg', 'rifle', 'kit', 'vest', 'shotgun', 'wall', 'sniper', 'nade']; for (let i = 0; i < 22; i++) { const [x, z] = spot(i < 2 ? L.turn + i : rnd() * 6.283, i < 2 ? 7 + i * 4 : 9 + rnd() * 54); m.crates.push({ what: drops[i % 8], x, z }); }
   const alive = () => m.bots.length + (p.hp > 0 ? 1 : 0); m.alive = alive;
-  // is there a wall between two points?
-  const blocked = (ax, az, bx, bz) => m.walls.some(w => { const cx = Math.cos(w.a), cz = -Math.sin(w.a), nx = Math.sin(w.a), nz = Math.cos(w.a), s0 = (ax - w.x) * nx + (az - w.z) * nz, s1 = (bx - w.x) * nx + (bz - w.z) * nz; if (s0 * s1 >= 0) return false; const t = s0 / (s0 - s1), hx = ax + (bx - ax) * t - w.x, hz = az + (bz - az) * t - w.z; return Math.abs(hx * cx + hz * cz) < 1.7; });
-  m.blocked = blocked;
-  const drop = b => { if (rnd() < .4) m.crates.push({ what: ['kit', 'vest', 'wall', 'smg', 'rifle', 'shotgun', 'sniper'][Math.floor(rnd() * 7)], x: b.x, z: b.z }); };
-  const out = (b, by) => { m.bots.splice(m.bots.indexOf(b), 1); drop(b); if (by === 'you') { p.kos++; say('ko', `Robot switched off! ${alive() - 1} left`, { x: b.x, z: b.z }); } else say('feed', by === 'zone' ? 'A robot stayed outside the zone' : 'A robot was switched off by another robot'); };
+  // how far a straight line goes before it meets something solid (or the ground)
+  const ray = m.ray = (ox, oy, oz, dx, dy, dz, max) => { let best = max; if (dy < 0) best = Math.min(best, -oy / dy); for (const o of solids) { if (o.k === 'tree' && oy > 4) continue; let t0 = 0, t1 = best; for (const [a, b, lo, hi] of [[ox, dx, o.x - o.w / 2, o.x + o.w / 2], [oz, dz, o.z - o.d / 2, o.z + o.d / 2], [oy, dy, 0, o.h]]) { if (Math.abs(b) < 1e-7) { if (a < lo || a > hi) { t1 = -1; break; } continue; } let u = (lo - a) / b, v = (hi - a) / b; if (u > v) [u, v] = [v, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, v); if (t0 > t1) break; } if (t1 >= t0 && t0 < best && t1 >= 0) best = t0; } return Math.max(0, best); };
+  const chest = () => p.y + (p.low ? .72 : 1.25), sees = (b, f) => { const y0 = b.up + b.h * .82, y1 = f === p ? chest() : f.up + f.h * .7, dx = f.x - b.x, dy = y1 - y0, dz = f.z - b.z, d = H(dx, dy, dz); return ray(b.x, y0, b.z, dx / d, dy / d, dz / d, d) >= d - .05; }; m.sees = sees;
+  const push = (o, r) => { let hit = false; for (const s of solids) { const dx = o.x - s.x, dz = o.z - s.z, px = s.w / 2 + r - Math.abs(dx), pz = s.d / 2 + r - Math.abs(dz); if (px > 0 && pz > 0 && !(o.y > s.h - .05)) { hit = true; if (px < pz) o.x += Math.sign(dx || 1) * px; else o.z += Math.sign(dz || 1) * pz; } } return hit; };
+  const out = (b, by) => { const i = m.bots.indexOf(b); if (i < 0) return; m.bots.splice(i, 1); if (rnd() < .5) m.crates.push({ what: drops[Math.floor(rnd() * 8)], x: b.x, z: b.z }); say('down', '', { b }); if (by === 'you') { p.kos++; say('ko', `${b.name} is out! ${alive()} left`, { x: b.x, z: b.z }); say('feed', `You ▸ ${b.name}`); } else say('feed', by === 'zone' ? `Zone ▸ ${b.name}` : `${by.name} ▸ ${b.name}`); };
+  const harm = (b, n, head) => { b.hp -= n; b.hurt = .18; b.foe = p; b.turn = Math.min(b.turn, .2); say('hit', '', { x: b.x, z: b.z, y: b.up + b.h, n: Math.round(n), head }); if (b.hp <= 0) out(b, 'you'); };
+  const hitYou = (n, b) => { if (p.vest > 0) { const s = Math.min(p.vest, n * .55); p.vest -= s; n -= s; } p.hp -= n; p.last = m.t; say('hurt', '', { x: b?.x, z: b?.z }); };
 
-  m.shoot = () => {
-    const g = GUNS[p.gun]; if (p.cool > 0 || p.load > 0 || p.heal > 0) return null; if (!p.guns[p.gun]) { m.reload(); return null; }
-    p.guns[p.gun]--; p.cool = g.rate; p.shots++; let best = null, near = 1e9; const moving = p.mx || p.mz ? 1.6 : 1, dy = p.yaw + (rnd() - .5) * 2 * g.spread * moving, dp = p.pitch + (rnd() - .5) * 2 * g.spread * moving;
-    for (const b of m.bots) { const dx = b.x - p.x, dz = b.z - p.z, d = H(dx, dz); if (d > g.range || d >= near) continue; let da = Math.atan2(dx, dz) - dy; da = Math.atan2(Math.sin(da), Math.cos(da)); const lo = Math.atan2(b.up - EYE, d), hi = Math.atan2(b.up + b.h - EYE, d), pad = m.assist + (p.gun === 'shotgun' ? .07 : 0); if (Math.abs(da) < Math.atan2(b.w / 2, d) + pad && dp > lo - pad && dp < hi + pad && !blocked(p.x, p.z, b.x, b.z)) { best = b; near = d; } }
-    say('shot', '', { gun: p.gun }); if (best) { p.hits++; const f = p.gun === 'shotgun' ? Math.max(.25, 1 - near / 18) : 1; best.hp -= g.dmg * f; best.hurt = .18; best.foe = 'you'; if (best.hp <= 0) out(best, 'you'); else say('hit', ''); } if (!p.guns[p.gun]) m.reload(); return best;
+  // the shot follows the middle of the picture: cam is where the picture is taken from
+  m.shoot = cam => {
+    const g = GUNS[p.gun]; if (p.drop || p.cool > 0 || p.load > 0 || p.heal > 0) return null; if (!p.guns[p.gun]) { m.reload(); return null; } p.guns[p.gun]--; p.cool = g.rate; p.shots++;
+    const wide = g.spread * (p.mx || p.mz ? 1.7 : 1) * (p.low ? .6 : 1) * (p.y > .05 ? 2 : 1), ya = p.yaw + (rnd() - .5) * 2 * wide, pi = p.pitch + (rnd() - .5) * 2 * wide, d = [Math.sin(ya) * Math.cos(pi), Math.sin(pi), Math.cos(ya) * Math.cos(pi)]; let o = cam ?? { x: p.x, y: p.y + 1.55, z: p.z }; const skip = Math.max(0, (p.x - o.x) * d[0] + (p.z - o.z) * d[2]); o = { x: o.x + d[0] * skip, y: o.y + d[1] * skip, z: o.z + d[2] * skip };
+    const stop = ray(o.x, o.y, o.z, ...d, g.range), flat = H(d[0], d[2]); let best = null, near = stop + .35, hy = 0; for (const b of m.bots) { const t = ((b.x - o.x) * d[0] + (b.z - o.z) * d[2]) / (flat * flat); if (t < .3 || t > near) continue; const side = H(b.x - o.x - d[0] * t, b.z - o.z - d[2] * t), y = o.y + d[1] * t, pad = m.assist * Math.min(1, t / 12) * (p.gun === 'sniper' ? .6 : 1) + (p.gun === 'shotgun' ? .3 : 0); if (side < b.w / 2 + pad && y > b.up - pad && y < b.up + b.h + pad) { best = b; near = t; hy = y; } }
+    const end = best ? near : stop; say('shot', '', { gun: p.gun, x: o.x + d[0] * end, y: o.y + d[1] * end, z: o.z + d[2] * end, wall: !best && stop < g.range }); if (best) { p.hits++; const head = best.kind !== 'drone' && hy > best.h - .3, fall = p.gun === 'shotgun' ? Math.max(.2, 1 - near / 20) : 1; harm(best, g.dmg * fall * (head ? 1.7 : 1), head); } if (!p.guns[p.gun]) m.reload(); return best;
   };
-  m.reload = () => { const g = GUNS[p.gun]; if (p.load > 0 || p.guns[p.gun] >= g.mag) return; p.load = g.load; say('load', 'Reloading'); };
-  m.swap = () => { const k = Object.keys(p.guns); p.gun = k[(k.indexOf(p.gun) + 1) % k.length]; p.load = 0; p.cool = .25; say('swap', GUNS[p.gun].n); };
-  m.heal = () => { if (!p.kits || p.hp >= 100 || p.heal > 0) return; p.kits--; p.heal = 1.6; say('heal', 'Using a medical kit'); };
-  m.wall = () => { if (!p.walls) return; p.walls--; m.walls.push({ x: p.x + Math.sin(p.yaw) * 2, z: p.z + Math.cos(p.yaw) * 2, a: p.yaw, hp: 130, t: 16 }); say('wall', 'Energy wall up'); };
-  const hitYou = (n, b) => { if (p.vest > 0) { const s = Math.min(p.vest, n * .55); p.vest -= s; n -= s; } p.hp -= n; say('hurt', '', { x: b?.x, z: b?.z }); };
+  m.reload = () => { const g = GUNS[p.gun]; if (p.load > 0 || p.guns[p.gun] >= g.mag) return; p.load = g.load; say('load', 'Reloading'); }; m.swap = () => { const k = Object.keys(p.guns); if (k.length < 2) return; p.gun = k[(k.indexOf(p.gun) + 1) % k.length]; p.load = 0; p.cool = .25; say('swap', GUNS[p.gun].n); };
+  m.heal = () => { if (!p.kits || p.hp >= 100 || p.heal > 0 || p.drop) return; p.kits--; p.heal = 1.7; say('heal', 'Using a medical kit'); }; m.jump = () => { if (!p.drop && p.y < .01) { p.vy = 5.4; p.y = .02; p.low = false; } };
+  m.wall = () => { if (!p.walls || p.drop) return; p.walls--; const ax = Math.abs(Math.sin(p.yaw)) > Math.abs(Math.cos(p.yaw)), x = p.x + Math.sin(p.yaw) * 2, z = p.z + Math.cos(p.yaw) * 2; solids.push({ k: 'shield', x, z, w: ax ? .5 : 3.4, d: ax ? 3.4 : .5, h: 2.1, t: 18, hp: 160 }); say('wall', 'Shield wall up'); };
+  m.nade = () => { if (!p.nades || p.drop) return; p.nades--; const c = Math.cos(p.pitch + .25); m.nades.push({ x: p.x, y: p.y + 1.5, z: p.z, vx: Math.sin(p.yaw) * c * 15, vy: Math.sin(p.pitch + .25) * 15 + 1.5, vz: Math.cos(p.yaw) * c * 15, t: 1.9 }); say('throw', ''); };
 
-  m.step = dt => {
-    if (m.over) return; m.t += dt; const z = m.zone; p.cool = Math.max(0, p.cool - dt);
-    if (p.load > 0 && (p.load -= dt) <= 0) { p.load = 0; p.guns[p.gun] = GUNS[p.gun].mag; } if (p.heal > 0 && (p.heal -= dt) <= 0) { p.heal = 0; p.hp = Math.min(100, p.hp + 55); }
-    // zone: wait, then close in to the next circle
-    if (z.wait > 0) { z.wait -= dt; if (z.wait <= 0) { z.phase++; z.fx = z.x; z.fz = z.z; z.fr = z.r; z.nr = [22, 14, 8, 4, 1.5][z.phase - 1] ?? 0; const a = rnd() * 6.283, d = rnd() * Math.max(0, z.r - z.nr) * .7; z.nx = z.x + Math.sin(a) * d; z.nz = z.z + Math.cos(a) * d; z.move = 0; say('zone', 'The zone is closing'); } }
-    else { z.move += dt / 9; const k = Math.min(1, z.move); z.x = z.fx + (z.nx - z.fx) * k; z.z = z.fz + (z.nz - z.fz) * k; z.r = z.fr + (z.nr - z.fr) * k; if (k >= 1) z.wait = L.zone / 6; }
-    const burn = 2.5 + z.phase * 1.4;
-    // you
-    const sp = p.heal > 0 ? 1.6 : 4.4, n = Math.max(1, H(p.mx, p.mz)), s = Math.sin(p.yaw), c = Math.cos(p.yaw); p.x += (c * p.mx / n + s * p.mz / n) * sp * dt; p.z += (-s * p.mx / n + c * p.mz / n) * sp * dt; const pd = H(p.x, p.z); if (pd > R0 - 2) { p.x *= (R0 - 2) / pd; p.z *= (R0 - 2) / pd; }
-    p.out = H(p.x - z.x, p.z - z.z) > z.r; if (p.out) p.hp -= burn * dt; if (p.fire) m.shoot();
-    for (const k of m.crates) if (H(k.x - p.x, k.z - p.z) < 1.5) { const w = k.what; k.gone = true; if (GUNS[w]) { p.guns[w] = GUNS[w].mag; if (p.gun === 'pistol' || GUNS[w].mag && w === 'rifle') p.gun = w; say('loot', GUNS[w].n); } else if (w === 'kit') { p.kits++; say('loot', 'Medical kit'); } else if (w === 'vest') { p.vest = 100; say('loot', 'Vest'); } else { p.walls++; say('loot', 'Energy wall'); } } m.crates = m.crates.filter(k => !k.gone);
-    for (const w of m.walls) w.t -= dt; m.walls = m.walls.filter(w => w.t > 0 && w.hp > 0); for (const b of m.beams) b.t -= dt; m.beams = m.beams.filter(b => b.t > 0);
-    // robots
+  m.step = (dt, cam) => {
+    if (m.over) return; m.t += dt; const z = m.zone, was = p.drop; p.cool = Math.max(0, p.cool - dt);
+    if (p.load > 0 && (p.load -= dt) <= 0) { p.load = 0; p.guns[p.gun] = GUNS[p.gun].mag; } if (p.heal > 0 && (p.heal -= dt) <= 0) { p.heal = 0; p.hp = Math.min(100, p.hp + 60); } if (m.t - p.last > 7 && p.hp < 40) p.hp += dt * 2.5;
+    if (z.wait > 0) { z.wait -= dt; if (z.wait <= 0) { z.phase++; z.fx = z.x; z.fz = z.z; z.fr = z.r; z.nr = [44, 27, 15, 7, 2][z.phase - 1] ?? 0; const a = rnd() * 6.283, d = rnd() * Math.max(0, z.r - z.nr) * .75; z.nx = z.x + Math.sin(a) * d; z.nz = z.z + Math.cos(a) * d; z.move = 0; say('zone', 'The zone is closing'); } }
+    else { z.move += dt / 13; const k = Math.min(1, z.move); z.x = z.fx + (z.nx - z.fx) * k; z.z = z.fz + (z.nz - z.fz) * k; z.r = z.fr + (z.nr - z.fr) * k; if (k >= 1) z.wait = L.zone; }
+    const burn = 2 + z.phase * 1.3;
+    // you: first the parachute, then on foot
+    const n = Math.max(1, H(p.mx, p.mz)), s = Math.sin(p.yaw), c = Math.cos(p.yaw), sp = p.drop ? 9 : p.heal > 0 ? 1.7 : p.low ? 2.3 : p.run && p.mz > .3 ? 6.9 : 4.7; p.x += (c * p.mx / n + s * p.mz / n) * sp * dt; p.z += (-s * p.mx / n + c * p.mz / n) * sp * dt;
+    if (p.drop) { p.y -= dt * (p.y > 12 ? 12 : 6.5); if (p.y <= 0) { p.y = 0; p.drop = false; let g = 0; while (push(p, .42) && g++ < 12); say('land', 'You landed. Find a gun!'); } } else { if (p.y > 0) { p.vy -= 13 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; } } const f = { x: p.x, z: p.z, y: 0 }; push(f, .42); push(f, .42); p.x = f.x; p.z = f.z; }
+    const pd = H(p.x, p.z); if (pd > R0 - 1) { p.x *= (R0 - 1) / pd; p.z *= (R0 - 1) / pd; } p.out = !p.drop && H(p.x - z.x, p.z - z.z) > z.r; if (p.out) { p.hp -= burn * dt; p.last = m.t; } if (p.fire) m.shoot(cam);
+    if (!p.drop) { for (const k of m.crates) if (H(k.x - p.x, k.z - p.z) < 1.6) { const w = k.what; k.gone = true; if (GUNS[w]) { p.guns[w] = GUNS[w].mag; if (p.gun === 'pistol' || w === 'rifle') p.gun = w; say('loot', GUNS[w].n); } else if (w === 'kit') { p.kits++; say('loot', 'Medical kit'); } else if (w === 'vest') { p.vest = 100; say('loot', 'Vest'); } else if (w === 'nade') { p.nades += 2; say('loot', '2 grenades'); } else { p.walls++; say('loot', 'Shield wall'); } } m.crates = m.crates.filter(k => !k.gone); }
+    for (let i = solids.length - 1; i >= 0; i--) { const o = solids[i]; if (o.t !== undefined && ((o.t -= dt) <= 0 || o.hp <= 0)) solids.splice(i, 1); } for (const b of m.beams) b.t -= dt; m.beams = m.beams.filter(b => b.t > 0);
+    for (const g of m.nades) { g.t -= dt; g.vy -= 14 * dt; const v = H(g.vx, g.vy, g.vz) || 1, go = v * dt; if (ray(g.x, g.y, g.z, g.vx / v, g.vy / v, g.vz / v, go + .1) < go && g.y > .2) { g.vx *= -.3; g.vz *= -.3; } else { g.x += g.vx * dt; g.z += g.vz * dt; } g.y += g.vy * dt; if (g.y < .1) { g.y = .1; g.vy = Math.abs(g.vy) * .35; g.vx *= .6; g.vz *= .6; } if (g.t <= 0) { say('boom', '', { x: g.x, z: g.z, y: g.y }); for (const b of [...m.bots]) { const d = H(b.x - g.x, b.z - g.z); if (d < 6.5) harm(b, 130 * (1 - d / 8)); } const d = H(p.x - g.x, p.z - g.z); if (d < 5) hitYou(60 * (1 - d / 6), g); } } m.nades = m.nades.filter(g => g.t > 0);
+    // the others
+    const calm = p.drop || m.t < 9; if (was && !p.drop) for (const b of m.bots) b.cool = Math.max(b.cool, 1.5 + rnd() * 2);
     for (const b of [...m.bots]) {
-      if (b.hp <= 0) continue; b.hurt = Math.max(0, b.hurt - dt); b.cool -= dt; b.turn -= dt; b.step += dt * b.sp * 2.2; const dy = H(p.x - b.x, p.z - b.z);
-      if (b.turn <= 0) { b.turn = .8 + rnd() * 1.6; let best = dy < 26 ? dy * (b.foe === 'you' ? .5 : 1) : 1e9, who = dy < 26 ? 'you' : null; for (const o of m.bots) if (o !== b) { const d = H(o.x - b.x, o.z - b.z) * 1.15; if (d < best && d < 24) { best = d; who = o; } } b.foe = who; const f = who === 'you' ? p : who; const far = f ? H(f.x - b.x, f.z - b.z) : 0; b.dir = f ? Math.atan2(f.x - b.x, f.z - b.z) + (far > 14 ? (rnd() - .5) * 1.2 : far < 7 ? 3.1 + (rnd() - .5) : (rnd() < .5 ? 1 : -1) * (1.2 + rnd() * .7)) : rnd() * 6.283; }
-      const zx = z.wait > 0 ? z.x : z.nx, zz = z.wait > 0 ? z.z : z.nz, zr = z.wait > 0 ? z.r : z.nr; if (H(b.x - zx, b.z - zz) > Math.max(.6, zr - 1.5)) b.dir = Math.atan2(zx - b.x, zz - b.z) + Math.sin(b.step) * .3;
-      const v = b.sp * (b.aim > 0 ? .25 : 1); b.x += Math.sin(b.dir) * v * dt; b.z += Math.cos(b.dir) * v * dt; if (H(b.x - z.x, b.z - z.z) > z.r) { b.hp -= burn * 1.3 * dt; if (b.hp <= 0) { out(b, 'zone'); continue; } }
-      const f = b.foe === 'you' ? p : b.foe; if (!f || f.hp <= 0) { b.foe = null; b.aim = 0; continue; } const d = H(f.x - b.x, f.z - b.z);
-      if (b.aim > 0) { b.aim -= dt; if (b.aim <= 0) { // the shot, after a warning light
-        b.cool = 1.1 + rnd() * 1.5; const wall = blocked(b.x, b.z, f.x, f.z); m.beams.push({ x: b.x, z: b.z, y: b.up + b.h * .7, tx: f.x, tz: f.z, ty: f === p ? 1.2 : f.up + f.h * .5, t: .12, you: f === p }); if (wall) { const w = m.walls[0]; if (w) w.hp -= 12; }
-        else if (f === p) { const run = p.mx || p.mz ? .55 : 1; if (rnd() < Math.min(.9, L.aim * run * (1.35 - d / 34))) hitYou(L.hit * (b.kind === 'tank' ? 1.7 : b.kind === 'drone' ? .7 : 1), b); else say('miss', '', { x: b.x, z: b.z }); }
-        else if (rnd() < .3) { f.hp -= 15; f.hurt = .18; if (f.hp <= 0) out(f, 'bot'); } } }
-      else if (b.cool <= 0 && d < 26) b.aim = Math.max(.35, .5 + L.wake * .35);
+      if (b.hp <= 0) continue; b.hurt = Math.max(0, b.hurt - dt); b.cool -= dt; b.turn -= dt;
+      if (b.turn <= 0) { b.turn = .7 + rnd() * 1.5; const dy = H(p.x - b.x, p.z - b.z); let best = !calm && dy < 42 && sees(b, p) ? dy * (b.foe === p ? .5 : 1) : 1e9, who = best < 1e9 ? p : null; if (!calm) for (const o of m.bots) if (o !== b) { const d = H(o.x - b.x, o.z - b.z) * 1.35; if (d < best && d < 34 && sees(b, o)) { best = d; who = o; } } b.foe = who; const far = who ? H(who.x - b.x, who.z - b.z) : 0, hunt = !who && dy < 60 && rnd() < .3 + level * .02; b.dir = who ? Math.atan2(who.x - b.x, who.z - b.z) + (far > 20 ? (rnd() - .5) * 1.3 : far < 8 ? 3.1 + (rnd() - .5) : (rnd() < .5 ? 1 : -1) * (1.2 + rnd() * .7)) : hunt ? Math.atan2(p.x - b.x, p.z - b.z) + (rnd() - .5) : rnd() * 6.283; }
+      const zx = z.wait > 0 ? z.x : z.nx, zz = z.wait > 0 ? z.z : z.nz, zr = z.wait > 0 ? z.r : z.nr; if (b.stuck > 0) b.stuck -= dt; else if (H(b.x - zx, b.z - zz) > Math.max(.6, zr - 2)) b.dir = Math.atan2(zx - b.x, zz - b.z);
+      const v = b.sp * (b.aim > 0 ? .2 : b.foe ? .75 : 1), x0 = b.x, z0 = b.z; b.x += Math.sin(b.dir) * v * dt; b.z += Math.cos(b.dir) * v * dt; if (b.kind !== 'drone' && push(b, .4) && H(b.x - x0, b.z - z0) < v * dt * .5 && !(b.stuck > 0)) { b.dir += (rnd() < .5 ? 1 : -1) * 1.5; b.stuck = .9 + rnd() * .6; } const bd = H(b.x, b.z); if (bd > R0 - 1) { b.x *= (R0 - 1) / bd; b.z *= (R0 - 1) / bd; } b.going = H(b.x - x0, b.z - z0) / Math.max(dt, 1e-4);
+      if (H(b.x - z.x, b.z - z.z) > z.r) { b.hp -= burn * 1.2 * dt; if (b.hp <= 0) { out(b, 'zone'); continue; } }
+      const f = b.foe; if (!f || f.hp <= 0 || (f !== p && !m.bots.includes(f))) { b.foe = null; b.aim = 0; b.face += Math.atan2(Math.sin(b.dir - b.face), Math.cos(b.dir - b.face)) * Math.min(1, dt * 7); continue; } const d = H(f.x - b.x, f.z - b.z), to = Math.atan2(f.x - b.x, f.z - b.z); b.face += Math.atan2(Math.sin(to - b.face), Math.cos(to - b.face)) * Math.min(1, dt * 9);
+      if (b.aim > 0) { b.aim -= dt; if (b.aim <= 0) { b.cool = .9 + rnd() * 1.4; if (!sees(b, f)) { b.foe = null; continue; } const y1 = f === p ? chest() : f.up + f.h * .6; m.beams.push({ b, x: b.x, z: b.z, y: b.up + b.h * .72, tx: f.x, tz: f.z, ty: y1, t: .1, you: f === p }); say('bang', '', { x: b.x, z: b.z });
+        if (f === p) { const run = p.y > .1 ? .4 : p.mx || p.mz ? (p.run ? .42 : .58) : p.low ? .75 : 1; if (rnd() < Math.min(.85, L.aim * run * (1.3 - d / 48))) hitYou(L.hit * (b.kind === 'heavy' ? 1.6 : b.kind === 'drone' ? .7 : 1), b); } else if (rnd() < .3) { f.hp -= 16; f.hurt = .18; if (f.hp <= 0) out(f, b); } } }
+      else if (b.cool <= 0 && d < 42 && !calm) b.aim = Math.max(.35, .5 + L.wake * .35);
     }
     if (p.hp <= 0) { p.hp = 0; m.place = m.bots.length + 1; m.over = 'out'; } else if (!m.bots.length) { m.place = 1; m.over = 'won'; m.stars = p.hp >= 60 ? 3 : p.hp >= 25 ? 2 : 1; }
   };

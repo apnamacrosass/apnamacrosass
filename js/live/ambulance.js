@@ -1,16 +1,14 @@
-// Ambulance Run: the page. The windscreen is a real driving video of the city; the board beside it is the game.
+// Ambulance Run: the page. The city, the traffic and the people are 3D; the rules are in sim.js.
 import { CITIES, flag } from './cities.js';
-import { player } from './player.js';
-import { game, RUNS, KINDS, LANE, AMB, TOP } from './sim.js';
+import { game, RUNS, AMB } from './sim.js';
+import { street } from '../world/street.js';
+import { traffic } from '../world/traffic.js';
+import { ambulance, beams } from '../world/kit.js';
 const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, LIST = CITIES.slice(0, 20), KEY = 'ams_ambulance';
 let book = {}; try { book = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* a private window */ }
 const stars = (c, r) => Math.min(3, Math.max(0, Number(book[c.n]?.[r]) || 0)), open = (c, r) => r === 0 || stars(c, r - 1) > 0, total = () => LIST.reduce((s, c) => s + [0, 1, 2].reduce((a, r) => a + stars(c, r), 0), 0);
-let city = LIST[0], run = 0, g = null, pick = 0, raf = 0, last = 0, tries = 0, wasRate = 0, rateAt = 0, msgT = 0, sirenOn = true;
-const cv = $('amCanvas'), x = cv.getContext('2d'), press = (id, on) => $(id).setAttribute('aria-pressed', String(on));
-
-const vid = player($('amVid'), { onFail: () => next('This video did not open, so here is another one.') });
-function next(why) { if (++pick < city.v.length) { show(); if (why) msg(why); } else { vid.stop(); $('amVid').replaceChildren(el('p', { textContent: 'The video of this city cannot be shown right now. The game works without it.' })); $('amBy').hidden = true; } }
-function show() { const v = city.v[pick % city.v.length]; vid.load(v[0], `Real drive in ${city.n}: ${v[1]}`, 90 + Math.floor(Math.random() * 240)); const by = $('amBy'); by.hidden = false; by.replaceChildren('Real video: ', el('a', { href: 'https://www.youtube.com/watch?v=' + v[0], target: '_blank', rel: 'noopener', textContent: v[1] }), ` by ${v[2]} on YouTube`); }
+let city = LIST.find(c => c.n.toLowerCase() === new URLSearchParams(location.search).get('city')?.toLowerCase()) ?? LIST[0], run = 0, g = null, raf = 0, last = 0, tries = 0, msgT = 0, sirenOn = true, S = null, cars = null, me = null, walkers = new Map(), px = 0, shake = 0, view = 0;
+const cv = $('amCanvas'), press = (id, on) => $(id).setAttribute('aria-pressed', String(on));
 
 // ---------- siren, made in the browser ----------
 let ac = null, osc = null, amp = null;
@@ -18,82 +16,60 @@ function siren() { const on = !!g && !g.over && g.siren && sirenOn && !document.
 function call() { if (!g?.announce()) return; const s = window.speechSynthesis; if (!s || !sirenOn) return; const hi = city.cc === 'IN', v = s.getVoices().find(v => v.lang.toLowerCase().startsWith(hi ? 'hi' : 'en')), u = new SpeechSynthesisUtterance(hi && v ? 'कृपया एम्बुलेंस को रास्ता दीजिए' : 'Please give way to the ambulance'); if (v) { u.voice = v; u.lang = v.lang; } u.rate = 1.1; s.cancel(); s.speak(u); }
 
 // ---------- screens ----------
+// ---------- the 3D street ----------
+function build(r) {
+  S?.close(); walkers.clear(); S = street(cv, { city, lanes: g.lanes, side: city.side, length: g.run.dist, marks: g.marks, light: ['morning', 'day', 'night'][r], seed: r + 1 }); S.red = m => g.isRed(m); S.stops = y => g.marks.some(m => m.k === 'signal' && g.isRed(m) && y - m.y > 9 && y - m.y < 12);
+  cars = traffic(S, city.cc, { busy: r === 1 ? 1.3 : 1 }); me = ambulance(); S.scene.add(me); beams(S, me); px = g.x; S.cam.position.set(g.x, 5, 12); $('amGame')._s = S;
+}
+const VIEWS = ['Behind', 'Driver', 'High'], nextView = () => { view = (view + 1) % 3; $('amView').textContent = `🎥 ${VIEWS[view]}`; };
+function draw(dt) {
+  const t = performance.now(), side = (g.x - px) / Math.max(.001, dt); px = g.x; me.position.set(g.x, 0, -g.y); me.rotation.y += (Math.max(-.2, Math.min(.2, -side / Math.max(6, g.v))) - me.rotation.y) * Math.min(1, dt * 8); me.rotation.z = -me.rotation.y * .22; me.rotation.x = (g.brake ? -.018 : g.gas && g.v < 20 ? .012 : 0);
+  const fl = g.siren && Math.floor(t / 110) % 4; me.lamps[0].material.color.set(g.siren && fl < 2 ? 0xff2a2a : 0x4a0d0d); me.lamps[1].material.color.set(g.siren && fl > 1 ? 0x2f7bff : 0x0d1f4a); me.beam.color.set(fl < 2 ? 0xff3030 : 0x3070ff); me.beam.intensity = g.siren ? (S.L.night ? 1.4 : .7) : 0;
+  cars.sync([...g.cars, ...g.cross.map(c => Object.assign(c, { ry: -c.dir * Math.PI / 2 }))], dt, g.y); S.live(dt, g.y);
+  for (const m of g.marks) if (m.who && !walkers.has(m)) { const l = []; walkers.set(m, l); for (let i = 0; i < Math.min(4, m.who.n); i++) S.walker().then(a => a && l.push(a)); }
+  for (const [m, l] of walkers) l.forEach((a, i) => { a.o.visible = !!m.who; if (!m.who) return; a.play(m.who.wait ? 'idle' : 'walk', 1.15); a.o.position.x = m.who.x - i * 1.05; a.o.position.z = -m.y + (i % 2 ? .7 : -.6); a.o.rotation.y = -Math.PI / 2; a.step(dt); });
+  const c = S.cam, k = 1 - Math.exp(-dt * 6), tall = cv.clientHeight > cv.clientWidth, up = view === 2 ? 17 : tall ? 6.2 : 4.4, back = view === 2 ? 15 : (tall ? 12.5 : 10) + g.v * .06; shake = Math.max(0, shake - dt * 2);
+  if (view === 1) { c.position.set(g.x + (city.side === 'L' ? .4 : -.4), 1.98, -g.y - 1.75); c.lookAt(g.x - me.rotation.y * 14, 1.7, -g.y - 30); } else { if (Math.abs(c.position.z + g.y) > 60) c.position.z = -g.y + back; c.position.x += (g.x * .82 - c.position.x) * k; c.position.y += (up - c.position.y) * k; c.position.z += (-g.y + back - c.position.z) * (1 - Math.exp(-dt * 14)); c.lookAt(g.x * .86, view === 2 ? 0 : 1.7, -g.y - (view === 2 ? 9 : 13)); }
+  if (shake > 0) { c.position.x += (Math.random() - .5) * shake * .5; c.position.y += (Math.random() - .5) * shake * .3; } me.visible = view !== 1; const fov = (tall ? 68 : 56) + g.v * .35; if (Math.abs(c.fov - fov) > .3) { c.fov = fov; c.updateProjectionMatrix(); }
+  S.draw(dt, { x: g.x, z: -g.y - 24 });
+}
+
+// ---------- screens ----------
 function msg(t) { const m = $('amMsg'); m.textContent = t; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => m.hidden = true, 1900); }
 function chips() { $('amCities').replaceChildren(...LIST.map(c => { const n = [0, 1, 2].filter(r => stars(c, r)).length; return el('button', { type: 'button', ariaPressed: String(c === city), onclick: () => { city = c; menu(); } }, `${flag(c.cc)} ${c.n} `, el('i', { textContent: '★'.repeat(n), ariaLabel: `${n} of 3 levels done` })); })); $('amTotal').textContent = `${total()} of ${LIST.length * 9} stars`; }
 function panel(...k) { $('amPanel').replaceChildren(...k); $('amPanel').hidden = false; }
 function menu() {
-  stop(); document.body.classList.remove('driving'); $('amMsg').hidden = true; vid.stop(); $('amBy').hidden = true; $('amVid').replaceChildren(el('p', { textContent: `Your windscreen: a real drive through ${city.n}, filmed by a real driver. It starts with the level.` })); chips(); g = game(city, 0, 1); draw(); g = null; hud();
+  stop(); document.body.classList.remove('driving'); $('amMsg').hidden = true; chips(); g = game(city, 0, 1); build(0); view = 0; $('amView').textContent = '🎥 Behind'; hud();
+  const idle = now => { if (!g || g.over || document.body.classList.contains('driving')) return; const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now; if (!document.hidden) { draw(dt); } raf = requestAnimationFrame(idle); }; last = performance.now(); raf = requestAnimationFrame(idle);
   panel(el('h2', { textContent: `${flag(city.cc)} ${city.n}` }), el('p', { textContent: 'A patient is on board. Get through the traffic to the hospital in time.' }), el('div', { className: 'runs' }, ...RUNS.map((r, i) => el('button', { type: 'button', disabled: !open(city, i), onclick: () => begin(i) }, el('span', { textContent: `${i + 1}. ${r.n} · ${(r.dist / 1000).toFixed(1)} km` }), el('span', { textContent: open(city, i) ? '★'.repeat(stars(city, i)) + '☆'.repeat(3 - stars(city, i)) : '🔒' })))), el('ul', {}, el('li', { textContent: 'Keep the siren on: drivers move aside.' }), el('li', { textContent: 'Change lanes to the emptiest side.' }), el('li', { textContent: 'Slow down at red signals, crossings and speed breakers.' })));
 }
-function begin(r) { run = r; pick = book[city.n]?.[r] ? Math.floor(Math.random() * city.v.length) : r === 2 ? Math.max(0, city.v.findIndex(v => /night/i.test(v[1]))) : 0; g = game(city, r, 1 + (tries++)); g.siren = true; wasRate = 0; press('amSiren', true); $('amPanel').hidden = true; $('amMsg').hidden = true; document.body.classList.add('driving'); show(); vid.sound(35); vid.play(true); vid.rate(1); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); cv.focus({ preventScroll: true }); $('amGame').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+function begin(r) { stop(); run = r; g = game(city, r, 1 + (tries++)); g.siren = true; build(r); press('amSiren', true); $('amPanel').hidden = true; $('amMsg').hidden = true; document.body.classList.add('driving'); last = performance.now(); raf = requestAnimationFrame(loop); msg(coarse ? 'Hold Go. Tap Left or Right to change lane.' : 'Hold the up arrow to drive. Left and right change lane.'); cv.focus({ preventScroll: true }); $('amGame').scrollIntoView({ block: 'nearest' }); }
+const coarse = matchMedia('(pointer: coarse)').matches;
 function stop() { cancelAnimationFrame(raf); if (g) g.over ??= 'left'; siren(); }
 function finish() {
-  siren(); vid.play(false); $('amMsg').hidden = true; const won = g.over === 'saved', best = stars(city, run); if (won && g.stars > best) { (book[city.n] ??= {})[run] = g.stars; try { localStorage.setItem(KEY, JSON.stringify(book)); } catch { /* not saved in a private window */ } } chips();
+  siren(); $('amMsg').hidden = true; const won = g.over === 'saved', best = stars(city, run); if (won && g.stars > best) { (book[city.n] ??= {})[run] = g.stars; try { localStorage.setItem(KEY, JSON.stringify(book)); } catch { /* not saved in a private window */ } } chips();
   const i = LIST.indexOf(city), more = won && run < 2 ? el('button', { type: 'button', className: 'pri', textContent: `Next: ${RUNS[run + 1].n}`, onclick: () => begin(run + 1) }) : won ? el('button', { type: 'button', className: 'pri', textContent: `Next city: ${LIST[(i + 1) % LIST.length].n}`, onclick: () => { city = LIST[(i + 1) % LIST.length]; menu(); } }) : null;
   panel(el('h2', { textContent: won ? 'You reached the hospital!' : 'Too late this time' }), won ? el('p', { className: 'big', textContent: '★'.repeat(g.stars) + '☆'.repeat(3 - g.stars), ariaLabel: g.stars + ' of 3 stars' }) : '', el('p', { textContent: won ? `The patient is at ${Math.round(g.patient)}%. Time ${clock(g.t)}, ${g.helped} vehicles made way, ${g.crashes} ${g.crashes === 1 ? 'mistake' : 'mistakes'}.` : `You were ${Math.round(g.run.dist - g.y)} m away. Keep the siren on, press Announce when you are stuck, and look for the emptiest lane.` }), el('div', { className: 'row', style: 'justify-content:center' }, more ?? '', el('button', { type: 'button', className: won ? '' : 'pri', textContent: 'Play again', onclick: () => begin(run) }), el('button', { type: 'button', textContent: 'All levels', onclick: menu })));
   $('amPanel').querySelector('.pri')?.focus({ preventScroll: true });
 }
 const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 function hud() { const p = g?.patient ?? 100; $('amSpeed').textContent = Math.round((g?.v ?? 0) * 3.6); $('amDist').textContent = g ? Math.max(0, Math.round(g.run.dist - g.y)) + ' m' : '–'; $('amTime').textContent = clock(g?.t ?? 0); $('amPat').textContent = Math.round(p) + '%'; const b = $('amBar'); b.style.transform = `scaleX(${p / 100})`; b.style.background = p > 45 ? '#22c55e' : p > 22 ? '#f59e0b' : '#ef4444'; const c = $('amCall'), w = Math.ceil(g?.call ?? 0); c.disabled = w > 0; c.querySelector('b').textContent = w > 0 ? w + ' s' : 'Announce'; }
-
 function loop(now) {
-  const dt = Math.min(.1, (now - last) / 1000); last = now; if (!g || document.hidden) { raf = requestAnimationFrame(loop); return; }
+  const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now; if (!g || document.hidden) { raf = requestAnimationFrame(loop); return; }
   for (let t = dt; t > 1e-4; t -= 1 / 60) g.step(Math.min(t, 1 / 60));
-  for (const e of g.log.splice(0)) { msg(e.text); if (e.k === 'crash' || e.k === 'people') navigator.vibrate?.(160); }
-  // the real video goes as fast as you do, and waits when you wait
-  const r = g.v < .8 ? 0 : g.v < 4 ? .5 : g.v < 7 ? .75 : g.v < 12 ? 1 : g.v < 16 ? 1.25 : g.v < 21 ? 1.5 : 2; if (r !== wasRate && now - rateAt > 600) { rateAt = now; wasRate = r; vid.play(r > 0); if (r) vid.rate(r); }
-  draw(); hud(); siren(); if (g.over) { finish(); return; } raf = requestAnimationFrame(loop);
-}
-
-// ---------- the traffic board ----------
-const PAINT = ['#e5e7eb', '#9aa4b2', '#1f2937', '#b91c1c', '#1d4ed8', '#f8fafc', '#475569', '#0f766e'], TAXI = { auto: '#f5c518', kaali: '#161616', yellow: '#f7b500', london: '#111827', japan: '#1c2f5e', blue: '#1665d8', pink: '#e5559b', plain: '#f3f4f6', cream: '#eadfb8', white: '#fafafa' };
-const rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
-function body(c, w, l) { // seen from above, nose up
-  const k = c.kind, col = k === 'taxi' ? TAXI[city.taxi] : k === 'bus' ? (city.n === 'London' ? '#c8102e' : city.n === 'Delhi' ? '#2e9e4f' : city.n === 'Mumbai' ? '#d32f2f' : PAINT[[4, 7, 0, 3][c.hue % 4]]) : PAINT[c.hue];
-  x.fillStyle = 'rgba(0,0,0,.38)'; rr(-w / 2 + w * .1, -l / 2 + w * .12, w, l, w * .25); x.fill();
-  if (k === 'bike') { x.fillStyle = '#111827'; rr(-w * .16, -l / 2, w * .32, l, w * .15); x.fill(); x.fillStyle = PAINT[c.hue]; rr(-w * .3, -l * .12, w * .6, l * .38, w * .2); x.fill(); x.strokeStyle = '#111827'; x.lineWidth = w * .1; x.beginPath(); x.moveTo(-w * .5, -l * .24); x.lineTo(w * .5, -l * .24); x.stroke(); x.fillStyle = ['#f8fafc', '#dc2626', '#111827', '#2563eb'][c.hue % 4]; x.beginPath(); x.arc(0, -l * .02, w * .27, 0, 7); x.fill(); return; }
-  if (k === 'auto') { const green = city.n !== 'Bangkok'; x.fillStyle = green ? '#1b7a3d' : '#1d4ed8'; x.beginPath(); x.moveTo(-w * .22, -l / 2); x.lineTo(w * .22, -l / 2); x.lineTo(w / 2, -l * .14); x.lineTo(w / 2, l / 2); x.lineTo(-w / 2, l / 2); x.lineTo(-w / 2, -l * .14); x.closePath(); x.fill(); x.fillStyle = '#f5c518'; rr(-w * .43, -l * .13, w * .86, l * .58, w * .14); x.fill(); x.fillStyle = '#1e293b'; rr(-w * .27, -l * .3, w * .54, l * .13, 2); x.fill(); return; }
-  x.fillStyle = col; rr(-w / 2, -l / 2, w, l, k === 'bus' || k === 'truck' ? w * .12 : w * .28); x.fill(); const sh = x.createLinearGradient(-w / 2, 0, w / 2, 0); sh.addColorStop(0, 'rgba(0,0,0,.28)'); sh.addColorStop(.3, 'rgba(255,255,255,.2)'); sh.addColorStop(1, 'rgba(0,0,0,.22)'); x.fillStyle = sh; x.fill();
-  if (k === 'truck') { x.fillStyle = '#8a6a43'; x.fillRect(-w * .46, -l * .22, w * .92, l * .7); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 1; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(-w * .46, -l * .12 + i * l * .13); x.lineTo(w * .46, -l * .12 + i * l * .13); x.stroke(); } x.fillStyle = '#12202f'; rr(-w * .4, -l * .44, w * .8, l * .08, 2); x.fill(); }
-  else if (k === 'bus') { x.fillStyle = 'rgba(255,255,255,.8)'; rr(-w * .28, -l * .2, w * .56, l * .14, 2); x.fill(); rr(-w * .28, l * .14, w * .56, l * .14, 2); x.fill(); x.fillStyle = '#12202f'; rr(-w * .43, -l * .47, w * .86, l * .06, 2); x.fill(); }
-  else { x.fillStyle = '#12202f'; rr(-w * .4, -l * .24, w * .8, l * .15, w * .1); x.fill(); rr(-w * .38, l * .25, w * .76, l * .1, w * .08); x.fill(); x.fillStyle = col; rr(-w * .37, -l * .1, w * .74, l * .35, w * .1); x.fill(); if (k === 'taxi') { x.fillStyle = city.taxi === 'kaali' ? '#f7b500' : 'rgba(255,255,255,.35)'; x.fill(); x.fillStyle = '#fde047'; x.fillRect(-w * .2, -1, w * .4, l * .06); } }
-  x.fillStyle = '#ef4444'; x.fillRect(-w * .44, l / 2 - 2.5, w * .2, 2.5); x.fillRect(w * .24, l / 2 - 2.5, w * .2, 2.5); x.fillStyle = '#fff7c2'; x.fillRect(-w * .42, -l / 2, w * .2, 2); x.fillRect(w * .22, -l / 2, w * .2, 2);
-}
-function draw() {
-  const dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const half = g.lanes * LANE / 2, S = Math.min(W / (half * 2 + 8), H / 38), base = H - AMB.l * S * 1.25, X = m => W / 2 + m * S, Y = m => base - (m - g.y) * S, night = g.run.night, top = g.y + base / S + 6, low = g.y - (H - base) / S - 6;
-  x.fillStyle = night ? '#20283a' : '#8d8f8a'; x.fillRect(0, 0, W, H);
-  x.fillStyle = night ? '#2c3548' : '#b3aea4'; x.fillRect(X(-half - 3), 0, (half * 2 + 6) * S, H);   // footpath
-  const deep = Math.max(6, (W / S / 2 - half - 3));
-  for (let i = Math.floor(low / 15) - 1; i * 15 < top + 15; i++) for (const s of [-1, 1]) {
-    const q = Math.abs(Math.sin(i * 12.9 + s * 4.1) * 43758) % 1, sy = Y(i * 15), a = s > 0 ? X(half + 3.2) : X(-half - 3.2 - deep), w = deep * S;
-    x.fillStyle = (night ? ['#39435c', '#2f3950', '#45475a', '#3a3f4f'] : ['#c9b79c', '#aeb4bd', '#c4a08a', '#d6cdb8'])[Math.floor(q * 4)]; x.fillRect(a, sy - S * 7, w, S * 14); x.strokeStyle = night ? 'rgba(0,0,0,.45)' : 'rgba(70,55,40,.35)'; x.lineWidth = 2; x.strokeRect(a + 4, sy - S * 7 + 4, w - 8, S * 14 - 8); x.fillStyle = 'rgba(0,0,0,.13)'; x.fillRect(a + w * .3, sy - S * 4, S * 2.4, S * 2); x.fillStyle = night ? '#1b2a3f' : '#2b4a6b'; x.fillRect(a + w * .55, sy + S, S * 2, S * 2);
-    if (night) { x.fillStyle = 'rgba(253,224,71,.55)'; for (let k = 0; k < 3; k++) x.fillRect(s > 0 ? a : a + w - 4, sy - S * (4 - k * 3), 4, S * 1.6); }
-    const tx = X(s * (half + 2.2)), ty = sy + S * 7.4; x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.arc(tx + 3, ty + 4, S * 1.3, 0, 7); x.fill(); x.fillStyle = night ? '#1d4a30' : '#3f7d43'; x.beginPath(); x.arc(tx, ty, S * 1.3, 0, 7); x.fill(); x.fillStyle = night ? '#27603e' : '#5b9b56'; x.beginPath(); x.arc(tx - S * .3, ty - S * .3, S * .7, 0, 7); x.fill();
-  }
-  x.fillStyle = night ? '#2b3140' : '#4a4e57'; x.fillRect(X(-half - .5), 0, (half * 2 + 1) * S, H);
-  for (const m of g.marks) if (m.y > low - 20 && m.y < top + 20 && m.k === 'signal') { x.fillStyle = night ? '#2b3140' : '#4a4e57'; x.fillRect(0, Y(m.y + 10), W, 10 * S); }
-  x.fillStyle = '#e5e7eb'; x.fillRect(X(-half) - 1, 0, 2, H); x.fillRect(X(half) - 1, 0, 2, H); x.fillStyle = 'rgba(255,255,255,.75)'; for (let l = 1; l < g.lanes; l++) for (let y = Math.floor(low / 8) * 8; y < top; y += 8) x.fillRect(X(-half + l * LANE) - 1, Y(y + 3), 2, 3 * S);
-  for (const m of g.marks) { if (m.y < low - 14 || m.y > top + 14) continue; const y = Y(m.y);
-    if (m.k === 'hump') { x.fillStyle = '#facc15'; for (let i = 0; i < g.lanes * 4; i++) if (i % 2) x.fillRect(X(-half + i * LANE / 4), y - S * .5, LANE / 4 * S, S); x.fillStyle = '#111827'; for (let i = 0; i < g.lanes * 4; i++) if (!(i % 2)) x.fillRect(X(-half + i * LANE / 4), y - S * .5, LANE / 4 * S, S); }
-    if (m.k === 'zebra') { x.fillStyle = 'rgba(255,255,255,.88)'; for (let i = 0; i < g.lanes * 3; i++) x.fillRect(X(-half + i * LANE / 3 + .2), y - S * 1.5, S * .62, S * 3); }
-    if (m.k === 'signal') { x.fillStyle = '#fff'; x.fillRect(X(-half), Y(m.y - 1), half * 2 * S, 3); const r = g.isRed(m); for (const s of [-1, 1]) { x.fillStyle = '#0b0f19'; rr(X(s * (half + 1.6)) - 9, Y(m.y - 1) - 19, 18, 38, 5); x.fill(); x.fillStyle = r ? '#ef4444' : '#3b0d0d'; x.beginPath(); x.arc(X(s * (half + 1.6)), Y(m.y - 1) - 9, 7, 0, 7); x.fill(); x.fillStyle = r ? '#0c2e17' : '#22c55e'; x.beginPath(); x.arc(X(s * (half + 1.6)), Y(m.y - 1) + 9, 7, 0, 7); x.fill(); } } }
-  if (g.run.dist < top + 12) { const y = Y(g.run.dist); x.fillStyle = '#fff'; x.fillRect(0, y - 34, W, 34); x.fillStyle = '#dc2626'; x.font = '700 18px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('✚ HOSPITAL', W / 2, y - 11); }
-  for (const c of g.cars) { if (c.y < low - 8 || c.y > top + 8) continue; x.save(); x.translate(X(c.x), Y(c.y)); body(c, c.w * S, c.l * S); x.restore(); }
-  for (const c of g.cross) { x.save(); x.translate(X(c.x), Y(c.y)); x.rotate(c.dir * Math.PI / 2); body(c, c.w * S, c.l * S); x.restore(); }
-  for (const m of g.marks) if (m.k === 'zebra' && m.who) for (let i = 0; i < m.who.n; i++) { const px = X(m.who.x - i * 1.1), py = Y(m.y + (i % 2 ? .7 : -.6)); x.fillStyle = ['#f97316', '#38bdf8', '#e879f9', '#facc15', '#4ade80'][i]; x.beginPath(); x.ellipse(px, py, S * .32, S * .5, 0, 0, 7); x.fill(); x.fillStyle = '#5b3a26'; x.beginPath(); x.arc(px, py, S * .22, 0, 7); x.fill(); }
-  x.save(); x.translate(X(g.x), base); const w = AMB.w * S, l = AMB.l * S, f = Math.floor(performance.now() / 170) % 2; if (g.siren) { for (const s of [-1, 1]) { const q = x.createRadialGradient(s * w * .3, -l * .1, 0, s * w * .3, -l * .1, w * 2.2); q.addColorStop(0, (s > 0) === !!f ? 'rgba(239,68,68,.55)' : 'rgba(59,130,246,.55)'); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(-w * 3, -l * 1.2, w * 6, l * 2.2); } }
-  x.fillStyle = 'rgba(0,0,0,.4)'; rr(-w / 2 + 4, -l / 2 + 5, w, l, w * .16); x.fill(); x.fillStyle = '#fff'; rr(-w / 2, -l / 2, w, l, w * .16); x.fill(); x.fillStyle = '#12202f'; rr(-w * .42, -l * .4, w * .84, l * .13, w * .08); x.fill(); x.fillStyle = '#dc2626'; x.fillRect(-w / 2, l * .28, w, l * .06); x.fillRect(-w * .09, -l * .04, w * .18, l * .24); x.fillRect(-w * .26, l * .04, w * .52, l * .08); x.fillStyle = f ? '#ef4444' : '#7f1d1d'; x.fillRect(-w * .42, -l * .22, w * .38, l * .06); x.fillStyle = f ? '#1e3a8a' : '#3b82f6'; x.fillRect(w * .04, -l * .22, w * .38, l * .06); x.restore();
+  for (const e of g.log.splice(0)) { msg(e.text); if (e.k === 'crash' || e.k === 'people') { shake = 1; navigator.vibrate?.(160); } if (e.k === 'hump') shake = .6; }
+  draw(dt); hud(); siren(); if (g.over) { finish(); return; } raf = requestAnimationFrame(loop);
 }
 
 // ---------- control ----------
 const steer = d => { if (g && !g.over) g.steer(d); }, toggle = () => { if (!g) return; g.siren = !g.siren; press('amSiren', g.siren); siren(); };
 const holdKey = (id, k) => { const b = $(id), set = on => e => { if (on) e.preventDefault(); if (g) g[k] = on; }; b.addEventListener('pointerdown', set(true)); for (const n of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) b.addEventListener(n, set(false)); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') set(true)(e); }); b.addEventListener('keyup', set(false)); };
 holdKey('amGas', 'gas'); holdKey('amBrake', 'brake'); $('amL').onclick = () => steer(-1); $('amR').onclick = () => steer(1); $('amSiren').onclick = toggle; $('amCall').onclick = call;
-$('amSound').onclick = () => { sirenOn = !sirenOn; press('amSound', sirenOn); $('amSound').textContent = sirenOn ? '🔊 Sound on' : '🔇 Sound off'; vid.sound(sirenOn ? 35 : 0); if (!sirenOn) window.speechSynthesis?.cancel(); siren(); }; $('amMenu').onclick = menu; $('amNext').onclick = () => { if (!g || g.over) return; pick = (pick + 1) % city.v.length; wasRate = -1; show(); };
-cv.addEventListener('pointerdown', e => { if (g && !g.over) steer(e.offsetX < cv.clientWidth / 2 + g.x / (g.lanes * LANE + 8) * cv.clientWidth ? -1 : 1); });
+$('amSound').onclick = () => { sirenOn = !sirenOn; press('amSound', sirenOn); $('amSound').textContent = sirenOn ? '🔊 Sound on' : '🔇 Sound off'; if (!sirenOn) window.speechSynthesis?.cancel(); siren(); }; $('amMenu').onclick = menu; $('amView').onclick = nextView;
+cv.addEventListener('pointerdown', e => { if (g && !g.over) steer(e.offsetX < cv.clientWidth / 2 ? -1 : 1); });
 addEventListener('keydown', e => { if (!g || g.over || e.target.closest?.('input,select,textarea,a') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'arrowup' || k === 'w') g.gas = true; else if (k === 'arrowdown' || k === 's') g.brake = true; else if (!e.repeat && (k === 'arrowleft' || k === 'a')) steer(-1); else if (!e.repeat && (k === 'arrowright' || k === 'd')) steer(1); else if (!e.repeat && k === 'q') toggle(); else if (!e.repeat && k === 'e') call(); else return; e.preventDefault(); });
 addEventListener('keyup', e => { if (!g) return; const k = e.key.toLowerCase(); if (k === 'arrowup' || k === 'w') g.gas = false; if (k === 'arrowdown' || k === 's') g.brake = false; });
-addEventListener('blur', () => { if (g) g.gas = g.brake = false; }); document.addEventListener('visibilitychange', () => { siren(); if (document.hidden) vid.play(false); else { last = performance.now(); wasRate = -1; } }); addEventListener('resize', () => { if (g) draw(); });
-window.__amb = { get g() { return g; } };
-const want = new URLSearchParams(location.search).get('city'); city = LIST.find(c => c.n.toLowerCase() === want?.toLowerCase()) ?? city; menu();
+addEventListener('blur', () => { if (g) g.gas = g.brake = false; }); document.addEventListener('visibilitychange', () => { siren(); last = performance.now(); }); addEventListener('resize', () => { if (S && (!g || g.over)) S.draw(0); });
+$('amFull').hidden = !document.fullscreenEnabled; $('amFull').onclick = () => $('amGame').requestFullscreen?.().catch(() => {});
+window.__amb = { begin, get g() { return g; } };
+menu();
