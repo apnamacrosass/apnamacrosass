@@ -4,7 +4,7 @@ import { fileStore, fileBar } from './files.js';
 import { $, esc, fileName, fromAddress, copyToDrive, blanks } from './office.js';
 import { sanitize, toDocx, fromDocx } from './docx.js';
 
-const KEY = 'apnama-docs', OLDKEY = 'apnama-doc', STARTER = '<h1>Untitled document</h1><p>Start writing here. Select text and use the toolbar for bold, headings, lists, tables and pictures.</p>';
+const KEY = 'apnama-docs', OLDKEY = 'apnama-doc', STARTER = '<p><br></p>', OLDSTART = /^<h1>Untitled document<\/h1><p>Start writing here\. Select text[^<]*<\/p>$/;
 const c = (cmd, label, title) => `<button type="button" data-dcmd="${cmd}" title="${title}" aria-label="${title}">${label}</button>`, a = (act, label, title) => `<button type="button" data-dact="${act}" title="${title || label}">${label}</button>`, sep = '<span class="osep" aria-hidden="true"></span>';
 const HTML = `<div class="card office">
  <div class="ofiles" role="group" aria-label="Your document files"><label class="ofl">My documents <select id="docFile"></select></label><button type="button" id="docNew">＋ New document</button><button type="button" class="pri" id="docSave" title="Save (Ctrl+S)">💾 Save</button><button type="button" id="docDup">Duplicate</button><button type="button" class="danger" id="docDel">🗑 Delete document</button><span class="ostamp" id="docStamp" aria-live="polite"></span></div>
@@ -13,14 +13,14 @@ const HTML = `<div class="card office">
  <div class="otb tight" role="toolbar" aria-label="Insert">${c('insertUnorderedList', '• List', 'Bullet list')}${c('insertOrderedList', '1. List', 'Numbered list')}${c('outdent', '⇠', 'Less indent')}${c('indent', '⇢', 'More indent')}${sep}${a('table', '▦ Table')}<label class="btn" for="docPic">🖼 Picture</label><input type="file" id="docPic" accept="image/*" hidden>${a('link', '🔗 Link')}${a('date', 'Date', 'Insert the date today')}${a('hr', 'Line', 'Insert a line')}${a('pb', 'New page', 'Start a new page here')}${sep}${a('find', 'Find and replace')}${a('fill', '✍ Fill in the blanks', 'Fill in the [brackets] of a template')}${a('outline', 'Outline', 'Jump to a heading')}</div>
  <div class="otb tight tbar" id="docTb" role="toolbar" aria-label="Table" hidden>${a('rowb', '＋ Row')}${a('colr', '＋ Column')}${a('delrow', '− Row')}${a('delcol', '− Column')}${a('deltable', 'Delete table')}<label class="cpick" title="Cell colour">Cell<input type="color" id="docCell" value="#dbeafe" aria-label="Cell colour"></label></div>
  <div class="card opanel" id="docPanel" hidden></div>
- <div id="docEd" class="docpage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document text" spellcheck="true"></div>
+ <div id="docEd" class="docpage" data-ph="Start writing here" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document text" spellcheck="true"></div>
  <p class="ostat" id="docCount"></p><p class="sr-live" id="docMsg" aria-live="polite"></p>
  <p class="ostat">Word files keep text, headings, lists, tables, pictures, links, colours, sizes and alignment. Headers, columns, comments, tracked changes and text boxes are not loaded. Documents are saved in this browser only.</p></div>`;
 
 export function initDoc() {
   const mount = $('docApp'); if (!mount) return; mount.innerHTML = HTML; const ed = $('docEd'), msg = $('docMsg'), panel = $('docPanel'), say = t => { msg.textContent = t; }; let hist = [], fut = [], last = '', range = null, timer = 0;
   const st = fileStore(KEY, () => { try { const d = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (d?.html) return { name: d.name || 'My document', html: d.html }; } catch { /* none */ } return null; });
-  const bar = fileBar('doc', st, { what: 'document', blank: () => ({ name: `Document ${st.files.length + 1}`, html: STARTER }), sync: () => { const f = st.current(); if (f) { f.html = ed.innerHTML; f.pn = $('docPn').checked; f.name = $('docName').value.slice(0, 60) || 'Untitled document'; } }, load: f => { ed.innerHTML = sanitize(f.html || '') || STARTER; $('docName').value = f.name || 'Untitled document'; $('docPn').checked = f.pn !== false; hist = []; fut = []; last = ed.innerHTML; range = null; panel.hidden = true; count(); } });
+  const bar = fileBar('doc', st, { what: 'document', blank: () => ({ name: `Document ${st.files.length + 1}`, html: STARTER }), sync: () => { const f = st.current(); if (f) { f.html = ed.innerHTML; f.pn = $('docPn').checked; f.name = $('docName').value.slice(0, 60) || 'Untitled document'; } }, load: f => { ed.innerHTML = sanitize(f.html || '').replace(OLDSTART, '') || STARTER; $('docName').value = f.name || 'Untitled document'; $('docPn').checked = f.pn !== false; hist = []; fut = []; last = ed.innerHTML; range = null; panel.hidden = true; count(); } });
   try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch { /* old browser */ }
 
   // Undo: the editor's own list, so tables, pictures and replacements can be undone too.
@@ -29,7 +29,7 @@ export function initDoc() {
   function note() { clearTimeout(timer); timer = 0; if (ed.innerHTML === last) return; hist.push({ h: last, p: path() }); if (hist.length > 80) hist.shift(); while (hist.length > 5 && hist.reduce((n, x) => n + x.h.length, 0) > 2e7) hist.shift(); fut = []; last = ed.innerHTML; }
   function changed(now) { if (now) note(); else if (!timer) timer = setTimeout(note, 500); bar.changed(); count(); }
   function back(from, to) { note(); const x = from.pop(); if (!x) return say(from === hist ? 'Nothing more to undo.' : 'Nothing more to redo.'); to.push({ h: ed.innerHTML, p: path() }); ed.innerHTML = last = x.h; ed.focus(); caret(x.p); bar.changed(); count(); }
-  function count() { const t = ed.innerText.trim(), w = t ? t.split(/\s+/).length : 0; $('docCount').textContent = `${w} words · ${t.length} characters · about ${Math.max(1, Math.round(w / 200))} min read${blanks(t).length ? ` · ${blanks(t).length} [blanks] to fill in` : ''}`; }
+  function count() { ed.classList.toggle('blank', !ed.textContent.trim() && ed.children.length < 2 && !ed.querySelector('img,table,li,hr')); const t = ed.innerText.trim(), w = t ? t.split(/\s+/).length : 0; $('docCount').textContent = `${w} words · ${t.length} characters · about ${Math.max(1, Math.round(w / 200))} min read${blanks(t).length ? ` · ${blanks(t).length} [blanks] to fill in` : ''}`; }
 
   // The place of the cursor is remembered, because lists and colour boxes in the toolbar take the focus away.
   const cellOf = () => { const n = range?.startContainer, e = n && (n.nodeType === 1 ? n : n.parentElement); return e && ed.contains(e) ? e.closest('td, th') : null; };

@@ -12,10 +12,15 @@ const io = (inLabel, ph, buttons, extra = '') => `<div class="split">
   <div style="display:grid;gap:5px;align-content:start"><span class="f">Result</span><pre id="dvOut" class="out" role="status"></pre></div></div>
   <div class="row" style="margin-top:10px">${buttons.map(([k, t, p]) => `<button type="button" ${p ? 'class="pri"' : ''} data-dv="${k}">${t}</button>`).join('')}<button type="button" data-dv="copy">Copy result</button></div>${extra}`;
 
+// Works on the text itself, so long numbers such as 9007199254740993 keep every digit.
+function jsonText(v, min) {
+  JSON.parse(v); const tk = v.match(/"(?:\\.|[^"\\])*"|[[\]{},:]|[^\s[\]{},:"]+/g) || []; if (min) return tk.join(''); let o = '', d = 0; const nl = () => '\n' + '  '.repeat(d);
+  tk.forEach((t, i) => { const p = tk[i - 1]; if (t === '{' || t === '[') { d++; o += t; if (!/^[}\]]$/.test(tk[i + 1])) o += nl(); } else if (t === '}' || t === ']') { d--; if (!/^[{[]$/.test(p)) o += nl(); o += t; } else o += t === ',' ? ',' + nl() : t === ':' ? ': ' : t; }); return o;
+}
 export const TOOLS = {
   json: { t: 'JSON', html: () => io('JSON', '{"name":"AMS","ok":true}', [['fmt', 'Format', 1], ['min', 'Minify'], ['val', 'Validate']]),
     run(k, v) {
-      try { const o = JSON.parse(v); return k === 'min' ? JSON.stringify(o) : k === 'val' ? '✓ Valid JSON' : JSON.stringify(o, null, 2); }
+      try { if (k === 'val') { JSON.parse(v); return '✓ Valid JSON'; } return jsonText(v, k === 'min'); }
       catch (e) { return { err: '✗ ' + e.message }; }
     } },
   b64: { t: 'Base64', html: () => io('Text or Base64', 'Hello, नमस्ते', [['enc', 'Encode', 1], ['dec', 'Decode']]),
@@ -127,7 +132,7 @@ export function initDev() {
   const tabs = $('devTabs'), body = $('devBody');
   let cur = 'json';
   tabs.innerHTML = Object.entries(TOOLS).map(([k, t]) => `<button type="button" role="tab" data-tool="${k}" aria-selected="${k === cur}">${t.t}</button>`).join('');
-  const show = k => { cur = k; tabs.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-selected', b.dataset.tool === k)); body.innerHTML = TOOLS[k].html(); };
+  const kept = {}, show = k => { if ($('dvIn') && cur) kept[cur] = $('dvIn').value; cur = k; tabs.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-selected', b.dataset.tool === k)); body.innerHTML = TOOLS[k].html(); if ($('dvIn') && kept[k]) $('dvIn').value = kept[k]; };
   tabs.addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) show(b.dataset.tool); });
   body.addEventListener('click', async e => {
     const b = e.target.closest('[data-dv]'); if (!b) return;

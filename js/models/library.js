@@ -105,7 +105,7 @@ function filtered() {
     if (!q) return true;
     if (numQ) return it.num === +numQ[1] || String(it.num).includes(numQ[1]);
     const hay = `${it.id} ${CAT[it.cat].name} ${CAT[it.cat].one} ${names.get(it.id) || ''}`.toLowerCase();
-    return q.split(/\s+/).every(w => hay.includes(w));
+    return q.split(/\s+/).every(w => hay.includes(w) || (w.length > 3 && w.endsWith('s') && hay.includes(w.slice(0, -1))));
   });
 }
 function render(reset) {

@@ -59,7 +59,9 @@ export function initMail() {
     return bad.length ? `Check these addresses: ${bad.join(', ')}` : !list(f('mlTo')).length ? 'Add at least one address in To.' : '';
   }
   const parts = () => ({ to: list(f('mlTo')).join(','), cc: list(f('mlCc')).join(','), bcc: list(f('mlBcc')).join(','), su: oneLine(f('mlSub')), body: f('mlBody') });
+  const NOW = 'apnama-mail-now'; let keep = false;
   function links() {
+    if (keep) try { const n = { to: f('mlTo'), cc: f('mlCc'), bcc: f('mlBcc'), su: f('mlSub'), body: f('mlBody') }; if (Object.values(n).some(Boolean)) localStorage.setItem(NOW, JSON.stringify(n)); else localStorage.removeItem(NOW); } catch { /* storage full or off */ }
     const p = parts(), q = (k, v) => (v ? `&${k}=${encodeURIComponent(v)}` : '');
     $('mlOutlook').href = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(p.to)}${q('cc', p.cc)}${q('bcc', p.bcc)}${q('subject', p.su)}${q('body', p.body)}`;
     $('mlGmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(p.to)}${q('cc', p.cc)}${q('bcc', p.bcc)}${q('su', p.su)}${q('body', p.body)}`;
@@ -125,6 +127,8 @@ export function initMail() {
     if (a) { const em = d.contacts[+a.dataset.add].e, cur = list(f('mlTo')); if (!cur.includes(em)) $('mlTo').value = [...cur, em].join(', '); links(); }
     if (x) { d.contacts.splice(+x.dataset.cdel, 1); write(d); renderDrafts(); }
   });
-  renderDrafts(); links();
+  // The email being written is kept as you type, so a reload does not lose it.
+  try { const n = JSON.parse(localStorage.getItem(NOW) || 'null'); if (n && !f('mlSub') && !f('mlBody')) { $('mlTo').value = n.to || ''; $('mlCc').value = n.cc || ''; $('mlBcc').value = n.bcc || ''; $('mlSub').value = n.su || ''; $('mlBody').value = n.body || ''; } } catch { /* nothing kept */ }
+  keep = true; renderDrafts(); links();
   fromAddress('mail', t => { $('mlSub').value = t.subject; $('mlBody').value = t.body; links(); msg.textContent = `Template “${t.name}” is ready.`; if (blanks(t.subject + t.body).length) fill(); }, null, t => { msg.textContent = t; });
 }

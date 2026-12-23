@@ -1,7 +1,7 @@
 // Edge function "feed-files" (Supabase). Two jobs the browser may not do itself:
-//  look:  the founder sees photos and videos that wait for review (short private links)
+//  look:  the HumindHub team sees photos and videos that wait for review (short private links)
 //  sweep: files of deleted or unfinished posts are removed from storage
-// It has no login of Supabase: "look" is checked by the founder's own key inside feed_queue().
+// It has no login of Supabase: "look" is checked by the team member's own key inside feed_queue().
 const URL0 = Deno.env.get('SUPABASE_URL')!, KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const head = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' };
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type, apikey', 'Access-Control-Allow-Methods': 'POST' };

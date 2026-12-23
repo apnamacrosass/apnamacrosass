@@ -12,6 +12,7 @@ const STATUS = { live: ['live', 'Works now'], local: ['local', 'On this device']
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 // ---------- Tools ----------
+$('cTools').textContent = TOOLS.filter(t => t.status === 'live').length;
 $('toolGrid').innerHTML = TOOLS.map(t => {
   const [cls, lab] = STATUS[t.status];
   return `<a class="tcard gcard lift" data-tilt href="${esc(t.href)}" style="--c:${t.c}"><span class="ico" aria-hidden="true">${t.icon}</span>

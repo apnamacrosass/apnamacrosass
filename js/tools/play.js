@@ -52,12 +52,19 @@ export const EXAMPLES = {
   ]
 };
 
-const PRE = `const post = (t, s) => postMessage({ t, s: String(s) }); let buf = ''; const write = s => { buf += s; const i = buf.lastIndexOf('\\n'); if (i >= 0) { post('o', buf.slice(0, i)); buf = buf.slice(i + 1); } }; const flush = () => { if (buf) post('o', buf); buf = ''; }; let input = []; const readLine = () => (input.length ? input.shift() : null);`;
+// The worker itself stops sending after 2001 lines, so a loop that prints cannot flood the page.
+const PRE = `let sent = 0; self.addEventListener('message', () => { sent = 0; }); const post = (t, s) => { if (t !== 'i' && ++sent > 2002) return; s = String(s); postMessage({ t, s: s.length > 100000 ? s.slice(0, 100000) + '…' : s }); }; let buf = ''; const write = s => { buf += s; const i = buf.lastIndexOf('\\n'); if (i >= 0) { post('o', buf.slice(0, i)); buf = buf.slice(i + 1); } }; const flush = () => { if (buf) post('o', buf); buf = ''; }; let input = []; const readLine = () => (input.length ? input.shift() : null);`;
 const WORKERS = {
   js: () => `${PRE}
 const send = (t, a) => post(t, a.map(x => { if (typeof x === 'string') return x; if (x instanceof Error) return String(x); try { return JSON.stringify(x, (k, v) => (v instanceof Map ? Object.fromEntries(v) : v instanceof Set ? [...v] : typeof v === 'bigint' ? v + 'n' : v), 1) ?? String(x); } catch { return String(x); } }).join(' '));
 console.log = (...a) => send('o', a); console.info = console.debug = console.log; console.warn = (...a) => send('w', a); console.error = (...a) => send('e', a); console.table = x => send('o', [x]); self.alert = (...a) => send('o', a); self.prompt = q => { const v = readLine(); send('o', [(q ?? '') + ' ' + (v ?? '')]); return v; };
-onmessage = async e => { input = e.data.input; let code = e.data.code; try { if (e.data.ts) { importScripts('${LIB}ts.js'); code = self.tsToJs(code); } await (0, eval)(code); } catch (err) { send('e', [String(err)]); } setTimeout(() => postMessage({ t: 'idle' }), 1200); };
+// The run ends when the code is done and no timer is waiting.
+const rST = self.setTimeout.bind(self), rCT = self.clearTimeout.bind(self), rSI = self.setInterval.bind(self), rCI = self.clearInterval.bind(self), wait = new Set(); let over = false, q;
+const rest = () => { rCT(q); if (over && !wait.size) q = rST(() => { if (!wait.size) postMessage({ t: 'idle' }); }, 1200); };
+self.setTimeout = (f, ms, ...a) => { const id = rST(() => { wait.delete(id); try { typeof f === 'function' ? f(...a) : (0, eval)(f); } finally { rest(); } }, ms); wait.add(id); return id; }; self.clearTimeout = id => { wait.delete(id); rCT(id); rest(); };
+self.setInterval = (f, ms, ...a) => { const id = rSI(f, ms, ...a); wait.add(id); return id; }; self.clearInterval = id => { wait.delete(id); rCI(id); rest(); };
+const where = err => { const m = /(?:<anonymous>|> eval):(\\d+)/.exec(err && err.stack || ''); return m ? ' (line ' + m[1] + ')' : ''; };
+onmessage = async e => { input = e.data.input; let code = e.data.code; try { if (e.data.ts) { importScripts('${LIB}ts.js'); code = self.tsToJs(code); } await (0, eval)(code); } catch (err) { send('e', [String(err) + (e.data.ts ? '' : where(err))]); } over = true; rest(); };
 self.addEventListener('unhandledrejection', ev => send('e', [String(ev.reason)]));`,
   py: () => `${PRE}
 importScripts('${PYODIDE}pyodide.js'); let py;
@@ -115,7 +122,7 @@ export function initPlay() {
   // Programs of the older playground in the other languages are kept as files of their own.
   try { const o = JSON.parse(localStorage.getItem('apnama-play') || 'null'); if (o && !o.moved) { const cur = st.current(); for (const l of ['js', 'py', 'html']) if (l !== o.lang && o[l] && o[l] !== EXAMPLES[l][0][1]) st.add({ name: `My ${LANGS[l][0]} program`, lang: l, code: o[l] }); if (cur) st.open(cur.id); o.moved = 1; localStorage.setItem('apnama-play', JSON.stringify(o)); st.write(); } } catch { /* storage is blocked */ }
   langs.innerHTML = Object.entries(LANGS).map(([k, [n]]) => `<button type="button" role="tab" data-lang="${k}">${n}</button>`).join('');
-  const line = (t, s) => { if (lines === 2000) { lines++; const d = document.createElement('div'); d.className = 'i'; d.textContent = 'More output is not shown.'; out.append(d); } if (lines > 2000) return; lines++; const d = document.createElement('div'); if (t !== 'o') d.className = t === 'e' || t === 'w' ? 'e' : 'i'; d.textContent = s.length > 100000 ? s.slice(0, 100000) + '…' : s; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+  const line = (t, s) => { if (lines === 2000 && t !== 'i') { lines++; const d = document.createElement('div'); d.className = 'i'; d.textContent = 'More output is not shown.'; out.append(d); } if (lines > 2000 && t !== 'i') return; if (t !== 'i') lines++; const d = document.createElement('div'); if (t !== 'o') d.className = t === 'e' || t === 'w' ? 'e' : 'i'; d.textContent = s.length > 100000 ? s.slice(0, 100000) + '…' : s; out.appendChild(d); out.scrollTop = out.scrollHeight; };
   const gutter = () => { const n = code.value.split('\n').length; if (gut.dataset.n !== String(n)) { gut.dataset.n = n; gut.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n'); } gut.scrollTop = code.scrollTop; };
   const frameLang = l => l === 'html' || l === 'md';
   function setLang(l) { lang = LANGS[l] ? l : 'js'; langs.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-selected', b.dataset.lang === lang)); ex.innerHTML = '<option value="">Choose…</option>' + EXAMPLES[lang].map(([n], i) => `<option value="${i}">${n}</option>`).join(''); $('plAbout').textContent = ABOUT[lang]; frame.hidden = !frameLang(lang); out.hidden = frameLang(lang); out.classList.toggle('wide', lang === 'sql'); $('plInL').hidden = !/^(js|ts|py|cpp)$/.test(lang); }
@@ -123,7 +130,7 @@ export function initPlay() {
   const kill = () => { worker?.terminate(); worker = null; wlang = ''; };
   function finish(t) { clearTimeout(timer); timer = 0; run.disabled = false; stop.disabled = true; if (t) line('i', t); }
   function halt() { if (timer) { kill(); finish(); } }
-  const late = () => { kill(); finish(`■ Stopped after ${LIMIT / 1000} seconds. Look for an endless loop.`); };
+  const late = () => { kill(); finish(`■ Stopped after ${LIMIT / 1000} seconds. Look for an endless loop or a timer that never ends.`); };
   async function go() {
     if (timer) return; bar.changed();
     if (lang === 'html') { frame.srcdoc = code.value; return; }

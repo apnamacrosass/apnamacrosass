@@ -1,4 +1,4 @@
--- Community feed: photo, video and text posts, reactions, comments, reports and the founder's review.
+-- Community feed: photo, video and text posts, reactions, comments, reports and the team's review.
 -- Nobody can read or write these tables directly. The browser may only call the public.feed_* functions.
 -- Needs db/live_people.sql first (it shares live.keyof, live.pubof and the hourly network limit live.allow).
 create schema if not exists feed;
@@ -16,7 +16,7 @@ create table feed.note (id text primary key default encode(extensions.gen_random
 create index on feed.note (post, at);
 create index on feed.note (who, at);
 create table feed.report (what text not null, id text not null, who text not null, why smallint not null, at timestamptz not null default now(), primary key (id, who));
--- one-time codes that make a browser the founder's; only the hash is kept
+-- one-time codes that make a browser the team's; only the hash is kept
 create table feed.code (hash bytea primary key, ends timestamptz not null default now() + interval '30 days');
 alter table feed.person enable row level security; alter table feed.post enable row level security; alter table feed.file enable row level security; alter table feed.react enable row level security;
 alter table feed.note enable row level security; alter table feed.report enable row level security; alter table feed.code enable row level security;
@@ -43,7 +43,7 @@ begin
   if coalesce(face between 0 and 23, false) = false then raise exception 'bad value' using errcode = '22023'; end if;
   r := feed.refuse(n); if r is not null then return jsonb_build_object('no', r); end if;
   if n ~ '[<>@#/\\]' then return jsonb_build_object('no', 'Use only letters, numbers and spaces.'); end if;
-  if not feed.boss(k) and regexp_replace(lower(n), '[^a-z]', '', 'g') ~ '(founder|admin|moderator|official|apnama|shankarkumar)' then return jsonb_build_object('no', 'That name is kept for the team.'); end if;
+  if not feed.boss(k) and regexp_replace(lower(n), '[^a-z]', '', 'g') ~ '(founder|admin|moderator|official|apnama|humindhub)' then return jsonb_build_object('no', 'That name is kept for the team.'); end if;
   if not exists (select 1 from feed.person p where p.key = me) and not live.allow(20::smallint, 20) then return jsonb_build_object('no', 'Too many new people from your network. Try again in an hour.'); end if;
   insert into feed.person (key, pub, name, face) values (me, live.pubof(k), n, feed_name.face) on conflict (key) do update set name = excluded.name, face = excluded.face;
   return public.feed_me(k);
@@ -72,7 +72,7 @@ begin
   return jsonb_build_object('id', o.id, 'paths', out);
 end $$;
 
--- step 2: all files are there, so the post goes to review (or straight out for the founder and trusted people)
+-- step 2: all files are there, so the post goes to review (or straight out for the team and trusted people)
 create function public.feed_done(k text, id text) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare p feed.person; s text;
 begin
@@ -126,7 +126,7 @@ begin
   else update feed.note n set state = 'gone' where n.id = feed_drop.id and (n.who = p or b) and n.state <> 'gone'; end if; return found;
 end $$;
 
--- three different people report: it is hidden until the founder has looked. What the founder has already approved after a report stays.
+-- three different people report: it is hidden until the team has looked. What the team has already approved after a report stays.
 create function public.feed_report(k text, what text, id text, why int) returns boolean language plpgsql security definer set search_path = '' as $$
 declare n int;
 begin
@@ -138,12 +138,12 @@ begin
   return true;
 end $$;
 
--- ---------- the founder ----------
+-- ---------- the team ----------
 create function public.feed_claim(k text, code text) returns boolean language plpgsql security definer set search_path = '' as $$
 begin
   if not live.allow(25::smallint, 10) then return false; end if;
   delete from feed.code c where c.hash = sha256(convert_to(coalesce(code, ''), 'UTF8')) and c.ends > now(); if not found then return false; end if;
-  insert into feed.person (key, pub, name, face, boss) values (live.keyof(k), live.pubof(k), 'Shankar Kumar', 0, true) on conflict (key) do update set boss = true, name = 'Shankar Kumar', banned = false; return true;
+  insert into feed.person (key, pub, name, face, boss) values (live.keyof(k), live.pubof(k), 'HumindHub', 0, true) on conflict (key) do update set boss = true, name = 'HumindHub', banned = false; return true;
 end $$;
 
 create function public.feed_queue(k text) returns jsonb language sql stable security definer set search_path = '' as $$

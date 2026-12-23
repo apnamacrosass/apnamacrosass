@@ -60,9 +60,9 @@ export function fileBar(p, st, hooks) {
     st.remove(f.id); show(); st.write(); render(); note(`Deleted “${f.name || 'Untitled'}”.`);
   });
   // Called by the tool after each edit, and when a file is added from outside (import, example).
-  let t;
+  let t = 0; const now = () => { if (t) { clearTimeout(t); t = 0; save(false); } }; addEventListener('pagehide', now); document.addEventListener('visibilitychange', () => { if (document.hidden) now(); });
   return {
-    changed() { clearTimeout(t); t = setTimeout(() => save(false), 500); },
+    changed() { clearTimeout(t); t = setTimeout(() => { t = 0; save(false); }, 500); },
     add(file) { save(false); st.add(file); show(); save(false); },
     rename() { render(); },
     start() { show(); if (st.current()) note(`${st.files.length} ${what}${st.files.length === 1 ? '' : 's'} saved in this browser.`); },

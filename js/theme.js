@@ -1,9 +1,9 @@
-// Background theme: Dark (default), White or Light grey. Saved in this browser only.
+// Background theme: Black (default), White or Light blue. Saved in this browser only.
 // Load this as a normal (non-module) script in <head> so the page never flashes the wrong colours.
 (function () {
-  var KEY = 'apnama-theme', T = ['dark', 'white', 'gray'];
-  var NAMES = { dark: 'Dark', white: 'White', gray: 'Light grey' };
-  function get() { try { var t = localStorage.getItem(KEY); return T.indexOf(t) > -1 ? t : 'dark'; } catch (e) { return 'dark'; } }
+  var KEY = 'apnama-theme', T = ['dark', 'white', 'blue'];
+  var NAMES = { dark: 'Black', white: 'White', blue: 'Light blue' };
+  function get() { try { var t = localStorage.getItem(KEY); if (t === 'gray') t = 'blue'; return T.indexOf(t) > -1 ? t : 'dark'; } catch (e) { return 'dark'; } }
   function apply(t) { document.documentElement.setAttribute('data-bg', t); }
   function set(t) {
     try { localStorage.setItem(KEY, t); } catch (e) { /* private mode: not saved */ }
@@ -19,7 +19,7 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'tsw tsw-' + t; b.setAttribute('data-bgset', t);
         b.setAttribute('aria-pressed', get() === t); b.title = NAMES[t] + ' background';
-        b.innerHTML = '<span class="tdot" aria-hidden="true"></span><span class="tname">' + NAMES[t] + '</span>';
+        b.innerHTML = '<span class="tdot noinv" aria-hidden="true"></span><span class="tname">' + NAMES[t] + '</span>';
         b.addEventListener('click', function () { set(t); });
         host.appendChild(b);
       });

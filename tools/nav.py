@@ -8,12 +8,12 @@ import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IG = 'https://www.instagram.com/apnamacrosass/'
-LI = 'https://www.linkedin.com/in/shankar-kumar-a927b3409/'
 
 # id, icon, name, colour, main page, one line, [(column, [(name, link)])]
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
+        ('Safety', [('🥋 Self defence, step by step', 'safety.html'), ('Martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
         ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting')])]),
     ('robotics', '🤖', 'Robotics', '#fb923c', 'robots.html', 'See 50 robots from the inside, take the course and design your own.', [
         ('Robotics', [('Robotics lab: 50 robots', 'robots.html'), ('Robotics course', 'robots.html#course'), ('Robot design studio', 'robots.html#design'), ('How people learn robotics', 'robots.html#start')]),
@@ -25,25 +25,25 @@ GROUPS = [
     ('space', '🌍', 'Space and Earth', '#a78bfa', 'space.html', 'Fly to every planet and explore the real streets of any city.', [
         ('Space', [('Planet explorer', 'space.html'), ('Every country on Earth', 'space.html#earth'), ('Space physics', 'space.html#physics'), ('Sun to computers in 3D', 'index.html#home3d')]),
         ('Real world', [('World Explorer: any city', 'drive.html'), ('Drive and Listen: 3D drives and radio', 'listen.html')])]),
-    ('games', '🎮', 'Games', '#fb7185', 'ambulance.html', 'Full 3D games: city traffic and a battle for the last zone.', [
-        ('Games', [('Ambulance Run: 20 cities', 'ambulance.html'), ('Last Zone India', 'battle.html')])]),
+    ('games', '🎮', 'Games', '#fb7185', 'battle.html', 'Full 3D games: a battle royale in India and an ambulance in city traffic.', [
+        ('Games', [('🎯 Battle royale: Last Zone India', 'battle.html'), ('🚑 Ambulance Run: 20 cities', 'ambulance.html')])]),
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
         ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html')]),
         ('Developer', [('Code playground', 'code.html'), ('Developer tools', 'code.html#dev'), ('Live tech news', 'tools.html#news')]),
         ('Media and money', [('Video editor', 'tools.html#video'), ('Design canvas', 'tools.html#canvas'), ('SIP calculator', 'tools.html#sip')])]),
     ('jobs', '💼', 'Jobs', '#39e58c', 'jobs.html', 'Career pages of more than 600 companies, with search.', [
         ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),
-    ('earn', '💰', 'Earn', '#facc15', 'earn.html', 'Honest ways for students to start earning.', [
-        ('Earn', [('Student earning offers', 'earn.html')])]),
-    ('community', '👥', 'Community', '#f87171', 'feed.html', 'Share photos, videos and ideas, and meet the founder.', [
-        ('Together', [('📸 Photo and video posts', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
-        ('Founder', [('Shankar Kumar, founder', 'about.html#founder'), ('Shankar Kumar on LinkedIn', LI), ('@apnamacrosass on Instagram', IG)]),
+    ('earn', '💰', 'Earn', '#facc15', 'earn.html', '50 kinds of part-time work with colleges, schools, companies and cafes.', [
+        ('Earn', [('50 kinds of part-time work', 'earn.html#work'), ('Hourly pay and work log', 'earn.html#hours'), ('Student earning offers', 'earn.html#offers')])]),
+    ('community', '👥', 'Community', '#f87171', 'feed.html', 'HumindHub: share photos, videos and ideas with everyone.', [
+        ('Together', [('📸 HumindHub: photos and videos', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
+        ('Contact', [('HumindHub: humindhub@gmail.com', 'mailto:humindhub@gmail.com'), ('Website: apnamacrosass@gmail.com', 'mailto:apnamacrosass@gmail.com'), ('@apnamacrosass on Instagram', IG)]),
         ('ApNamaCroSasS', [('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
 ]
 
 
 def exists(href):
-    if href.startswith('https:'):
+    if href.startswith(('https:', 'mailto:')):
         return True
     page, _, frag = href.partition('#')
     f = ROOT / page
@@ -58,8 +58,7 @@ def groups():
             yield gid, ico, name, col, main if exists(main) else cols[0][1][0][1], line, cols
 
 
-SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a>'
-          f'<a class="pli" href="{LI}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Founder Shankar Kumar">in</a></span>')
+SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a>' '</span>')
 
 
 def topnav(page):
@@ -79,7 +78,7 @@ def footer():
     main = [(g[2], g[4]) for g in groups()]
     labs = [x for gid in ('robotics', 'space') for _, ls in ((c for c in t(gid)[6]) if any(g[0] == gid for g in groups()) else []) for x in ls][:9] if any(g[0] == 'space' for g in groups()) else [x for _, ls in t('robotics')[6] for x in ls]
     return ('<footer class="pfoot"><div class="wrap fcols">\n  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p>'
-            f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn: Founder Shankar Kumar</a></p></div>\n  '
+            f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>\n  '
             + col('Main areas', main) + '\n  ' + col('Labs and games', labs) +
             '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>\n</div></footer>')
 

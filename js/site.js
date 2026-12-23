@@ -13,6 +13,10 @@
       nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
       addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
     }
+    // Escape closes an open menu and gives the focus back; leaving it with Tab closes it too
+    const menus = () => document.querySelectorAll('details.more[open]');
+    addEventListener('keydown', e => { if (e.key === 'Escape') menus().forEach(d => { const inside = d.contains(document.activeElement); d.open = false; if (inside) d.querySelector('summary').focus(); }); });
+    document.addEventListener('focusout', e => { const d = e.target.closest?.('details.more[open]'); if (d && e.relatedTarget && !d.contains(e.relatedTarget) && !btn?.offsetParent) d.open = false; });
     // close any open "More" menu when clicking elsewhere
     document.addEventListener('click', e => document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
   }
