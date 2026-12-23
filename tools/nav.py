@@ -38,8 +38,8 @@ GROUPS = [
         ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),
     ('earn', '💰', 'Earn', '#facc15', 'earn.html', '50 kinds of part-time work with colleges, schools, companies and cafes.', [
         ('Earn', [('50 kinds of part-time work', 'earn.html#work'), ('Hourly pay and work log', 'earn.html#hours'), ('Student earning offers', 'earn.html#offers')])]),
-    ('community', '👥', 'Community', '#f87171', 'feed.html', 'HumindHub: share photos, videos and ideas with everyone.', [
-        ('Together', [('📸 HumindHub: photos and videos', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
+    ('community', '👥', 'Community', '#f87171', 'feed.html', 'HumindHub: free account, photos, videos, stories and songs.', [
+        ('Together', [('📸 HumindHub: photos, stories, songs', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
         ('Contact', [('HumindHub: humindhub@gmail.com', 'mailto:humindhub@gmail.com'), ('Website: apnamacrosass@gmail.com', 'mailto:apnamacrosass@gmail.com'), ('@apnamacrosass on Instagram', IG), ('LinkedIn', LI)]),
         ('ApNamaCroSasS', [('⬇ Install the free app', 'install.html'), ('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
 ]

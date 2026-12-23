@@ -27,7 +27,7 @@ Deno.serve(async (req: Request) => {
     if (q.do !== 'look' || !/^[0-9a-f]{32}$/.test(q.k)) return out({ error: 'bad request' }, 400);
     const list = await ask('/rest/v1/rpc/feed_queue', { k: q.k });
     if (!list) return out({ error: 'not allowed' }, 403);
-    const paths = list.posts.flatMap((p: { files: { path: string }[] }) => p.files.map(f => f.path)), url: Record<string, string> = {};
+    const paths = [...list.posts.flatMap((p: { files: { path: string }[]; sound: string | null }) => [...p.files.map(f => f.path), p.sound]), ...list.people.map((p: { pic: string | null }) => p.pic)].filter(Boolean), url: Record<string, string> = {};
     if (paths.length) for (const s of await ask('/storage/v1/object/sign/feed', { expiresIn: 900, paths })) if (s.signedURL) url[s.path] = s.signedURL;
     return out({ ...list, url });
   } catch (e) { console.error(e); return out({ error: 'server problem' }, 500); }
