@@ -13,12 +13,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="js/theme.js?v=b9bb57ecb1"></script>
+<script src="js/theme.js?v=2e45ec54a3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pages.css?v=b9bb57ecb1">
-<link rel="stylesheet" href="css/install.css?v=b9bb57ecb1">
-<script src="js/site.js?v=b9bb57ecb1" defer></script>
+<link rel="stylesheet" href="css/pages.css?v=2e45ec54a3">
+<link rel="stylesheet" href="css/install.css?v=2e45ec54a3">
+<script src="js/site.js?v=2e45ec54a3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +39,7 @@
    <p id="inApp" class="note" hidden><span data-t="inapp">You opened this inside another app, where installing does not work. Open it in Chrome first.</span> <a class="btn pri" id="inChrome" data-t="chrome" href="install.html">Open in Chrome</a></p>
    <button type="button" class="btn pri inbig" id="inGo" data-t="go" hidden>⬇ Install app</button>
    <p id="inHow" class="note info" data-t="how">Follow the steps for your phone below. It takes under a minute.</p>
+   <p><a class="insafel" href="#safe" data-t="sfl">🔒 Is it safe for my phone? See the answer</a></p>
    <p id="inMsg" role="status"></p></div>
   <div class="inicon" aria-hidden="true"><img src="assets/icon-192.png" alt="" width="150" height="150"></div>
 </div></section>
@@ -50,6 +51,15 @@
    <article class="card" id="mac"><h3>🖥 Mac</h3><ol><li data-t="m1">Open this page in Safari.</li><li data-t="m2">In the menu at the top, press File, then "Add to Dock".</li><li data-t="m3">Press Add. The AMS icon appears in your Dock.</li></ol><p class="small" data-t="mn">Safari needs macOS Sonoma or newer. In Chrome, press the install icon at the right end of the address bar.</p></article>
    <article class="card" id="windows"><h3>💻 Windows</h3><ol><li data-t="p1">Open this page in Chrome or Edge.</li><li data-t="p2">Press the install icon at the right end of the address bar.</li><li data-t="p3">Press Install.</li></ol></article>
   </div>
+</div></section>
+<section class="psec" id="safe" aria-labelledby="sf-h"><div class="wrap">
+  <div class="head"><h2 id="sf-h" data-t="sfh">Is it safe for my phone?</h2><p data-t="sfp">Do not take our word for it. Here is what the app can do, and how to check it yourself.</p></div>
+  <div class="ingrid insafe">
+   <div class="card"><h3>🚫 <span data-t="n0">What it cannot do</span></h3><ul><li data-t="n1">It cannot read your messages, call list or contacts.</li><li data-t="n2">It cannot open your photos by itself. It sees only a file you choose.</li><li data-t="n3">It cannot open or change your other apps, such as your bank app.</li><li data-t="n4">The reason: it is this website with an icon. It runs inside your browser, behind the browser's own walls.</li></ul></div>
+   <div class="card"><h3>✋ <span data-t="w0">What it asks for</span></h3><ul><li data-t="w1">No name, phone number, email or password to use it.</li><li data-t="w2">Location only when you press a location button, on the Safety page or the map. Your phone asks you first, and you can say no.</li><li data-t="w3">Never an OTP, PIN, card number or bank password. If someone asks for these in our name, it is a scam.</li><li data-t="w4">No ads and no tracking. What you post on HumindHub is public, and going online on the map shows your game name.</li></ul></div>
+   <div class="card"><h3>🔍 <span data-t="c0">Check it yourself</span></h3><ul><li data-t="c1">Use the website first, without installing. The app is the same thing.</li><li data-t="c2">See that the address starts with https://apnamacrosass.github.io</li><li><span data-t="c3">Ask two independent checkers about our address:</span><span class="row"><a class="btn" data-t="cg" target="_blank" rel="noopener noreferrer" href="https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fapnamacrosass.github.io%2Fapnamacrosass%2F">Check on Google</a><a class="btn" data-t="cv" target="_blank" rel="noopener noreferrer" href="https://www.virustotal.com/gui/domain/apnamacrosass.github.io">Check on VirusTotal</a></span></li><li data-t="c4">Not sure? Do not install. The website works fully without it.</li></ul></div>
+  </div>
+  <p class="inask"><span data-t="sq">Questions? Write to</span> <a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a> · <a href="policy.html" data-t="pp">Read the full privacy policy</a></p>
 </div></section>
 <section class="psec" id="share" aria-labelledby="sh-h"><div class="wrap">
   <div class="head"><h2 id="sh-h" data-t="shh">Give it to other people</h2><p data-t="shp">Send this link, or let them scan the code with their camera.</p></div>
@@ -66,6 +76,6 @@
   <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a></nav>
   <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
 </div></footer>
-<script src="js/install.js?v=b9bb57ecb1" defer></script>
+<script src="js/install.js?v=2e45ec54a3" defer></script>
 </body>
 </html>

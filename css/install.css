@@ -10,3 +10,5 @@
 .ingrid .small { margin-top: 16px; color: var(--mute); font-size: 14.5px; }
 .inshare { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; padding: 20px; } .inshare > div { flex: 1 1 260px; min-width: 0; } .inlink { font-weight: 700; overflow-wrap: anywhere; margin-bottom: 14px; } .inshare img { border-radius: 12px; }
 .inknow { padding: 18px 18px 18px 38px; display: grid; gap: 10px; line-height: 1.55; } #inChrome { margin-top: 10px; }
+.insafe > div { padding: 20px; } .insafe ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; } .insafe li { min-height: 0; padding-left: 26px; font-size: 16px; } .insafe li::before { content: "•"; background: none; color: var(--acc); width: auto; height: auto; top: 0; left: 6px; font-size: 20px; line-height: 1.2; } .insafe .row { margin-top: 10px; }
+.insafel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--acc); } .inask { margin-top: 18px; line-height: 2; } .inask a { color: var(--acc); font-weight: 600; }
