@@ -14,6 +14,7 @@ LI = 'https://www.linkedin.com/in/shankar-kumar-a927b3409/'
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
+        ('Videos', [('▶ 6,454 videos in 150 topics', 'videos/'), ('Video categories', 'videos/categories/'), ('Search all videos', 'videos/browse/'), ('My video playlists', 'videos/playlists/')]),
         ('Safety', [('🆘 In danger: what to do first', 'safety.html'), ('Women\'s safety and rights', 'safety.html#women'), ('Self-defence: 13 lessons', 'safety.html#learn'), ('🥋 12 martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
         ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting')])]),
     ('robotics', '🤖', 'Robotics', '#fb923c', 'robots.html', 'See 50 robots from the inside, take the course and design your own.', [
@@ -110,9 +111,10 @@ def hubs():
     pick = lambda gid, h: [c for c in G[gid][6] if c[0] == h][0][1]
     tiles = []
     for gid, ico, name, col, main, line, cols in groups():
-        cols = [c for c in cols if not (gid == 'learn' and c[0] == 'Safety') and not (gid == 'tools' and c[0] == 'Shopping')]
+        cols = [c for c in cols if not (gid == 'learn' and c[0] in ('Safety', 'Videos')) and not (gid == 'tools' and c[0] == 'Shopping')]
         tiles.append((gid, name, col, main, line, cols))
         if gid == 'learn':
+            tiles.append(('videos', 'Videos', '#fbbf24', 'videos/', '6,454 videos in 150 topics, as playlists that play by themselves.', [('Videos', pick('learn', 'Videos'))]))
             tiles.append(('safety', 'Safety', '#ef4444', 'safety.html', 'In danger? First steps in 15 languages, self-defence and martial arts.', [('Safety', pick('learn', 'Safety'))]))
         if gid == 'tools':
             tiles.append(('shop', 'Shopping', '#a3e635', 'shop.html', 'Search shops of any country, compare prices and keep your grocery list.', [('Shopping', pick('tools', 'Shopping'))]))

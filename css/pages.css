@@ -339,10 +339,10 @@ button.danger:disabled, .stabbar button:disabled { opacity: .45; cursor: not-all
 .mmain b { font-size: 16px; color: #fff; }
 .mmain span { font-weight: 500; font-size: 13.5px; color: #d5e2ff; }
 @media (min-width: 1241px) {
-  .morelist { display: block; columns: auto; width: max-content; max-width: 640px; padding: 10px; }
+  .morelist { display: block; columns: auto; width: max-content; max-width: 770px; padding: 10px; }
   .mmain { margin-bottom: 8px; }
-  .mcols { display: flex; gap: 6px; }
-  .mcols .mg { flex: 1; min-width: 185px; align-content: start; }
+  .mcols { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mcols .mg { flex: 1; min-width: 178px; align-content: start; }
 }
 .socpair { display: inline-flex; gap: 6px; }
 .ptop .pig { width: 42px; padding: 0; justify-content: center; }

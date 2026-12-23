@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root { --bg: #0a0d14; --panel: #121724; --panel2: #1b2233; --line: #2a3348; --ink: #eef2fb; --mute: #a3aec4; --acc: #ffb84d; --accink: #1d1300; --link: #8ec5ff; --bad: #ff9d9d; color-scheme: dark; }
+[data-theme="light"] { --bg: #f6f7fa; --panel: #ffffff; --panel2: #eaedf4; --line: #d3d9e6; --ink: #121826; --mute: #525d73; --acc: #ffb02e; --accink: #1d1300; --link: #1554b8; --bad: #b3261e; color-scheme: light; }
+@theme inline { --color-bg: var(--bg); --color-panel: var(--panel); --color-panel2: var(--panel2); --color-line: var(--line); --color-ink: var(--ink); --color-mute: var(--mute); --color-acc: var(--acc); --color-accink: var(--accink); --color-link: var(--link); --color-bad: var(--bad); --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Devanagari", "Noto Sans JP", "Hiragino Sans", "Noto Sans Arabic", "Geeza Pro", sans-serif; }
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); scrollbar-color: var(--line) transparent; }
+  body { min-height: 100dvh; }
+  button, select, summary, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+  dialog { margin: auto; }
+}
+@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font-weight: 600; font-size: .94rem; &:hover { border-color: var(--mute); } }
+@utility btn-main { background: var(--acc); border-color: var(--acc); color: var(--accink); font-weight: 700; &:hover { filter: brightness(1.07); } }
+@utility btn-icon { padding: 0; width: 44px; flex: none; }
+@utility chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: .88rem; white-space: nowrap; &[aria-pressed="true"], &[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); } }
+@utility field { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 0 .8rem; max-width: 100%; }
+@utility card { border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+/* Cards outside the screen cost nothing to draw. */
+@utility lazybox { content-visibility: auto; contain-intrinsic-size: auto 290px; }
+/* Arrows that point along the reading direction. */
+[dir="rtl"] .flip { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

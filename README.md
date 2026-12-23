@@ -210,3 +210,7 @@ The purpose form never claims to send anything. It prepares the message and offe
 - No secret keys in the site. Server keys belong in environment variables (see `.env.example`); the server sends nosniff, frame, HSTS and permissions headers.
 - Report problems to apnamacrosass@gmail.com (`.well-known/security.txt`).
 - For the GitHub account itself: turn on two-factor authentication and protect the `main` branch.
+
+## Videos section
+
+`videos/` is built from the Next.js source in `tools/videos-app` with `bash tools/videos.sh`. Do not edit `videos/` by hand. The raw data files (`videos.jsonl`, `mentions.jsonl`, `related.jsonl`, `taxonomy.json`) go in the `data/` folder of that source and are not in this repository. On your own domain, build again with `VIDEOS_BASE=/videos`. Data sourced from HackerTube (ODC-By 1.0).
