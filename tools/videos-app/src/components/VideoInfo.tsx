@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { formatName, loadDetail, nameOf, STANCES, taxonomy, topicIds, type Index, type Mention, type Video } from '@/lib/data';
 import { useLoad } from '@/lib/hooks';
 import { useI18n } from '@/lib/i18n';
-import type { Lang } from '@/i18n/ui';
+import { speak, stopSpeaking } from '@/lib/speak';
+import { LANG_NAMES, type Lang } from '@/i18n/ui';
 import { useAdd } from './AddToPlaylist';
 import { Icon } from './Icon';
 import { VideoCard } from './VideoCard';
@@ -24,6 +25,7 @@ export function VideoInfo({ v, index }: { v: Video; index: Index }) {
       {d.error && <div role="alert" className="card mt-4 p-4"><p>{t('loadError')}</p><button className="btn mt-2" onClick={d.retry}>{t('retry')}</button></div>}
       {!d.data && !d.error && <p className="mt-4 text-mute">{t('loading')}</p>}
       {d.data && <>
+        <VoiceHelp />
         <Summary key={`${v.vid}-${lang}`} s={d.data.s} w={d.data.w} />
         {d.data.q && <blockquote className="mt-4 border-s-4 border-acc ps-4 text-lg"><p dir="ltr" lang="en">“{d.data.q[0]}”</p><a className="mt-1 inline-flex min-h-11 items-center text-sm text-link underline underline-offset-4" href={`https://news.ycombinator.com/item?id=${d.data.q[1]}`} target="_blank" rel="noopener nofollow">Hacker News, {d.data.q[2]}</a></blockquote>}
         <h2 className="mt-8 text-xl font-bold">{t('quotes')}</h2>
@@ -52,19 +54,35 @@ function Summary({ s, w }: { s: string; w: string }) {
   const { t, lang } = useI18n();
   const [out, setOut] = useState<[string, string] | null>(null), [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
   const native = !!browserTranslator() && state !== 'failed';
-  const run = async (to: Lang) => {
+  const run = async (to: Lang): Promise<[string, string] | null> => {
     setState('busy');
-    try { const tr = await browserTranslator()!.create({ sourceLanguage: 'en', targetLanguage: to }); setOut([await tr.translate(s), await tr.translate(w)]); tr.destroy?.(); setState('idle'); } catch { setState('failed'); }
+    try { const tr = await browserTranslator()!.create({ sourceLanguage: 'en', targetLanguage: to }); const r: [string, string] = [await tr.translate(s), await tr.translate(w)]; tr.destroy?.(); setOut(r); setState('idle'); return r; } catch { setState('failed'); return null; }
+  };
+  const [voice, setVoice] = useState<'idle' | 'on' | 'none'>('idle');
+  useEffect(() => stopSpeaking, []);
+  const listen = async () => {
+    if (voice === 'on') { stopSpeaking(); return setVoice('idle'); }
+    setVoice('on');
+    const ready = out ?? (lang !== 'en' && native ? await run(lang) : null);
+    const r = await speak((ready ?? [s, w]).join(' '), ready ? lang : 'en');
+    setVoice(r === 'novoice' ? 'none' : 'idle');
   };
   const dir = out ? undefined : 'ltr', l = out ? lang : 'en';
   return (
     <div className="card mt-4 p-4 leading-relaxed">
       <h2 className="font-bold">{t('summary')}</h2><p dir={dir} lang={l}>{out?.[0] ?? s}</p>
       <h2 className="mt-3 font-bold">{t('why')}</h2><p dir={dir} lang={l}>{out?.[1] ?? w}</p>
+      <p className="mt-3"><button className="btn btn-main" aria-pressed={voice === 'on'} disabled={state === 'busy'} onClick={listen}><Icon name={voice === 'on' ? 'close' : 'sound'} />{voice === 'on' ? t('stopVoice') : lang === 'en' || out || native ? t('listen') : t('listenEn')}</button></p>
+      <p role="status" className="text-sm text-mute">{voice === 'none' ? t('noVoice') : ''}</p>
       {lang !== 'en' && <p className="mt-3 flex flex-wrap items-center gap-3">
         {native && <button className="btn" disabled={state === 'busy'} onClick={() => (out ? setOut(null) : run(lang))}><Icon name="globe" />{t(state === 'busy' ? 'translating' : out ? 'original' : 'translate')}</button>}
         <a className="btn" target="_blank" rel="noopener noreferrer" href={`https://translate.google.com/?sl=en&tl=${lang}&op=translate&text=${encodeURIComponent(`${s}\n\n${w}`)}`}>{!native && <Icon name="globe" />}{t(native ? 'translateGoogle' : 'translate')}{native ? '' : ' (Google)'} ↗</a>
       </p>}
     </div>
   );
+}
+/** YouTube, not this site, holds the dubbed voices, and gives no official way to choose one from here. */
+function VoiceHelp() {
+  const { t, lang } = useI18n();
+  return <details className="card mt-4 px-4"><summary className="flex min-h-12 items-center gap-2 font-semibold"><Icon name="sound" />{t('voiceTitle', { l: LANG_NAMES[lang] })}</summary><p className="pb-4 leading-relaxed text-mute">{t('voiceHelp', { l: LANG_NAMES[lang] })}</p></details>;
 }

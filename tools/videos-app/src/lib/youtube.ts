@@ -1,5 +1,5 @@
 // The parts of YouTube's official IFrame Player API that the player uses.
-export type YTPlayer = { loadVideoById(id: string): void; destroy(): void };
+export type YTPlayer = { loadVideoById(id: string): void; pauseVideo(): void; destroy(): void };
 type YTApi = { Player: new (el: HTMLIFrameElement, o: { events: { onReady?: () => void; onStateChange?: (e: { data: number }) => void; onError?: (e: { data: number }) => void } }) => YTPlayer };
 declare global { interface Window { YT?: YTApi; onYouTubeIframeAPIReady?: () => void } }
 

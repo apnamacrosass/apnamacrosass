@@ -3,6 +3,7 @@ export type Lang = (typeof LANGS)[number];
 export const LANG_NAMES: Record<Lang, string> = { en: 'English', hi: 'हिन्दी', ja: '日本語', ar: 'العربية', fr: 'Français', es: 'Español' };
 
 const en = {
+  listen: 'Listen to the summary', listenEn: 'Listen in English', stopVoice: 'Stop', noVoice: 'This device has no voice for this language.', voiceTitle: 'Hear the video in {l}', voiceHelp: 'Some videos have more than one voice. Press ⚙ Settings in the player, then Audio track, and choose {l}. If Audio track is missing there, press “Watch on YouTube” and look in its settings. If it is missing there too, this video has only its original voice.',
   tagline: 'Videos Hacker News keeps recommending, sorted into playlists',
   heroTitle: 'Pick a topic. Press play. Keep learning.',
   heroText: '{n} videos in {t} topics. Every topic is a playlist that plays by itself.',
@@ -24,6 +25,7 @@ export type Key = keyof typeof en;
 type Dict = Record<Key, string>;
 
 const hi: Dict = {
+  listen: 'सारांश सुनें', listenEn: 'अंग्रेज़ी में सुनें', stopVoice: 'रोकें', noVoice: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है।', voiceTitle: 'वीडियो {l} में सुनें', voiceHelp: 'कुछ वीडियो में एक से ज़्यादा आवाज़ें होती हैं। प्लेयर में ⚙ सेटिंग दबाएँ, फिर ऑडियो ट्रैक (Audio track) में {l} चुनें। वहाँ न दिखे तो “YouTube पर देखें” दबाकर उसकी सेटिंग में देखें। वहाँ भी न हो तो इस वीडियो में केवल मूल आवाज़ है।',
   tagline: 'वे वीडियो जिन्हें Hacker News बार-बार सुझाता है, प्लेलिस्ट में सजे हुए',
   heroTitle: 'विषय चुनें। प्ले दबाएँ। सीखते रहें।',
   heroText: '{t} विषयों में {n} वीडियो। हर विषय एक प्लेलिस्ट है जो अपने आप चलती है।',
@@ -42,6 +44,7 @@ const hi: Dict = {
   strong_rec: 'बहुत पसंद आया', rec: 'सुझाया', reference: 'ज़िक्र किया', joke: 'मज़ाक', critical: 'आलोचना',
 };
 const ja: Dict = {
+  listen: '概要を音声で聞く', listenEn: '英語で聞く', stopVoice: '停止', noVoice: 'この端末にはこの言語の音声がありません。', voiceTitle: '動画を{l}の音声で聞く', voiceHelp: '複数の音声がある動画もあります。プレーヤーの⚙設定から「音声トラック」(Audio track) を開き、{l}を選んでください。見つからない場合は「YouTubeで見る」を押し、そちらの設定をご確認ください。そこにもなければ、元の音声のみの動画です。',
   tagline: 'Hacker Newsで繰り返し薦められる動画をプレイリストに整理',
   heroTitle: 'トピックを選んで、再生して、学び続けよう。',
   heroText: '{t}トピック、{n}本の動画。どのトピックも自動で続けて再生されるプレイリストです。',
@@ -60,6 +63,7 @@ const ja: Dict = {
   strong_rec: '絶賛', rec: '推薦', reference: '言及', joke: '冗談', critical: '批判',
 };
 const ar: Dict = {
+  listen: 'استمع إلى الملخص', listenEn: 'استمع بالإنجليزية', stopVoice: 'إيقاف', noVoice: 'لا يوجد صوت لهذه اللغة على هذا الجهاز.', voiceTitle: 'استمع إلى الفيديو بـ{l}', voiceHelp: 'لبعض الفيديوهات أكثر من صوت. اضغط ⚙ الإعدادات في المشغّل، ثم المقطع الصوتي (Audio track)، واختر {l}. إن لم تجده، فاضغط «شاهد على YouTube» وابحث في إعداداته. وإن لم يظهر هناك أيضًا، فللفيديو صوته الأصلي فقط.',
   tagline: 'فيديوهات يوصي بها Hacker News مرارًا، مرتبة في قوائم تشغيل',
   heroTitle: 'اختر موضوعًا، اضغط تشغيل، وواصل التعلم.',
   heroText: '{n} فيديو في {t} موضوعًا. كل موضوع قائمة تعمل من تلقاء نفسها.',
@@ -78,6 +82,7 @@ const ar: Dict = {
   strong_rec: 'أعجبه كثيرًا', rec: 'أوصى به', reference: 'ذكره', joke: 'مزحة', critical: 'انتقده',
 };
 const fr: Dict = {
+  listen: 'Écouter le résumé', listenEn: 'Écouter en anglais', stopVoice: 'Arrêter', noVoice: 'Cet appareil n’a pas de voix pour cette langue.', voiceTitle: 'Écouter la vidéo en {l}', voiceHelp: 'Certaines vidéos ont plusieurs voix. Dans le lecteur, touchez ⚙ Paramètres, puis Piste audio (Audio track), et choisissez {l}. Si elle n’y est pas, touchez « Voir sur YouTube » et regardez dans ses paramètres. Si elle n’y est pas non plus, cette vidéo n’a que sa voix d’origine.',
   tagline: 'Les vidéos que Hacker News recommande sans cesse, classées en playlists',
   heroTitle: 'Choisissez un sujet. Lancez. Continuez d’apprendre.',
   heroText: '{n} vidéos dans {t} sujets. Chaque sujet est une playlist qui s’enchaîne toute seule.',
@@ -96,6 +101,7 @@ const fr: Dict = {
   strong_rec: 'A adoré', rec: 'Recommande', reference: 'Mentionne', joke: 'Blague', critical: 'Critique',
 };
 const es: Dict = {
+  listen: 'Escuchar el resumen', listenEn: 'Escuchar en inglés', stopVoice: 'Detener', noVoice: 'Este dispositivo no tiene voz para este idioma.', voiceTitle: 'Escuchar el vídeo en {l}', voiceHelp: 'Algunos vídeos tienen más de una voz. En el reproductor pulsa ⚙ Configuración, luego Pista de audio (Audio track), y elige {l}. Si no aparece, pulsa «Ver en YouTube» y mira en su configuración. Si tampoco está ahí, el vídeo solo tiene su voz original.',
   tagline: 'Los vídeos que Hacker News recomienda una y otra vez, en listas',
   heroTitle: 'Elige un tema. Dale a reproducir. Sigue aprendiendo.',
   heroText: '{n} vídeos en {t} temas. Cada tema es una lista que avanza sola.',

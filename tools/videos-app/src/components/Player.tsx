@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { PAUSE } from '@/lib/speak';
 import { embedUrl, loadYouTube, type YTPlayer } from '@/lib/youtube';
 
 /**
@@ -33,6 +34,7 @@ export function Player({ vid, lang, title, onEnd, onError }: { vid: string; lang
     if (player.current) { playing.current = vid; player.current.loadVideoById(vid); }
     else if (frame.current && !window.YT?.Player) { playing.current = vid; frame.current.src = embedUrl(vid, lang); }
   }, [vid, lang]);
+  useEffect(() => { const on = () => player.current?.pauseVideo(); addEventListener(PAUSE, on); return () => removeEventListener(PAUSE, on); }, []);
   useEffect(() => { if (frame.current) frame.current.title = title; }, [title, lang]);
   return <div ref={box} className="relative aspect-video w-full overflow-hidden rounded-xl bg-black" />;
 }
