@@ -52,6 +52,10 @@ PAGES = {
     },
 }
 
+# Real driving videos (YouTube's own player) and live radio. Stations send their sound from their own servers, so any https address may play.
+YT = {'frame-src': ['https://www.youtube-nocookie.com']}
+PAGES['ambulance.html'] = YT
+PAGES['listen.html'] = {**YT, 'media-src': ['https:'], 'connect-src': [f'https://{h}.api.radio-browser.info' for h in ('de1', 'de2', 'fi1', 'nl1', 'at1')]}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
 
 INLINE = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)
