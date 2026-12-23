@@ -8,12 +8,13 @@ import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IG = 'https://www.instagram.com/apnamacrosass/'
+LI = 'https://www.linkedin.com/in/shankar-kumar-a927b3409/'
 
 # id, icon, name, colour, main page, one line, [(column, [(name, link)])]
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
-        ('Safety', [('🥋 Self defence, step by step', 'safety.html'), ('Martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
+        ('Safety', [('🆘 In danger: what to do first', 'safety.html'), ('Women\'s safety and rights', 'safety.html#women'), ('Self-defence: 13 lessons', 'safety.html#learn'), ('🥋 12 martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
         ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting')])]),
     ('robotics', '🤖', 'Robotics', '#fb923c', 'robots.html', 'See 50 robots from the inside, take the course and design your own.', [
         ('Robotics', [('Robotics lab: 50 robots', 'robots.html'), ('Robotics course', 'robots.html#course'), ('Robot design studio', 'robots.html#design'), ('How people learn robotics', 'robots.html#start')]),
@@ -30,6 +31,7 @@ GROUPS = [
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
         ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html')]),
         ('Developer', [('Code playground', 'code.html'), ('Developer tools', 'code.html#dev'), ('Live tech news', 'tools.html#news')]),
+        ('Shopping', [('🛒 Find a product in any country', 'shop.html'), ('Compare prices', 'shop.html#compare'), ('Grocery list', 'shop.html#list'), ('My price list', 'shop.html#prices')]),
         ('Media and money', [('Video editor', 'tools.html#video'), ('Design canvas', 'tools.html#canvas'), ('SIP calculator', 'tools.html#sip')])]),
     ('jobs', '💼', 'Jobs', '#39e58c', 'jobs.html', 'Career pages of more than 600 companies, with search.', [
         ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),
@@ -37,7 +39,7 @@ GROUPS = [
         ('Earn', [('50 kinds of part-time work', 'earn.html#work'), ('Hourly pay and work log', 'earn.html#hours'), ('Student earning offers', 'earn.html#offers')])]),
     ('community', '👥', 'Community', '#f87171', 'feed.html', 'HumindHub: share photos, videos and ideas with everyone.', [
         ('Together', [('📸 HumindHub: photos and videos', 'feed.html'), ('Ideas and problem board', 'community.html'), ('Feedback and support', 'feedback.html'), ('Contact', 'index.html#contact')]),
-        ('Contact', [('HumindHub: humindhub@gmail.com', 'mailto:humindhub@gmail.com'), ('Website: apnamacrosass@gmail.com', 'mailto:apnamacrosass@gmail.com'), ('@apnamacrosass on Instagram', IG)]),
+        ('Contact', [('HumindHub: humindhub@gmail.com', 'mailto:humindhub@gmail.com'), ('Website: apnamacrosass@gmail.com', 'mailto:apnamacrosass@gmail.com'), ('@apnamacrosass on Instagram', IG), ('LinkedIn', LI)]),
         ('ApNamaCroSasS', [('About', 'about.html'), ('Why use this website', 'index.html#why'), ('Explore everything', 'explore.html'), ('Privacy and terms', 'policy.html')])]),
 ]
 
@@ -58,7 +60,8 @@ def groups():
             yield gid, ico, name, col, main if exists(main) else cols[0][1][0][1], line, cols
 
 
-SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a>' '</span>')
+SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a>'
+          f'<a class="pli" href="{LI}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>')
 
 
 def topnav(page):
@@ -78,7 +81,7 @@ def footer():
     main = [(g[2], g[4]) for g in groups()]
     labs = [x for gid in ('robotics', 'space') for _, ls in ((c for c in t(gid)[6]) if any(g[0] == gid for g in groups()) else []) for x in ls][:9] if any(g[0] == 'space' for g in groups()) else [x for _, ls in t('robotics')[6] for x in ls]
     return ('<footer class="pfoot"><div class="wrap fcols">\n  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p>'
-            f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>\n  '
+            f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>\n  '
             + col('Main areas', main) + '\n  ' + col('Labs and games', labs) +
             '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>\n</div></footer>')
 
@@ -97,13 +100,25 @@ def sidebar():
 
 
 def hubs():
+    """Home page tiles. Each one opens in place and shows every part of that area, so nobody needs the menu."""
     loc = lambda u: u.replace('index.html#', '#')
-    cards = ''
+    G = {g[0]: g for g in groups()}
+    pick = lambda gid, h: [c for c in G[gid][6] if c[0] == h][0][1]
+    tiles = []
     for gid, ico, name, col, main, line, cols in groups():
-        ls = [x for _, l in cols for x in l if x[1] != main][:4]
-        cards += (f'<li class="hub hub-{gid}" style="--hc:{col}"><a class="hubmain" href="{loc(main)}"><span class="hubart noinv" aria-hidden="true" style="background-image:url(assets/home/{gid}.webp)"></span><b>{name}</b><span>{line}</span></a>'
-                  + '<p class="hublinks">' + ''.join(f'<a href="{loc(u)}">{n}</a>' for n, u in ls) + '</p></li>')
-    return f'<ul class="hubs">{cards}</ul>'
+        cols = [c for c in cols if not (gid == 'learn' and c[0] == 'Safety') and not (gid == 'tools' and c[0] == 'Shopping')]
+        tiles.append((gid, name, col, main, line, cols))
+        if gid == 'learn':
+            tiles.append(('safety', 'Safety', '#ef4444', 'safety.html', 'In danger? First steps in 15 languages, self-defence and martial arts.', [('Safety', pick('learn', 'Safety'))]))
+        if gid == 'tools':
+            tiles.append(('shop', 'Shopping', '#a3e635', 'shop.html', 'Search shops of any country, compare prices and keep your grocery list.', [('Shopping', pick('tools', 'Shopping'))]))
+    out = ''
+    for gid, name, col, main, line, cols in tiles:
+        n = sum(len(ls) for _, ls in cols)
+        body = ''.join(f'<div><h3>{h}</h3>' + ''.join(f'<a href="{loc(u)}">{t}</a>' for t, u in ls) + '</div>' for h, ls in cols)
+        out += (f'<li class="hub hub-{gid}" style="--hc:{col}"><details name="hub"><summary class="hubmain"><span class="hubart noinv" aria-hidden="true" style="background-image:url(assets/home/{gid}.webp)"></span>'
+                f'<b>{name}</b><span>{line}</span><span class="hubmore">{f"See all {n}" if n > 1 else "Open"}</span></summary><div class="hubbody">{body}<p><a class="btn pri" href="{loc(main)}">Open {name} →</a></p></div></details></li>')
+    return f'<ul class="hubs">{out}</ul>'
 
 
 def between(s, a, b, new):

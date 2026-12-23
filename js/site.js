@@ -53,6 +53,8 @@
     els.forEach(e => io.observe(e));
   }
 
-  function init() { navMenu(); feedbackFab(); tilt(); reveal(); }
+  // Home tiles: opening one closes the other, which moves the page. Bring the opened tile back into view.
+  function hubTiles() { document.querySelectorAll('.hub details').forEach(d => d.addEventListener('toggle', () => { if (!d.open) return; const t = d.getBoundingClientRect().top; if (t < 70 || t > innerHeight * .6) d.parentNode.scrollIntoView({ block: 'start' }); })); }
+  function init() { hubTiles(); navMenu(); feedbackFab(); tilt(); reveal(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
