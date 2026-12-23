@@ -34,9 +34,9 @@ It is hosted in a sub-folder, so set `NEXT_PUBLIC_BASE_PATH` before `npm run bui
 ## Good to know
 
 - Captions appear in the chosen language only when YouTube has them for that video.
-- "Listen" reads the summary with the voice of the device. In other languages it needs the browser translator; without it, it reads in English and says so.
+- "Listen" reads the summary with the voice of the device, in the chosen language.
 - Dubbed voices and ads belong to YouTube. The player rules do not allow blocking ads.
-- "Translate summary" uses the browser's built-in translator where there is one. Otherwise it opens Google Translate in a new tab with the text.
+- Summaries, reasons and quotes in 5 languages are in `data/i18n/LANG.jsonl`. They were made once with the open Firefox Translations models (MPL 2.0), and people have not checked them. HN comments stay in English.
 - Custom playlists stay in one browser. Clearing its data deletes them.
 - Summaries, topics and formats were written by AI (see `DATA.md`). Comments belong to their Hacker News authors.
 

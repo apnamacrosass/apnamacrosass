@@ -3,11 +3,12 @@
 //   src/generated/names.json     topic and format names in 6 languages (bundled)
 //   public/data/index.json       one short row per video, best first (loaded once)
 //   public/data/search.json      tags per video (loaded on the first search)
+//   public/data/t/LANG/N.json  the same texts in 5 languages, machine translated (see data/i18n), 128 files each
 //   public/data/d/N.json         summary, why, HN comments and related videos, split into 512 small files
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-const SHARDS = 512;
+const SHARDS = 512, TSHARDS = 128;
 const lines = f => readFileSync(`data/${f}`, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 const fail = m => { throw new Error(`build-data: ${m}`); };
 
@@ -65,7 +66,18 @@ videos.forEach((v, i) => {
   shards[i % SHARDS][i] = { s: v.summary, w: v.why_hn, q: v.quote ? [v.quote.text, v.quote.hn_comment_id, v.quote.year] : null, m: mentions[i], r: related.get(v.vid) || [] };
 });
 shards.forEach((s, i) => put(`public/data/d/${i}.json`, s));
+for (const lang of ['hi', 'ja', 'ar', 'fr', 'es']) {
+  const rows = lines(`i18n/${lang}.jsonl`);
+  if (rows.length !== videos.length) fail(`${lang} has ${rows.length} translations`);
+  const parts = Array.from({ length: TSHARDS }, () => ({}));
+  rows.forEach(([vid, s, w, q], i) => {
+    if (vid !== videos[i].vid || !s || !w) fail(`${lang} translation ${i} does not match`);
+    parts[i % TSHARDS][i] = [s, w, q];
+  });
+  mkdirSync(`public/data/t/${lang}`, { recursive: true });
+  parts.forEach((p, i) => put(`public/data/t/${lang}/${i}.json`, p));
+}
 put('src/generated/taxonomy.json', taxonomy);
 put('src/generated/names.json', names);
-writeFileSync('src/generated/version.json', JSON.stringify({ v: hash.digest('hex').slice(0, 10), shards: SHARDS }));
+writeFileSync('src/generated/version.json', JSON.stringify({ v: hash.digest('hex').slice(0, 10), shards: SHARDS, tshards: TSHARDS }));
 console.log(`${videos.length} videos, ${cats.length} topics, ${tax.areas.length} areas, ${formats.length} formats, index ${(size / 1024).toFixed(0)} KB`);

@@ -3,7 +3,7 @@ export type Lang = (typeof LANGS)[number];
 export const LANG_NAMES: Record<Lang, string> = { en: 'English', hi: 'हिन्दी', ja: '日本語', ar: 'العربية', fr: 'Français', es: 'Español' };
 
 const en = {
-  listen: 'Listen to the summary', listenEn: 'Listen in English', stopVoice: 'Stop', noVoice: 'This device has no voice for this language.', voiceTitle: 'Hear the video in {l}', voiceHelp: 'Some videos have more than one voice. Press ⚙ Settings in the player, then Audio track, and choose {l}. If Audio track is missing there, press “Watch on YouTube” and look in its settings. If it is missing there too, this video has only its original voice.',
+  listen: 'Listen to the summary', listenEn: 'Listen in English', stopVoice: 'Stop', noVoice: 'This device has no voice for this language. Add one in its settings, under text-to-speech.', byMachine: 'Translated by machine. Small mistakes are possible.', voiceTitle: 'Hear the video in {l}', voiceHelp: 'Some videos have more than one voice. Press ⚙ Settings in the player, then Audio track, and choose {l}. If Audio track is missing there, press “Watch on YouTube” and look in its settings. If it is missing there too, this video has only its original voice.',
   tagline: 'Videos Hacker News keeps recommending, sorted into playlists',
   heroTitle: 'Pick a topic. Press play. Keep learning.',
   heroText: '{n} videos in {t} topics. Every topic is a playlist that plays by itself.',
@@ -13,7 +13,7 @@ const en = {
   topic: 'Topic', format: 'Format', allTopics: 'All topics', allFormats: 'All formats', sort: 'Sort', best: 'Best first', recent: 'Recently mentioned', clear: 'Clear filters', loadMore: 'Show more',
   noResults: 'No video matches. Remove a filter or try another word.', results: 'Results for “{q}”', loading: 'Loading…', loadError: 'The video list could not load. Check your internet.', retry: 'Try again',
   summary: 'Summary', why: 'Why HN likes it', quotes: 'What Hacker News said', readOnHn: 'Read on Hacker News', showAll: 'Show all {n}', showLess: 'Show less', readMore: 'Read more', related: 'Recommended by the same people',
-  translate: 'Translate summary', translating: 'Translating…', original: 'Show original', translateGoogle: 'Translate with Google', recommenders: 'Recommended by {n} people on HN',
+  translate: 'Translate summary', original: 'Show original', translateGoogle: 'Translate with Google', recommenders: 'Recommended by {n} people on HN',
   queue: 'Playlist', position: '{i} of {n}', next: 'Next', previous: 'Previous', shuffle: 'Shuffle', autoAdvance: 'Auto-play next', on: 'On', off: 'Off', nowPlaying: 'Now playing', watchOnYouTube: 'Watch on YouTube',
   videoError: 'This video cannot play here. It may be deleted or blocked by its owner.', skipping: 'Next video in a few seconds.', endOfList: 'The playlist is finished.', emptyList: 'This playlist is empty.', notFound: 'This video or playlist was not found.',
   addTo: 'Add to playlist', newPlaylist: 'New playlist', playlistName: 'Playlist name', create: 'Create', close: 'Close', added: 'Added', saved: 'Saved to My playlists', rename: 'Rename', save: 'Save', cancel: 'Cancel', remove: 'Remove', deletePlaylist: 'Delete playlist', confirmDelete: 'Delete “{name}”? This cannot be undone.', moveUp: 'Move up', moveDown: 'Move down',
@@ -25,7 +25,7 @@ export type Key = keyof typeof en;
 type Dict = Record<Key, string>;
 
 const hi: Dict = {
-  listen: 'सारांश सुनें', listenEn: 'अंग्रेज़ी में सुनें', stopVoice: 'रोकें', noVoice: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है।', voiceTitle: 'वीडियो {l} में सुनें', voiceHelp: 'कुछ वीडियो में एक से ज़्यादा आवाज़ें होती हैं। प्लेयर में ⚙ सेटिंग दबाएँ, फिर ऑडियो ट्रैक (Audio track) में {l} चुनें। वहाँ न दिखे तो “YouTube पर देखें” दबाकर उसकी सेटिंग में देखें। वहाँ भी न हो तो इस वीडियो में केवल मूल आवाज़ है।',
+  listen: 'सारांश सुनें', listenEn: 'अंग्रेज़ी में सुनें', stopVoice: 'रोकें', noVoice: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है। फ़ोन की सेटिंग में “टेक्स्ट-टू-स्पीच” से जोड़ें।', byMachine: 'अनुवाद मशीन से किया गया है। छोटी गलतियाँ हो सकती हैं।', voiceTitle: 'वीडियो {l} में सुनें', voiceHelp: 'कुछ वीडियो में एक से ज़्यादा आवाज़ें होती हैं। प्लेयर में ⚙ सेटिंग दबाएँ, फिर ऑडियो ट्रैक (Audio track) में {l} चुनें। वहाँ न दिखे तो “YouTube पर देखें” दबाकर उसकी सेटिंग में देखें। वहाँ भी न हो तो इस वीडियो में केवल मूल आवाज़ है।',
   tagline: 'वे वीडियो जिन्हें Hacker News बार-बार सुझाता है, प्लेलिस्ट में सजे हुए',
   heroTitle: 'विषय चुनें। प्ले दबाएँ। सीखते रहें।',
   heroText: '{t} विषयों में {n} वीडियो। हर विषय एक प्लेलिस्ट है जो अपने आप चलती है।',
@@ -35,7 +35,7 @@ const hi: Dict = {
   topic: 'विषय', format: 'प्रकार', allTopics: 'सभी विषय', allFormats: 'सभी प्रकार', sort: 'क्रम', best: 'सबसे अच्छे पहले', recent: 'हाल में चर्चित', clear: 'फ़िल्टर हटाएँ', loadMore: 'और दिखाएँ',
   noResults: 'कोई वीडियो नहीं मिला। कोई फ़िल्टर हटाएँ या दूसरा शब्द आज़माएँ।', results: '“{q}” के नतीजे', loading: 'लोड हो रहा है…', loadError: 'वीडियो सूची लोड नहीं हुई। अपना इंटरनेट देखें।', retry: 'फिर कोशिश करें',
   summary: 'सारांश', why: 'HN को यह क्यों पसंद है', quotes: 'Hacker News पर लोगों ने क्या कहा', readOnHn: 'Hacker News पर पढ़ें', showAll: 'सभी {n} दिखाएँ', showLess: 'कम दिखाएँ', readMore: 'और पढ़ें', related: 'उन्हीं लोगों के सुझाए और वीडियो',
-  translate: 'सारांश का अनुवाद करें', translating: 'अनुवाद हो रहा है…', original: 'मूल पाठ दिखाएँ', translateGoogle: 'Google से अनुवाद करें', recommenders: 'HN पर {n} लोगों ने सुझाया',
+  translate: 'सारांश का अनुवाद करें', original: 'मूल पाठ दिखाएँ', translateGoogle: 'Google से अनुवाद करें', recommenders: 'HN पर {n} लोगों ने सुझाया',
   queue: 'प्लेलिस्ट', position: '{n} में से {i}', next: 'अगला', previous: 'पिछला', shuffle: 'शफ़ल', autoAdvance: 'अगला अपने आप', on: 'चालू', off: 'बंद', nowPlaying: 'अभी चल रहा है', watchOnYouTube: 'YouTube पर देखें',
   videoError: 'यह वीडियो यहाँ नहीं चल सकता। शायद हटा दिया गया है या मालिक ने रोक रखा है।', skipping: 'कुछ सेकंड में अगला वीडियो।', endOfList: 'प्लेलिस्ट पूरी हो गई।', emptyList: 'यह प्लेलिस्ट खाली है।', notFound: 'यह वीडियो या प्लेलिस्ट नहीं मिली।',
   addTo: 'प्लेलिस्ट में जोड़ें', newPlaylist: 'नई प्लेलिस्ट', playlistName: 'प्लेलिस्ट का नाम', create: 'बनाएँ', close: 'बंद करें', added: 'जुड़ गया', saved: 'मेरी प्लेलिस्ट में सहेजा गया', rename: 'नाम बदलें', save: 'सहेजें', cancel: 'रद्द करें', remove: 'हटाएँ', deletePlaylist: 'प्लेलिस्ट हटाएँ', confirmDelete: '“{name}” हटाएँ? इसे वापस नहीं लाया जा सकता।', moveUp: 'ऊपर ले जाएँ', moveDown: 'नीचे ले जाएँ',
@@ -44,7 +44,7 @@ const hi: Dict = {
   strong_rec: 'बहुत पसंद आया', rec: 'सुझाया', reference: 'ज़िक्र किया', joke: 'मज़ाक', critical: 'आलोचना',
 };
 const ja: Dict = {
-  listen: '概要を音声で聞く', listenEn: '英語で聞く', stopVoice: '停止', noVoice: 'この端末にはこの言語の音声がありません。', voiceTitle: '動画を{l}の音声で聞く', voiceHelp: '複数の音声がある動画もあります。プレーヤーの⚙設定から「音声トラック」(Audio track) を開き、{l}を選んでください。見つからない場合は「YouTubeで見る」を押し、そちらの設定をご確認ください。そこにもなければ、元の音声のみの動画です。',
+  listen: '概要を音声で聞く', listenEn: '英語で聞く', stopVoice: '停止', noVoice: 'この端末にはこの言語の音声がありません。端末の設定の「テキスト読み上げ」から追加できます。', byMachine: '機械翻訳です。小さな誤りを含むことがあります。', voiceTitle: '動画を{l}の音声で聞く', voiceHelp: '複数の音声がある動画もあります。プレーヤーの⚙設定から「音声トラック」(Audio track) を開き、{l}を選んでください。見つからない場合は「YouTubeで見る」を押し、そちらの設定をご確認ください。そこにもなければ、元の音声のみの動画です。',
   tagline: 'Hacker Newsで繰り返し薦められる動画をプレイリストに整理',
   heroTitle: 'トピックを選んで、再生して、学び続けよう。',
   heroText: '{t}トピック、{n}本の動画。どのトピックも自動で続けて再生されるプレイリストです。',
@@ -54,7 +54,7 @@ const ja: Dict = {
   topic: 'トピック', format: '形式', allTopics: 'すべてのトピック', allFormats: 'すべての形式', sort: '並べ替え', best: '評価順', recent: '最近の話題順', clear: '絞り込みを解除', loadMore: 'もっと見る',
   noResults: '該当する動画がありません。絞り込みを外すか、別の言葉をお試しください。', results: '「{q}」の検索結果', loading: '読み込み中…', loadError: '動画リストを読み込めませんでした。接続を確認してください。', retry: '再試行',
   summary: '概要', why: 'HNで好まれる理由', quotes: 'Hacker Newsでの声', readOnHn: 'Hacker Newsで読む', showAll: '{n}件すべて表示', showLess: '折りたたむ', readMore: '続きを読む', related: '同じ人たちが薦めた動画',
-  translate: '概要を翻訳', translating: '翻訳中…', original: '原文を表示', translateGoogle: 'Googleで翻訳', recommenders: 'HNで{n}人が推薦',
+  translate: '概要を翻訳', original: '原文を表示', translateGoogle: 'Googleで翻訳', recommenders: 'HNで{n}人が推薦',
   queue: 'プレイリスト', position: '{n}本中{i}本目', next: '次へ', previous: '前へ', shuffle: 'シャッフル', autoAdvance: '自動で次を再生', on: 'オン', off: 'オフ', nowPlaying: '再生中', watchOnYouTube: 'YouTubeで見る',
   videoError: 'この動画はここでは再生できません。削除されたか、埋め込みが禁止されている可能性があります。', skipping: '数秒後に次の動画へ進みます。', endOfList: 'プレイリストは終わりです。', emptyList: 'このプレイリストは空です。', notFound: '動画またはプレイリストが見つかりません。',
   addTo: 'プレイリストに追加', newPlaylist: '新しいプレイリスト', playlistName: 'プレイリスト名', create: '作成', close: '閉じる', added: '追加済み', saved: 'マイプレイリストに保存しました', rename: '名前を変更', save: '保存', cancel: 'キャンセル', remove: '削除', deletePlaylist: 'プレイリストを削除', confirmDelete: '「{name}」を削除しますか？元に戻せません。', moveUp: '上へ移動', moveDown: '下へ移動',
@@ -63,7 +63,7 @@ const ja: Dict = {
   strong_rec: '絶賛', rec: '推薦', reference: '言及', joke: '冗談', critical: '批判',
 };
 const ar: Dict = {
-  listen: 'استمع إلى الملخص', listenEn: 'استمع بالإنجليزية', stopVoice: 'إيقاف', noVoice: 'لا يوجد صوت لهذه اللغة على هذا الجهاز.', voiceTitle: 'استمع إلى الفيديو بـ{l}', voiceHelp: 'لبعض الفيديوهات أكثر من صوت. اضغط ⚙ الإعدادات في المشغّل، ثم المقطع الصوتي (Audio track)، واختر {l}. إن لم تجده، فاضغط «شاهد على YouTube» وابحث في إعداداته. وإن لم يظهر هناك أيضًا، فللفيديو صوته الأصلي فقط.',
+  listen: 'استمع إلى الملخص', listenEn: 'استمع بالإنجليزية', stopVoice: 'إيقاف', noVoice: 'لا يوجد صوت لهذه اللغة على هذا الجهاز. أضفه من الإعدادات ضمن «تحويل النص إلى كلام».', byMachine: 'ترجمة آلية، وقد تحتوي أخطاء بسيطة.', voiceTitle: 'استمع إلى الفيديو بـ{l}', voiceHelp: 'لبعض الفيديوهات أكثر من صوت. اضغط ⚙ الإعدادات في المشغّل، ثم المقطع الصوتي (Audio track)، واختر {l}. إن لم تجده، فاضغط «شاهد على YouTube» وابحث في إعداداته. وإن لم يظهر هناك أيضًا، فللفيديو صوته الأصلي فقط.',
   tagline: 'فيديوهات يوصي بها Hacker News مرارًا، مرتبة في قوائم تشغيل',
   heroTitle: 'اختر موضوعًا، اضغط تشغيل، وواصل التعلم.',
   heroText: '{n} فيديو في {t} موضوعًا. كل موضوع قائمة تعمل من تلقاء نفسها.',
@@ -73,7 +73,7 @@ const ar: Dict = {
   topic: 'الموضوع', format: 'النوع', allTopics: 'كل المواضيع', allFormats: 'كل الأنواع', sort: 'الترتيب', best: 'الأفضل أولًا', recent: 'المذكورة حديثًا', clear: 'مسح عوامل التصفية', loadMore: 'عرض المزيد',
   noResults: 'لا يوجد فيديو مطابق. أزل أحد عوامل التصفية أو جرّب كلمة أخرى.', results: 'نتائج «{q}»', loading: 'جارٍ التحميل…', loadError: 'تعذر تحميل القائمة. تحقق من الإنترنت.', retry: 'إعادة المحاولة',
   summary: 'الملخص', why: 'لماذا يحبه مجتمع HN', quotes: 'ماذا قال Hacker News', readOnHn: 'اقرأ على Hacker News', showAll: 'عرض الكل ({n})', showLess: 'عرض أقل', readMore: 'اقرأ المزيد', related: 'أوصى به الأشخاص أنفسهم',
-  translate: 'ترجمة الملخص', translating: 'جارٍ الترجمة…', original: 'عرض النص الأصلي', translateGoogle: 'الترجمة عبر Google', recommenders: 'عدد الموصين به على HN: {n}',
+  translate: 'ترجمة الملخص', original: 'عرض النص الأصلي', translateGoogle: 'الترجمة عبر Google', recommenders: 'عدد الموصين به على HN: {n}',
   queue: 'قائمة التشغيل', position: '{i} من {n}', next: 'التالي', previous: 'السابق', shuffle: 'عشوائي', autoAdvance: 'تشغيل التالي تلقائيًا', on: 'مفعّل', off: 'متوقف', nowPlaying: 'يعمل الآن', watchOnYouTube: 'شاهد على YouTube',
   videoError: 'لا يمكن تشغيل هذا الفيديو هنا. ربما حُذف أو منعه صاحبه.', skipping: 'الفيديو التالي خلال ثوانٍ.', endOfList: 'انتهت قائمة التشغيل.', emptyList: 'هذه القائمة فارغة.', notFound: 'لم يُعثر على الفيديو أو القائمة.',
   addTo: 'إضافة إلى قائمة', newPlaylist: 'قائمة جديدة', playlistName: 'اسم القائمة', create: 'إنشاء', close: 'إغلاق', added: 'أُضيف', saved: 'حُفظت في قوائمي', rename: 'إعادة تسمية', save: 'حفظ', cancel: 'إلغاء', remove: 'إزالة', deletePlaylist: 'حذف القائمة', confirmDelete: 'حذف «{name}»؟ لا يمكن التراجع.', moveUp: 'نقل لأعلى', moveDown: 'نقل لأسفل',
@@ -82,7 +82,7 @@ const ar: Dict = {
   strong_rec: 'أعجبه كثيرًا', rec: 'أوصى به', reference: 'ذكره', joke: 'مزحة', critical: 'انتقده',
 };
 const fr: Dict = {
-  listen: 'Écouter le résumé', listenEn: 'Écouter en anglais', stopVoice: 'Arrêter', noVoice: 'Cet appareil n’a pas de voix pour cette langue.', voiceTitle: 'Écouter la vidéo en {l}', voiceHelp: 'Certaines vidéos ont plusieurs voix. Dans le lecteur, touchez ⚙ Paramètres, puis Piste audio (Audio track), et choisissez {l}. Si elle n’y est pas, touchez « Voir sur YouTube » et regardez dans ses paramètres. Si elle n’y est pas non plus, cette vidéo n’a que sa voix d’origine.',
+  listen: 'Écouter le résumé', listenEn: 'Écouter en anglais', stopVoice: 'Arrêter', noVoice: 'Cet appareil n’a pas de voix pour cette langue. Ajoutez-en une dans ses réglages, sous « synthèse vocale ».', byMachine: 'Traduit par une machine. De petites erreurs sont possibles.', voiceTitle: 'Écouter la vidéo en {l}', voiceHelp: 'Certaines vidéos ont plusieurs voix. Dans le lecteur, touchez ⚙ Paramètres, puis Piste audio (Audio track), et choisissez {l}. Si elle n’y est pas, touchez « Voir sur YouTube » et regardez dans ses paramètres. Si elle n’y est pas non plus, cette vidéo n’a que sa voix d’origine.',
   tagline: 'Les vidéos que Hacker News recommande sans cesse, classées en playlists',
   heroTitle: 'Choisissez un sujet. Lancez. Continuez d’apprendre.',
   heroText: '{n} vidéos dans {t} sujets. Chaque sujet est une playlist qui s’enchaîne toute seule.',
@@ -92,7 +92,7 @@ const fr: Dict = {
   topic: 'Sujet', format: 'Format', allTopics: 'Tous les sujets', allFormats: 'Tous les formats', sort: 'Trier', best: 'Meilleures d’abord', recent: 'Citées récemment', clear: 'Effacer les filtres', loadMore: 'Afficher plus',
   noResults: 'Aucune vidéo ne correspond. Retirez un filtre ou essayez un autre mot.', results: 'Résultats pour « {q} »', loading: 'Chargement…', loadError: 'La liste n’a pas pu se charger. Vérifiez votre connexion.', retry: 'Réessayer',
   summary: 'Résumé', why: 'Pourquoi HN l’apprécie', quotes: 'Ce qu’en dit Hacker News', readOnHn: 'Lire sur Hacker News', showAll: 'Tout afficher ({n})', showLess: 'Afficher moins', readMore: 'Lire la suite', related: 'Recommandé par les mêmes personnes',
-  translate: 'Traduire le résumé', translating: 'Traduction…', original: 'Voir l’original', translateGoogle: 'Traduire avec Google', recommenders: 'Recommandée par {n} personnes sur HN',
+  translate: 'Traduire le résumé', original: 'Voir l’original', translateGoogle: 'Traduire avec Google', recommenders: 'Recommandée par {n} personnes sur HN',
   queue: 'Playlist', position: '{i} sur {n}', next: 'Suivante', previous: 'Précédente', shuffle: 'Aléatoire', autoAdvance: 'Lecture automatique', on: 'Activé', off: 'Désactivé', nowPlaying: 'En cours', watchOnYouTube: 'Voir sur YouTube',
   videoError: 'Cette vidéo ne peut pas être lue ici. Elle a peut-être été supprimée ou bloquée par son auteur.', skipping: 'Vidéo suivante dans quelques secondes.', endOfList: 'La playlist est terminée.', emptyList: 'Cette playlist est vide.', notFound: 'Vidéo ou playlist introuvable.',
   addTo: 'Ajouter à une playlist', newPlaylist: 'Nouvelle playlist', playlistName: 'Nom de la playlist', create: 'Créer', close: 'Fermer', added: 'Ajoutée', saved: 'Enregistrée dans Mes playlists', rename: 'Renommer', save: 'Enregistrer', cancel: 'Annuler', remove: 'Retirer', deletePlaylist: 'Supprimer la playlist', confirmDelete: 'Supprimer « {name} » ? Cette action est définitive.', moveUp: 'Monter', moveDown: 'Descendre',
@@ -101,7 +101,7 @@ const fr: Dict = {
   strong_rec: 'A adoré', rec: 'Recommande', reference: 'Mentionne', joke: 'Blague', critical: 'Critique',
 };
 const es: Dict = {
-  listen: 'Escuchar el resumen', listenEn: 'Escuchar en inglés', stopVoice: 'Detener', noVoice: 'Este dispositivo no tiene voz para este idioma.', voiceTitle: 'Escuchar el vídeo en {l}', voiceHelp: 'Algunos vídeos tienen más de una voz. En el reproductor pulsa ⚙ Configuración, luego Pista de audio (Audio track), y elige {l}. Si no aparece, pulsa «Ver en YouTube» y mira en su configuración. Si tampoco está ahí, el vídeo solo tiene su voz original.',
+  listen: 'Escuchar el resumen', listenEn: 'Escuchar en inglés', stopVoice: 'Detener', noVoice: 'Este dispositivo no tiene voz para este idioma. Añádela en sus ajustes, en «texto a voz».', byMachine: 'Traducido por una máquina. Puede tener pequeños errores.', voiceTitle: 'Escuchar el vídeo en {l}', voiceHelp: 'Algunos vídeos tienen más de una voz. En el reproductor pulsa ⚙ Configuración, luego Pista de audio (Audio track), y elige {l}. Si no aparece, pulsa «Ver en YouTube» y mira en su configuración. Si tampoco está ahí, el vídeo solo tiene su voz original.',
   tagline: 'Los vídeos que Hacker News recomienda una y otra vez, en listas',
   heroTitle: 'Elige un tema. Dale a reproducir. Sigue aprendiendo.',
   heroText: '{n} vídeos en {t} temas. Cada tema es una lista que avanza sola.',
@@ -111,7 +111,7 @@ const es: Dict = {
   topic: 'Tema', format: 'Formato', allTopics: 'Todos los temas', allFormats: 'Todos los formatos', sort: 'Ordenar', best: 'Mejores primero', recent: 'Mencionados hace poco', clear: 'Quitar filtros', loadMore: 'Mostrar más',
   noResults: 'Ningún vídeo coincide. Quita un filtro o prueba otra palabra.', results: 'Resultados de «{q}»', loading: 'Cargando…', loadError: 'No se pudo cargar la lista. Revisa tu conexión.', retry: 'Reintentar',
   summary: 'Resumen', why: 'Por qué gusta en HN', quotes: 'Lo que dijo Hacker News', readOnHn: 'Leer en Hacker News', showAll: 'Mostrar todo ({n})', showLess: 'Mostrar menos', readMore: 'Leer más', related: 'Recomendado por las mismas personas',
-  translate: 'Traducir resumen', translating: 'Traduciendo…', original: 'Ver original', translateGoogle: 'Traducir con Google', recommenders: 'Recomendado por {n} personas en HN',
+  translate: 'Traducir resumen', original: 'Ver original', translateGoogle: 'Traducir con Google', recommenders: 'Recomendado por {n} personas en HN',
   queue: 'Lista', position: '{i} de {n}', next: 'Siguiente', previous: 'Anterior', shuffle: 'Aleatorio', autoAdvance: 'Reproducir siguiente', on: 'Sí', off: 'No', nowPlaying: 'Reproduciendo', watchOnYouTube: 'Ver en YouTube',
   videoError: 'Este vídeo no se puede reproducir aquí. Quizá fue eliminado o bloqueado por su dueño.', skipping: 'Siguiente vídeo en unos segundos.', endOfList: 'La lista ha terminado.', emptyList: 'Esta lista está vacía.', notFound: 'No se encontró el vídeo o la lista.',
   addTo: 'Añadir a una lista', newPlaylist: 'Nueva lista', playlistName: 'Nombre de la lista', create: 'Crear', close: 'Cerrar', added: 'Añadido', saved: 'Guardada en Mis listas', rename: 'Renombrar', save: 'Guardar', cancel: 'Cancelar', remove: 'Quitar', deletePlaylist: 'Eliminar lista', confirmDelete: '¿Eliminar «{name}»? No se puede deshacer.', moveUp: 'Subir', moveDown: 'Bajar',

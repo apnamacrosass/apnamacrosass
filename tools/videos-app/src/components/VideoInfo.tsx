@@ -1,11 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
-import { formatName, loadDetail, nameOf, STANCES, taxonomy, topicIds, type Index, type Mention, type Video } from '@/lib/data';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { formatName, loadDetail, loadTranslation, nameOf, STANCES, taxonomy, topicIds, type Detail, type Index, type Mention, type Video } from '@/lib/data';
 import { useLoad } from '@/lib/hooks';
 import { useI18n } from '@/lib/i18n';
 import { speak, stopSpeaking } from '@/lib/speak';
-import { LANG_NAMES, type Lang } from '@/i18n/ui';
+import { LANG_NAMES } from '@/i18n/ui';
 import { useAdd } from './AddToPlaylist';
 import { Icon } from './Icon';
 import { VideoCard } from './VideoCard';
@@ -26,8 +26,7 @@ export function VideoInfo({ v, index }: { v: Video; index: Index }) {
       {!d.data && !d.error && <p className="mt-4 text-mute">{t('loading')}</p>}
       {d.data && <>
         <VoiceHelp />
-        <Summary key={`${v.vid}-${lang}`} s={d.data.s} w={d.data.w} />
-        {d.data.q && <blockquote className="mt-4 border-s-4 border-acc ps-4 text-lg"><p dir="ltr" lang="en">“{d.data.q[0]}”</p><a className="mt-1 inline-flex min-h-11 items-center text-sm text-link underline underline-offset-4" href={`https://news.ycombinator.com/item?id=${d.data.q[1]}`} target="_blank" rel="noopener nofollow">Hacker News, {d.data.q[2]}</a></blockquote>}
+        <Summary key={`${v.vid}-${lang}`} row={v.row} d={d.data} />
         <h2 className="mt-8 text-xl font-bold">{t('quotes')}</h2>
         <ul className="mt-3 grid gap-3">{(all ? d.data.m : d.data.m.slice(0, 4)).map(m => <Comment key={`${v.vid}-${m[0]}`} m={m} />)}</ul>
         {d.data.m.length > 4 && <button className="btn mt-3" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t('showLess') : t('showAll', { n: d.data.m.length })}</button>}
@@ -47,38 +46,35 @@ function Comment({ m: [id, author, month, story, stance, text] }: { m: Mention }
   );
 }
 
-type TranslatorApi = { create(o: { sourceLanguage: string; targetLanguage: string }): Promise<{ translate(s: string): Promise<string>; destroy?(): void }> };
-const browserTranslator = () => (globalThis as unknown as { Translator?: TranslatorApi }).Translator;
-/** Uses the browser's own on-device translator where there is one. It also links to Google Translate, which gets the text only on a click. */
-function Summary({ s, w }: { s: string; w: string }) {
+/** Shows and reads the summary in the chosen language. The English original is one press away. */
+function Summary({ row, d }: { row: number; d: Detail }) {
   const { t, lang } = useI18n();
-  const [out, setOut] = useState<[string, string] | null>(null), [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
-  const native = !!browserTranslator() && state !== 'failed';
-  const run = async (to: Lang): Promise<[string, string] | null> => {
-    setState('busy');
-    try { const tr = await browserTranslator()!.create({ sourceLanguage: 'en', targetLanguage: to }); const r: [string, string] = [await tr.translate(s), await tr.translate(w)]; tr.destroy?.(); setOut(r); setState('idle'); return r; } catch { setState('failed'); return null; }
-  };
-  const [voice, setVoice] = useState<'idle' | 'on' | 'none'>('idle');
+  const tr = useLoad(useMemo(() => (lang === 'en' ? null : () => loadTranslation(lang, row)), [lang, row]));
+  const [original, setOriginal] = useState(false), [voice, setVoice] = useState<'idle' | 'on' | 'none'>('idle');
   useEffect(() => stopSpeaking, []);
+  const local = lang !== 'en' && !original && tr.data, l = local ? lang : 'en', dir = local ? undefined : 'ltr';
+  const [s, w, q] = local || [d.s, d.w, d.q?.[0] ?? ''];
+  const stop = () => { stopSpeaking(); setVoice('idle'); };
   const listen = async () => {
-    if (voice === 'on') { stopSpeaking(); return setVoice('idle'); }
+    if (voice === 'on') return stop();
     setVoice('on');
-    const ready = out ?? (lang !== 'en' && native ? await run(lang) : null);
-    const r = await speak((ready ?? [s, w]).join(' '), ready ? lang : 'en');
-    setVoice(r === 'novoice' ? 'none' : 'idle');
+    setVoice((await speak(`${s} ${w}`, l)) === 'novoice' ? 'none' : 'idle');
   };
-  const dir = out ? undefined : 'ltr', l = out ? lang : 'en';
+  if (lang !== 'en' && !tr.data && !tr.error) return <p className="mt-4 text-mute">{t('loading')}</p>;
   return (
-    <div className="card mt-4 p-4 leading-relaxed">
-      <h2 className="font-bold">{t('summary')}</h2><p dir={dir} lang={l}>{out?.[0] ?? s}</p>
-      <h2 className="mt-3 font-bold">{t('why')}</h2><p dir={dir} lang={l}>{out?.[1] ?? w}</p>
-      <p className="mt-3"><button className="btn btn-main" aria-pressed={voice === 'on'} disabled={state === 'busy'} onClick={listen}><Icon name={voice === 'on' ? 'close' : 'sound'} />{voice === 'on' ? t('stopVoice') : lang === 'en' || out || native ? t('listen') : t('listenEn')}</button></p>
-      <p role="status" className="text-sm text-mute">{voice === 'none' ? t('noVoice') : ''}</p>
-      {lang !== 'en' && <p className="mt-3 flex flex-wrap items-center gap-3">
-        {native && <button className="btn" disabled={state === 'busy'} onClick={() => (out ? setOut(null) : run(lang))}><Icon name="globe" />{t(state === 'busy' ? 'translating' : out ? 'original' : 'translate')}</button>}
-        <a className="btn" target="_blank" rel="noopener noreferrer" href={`https://translate.google.com/?sl=en&tl=${lang}&op=translate&text=${encodeURIComponent(`${s}\n\n${w}`)}`}>{!native && <Icon name="globe" />}{t(native ? 'translateGoogle' : 'translate')}{native ? '' : ' (Google)'} ↗</a>
-      </p>}
-    </div>
+    <>
+      <div className="card mt-4 p-4 leading-relaxed">
+        <h2 className="font-bold">{t('summary')}</h2><p dir={dir} lang={l}>{s}</p>
+        <h2 className="mt-3 font-bold">{t('why')}</h2><p dir={dir} lang={l}>{w}</p>
+        <p className="mt-3 flex flex-wrap items-center gap-3">
+          <button className="btn btn-main" aria-pressed={voice === 'on'} onClick={listen}><Icon name={voice === 'on' ? 'close' : 'sound'} />{t(voice === 'on' ? 'stopVoice' : l === lang ? 'listen' : 'listenEn')}</button>
+          {tr.data && <button className="btn" aria-pressed={original} onClick={() => { stop(); setOriginal(!original); }}><Icon name="globe" />{t(original ? 'translate' : 'original')}</button>}
+          {lang !== 'en' && <a className="btn" target="_blank" rel="noopener noreferrer" href={`https://translate.google.com/?sl=en&tl=${lang}&op=translate&text=${encodeURIComponent(`${d.s}\n\n${d.w}`)}`}>{t('translateGoogle')} ↗</a>}
+        </p>
+        <p role="status" className="mt-2 text-sm text-mute">{voice === 'none' ? t('noVoice') : local ? t('byMachine') : ''}</p>
+      </div>
+      {d.q && <blockquote className="mt-4 border-s-4 border-acc ps-4 text-lg"><p dir={dir} lang={l}>“{q || d.q[0]}”</p><a className="mt-1 inline-flex min-h-11 items-center text-sm text-link underline underline-offset-4" href={`https://news.ycombinator.com/item?id=${d.q[1]}`} target="_blank" rel="noopener nofollow">Hacker News, {d.q[2]}</a></blockquote>}
+    </>
   );
 }
 /** YouTube, not this site, holds the dubbed voices, and gives no official way to choose one from here. */

@@ -40,9 +40,13 @@ export const loadIndex = once(async (): Promise<Index> => {
 });
 export const loadTags = once(() => get<string[]>('search.json'));
 
-const shards = new Map<number, () => Promise<Record<string, Detail>>>();
-export async function loadDetail(row: number): Promise<Detail> {
-  const n = row % version.shards;
-  if (!shards.has(n)) shards.set(n, once(() => get(`d/${n}.json`)));
-  return (await shards.get(n)!())[row];
+const shards = new Map<string, () => Promise<Record<string, unknown>>>();
+async function fromShard<T>(folder: string, count: number, row: number): Promise<T> {
+  const file = `${folder}/${row % count}.json`;
+  if (!shards.has(file)) shards.set(file, once(() => get(file)));
+  return (await shards.get(file)!())[row] as T;
 }
+export const loadDetail = (row: number) => fromShard<Detail>('d', version.shards, row);
+/** Summary, why and quote in another language. Made once by machine, so it works on every phone. */
+export type Translation = [summary: string, why: string, quote: string];
+export const loadTranslation = (lang: Lang, row: number) => fromShard<Translation>(`t/${lang}`, version.tshards, row);
