@@ -33,11 +33,11 @@ export const photoOk = p => { const u = url(p?.src); return u?.protocol === 'htt
 export const videoOk = v => /^[\w-]{11}$/.test(v?.id);
 export const watch = id => `https://www.youtube.com/watch?v=${id}`;
 // a link to another website; an address that is not a web address stays plain text
-export const out = (to, text, attrs = {}) => (web(to) ? h('a', { href: to, target: '_blank', ...attrs, rel: `${attrs.rel ? attrs.rel + ' ' : ''}noopener noreferrer` }, text) : h('span', null, text));
+export const out = (to, text, attrs = {}) => (web(to) ? h('a', { href: to, target: '_blank', rel: 'noopener noreferrer', ...attrs }, text) : h('span', null, text));
 
 /* ---------- photos ---------- */
 const CALM = { decoding: 'async', referrerpolicy: 'no-referrer' }; // src comes last in a picture: some browsers follow only what is set before it
-export const credit = p => h('span', { class: 'en-cred' }, h('span', null, `Photo: ${p.by}`), h('span', { class: 'en-links' }, out(p.licUrl, p.lic, { rel: 'license' }), out(p.page, 'Wikimedia Commons')));
+export const credit = p => h('span', { class: 'en-cred' }, h('span', null, `Photo: ${p.by}`), h('span', { class: 'en-links' }, out(p.licUrl, p.lic), out(p.page, 'Wikimedia Commons')));
 // The 500 px file is enough for cards. In the details view the browser may take the 960 px file on a large, sharp screen. A phone
 // keeps the 500 px file, which the card has loaded already, so the photo is there at once ("160px" makes the browser choose it).
 const LEAD = '(max-width: 500px) 160px, (max-width: 700px) 100vw, 510px', MORE = '(max-width: 500px) 160px, 350px';
@@ -53,11 +53,11 @@ export const cover = (v, { eager = false, alt = '' } = {}) => h('img', { ...CALM
 export const official = v => !['press', 'community'].includes(v.kind);
 export const best = l => l.find(v => v.kind === 'maker') ?? l.find(official) ?? l[0];
 // A cover with a play button. Nothing of the player is loaded before the click. Without JavaScript (live = false) it is a link to YouTube.
-export function video(v, { live = true, eager = false } = {}, ...more) {
+export function video(v, { live = true, eager = false, more = [] } = {}) { // more: links to the projects that use it
   const face = [h('span', { class: 'en-cover' }, cover(v, { eager }), h('i', { 'aria-hidden': 'true' })),
     h('span', { class: 'en-vtext' }, h('span', { class: 'en-vkind' }, word(VIDEO, v.kind)), live && h('span', { class: 'sr' }, 'Play: '), h('b', null, v.title), h('span', { class: 'en-vby' }, v.by))];
   return [live ? h('button', { type: 'button', class: 'en-play', 'data-video': v.id, 'data-tall': !!v.tall }, face) : out(watch(v.id), face, { class: 'en-play' }),
-    v.about && h('p', { class: 'en-about' }, v.about), h('p', { class: 'en-vlinks' }, out(watch(v.id), 'Open on YouTube', { class: 'en-x' }), more)];
+    v.about && h('p', { class: 'en-about' }, v.about), h('p', { class: 'en-vlinks' }, out(watch(v.id), 'Open on YouTube', { class: 'en-x' })), more.length > 0 && h('p', { class: 'en-vlinks en-more' }, h('span', null, 'In our library:'), more)];
 }
 
 /* ---------- one project with everything we know ---------- */

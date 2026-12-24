@@ -3,7 +3,7 @@
 //   #t=litho&q=euv    topic and search words (also g= group of videos, c= country, k= kind)
 //   #e=euv-nxe        one project,   #v=Jv40Viz-KTc    one video
 // The long texts in engineering/data are loaded only when somebody searches or opens a project.
-import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=4643680aff';
+import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=43fb15b4f8';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], quiet = () => { /* works without it */ };
 const list = $('.en-list'), input = $('[data-search]'), count = $('[data-count]'), empty = $('[data-empty]'), line = $('p[data-line]'), root = document.documentElement;
@@ -15,7 +15,7 @@ const state = { tab: '', q: '', c: '', k: '', one: '' }; // one: the open projec
 /* ---------- search and filters ---------- */
 const cards = $$(':scope > li', list).map(el => {
   const { in: tab, land = '', type, entry } = el.dataset, own = tab.split('|');
-  const seen = $$(films ? 'b, .en-vby, .en-about, .en-vlinks a:not(.en-x)' : 'h2, .en-by, .en-line', el).map(x => x.textContent);
+  const seen = $$(films ? 'b, .en-vby, .en-about, .en-more a' : 'h2, .en-by, .en-line', el).map(x => x.textContent);
   return { el, id: entry ?? el.id.slice(2), tabs: own, lands: land.split('|'), type, text: plain([...seen, ...(films ? [] : own.map(t => names.get(t)))].join(' ')) };
 });
 const byId = new Map(cards.map(c => [c.id, c]));

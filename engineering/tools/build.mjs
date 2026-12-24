@@ -155,7 +155,7 @@ export function build(read) {
   page('videos', n, list('videos', n, { updated: film.updated, hint: 'Title, channel or subject', noscript: 'Search, filters and the player need JavaScript. Without it, the link below each video opens it on YouTube.',
     selects: [choice('Channel', 'data-kind', 'All channels', kinds(VIDEO, all))],
     tabs: [chips('Groups', 'data-group', 'All videos', n, arr(film.groups).map(g => ({ ...g, n: count(all, g.id, 'groups') })))],
-    items: all.map((v, i) => h('li', { class: 'en-vid', id: `v=${v.id}`, 'data-in': arr(v.groups).join('|'), 'data-type': v.kind }, video(v, { eager: i < FIRST }, arr(v.entries).filter(id => where.has(id)).map(id => h('a', { href: where.get(id).href }, where.get(id).name))))) }));
+    items: all.map((v, i) => h('li', { class: 'en-vid', id: `v=${v.id}`, 'data-in': arr(v.groups).join('|'), 'data-type': v.kind }, video(v, { eager: i < FIRST, more: arr(v.entries).filter(id => where.has(id)).map(id => h('a', { href: where.get(id).href }, where.get(id).name)) }))) }));
   return made;
 }
 

@@ -80,7 +80,8 @@
 .en-vby { color: var(--mute); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
 .en-about { font-size: 14.5px; line-height: 1.5; } .en-vid .en-about { padding: 8px 16px 0; }
 .en-vlinks { display: flex; flex-wrap: wrap; column-gap: 16px; margin-top: auto; padding: 2px 16px 4px; font-size: 14.5px; }
-.en-vlinks a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.3; }
+.en-vlinks :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.3; }
+.en-more { column-gap: 12px; margin: 0 16px; padding: 2px 0; border-top: 1px solid var(--line); } .en-more span { color: var(--mute); font-size: 13.5px; }
 .en-mark { outline: 3px solid var(--acc); outline-offset: 2px; }
 .en-x::after { content: "\00a0↗"; content: "\00a0↗" / ""; } /* opens another website */
 
