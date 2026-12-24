@@ -24,7 +24,8 @@ const SAY = {
 const KIND = 'stor(?:y|ies)|poems?|jokes?|riddles?|essays?|paragraphs?|speech|slogans?|captions?|rhymes?|lullaby|haiku|lyrics|fairy tale', MAKE = new RegExp(`^(?:please |can you |could you |will you |i want you to )*(?:tell|write|sing|compose|give|read)\\b.{0,45}\\b(?:${KIND})\\b|\\b(?:${KIND}|kahani|kahaniyan|kavita|chutkul[ae]|shayari|nibandh|paheli)\\b.{0,30}\\b(?:sunao|suna ?do|suna ?dijiye|sunaiye|sunaye|likho|likh ?do|likhiye|batao|bataiye|bolo)\\b|(?:कहानी|कहानियाँ|कविता|चुटकुला|चुटकुले|शायरी|निबंध|पहेली|जोक).{0,30}(?:सुनाओ|सुनाइए|सुनाइये|सुना दो|लिखो|लिखिए|लिख दो|बताओ|बताइए|बोलो)`, 'i');
 const HUB = /humind|hub\b|upload|\bpost|\bdaal|\bhow\b|kaise|कैसे|पोस्ट/i, HEY = /^(?:hey+|hi+|yo|oye)?[ ,!]*(?:what'?s ?up|wh?ass?up|sup|kya haal(?: hai)?|kya chal raha(?: hai)?|aur batao|क्या हाल(?: है)?|क्या चल रहा(?: है)?)\W*$/i;
 
-export function makeHelper(index, cc = 'IN') {
+// answers: false leaves the ready answers out, for a list that is only a part of the website (library.js)
+export function makeHelper(index, cc = 'IN', answers = true) {
   /* ---------- the search list: BM25 with more weight on titles ---------- */
   const post = new Map(), docs = index.map(([title, text, href, more, kind, mark = title]) => {
     const tf = new Map(), T = [...new Set(words(title))], put = (l, w) => l.forEach(x => tf.set(x, (tf.get(x) ?? 0) + w)); put(words(title), 3); put(words(more), 1.5); put(words(text), 1);
@@ -93,7 +94,7 @@ export function makeHelper(index, cc = 'IN') {
     let terms = read(HEY.test(q) ? 'hello' : q); const topic = terms.filter(t => !ASK.has(t));
     // "How big is it?" after an answer about Mars means Mars
     if (last && topic.length < 3 && split(q).some(w => IT.has(w))) terms = split(q).every(w => isStop(w) || IT.has(w)) ? ['what', ...last] : [...terms, ...last];
-    const key = terms.join(' '), f = ready(terms), hits = find(terms), h = hits[0], care = careOf(q), notes = hits.slice(0, 3).filter(x => x.cover > .34).map(x => `${x.d.title}: ${x.d.text}`);
+    const key = terms.join(' '), f = answers ? ready(terms) : null, hits = find(terms), h = hits[0], care = careOf(q), notes = hits.slice(0, 3).filter(x => x.cover > .34).map(x => `${x.d.title}: ${x.d.text}`);
     const more = hits.filter(x => x.cover > .45 && x.s > h.s * .5).map(x => [x.d.title, x.d.href, x.d.mark]), good = h && (h.tc > 0 ? h.cover >= .72 : h.cover >= .9 && h.hits > 1) || h && ( (h.cover >= .5 && h.tc >= .99) || (h.cover >= .6 && h.tc >= .5) || (h.cover >= .6 && h.hits > 2 && h.tc > 0 && h.s > 1.5 * (hits[1]?.s ?? 0)) || (h.cover >= .8 && h.hits > 2 && h.s > 1.5 * (hits[1]?.s ?? 0)));
     // a page that is about exactly these words beats a ready answer that only sounds alike
     const exact = h && h.tc >= .99 && h.cover >= .8 && h.d.T.length && (h.d.kind !== 'page' || (topic.length === 1 && terms.includes('what') && terms.length === 2) || (h.d.T.length > 1 && h.cover > .99));

@@ -2,7 +2,7 @@
 // rest of the website has no good answer, so it never changes an answer that worked before. Loaded on first use.
 import { makeHelper } from './find.js';
 let ready = null;
-const load = () => (ready ??= fetch(new URL('engineering-index.json', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => makeHelper(list)).catch(e => { ready = null; throw e; }));
+const load = () => (ready ??= fetch(new URL('engineering-index.json', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => makeHelper(list, undefined, false)).catch(e => { ready = null; throw e; }));
 
 export async function orLibrary(a, q, loadSos) {
   if (a.care || (a.kind !== 'maybe' && a.kind !== 'none')) return a;

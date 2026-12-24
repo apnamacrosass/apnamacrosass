@@ -101,10 +101,13 @@ COUNTRIES.forEach(c => add(c.n, `Capital: ${c.cap || 'none'}. Region: ${c.sub ||
 
 /* ---------- the engineering library: a list of its own, asked after this one (js/ai/library.js) ---------- */
 const low = s => s.toLowerCase().match(/[\p{L}\p{N}-]{4,}/gu) ?? [], library = [];
+// names in capitals (TPU, VHDL, CO2) are often too short for that, but people search for them. Titles count without their publisher.
+const titles = l => l.map(x => (x.title ?? x.alt ?? '').replace(/^[^:]{2,40}: /, ''));
+const capitals = e => (JSON.stringify([e.line, e.explain, e.how, e.parts, e.process, e.uses, e.facts, ...[e.photos, e.refs, e.learn, e.videos].map(titles)]).match(/\b[A-Z][A-Z\d]{2,6}\b/g) ?? []).filter(w => w !== 'PDF').map(w => w.toLowerCase());
 for (const [p, words] of [['semiconductors', 'semiconductor chip engineering project'], ['humanoids', 'humanoid robot engineering project']]) {
   const { entries, topics } = JSON.parse(read(`engineering/data/${p}.json`)), topic = Object.fromEntries(topics.map(t => [t.id, t.name.toLowerCase()]));
   for (const e of entries) {
-    const has = new Set(low(`${e.name} ${e.line} ${e.explain[0]}`)), more = new Set(low([...e.parts.map(x => x[0]), ...e.explain.slice(1)].join(' ')).filter(w => !has.has(w)));
+    const has = new Set(low(`${e.name} ${e.line} ${e.explain[0]}`)), more = new Set([...low([...e.parts.map(x => x[0]), ...e.explain.slice(1)].join(' ')), ...capitals(e)].filter(w => !has.has(w)));
     library.push([e.name, cut(`${e.maker}, ${[].concat(e.country).join(' and ')}. ${e.line} ${e.explain[0]}`), `${p}.html#e=${e.id}`, [words, ...e.topics.map(t => topic[t]), ...more].join(' '), 'project']);
   }
 }
