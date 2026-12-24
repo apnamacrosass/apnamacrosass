@@ -105,7 +105,7 @@ Run it after every change. It brings all pages up to date in the only order that
 
 | Step | What it does |
 |---|---|
-| `tools/pictures.py` | Makes the sizes of our own pictures from the originals in `tools/pictures`: AVIF for the pages, JPEG for link previews. Texts for them are in `tools/pictures.json`. Needs Pillow 11.3 or newer |
+| `tools/pictures.py` | Makes the sizes of our own pictures from the originals in `tools/pictures`: AVIF for the pages, JPEG for link previews. Texts for them are in `tools/pictures.json`. Also the small planet maps for the first view of `space.html` (`assets/space/small`); a full map comes when the visitor zooms in or flies to the planet. Needs Pillow 11.3 or newer |
 | `engineering/tools/build.mjs` | The pages of the engineering library (see `engineering/README.md`) |
 | `tools/first_view.mjs` | The first robot, the first city and the number of companies, written into their pages so that nothing moves when the scripts run |
 | `tools/assistant_index.mjs` | What the assistant and the search can find |
@@ -114,6 +114,8 @@ Run it after every change. It brings all pages up to date in the only order that
 | `tools/security.py` | The security rules in the head of every page |
 | `tools/offline_files.mjs` | The list of files that "Save the website on this device" keeps |
 | `tools/check.py` | The check. `python3 tools/check.py -v` also names own files that nothing uses |
+
+**Fonts** are our own files in `assets/fonts`, listed in `css/fonts.css`; no page asks another company for a font. `python3 tools/fonts.py` (needs fonttools and brotli) splits the rare letters of Inter into three files, so that one ₹ costs 9 KB and not 83. It is only needed when the font itself changes.
 
 **Owner, year and address** of the website are in `tools/site.json` and nowhere else. Change them there and run the command; for the videos section also run `bash tools/videos.sh`.
 
