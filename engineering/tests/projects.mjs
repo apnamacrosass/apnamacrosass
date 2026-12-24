@@ -93,15 +93,16 @@ const behaviour = {
     await card.scrollIntoViewIfNeeded();
     const place = () => page.evaluate(() => { const box = document.querySelector('[data-list]').getBoundingClientRect(); return [scrollY, box.left, box.top, box.width].map(Math.round); }); // the list, because a card under the mouse is lifted a little
     const focusIn = selector => page.evaluate(selector => document.activeElement.closest(selector) !== null, selector), before = await place();
+    const stands = async when => { await page.mouse.move(8, 400); if (when === 'open') await page.mouse.wheel(0, 500); await page.waitForTimeout(150); assert.deepEqual(await place(), before, `the page behind moved, window: ${when}`); };
     const ways = [[() => card.click(), () => page.keyboard.press('Escape')], [async () => { await card.locator('a').first().focus(); await page.keyboard.press('Enter'); }, () => page.click('[data-close]')]];
     for (const [start, stop] of ways) {
       await start(); await open(page, id);
       assert.ok(await focusIn('[data-detail]'), 'the focus goes into the window');
-      assert.deepEqual(await place(), before, 'the page moved when the window opened');
+      await stands('open'); // also with the mouse wheel beside the window
       for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); assert.ok(await focusIn('[data-detail], body:not(:has(:focus))'), 'the focus left the window'); }
       await stop(); await closed(page);
       assert.ok(await focusIn(by('entry', id)), 'the focus goes back to the card');
-      assert.deepEqual(await place(), before, 'the page moved when the window closed');
+      await stands('closed');
       assert.equal(hash(page).get('e'), null);
     }
   },

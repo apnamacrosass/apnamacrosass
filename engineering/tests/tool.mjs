@@ -29,6 +29,7 @@ function evilData(data) {
     entries[0].id = '__proto__';
     if (entries[1]) entries[1].id = `words/../${EVIL}`;
   }
+  data.videos.videos[0].tall = true;
   data.videos.groups = data.videos.groups.map(group => ({ ...group, name: spoil(group.name), line: spoil(group.line) }));
   data.videos.videos = data.videos.videos.map(video => ({ ...video, title: spoil(video.title), by: spoil(video.by), about: spoil(video.about), kind: spoil(video.kind) }));
   return data;
@@ -74,6 +75,11 @@ export const tests = {
             assert.equal(await page.textContent('[data-detail] h2'), title);
             await page.click('[data-next]');
           }
+        } else {
+          await page.click(by('video', data.videos.videos[0].id)); // the tall one
+          await page.waitForTimeout(400);
+          const { y, width, height } = await page.locator('iframe').boundingBox();
+          assert.ok(height > width && y >= 0 && y + height <= 800, `a tall video is ${width} × ${height} at ${y}`);
         }
         const found = await page.evaluate(() => ({ broken: window.broken, images: document.querySelectorAll('img[src=x], [onerror]').length, links: [...document.querySelectorAll('a')].filter(a => a.protocol === 'javascript:').length, shown: document.querySelector('[data-list]').textContent.includes('<img src=x') }));
         assert.deepEqual(found, { broken: undefined, images: 0, links: 0, shown: true }, name);

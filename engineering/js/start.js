@@ -1,7 +1,7 @@
 // Loads the list of a page and starts it. Without internet a short message with "Try again" stands in its place.
-import { h } from './dom.js?v=890008df5a';
-import { watchPictures } from './photo.js?v=890008df5a';
-import { readAddress, writeAddress } from './address.js?v=890008df5a';
+import { h } from './dom.js?v=a6d3883f93';
+import { watchPictures } from './photo.js?v=a6d3883f93';
+import { readAddress, writeAddress } from './address.js?v=a6d3883f93';
 
 export async function getJson(url) {
   const answer = await fetch(url);

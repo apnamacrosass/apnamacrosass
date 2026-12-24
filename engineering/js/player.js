@@ -1,7 +1,7 @@
 // Videos: first only a button with the cover. The YouTube player loads after a click, and only one video plays at a time.
-import { h, outside } from './dom.js?v=890008df5a';
-import { coverImage } from './photo.js?v=890008df5a';
-import { videoKind } from './labels.js?v=890008df5a';
+import { h, outside } from './dom.js?v=a6d3883f93';
+import { coverImage } from './photo.js?v=a6d3883f93';
+import { videoKind } from './labels.js?v=a6d3883f93';
 
 let playing = null; // { button, player }
 
@@ -23,6 +23,7 @@ function play(button, video) {
   button.replaceWith(player);
   playing = { button, player };
   player.focus({ preventScroll: true }); // not the frame itself: there the Escape key would not reach this page
+  if (video.tall) frame.scrollIntoView({ block: 'nearest' }); // it is higher than its cover was
 }
 
 /** One video: a button with cover, title, channel and kind, then the description and the links below it. */
