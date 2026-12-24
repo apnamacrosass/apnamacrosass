@@ -83,7 +83,7 @@ def footer():
     t = lambda gid: next(g for g in groups() if g[0] == gid)
     col = lambda title, links: f'<nav aria-label="{title}"><b>{title}</b>' + ''.join(f'<a href="{u}">{n}</a>' for n, u in links) + '</nav>'
     main = [(g[2], g[4]) for g in groups()]
-    labs = [x for gid in ('robotics', 'space') for _, ls in ((c for c in t(gid)[6]) if any(g[0] == gid for g in groups()) else []) for x in ls][:9] if any(g[0] == 'space' for g in groups()) else [x for _, ls in t('robotics')[6] for x in ls]
+    labs = [x for gid in ('robotics', 'space') for _, ls in ((c for c in t(gid)[6]) if any(g[0] == gid for g in groups()) else []) for x in ls][:10] if any(g[0] == 'space' for g in groups()) else [x for _, ls in t('robotics')[6] for x in ls]
     return ('<footer class="pfoot"><div class="wrap fcols">\n  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p>'
             f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>\n  '
             + col('Main areas', main) + '\n  ' + col('Labs and games', labs) +

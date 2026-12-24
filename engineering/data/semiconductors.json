@@ -405,8 +405,8 @@
    "refs": [
     {
      "kind": "official",
-     "title": "Siltronic Fact Book: CZ and FZ wafers",
-     "url": "https://www.siltronic.com/fileadmin/investorrelations/Siltronic_Fact_Book_2018.pdf"
+     "title": "Siltronic Fact Book, June 2023: CZ and FZ wafers (PDF)",
+     "url": "https://www.siltronic.com/fileadmin/investorrelations/Pr%C3%A4sentation/2023/20230612_Siltronic_Fact_Book_June_2023.pdf"
     },
     {
      "kind": "encyclopedia",
@@ -422,7 +422,7 @@
    "learn": [
     {
      "title": "Computer History Museum: The Silicon Engine",
-     "url": "https://www.computerhistory.org/siliconengine/"
+     "url": "https://www.computerhistory.org/siliconengine/timeline/"
     }
    ]
   },
@@ -753,7 +753,7 @@
    "learn": [
     {
      "title": "Nobel Prize: Popular background to the 2014 prize",
-     "url": "https://www.nobelprize.org/prizes/physics/2014/popular-information/"
+     "url": "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2014-1.pdf"
     }
    ]
   },
@@ -868,7 +868,7 @@
    "learn": [
     {
      "title": "Nobel Prize: Popular background to the 2014 prize",
-     "url": "https://www.nobelprize.org/prizes/physics/2014/popular-information/"
+     "url": "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2014-1.pdf"
     }
    ]
   },
@@ -1004,8 +1004,8 @@
    ],
    "learn": [
     {
-     "title": "ASML: How microchips are made",
-     "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
     }
    ]
   },
@@ -1120,8 +1120,8 @@
    ],
    "learn": [
     {
-     "title": "ASML: How microchips are made",
-     "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
     }
    ]
   },
@@ -1215,8 +1215,8 @@
    ],
    "learn": [
     {
-     "title": "ASML: Lenses and mirrors",
-     "url": "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors"
+     "title": "ASML: Principles of lithography",
+     "url": "https://www.asml.com/en/technology/lithography-principles"
     }
    ]
   },
@@ -1330,8 +1330,8 @@
    ],
    "learn": [
     {
-     "title": "ASML: How microchips are made",
-     "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
     }
    ]
   },
@@ -1433,8 +1433,8 @@
     },
     {
      "kind": "official",
-     "title": "KLA: Reticle manufacturing",
-     "url": "https://www.kla.com/products/reticle-manufacturing"
+     "title": "KLA: new systems that inspect masks (press release)",
+     "url": "https://ir.kla.com/news-events/press-releases/detail/117/kla-tencor-announces-new-suite-of-reticle-inspection"
     }
    ],
    "learn": [
@@ -1673,6 +1673,6512 @@
     {
      "title": "Wikipedia: Cleanroom",
      "url": "https://en.wikipedia.org/wiki/Cleanroom"
+    }
+   ]
+  },
+  {
+   "id": "ion-implant",
+   "name": "Ion implantation",
+   "kind": "machine",
+   "maker": "Axcelis, Applied Materials and others; machine shown at LAAS-CNRS",
+   "country": [
+    "United States",
+    "France"
+   ],
+   "place": "Toulouse (LAAS-CNRS)",
+   "year": "in factories since the 1970s",
+   "topics": [
+    "manufacturing",
+    "transistor",
+    "cleanroom"
+   ],
+   "line": "A particle accelerator in a factory: it shoots single atoms into silicon to change how it conducts.",
+   "explain": [
+    "Pure silicon hardly conducts. A few atoms of boron, phosphorus or arsenic change that. Ion implantation puts them exactly where they are needed, in an exact number and at an exact depth.",
+    "The atoms get an electric charge, become ions, and are sped up by a high voltage. A magnet sorts them, so only the right kind reaches the wafer. The speed decides how deep they go."
+   ],
+   "how": [
+    "An ion source turns a gas into charged atoms.",
+    "A magnet bends the beam. Ions that are too light or too heavy hit the wall.",
+    "An electric field speeds the ions up.",
+    "The beam sweeps over the wafer, and a counter measures the number of ions.",
+    "Heating afterwards repairs the crystal and puts the new atoms in place."
+   ],
+   "parts": [
+    [
+     "Ion source",
+     "makes the charged atoms"
+    ],
+    [
+     "Analyser magnet",
+     "lets only one kind of ion pass"
+    ],
+    [
+     "Accelerator tube",
+     "sets the energy, and so the depth"
+    ],
+    [
+     "Beam scanner",
+     "spreads the ions evenly"
+    ],
+    [
+     "Vacuum chamber and wafer holder",
+     "keep the path free and the wafer cool"
+    ]
+   ],
+   "process": [
+    "Cover the wafer with a resist mask",
+    "Choose ion, energy and dose",
+    "Implant",
+    "Remove the resist",
+    "Heat the wafer (anneal)"
+   ],
+   "processNote": "",
+   "uses": [
+    "Sources, drains and wells of transistors",
+    "Splitting layer in Smart Cut wafers",
+    "Power chips made of silicon carbide"
+   ],
+   "facts": [
+    [
+     "What sets the depth",
+     "the energy of the ions",
+     1
+    ],
+    [
+     "What repairs the crystal",
+     "heating after the implant",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ion_implantation_machine_at_LAAS_0521.jpg/500px-Ion_implantation_machine_at_LAAS_0521.jpg",
+     "w": 500,
+     "h": 747,
+     "fullW": 2592,
+     "fullH": 3872,
+     "alt": "Front of an ion implantation machine at LAAS-CNRS in Toulouse, France",
+     "by": "Guillaume Paumier (user:guillom)",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Ion_implantation_machine_at_LAAS_0521.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Axcelis: Ion implantation in silicon technology",
+     "url": "https://www.axcelis.com/wp-content/uploads/2019/02/Ion_Implantation_in_Silicon_Technology.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Ion implantation",
+     "url": "https://en.wikipedia.org/wiki/Ion_implantation"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "oxidation-furnace",
+   "name": "Thermal oxidation and diffusion furnace",
+   "kind": "machine",
+   "maker": "centrotherm; furnace shown at LAAS-CNRS",
+   "country": [
+    "Germany",
+    "France"
+   ],
+   "place": "Toulouse (LAAS-CNRS)",
+   "year": "1950s to today",
+   "topics": [
+    "manufacturing",
+    "material",
+    "cleanroom"
+   ],
+   "line": "Hot quartz tubes in which silicon grows its own layer of glass, the best insulator chip makers have.",
+   "explain": [
+    "When silicon meets oxygen at a high temperature, its surface turns into silicon dioxide, which is glass. The layer is dense, even and firmly bonded. This natural gift of silicon is one reason why it won against other materials.",
+    "The same furnaces spread dopant atoms deeper into the crystal, a step called diffusion. Many wafers stand side by side in a quartz boat and are treated at the same time."
+   ],
+   "how": [
+    "Wafers slide slowly into a quartz tube that is heated to 800 to 1,200 °C.",
+    "Oxygen or steam flows over them.",
+    "Oxygen passes through the glass that is already there and reacts with fresh silicon below.",
+    "So the layer grows downwards into the wafer, slower and slower.",
+    "Time, temperature and gas set the thickness."
+   ],
+   "parts": [
+    [
+     "Quartz tube",
+     "clean, heat-proof chamber"
+    ],
+    [
+     "Heating coils in several zones",
+     "keep the same temperature everywhere"
+    ],
+    [
+     "Quartz boat",
+     "holds the wafers"
+    ],
+    [
+     "Gas system",
+     "brings oxygen, steam or nitrogen"
+    ]
+   ],
+   "process": [
+    "Clean the wafers with chemicals",
+    "Load them and heat up slowly",
+    "Oxidise for the calculated time",
+    "Cool down slowly so that the wafers do not bend",
+    "Measure the thickness with light"
+   ],
+   "processNote": "",
+   "uses": [
+    "Insulating layers in transistors",
+    "Protection of the silicon surface",
+    "Spreading dopants after implantation"
+   ],
+   "facts": [
+    [
+     "Usual temperature",
+     "800 to 1,200 °C",
+     1
+    ],
+    [
+     "Dry or wet",
+     "oxygen gives thin, dense layers; steam grows thick layers faster",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Centrotherm_diffusion_furnace_at_LAAS_0493.jpg/500px-Centrotherm_diffusion_furnace_at_LAAS_0493.jpg",
+     "w": 500,
+     "h": 747,
+     "fullW": 2592,
+     "fullH": 3872,
+     "alt": "Furnaces for diffusion and oxidation at LAAS-CNRS in Toulouse, France",
+     "by": "Guillaume Paumier (user:guillom)",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Centrotherm_diffusion_furnace_at_LAAS_0493.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Thermal oxidation",
+     "url": "https://en.wikipedia.org/wiki/Thermal_oxidation"
+    },
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Development of oxide masking (1955)",
+     "url": "https://www.computerhistory.org/siliconengine/development-of-oxide-masking/"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "plasma-etch",
+   "name": "Plasma etching (reactive-ion etching)",
+   "kind": "machine",
+   "maker": "Lam Research, Plasma-Therm and others",
+   "country": [
+    "United States"
+   ],
+   "place": "Fremont (California); machine shown in Huntsville (Alabama)",
+   "year": "1970s to today",
+   "topics": [
+    "manufacturing",
+    "cleanroom",
+    "memory"
+   ],
+   "line": "A glowing gas that cuts straight down into a chip and leaves the walls of the trench standing.",
+   "explain": [
+    "After lithography a pattern exists only in the soft resist. Etching carries it into the material below. Acid eats in all directions and undercuts fine lines. A plasma can cut almost straight down.",
+    "In the machine a gas is turned into plasma by radio waves. It holds reactive atoms, which do the chemistry, and charged ions, which are pulled down onto the wafer. Together they remove material mostly from the bottom of the trench."
+   ],
+   "how": [
+    "A vacuum chamber is filled with a little gas that contains fluorine or chlorine.",
+    "Radio waves split the gas into ions, electrons and reactive atoms.",
+    "An electric field pulls the ions straight down to the wafer.",
+    "Reactive atoms and ions form a gas with the material, and pumps remove it.",
+    "Light from the plasma shows when the layer below is reached."
+   ],
+   "parts": [
+    [
+     "Vacuum chamber",
+     "holds the plasma"
+    ],
+    [
+     "Radio-frequency generators",
+     "make the plasma and set the ion energy"
+    ],
+    [
+     "Electrostatic chuck",
+     "holds and cools the wafer"
+    ],
+    [
+     "Gas supply",
+     "sends the right mix"
+    ],
+    [
+     "Turbo pump",
+     "removes the waste gas"
+    ]
+   ],
+   "process": [
+    "Bring in the wafer through a vacuum lock",
+    "Light the plasma",
+    "Etch the main layer, then a gentler step at the end",
+    "Remove the resist with an oxygen plasma",
+    "Clean and measure"
+   ],
+   "processNote": "",
+   "uses": [
+    "Transistor fins and gates",
+    "Holes for metal contacts",
+    "Very deep holes in 3D NAND memory"
+   ],
+   "facts": [
+    [
+     "Two things work together",
+     "chemical reaction and ion bombardment",
+     2
+    ],
+    [
+     "System family of Lam Research",
+     "Sense.i platform for etching",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Reactive_Ion_Etcher.JPG/500px-Reactive_Ion_Etcher.JPG",
+     "w": 500,
+     "h": 375,
+     "fullW": 4000,
+     "fullH": 3000,
+     "alt": "A Plasma-Therm reactive-ion etcher at the University of Alabama in Huntsville",
+     "by": "AlabamaUSA",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Reactive_Ion_Etcher.JPG"
+    }
+   ],
+   "videos": [
+    "1tW_ebhUeIA",
+    "TWibpFrn45U",
+    "XI5Ypy77fVE"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Lam Research: Etch products",
+     "url": "https://www.lamresearch.com/products/our-processes/etch/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Reactive-ion etching",
+     "url": "https://en.wikipedia.org/wiki/Reactive-ion_etching"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "bosch-drie",
+   "name": "The Bosch process for deep silicon etching",
+   "kind": "technology",
+   "maker": "Robert Bosch GmbH",
+   "country": [
+    "Germany"
+   ],
+   "place": "Stuttgart region",
+   "year": "1990s",
+   "topics": [
+    "manufacturing",
+    "ic"
+   ],
+   "line": "Etch a little, protect the walls, repeat hundreds of times: the trick behind tiny motion sensors.",
+   "explain": [
+    "Motion sensors, pressure sensors and tiny microphones are mechanical parts made of silicon. They need trenches that are far deeper than wide, with vertical walls. Normal plasma etching slowly widens such a trench.",
+    "Franz Lärmer and Andrea Urban at Bosch solved this with two short steps that take turns. One step cuts the bottom, the next covers all surfaces with a thin polymer. Ions remove the polymer only at the bottom, so the walls stay protected."
+   ],
+   "how": [
+    "A fluorine plasma etches the silicon for a few seconds.",
+    "A second gas covers floor and walls with a Teflon-like film.",
+    "Ions fly straight down and clear the film from the floor only.",
+    "The next etch step goes deeper there, not sideways.",
+    "Many hundred rounds give a deep trench with tiny ripples on the wall."
+   ],
+   "parts": [
+    [
+     "Etch gas SF6",
+     "removes silicon"
+    ],
+    [
+     "Protection gas C4F8",
+     "forms the polymer film"
+    ],
+    [
+     "Dense plasma source",
+     "makes the etching fast"
+    ],
+    [
+     "Cooled wafer holder",
+     "keeps the wall film stable"
+    ]
+   ],
+   "process": [
+    "Print the pattern in a thick resist or oxide mask",
+    "Run the two steps in turns until the depth is reached",
+    "Remove mask and polymer",
+    "Free the moving parts, then seal the sensor"
+   ],
+   "processNote": "",
+   "uses": [
+    "Acceleration and rotation sensors in cars and phones",
+    "Pressure sensors and microphones",
+    "Vertical wires through stacked chips"
+   ],
+   "facts": [
+    [
+     "Patent",
+     "US 5,501,893, inventors Lärmer and Schilp",
+     1
+    ],
+    [
+     "Gases",
+     "SF6 to etch and C4F8 to protect the walls",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/MEMS_Microcantilever_in_Resonance.png/500px-MEMS_Microcantilever_in_Resonance.png",
+     "w": 500,
+     "h": 375,
+     "fullW": 2048,
+     "fullH": 1536,
+     "alt": "A tiny silicon beam vibrating, seen in an electron microscope",
+     "by": "Patrick C. Fletcher ( talk ) 17:48, 20 May 2008 (UTC)",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:MEMS_Microcantilever_in_Resonance.png"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/BoschRenningen-pjt.jpg/500px-BoschRenningen-pjt.jpg",
+     "w": 500,
+     "h": 336,
+     "fullW": 3610,
+     "fullH": 2429,
+     "alt": "Bosch's research campus in Renningen, Germany",
+     "by": "Pjt56",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:BoschRenningen-pjt.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "paper",
+     "title": "US Patent 5,501,893: Method of anisotropically etching silicon",
+     "url": "https://patents.google.com/patent/US5501893A/en"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Deep reactive-ion etching",
+     "url": "https://en.wikipedia.org/wiki/Deep_reactive-ion_etching"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Design and Fabrication of Microelectromechanical Devices",
+     "url": "https://ocw.mit.edu/courses/6-777j-design-and-fabrication-of-microelectromechanical-devices-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "fib",
+   "name": "Focused ion beam: surgery on a chip",
+   "kind": "machine",
+   "maker": "Thermo Fisher Scientific, ZEISS, Hitachi and others",
+   "country": [
+    "United States",
+    "Germany",
+    "Japan"
+   ],
+   "place": "",
+   "year": "1980s to today",
+   "topics": [
+    "manufacturing",
+    "ic",
+    "cleanroom"
+   ],
+   "line": "A beam of heavy ions that cuts, repairs and rewires a finished chip on a scale of nanometres.",
+   "explain": [
+    "When a new chip does not work, engineers want to look inside. A focused ion beam cuts a clean window into it, exactly at the place of the fault, and an electron microscope shows the layers from the side.",
+    "The beam can also change a chip. It cuts a wire that should not be there and, with the help of a gas, lays down a new one. So a small design error can be tested without making the whole chip again."
+   ],
+   "how": [
+    "A tip wetted with liquid gallium gives off ions in a strong electric field.",
+    "Lenses focus them to a spot a few nanometres wide.",
+    "Heavy ions knock atoms out of the surface, line by line.",
+    "If a gas with metal is added, the beam leaves a thin metal layer behind.",
+    "An electron beam in the same machine watches the work."
+   ],
+   "parts": [
+    [
+     "Liquid metal ion source",
+     "usually gallium"
+    ],
+    [
+     "Ion column",
+     "focuses and steers the ions"
+    ],
+    [
+     "Electron column",
+     "makes the pictures"
+    ],
+    [
+     "Gas needles",
+     "bring material for new layers"
+    ],
+    [
+     "Movable table in a vacuum",
+     "tilts and moves the sample"
+    ]
+   ],
+   "process": [
+    "Find the place with the electron microscope",
+    "Cover it with a protective strip",
+    "Mill a trench on both sides",
+    "Polish the surface with a weak beam",
+    "Take pictures, or lift out a thin slice for another microscope"
+   ],
+   "processNote": "",
+   "uses": [
+    "Finding faults in chips",
+    "Repairing test chips and photomasks",
+    "Thin samples for research on materials"
+   ],
+   "facts": [
+    [
+     "Usual ion",
+     "gallium",
+     1
+    ],
+    [
+     "What it can do",
+     "cut, take pictures and add material",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Fib.jpg/500px-Fib.jpg",
+     "w": 500,
+     "h": 428,
+     "fullW": 801,
+     "fullH": 685,
+     "alt": "A focused ion beam workstation",
+     "by": "english User:Cm the p",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Fib.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Focused ion beam",
+     "url": "https://en.wikipedia.org/wiki/Focused_ion_beam"
+    },
+    {
+     "kind": "official",
+     "title": "Stanford Nano Shared Facilities",
+     "url": "https://snsf.stanford.edu/facilities"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Scanning electron microscope",
+     "url": "https://en.wikipedia.org/wiki/Scanning_electron_microscope"
+    }
+   ]
+  },
+  {
+   "id": "intel-subfab",
+   "name": "Under the clean room: an Intel sub-fab",
+   "kind": "factory",
+   "maker": "Intel",
+   "country": [
+    "United States"
+   ],
+   "place": "",
+   "year": "today",
+   "topics": [
+    "cleanroom",
+    "fab",
+    "manufacturing"
+   ],
+   "line": "Visitors see robots and yellow light upstairs. The pumps, pipes and power that keep it alive are one floor below.",
+   "explain": [
+    "A clean room is only the top of a chip factory. Every machine needs vacuum, cooling water, gases, chemicals and electric power. If the pumps stood next to the wafers, they would shake them and bring dust.",
+    "So a chip factory is built in layers. The filters and fans are above, the clean room is in the middle, and the clean sub-fab and the utility level are below. In the film, Intel shows this hidden floor."
+   ],
+   "how": [
+    "Air flows down through the clean-room floor into the level below and back to the filters.",
+    "Vacuum pumps in the sub-fab empty the chambers of the machines above.",
+    "Pipes bring ultrapure water, gases and chemicals up to each machine.",
+    "Used gases are burned or washed before the air leaves the building.",
+    "Sensors and valves let the staff find and close a line quickly."
+   ],
+   "parts": [
+    [
+     "Vacuum pumps",
+     "empty the process chambers"
+    ],
+    [
+     "Ultrapure water pipes",
+     "rinse the wafers"
+    ],
+    [
+     "Gas cabinets",
+     "hold and control special gases"
+    ],
+    [
+     "Abatement units",
+     "clean the exhaust"
+    ],
+    [
+     "Transformers and switchgear",
+     "supply steady power"
+    ]
+   ],
+   "process": null,
+   "processNote": "This entry is about how the building works. Intel has not published construction plans of the sub-fab.",
+   "uses": [
+    "Keeping hundreds of machines running day and night",
+    "Repair work without disturbing the clean room"
+   ],
+   "facts": [
+    [
+     "Position",
+     "the level directly below the clean room",
+     1
+    ],
+    [
+     "Why the air goes down",
+     "it carries particles away from the wafers",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "8jpRADL3BGM",
+    "Jv40Viz-KTc"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Intel Newsroom: Film from an Intel sub-fab",
+     "url": "https://www.youtube.com/watch?v=8jpRADL3BGM"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Semiconductor fabrication plant",
+     "url": "https://en.wikipedia.org/wiki/Semiconductor_fabrication_plant"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Cleanroom",
+     "url": "https://en.wikipedia.org/wiki/Cleanroom"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "tifr-cleanroom",
+   "name": "Nanofabrication hub of TIFR Hyderabad",
+   "kind": "lab",
+   "maker": "Tata Institute of Fundamental Research",
+   "country": [
+    "India"
+   ],
+   "place": "Hyderabad",
+   "year": "today",
+   "topics": [
+    "cleanroom",
+    "litho"
+   ],
+   "line": "An Indian research clean room where students make structures thinner than a hair in yellow light.",
+   "explain": [
+    "To study new materials, researchers need tiny wires and contacts on them. The nanofabrication hub in Hyderabad has the tools for this in one clean room, and the institute shows it to schools in a film with a virtual tour.",
+    "The rooms for lithography have yellow light, because photoresist reacts to blue and ultraviolet light. Air filters keep the number of dust particles low."
+   ],
+   "how": [
+    "People change clothes and pass an air shower before they enter.",
+    "A sample is coated with resist on a fast spinning table.",
+    "Ultraviolet or laser light, or an electron beam, draws the pattern.",
+    "The pattern is developed and checked under a microscope.",
+    "Metal is deposited, and the rest is lifted off with a solvent."
+   ],
+   "parts": [
+    [
+     "Filtered air supply",
+     "removes dust"
+    ],
+    [
+     "Spin coater",
+     "spreads the resist evenly"
+    ],
+    [
+     "Laser and electron-beam lithography",
+     "draw the pattern"
+    ],
+    [
+     "Thin-film systems",
+     "add metal layers"
+    ],
+    [
+     "Electron microscope",
+     "checks the result"
+    ]
+   ],
+   "process": [
+    "Clean the sample",
+    "Coat, bake and expose",
+    "Develop",
+    "Deposit or etch",
+    "Inspect and measure"
+   ],
+   "processNote": "",
+   "uses": [
+    "Research on quantum materials and thin crystals",
+    "Training of students",
+    "Visits for schools through the film"
+   ],
+   "facts": [
+    [
+     "Air quality of the hub",
+     "about 1,000 particles of 0.5 micrometres per cubic foot",
+     1
+    ],
+    [
+     "Tools",
+     "laser lithography, electron microscope and electron-beam lithography",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "Atub7bHvF0Q"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "TIFR Hyderabad: Virtual lab tour of the nanofabrication hub",
+     "url": "https://www.tifrh.res.in/~sciencemedia/index.php/2024/01/05/virtual-lab-tour-nano-fabrication-hub/"
+    },
+    {
+     "kind": "official",
+     "title": "TIFR Hyderabad: Facilities",
+     "url": "https://www.tifrh.res.in/research/facilities/"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Photolithography",
+     "url": "https://en.wikipedia.org/wiki/Photolithography"
+    }
+   ]
+  },
+  {
+   "id": "leti-cleanroom",
+   "name": "CEA-Leti, chip research in Grenoble",
+   "kind": "lab",
+   "maker": "CEA-Leti",
+   "country": [
+    "France"
+   ],
+   "place": "Grenoble",
+   "year": "founded in 1967",
+   "topics": [
+    "cleanroom",
+    "package",
+    "wafer"
+   ],
+   "line": "A research centre with clean rooms like a factory, where new chip processes are tried before industry uses them.",
+   "explain": [
+    "Between an idea at a university and a product there is a large gap: somebody has to show that the process works on real wafers. CEA-Leti does this with its own production-like lines in Grenoble.",
+    "Smart Cut wafers were invented here. Today one main subject is stacking: whole wafers or single chips are joined directly, copper to copper, without solder."
+   ],
+   "how": [
+    "Companies and researchers bring a new material or design.",
+    "Teams run it through the clean room on 200 or 300 mm wafers.",
+    "Test structures show how well each step works.",
+    "The recipe is improved and measured again.",
+    "When it is stable, it moves to a company's factory."
+   ],
+   "parts": [
+    [
+     "200 mm and 300 mm lines",
+     "process wafers like in industry"
+    ],
+    [
+     "Bonding tools",
+     "join wafers and chips"
+    ],
+    [
+     "Characterisation lab",
+     "looks at atoms and layers"
+    ],
+    [
+     "Design teams",
+     "make the test chips"
+    ]
+   ],
+   "process": [
+    "Design a test wafer",
+    "Process it step by step in the clean room",
+    "Measure electrically and with microscopes",
+    "Correct the recipe",
+    "Hand over the process"
+   ],
+   "processNote": "",
+   "uses": [
+    "3D chips and image sensors",
+    "Silicon photonics",
+    "New memory and low-power chips"
+   ],
+   "facts": [
+    [
+     "Hybrid bonding",
+     "more than 15 years of work on it",
+     1
+    ],
+    [
+     "Smallest distance between joints (die to wafer)",
+     "1 micrometre, reported in 2026",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "x2X9yzNFUnY",
+    "pM--zW-beA4",
+    "xh2rxBuwwW4"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "CEA-Leti: Hybrid bonding",
+     "url": "https://www.leti-cea.com/cea-tech/leti/english/Pages/Industrial-Innovation/Demos/Hybrid-Bonding.aspx"
+    },
+    {
+     "kind": "official",
+     "title": "CEA-Leti: Die-to-wafer hybrid bonding at 1 µm pitch",
+     "url": "https://www.leti-cea.com/cea-tech/leti/english/Pages/What's-On/Press%20release/Die-to-Wafer-Hybrid-Bonding-Press-Release.aspx"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Three-dimensional integrated circuit",
+     "url": "https://en.wikipedia.org/wiki/Three-dimensional_integrated_circuit"
+    }
+   ]
+  },
+  {
+   "id": "stanford-nanofab",
+   "name": "Stanford's shared clean rooms",
+   "kind": "lab",
+   "maker": "Stanford University",
+   "country": [
+    "United States"
+   ],
+   "place": "Stanford, California",
+   "year": "today",
+   "topics": [
+    "cleanroom",
+    "litho",
+    "manufacturing"
+   ],
+   "line": "A university clean room that any trained researcher can use, from the first safety tour to a finished device.",
+   "explain": [
+    "One lithography tool can cost millions, too much for a single group. Stanford shares its clean rooms: the Stanford Nanofabrication Facility and the Stanford Nano Shared Facilities. People from other universities and small companies can book time as well.",
+    "Before anyone touches a machine there is a safety tour. The films show what a new user must know: where the showers are, how acids are handled and what each alarm means."
+   ],
+   "how": [
+    "A new user learns the safety rules and passes a test.",
+    "Staff train the user on each machine.",
+    "The user books time, dresses for the clean room and runs the process.",
+    "Every step is written down, so that others can repeat it.",
+    "Staff keep the machines clean and calibrated."
+   ],
+   "parts": [
+    [
+     "Lithography area",
+     "yellow light, coaters and exposure tools"
+    ],
+    [
+     "Etching and deposition tools",
+     "remove and add layers"
+    ],
+    [
+     "Wet benches",
+     "tables for acids with strong air suction"
+    ],
+    [
+     "Safety systems",
+     "gas alarms, showers and eye washers"
+    ]
+   ],
+   "process": [
+    "Safety training",
+    "Tool training",
+    "Lithography, deposition and etching",
+    "Measurement"
+   ],
+   "processNote": "",
+   "uses": [
+    "Research on sensors, light and quantum devices",
+    "First samples for young companies",
+    "Teaching"
+   ],
+   "facts": [
+    [
+     "Clean room of the Stanford Nanofabrication Facility",
+     "about 10,000 square feet (930 square metres)",
+     1
+    ],
+    [
+     "Nanopatterning Cleanroom",
+     "in the basement of the Spilker building",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "zUUxTWSwDY4",
+    "TVuXT7b4JgM",
+    "SiW8ZsalYIQ",
+    "op746os6eRI"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Stanford Nanofabrication Facility",
+     "url": "https://snf.stanford.edu/"
+    },
+    {
+     "kind": "official",
+     "title": "Stanford Nano Shared Facilities: Nanofabrication",
+     "url": "https://snsf.stanford.edu/facilities/fab"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "mit-nano",
+   "name": "MIT.nano",
+   "kind": "lab",
+   "maker": "Massachusetts Institute of Technology",
+   "country": [
+    "United States"
+   ],
+   "place": "Cambridge, Massachusetts",
+   "year": "opened in 2018",
+   "topics": [
+    "cleanroom",
+    "manufacturing"
+   ],
+   "line": "A glass building in the middle of a campus with two floors of clean rooms for everyone who works at tiny scale.",
+   "explain": [
+    "Vibration and dust are the enemies of nanotechnology, and a city campus is full of both. MIT put the most sensitive microscopes into a very quiet basement and the clean rooms above it.",
+    "The tools are shared. A chemist, a physicist and a chip designer may work side by side. In the upper floors there are rooms for teaching and for building prototypes."
+   ],
+   "how": [
+    "Air goes down through the clean-room floor and back up to the filters.",
+    "Heavy concrete slabs stand apart from the building, so steps and traffic do not shake the microscopes.",
+    "Users are trained by staff and can then work at any time.",
+    "Glass walls let visitors watch from outside."
+   ],
+   "parts": [
+    [
+     "Clean rooms on two floors",
+     "classes 100, 1,000 and 10,000"
+    ],
+    [
+     "Basement labs",
+     "electron microscopes on quiet foundations"
+    ],
+    [
+     "Prototyping space",
+     "for packaging and new tool ideas"
+    ]
+   ],
+   "process": [
+    "Plan the process with staff",
+    "Train on each tool",
+    "Make the sample in the clean room",
+    "Look at it in the basement microscopes"
+   ],
+   "processNote": "",
+   "uses": [
+    "Research on chips, batteries, medicine and quantum devices",
+    "Teaching",
+    "First samples for new companies"
+   ],
+   "facts": [
+    [
+     "Clean room of Fab.nano",
+     "more than 45,000 square feet (about 4,200 square metres)",
+     2
+    ],
+    [
+     "Floors with clean rooms",
+     "first and third",
+     1
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "tRQdQWzzUbw",
+    "qCX2iEi5X1o"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "MIT.nano: About Fab.nano",
+     "url": "https://nanousers.mit.edu/fabnano"
+    },
+    {
+     "kind": "official",
+     "title": "MIT.nano: research capabilities",
+     "url": "https://mitnano.mit.edu/research-capabilities"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "name": "TSMC's GIGAFAB factories",
+   "kind": "factory",
+   "maker": "TSMC",
+   "country": [
+    "Taiwan",
+    "United States",
+    "Japan"
+   ],
+   "place": "Hsinchu, Taichung, Tainan",
+   "year": "company founded in 1987",
+   "topics": [
+    "fab",
+    "manufacturing",
+    "transistor"
+   ],
+   "line": "The company that builds chips for others: phones, computers and data centres run on wafers from these halls.",
+   "explain": [
+    "Before 1987 most chip companies built their own factories. TSMC began with a new idea: it only makes chips that others design. A company with a good design no longer needs a factory of its own.",
+    "The largest sites are called GIGAFAB. Wafers travel in closed boxes on rails under the ceiling, from one machine to the next, for weeks. People mostly watch and repair; the transport and the measurements are automatic."
+   ],
+   "how": [
+    "A customer sends the finished chip design.",
+    "Masks are made for every layer.",
+    "Overhead vehicles carry boxes with 25 wafers from machine to machine.",
+    "Lithography, etching, deposition and polishing repeat many hundred times.",
+    "Every wafer is measured and tested, then sent to packaging."
+   ],
+   "parts": [
+    [
+     "300 mm wafers",
+     "the size used in all GIGAFAB sites"
+    ],
+    [
+     "Closed wafer boxes (FOUP)",
+     "keep dust out during transport"
+    ],
+    [
+     "Overhead transport",
+     "rails and vehicles under the ceiling"
+    ],
+    [
+     "EUV and DUV lithography",
+     "print the patterns"
+    ],
+    [
+     "Computer system",
+     "plans the way of each wafer"
+    ]
+   ],
+   "process": [
+    "Design check and mask making",
+    "Transistors are built in the silicon",
+    "Many layers of metal wires are added",
+    "Electrical wafer test",
+    "Dicing and packaging, partly in TSMC's own plants"
+   ],
+   "processNote": "",
+   "uses": [
+    "Processors for phones and computers",
+    "Graphics and data-centre chips",
+    "Chips for cars and everyday electronics"
+   ],
+   "facts": [
+    [
+     "GIGAFAB sites in 2022",
+     "Fabs 12, 14, 15 and 18",
+     1
+    ],
+    [
+     "Capacity of these four in 2022",
+     "more than 11 million 12-inch wafers a year",
+     1
+    ],
+    [
+     "Arizona",
+     "first US fab makes chips with the N4 process",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/TSMC_Global_R%EF%BC%86D_Center_at_night.jpg/500px-TSMC_Global_R%EF%BC%86D_Center_at_night.jpg",
+     "w": 500,
+     "h": 334,
+     "fullW": 7360,
+     "fullH": 4912,
+     "alt": "TSMC's Global R&D Center in Hsinchu at night",
+     "by": "曾 成訓",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg"
+    }
+   ],
+   "videos": [
+    "divOKxuYklM"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "TSMC: Annual Report 2022 (PDF)",
+     "url": "https://investor.tsmc.com/sites/ir/annual-report/2022/2022%20Annual%20Report-E.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "NIST: TSMC Arizona",
+     "url": "https://www.nist.gov/chips/tsmc-arizona-phoenix"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: TSMC",
+     "url": "https://en.wikipedia.org/wiki/TSMC"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "gf-dresden",
+   "name": "GlobalFoundries Dresden",
+   "kind": "factory",
+   "maker": "GlobalFoundries",
+   "country": [
+    "Germany"
+   ],
+   "place": "Dresden",
+   "year": "GlobalFoundries since 2009",
+   "topics": [
+    "fab",
+    "manufacturing"
+   ],
+   "line": "One of Europe's largest chip factories, in the region that people call Silicon Saxony.",
+   "explain": [
+    "The factory in Dresden was built by AMD and became part of GlobalFoundries in 2009. Today it makes chips for many companies: not the very smallest transistors, but processes that cars, phones and industry need in large numbers.",
+    "One of its special processes uses wafers with a thin silicon film on glass (FD-SOI). Such chips save power and work well with radio signals."
+   ],
+   "how": [
+    "300 mm wafers arrive in closed boxes and are registered.",
+    "Automatic vehicles bring them to hundreds of machines.",
+    "Layer by layer transistors and wires are made.",
+    "Measuring stations between the steps find errors early.",
+    "Finished wafers are tested and sent to customers."
+   ],
+   "parts": [
+    [
+     "300 mm wafer lines",
+     "make all products of the site"
+    ],
+    [
+     "Clean rooms and labs",
+     "about 60,000 square metres"
+    ],
+    [
+     "Automatic transport",
+     "moves the wafer boxes"
+    ],
+    [
+     "Water and energy plants",
+     "supply the machines"
+    ]
+   ],
+   "process": [
+    "Transistors (front end)",
+    "Contacts",
+    "Metal wiring (back end)",
+    "Wafer test",
+    "Shipping to packaging companies"
+   ],
+   "processNote": "",
+   "uses": [
+    "Car electronics",
+    "Smartphones and radio chips",
+    "Industry and Internet of Things"
+   ],
+   "facts": [
+    [
+     "Capacity",
+     "up to 950,000 wafers of 300 mm a year",
+     1
+    ],
+    [
+     "People",
+     "about 3,000",
+     1
+    ],
+    [
+     "Plan",
+     "more than one million wafers a year by the end of 2028",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Aerial_photograph_of_Globalfoundries_Dresden.jpg/500px-Aerial_photograph_of_Globalfoundries_Dresden.jpg",
+     "w": 500,
+     "h": 361,
+     "fullW": 2000,
+     "fullH": 1445,
+     "alt": "The GlobalFoundries factory in Dresden from the air",
+     "by": "Fensterblick .",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Globalfoundries_Dresden.jpg"
+    }
+   ],
+   "videos": [
+    "UvluuAIiA50",
+    "5TJvPKOqxSU"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "GlobalFoundries: Dresden",
+     "url": "https://gf.com/manufacturing/dresden/"
+    },
+    {
+     "kind": "official",
+     "title": "GlobalFoundries: Investment in Dresden",
+     "url": "https://gf.com/news-and-events/news/globalfoundries-plans-billion-euro-investment-to-expand-chip-manufacturing-in-germany/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: GlobalFoundries",
+     "url": "https://en.wikipedia.org/wiki/GlobalFoundries"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "bosch-dresden",
+   "name": "Bosch wafer fab in Dresden",
+   "kind": "factory",
+   "maker": "Bosch",
+   "country": [
+    "Germany"
+   ],
+   "place": "Dresden",
+   "year": "opened in 2021",
+   "topics": [
+    "fab",
+    "manufacturing",
+    "cleanroom"
+   ],
+   "line": "A highly connected chip factory for cars that also exists as a digital twin.",
+   "explain": [
+    "A modern car needs many chips for brakes, airbags, engine and battery. Bosch opened this 300 mm factory in June 2021 to make more of them itself.",
+    "All machines, sensors and products are connected. Software looks for patterns in the data and warns before a machine fails. A digital twin, a computer model of the whole building, helps to plan changes without stopping work. In the 360° film you can look around yourself."
+   ],
+   "how": [
+    "Wafers move between the machines without people carrying them.",
+    "Every machine sends data all the time.",
+    "Software compares the data and marks unusual values.",
+    "Engineers check the wafer or service the machine early.",
+    "With data glasses, experts far away can help with repairs."
+   ],
+   "parts": [
+    [
+     "300 mm wafers",
+     "more chips from each round"
+    ],
+    [
+     "Clean room",
+     "automatic transport and filtered air"
+    ],
+    [
+     "Data centre",
+     "collects the production data"
+    ],
+    [
+     "Digital twin",
+     "3D model of the factory"
+    ]
+   ],
+   "process": [
+    "Oxidise, print, etch, implant and coat the wafer many times",
+    "Add metal wiring",
+    "Test the wafer",
+    "Send it to packaging"
+   ],
+   "processNote": "",
+   "uses": [
+    "Chips for cars",
+    "Power tools and home appliances"
+   ],
+   "facts": [
+    [
+     "Opened",
+     "7 June 2021",
+     1
+    ],
+    [
+     "Investment",
+     "about one billion euros",
+     1
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "DwkyqNS3cDE",
+    "uTb06c6LP7Y",
+    "Fo8TWPomHiQ"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Bosch: Opening of the wafer fab in Dresden",
+     "url": "https://www.bosch-presse.de/pressportal/de/en/bosch-opens-chip-factory-of-the-future-in-dresden-228736.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Bosch",
+     "url": "https://en.wikipedia.org/wiki/Bosch_(company)"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "infineon-villach",
+   "name": "Infineon power fab in Villach",
+   "kind": "factory",
+   "maker": "Infineon Technologies",
+   "country": [
+    "Austria"
+   ],
+   "place": "Villach",
+   "year": "opened in 2021",
+   "topics": [
+    "fab",
+    "wafer",
+    "transistor",
+    "cleanroom"
+   ],
+   "line": "Here wafers are ground until they are thinner than paper, because thin power chips waste less energy.",
+   "explain": [
+    "Power chips switch strong currents in cars, trains and solar plants. The current flows from the top of the chip to the bottom, so every micrometre of silicon that is not needed only makes heat. Infineon therefore makes the wafers very thin.",
+    "The factory opened in September 2021 and works closely with the one in Dresden. Robots take over work with the thin wafers; in one film, KUKA robots move them in the clean room."
+   ],
+   "how": [
+    "The front side of the wafer gets its switches as usual.",
+    "The wafer is glued to a carrier or held by a thick ring.",
+    "Its back is ground away until only a thin sheet is left.",
+    "The back gets its own dopants and a metal layer.",
+    "Robots move the sensitive wafers between the steps."
+   ],
+   "parts": [
+    [
+     "300 mm thin wafers",
+     "base for power chips"
+    ],
+    [
+     "Grinding machines",
+     "make the wafers thin"
+    ],
+    [
+     "Robots",
+     "move wafers and boxes"
+    ],
+    [
+     "Carrier systems",
+     "keep the thin silicon flat"
+    ]
+   ],
+   "process": [
+    "Build the switch cells on the front",
+    "Thin the wafer from the back",
+    "Implant and heat the back side",
+    "Add metal on both sides",
+    "Test, saw and ship"
+   ],
+   "processNote": "",
+   "uses": [
+    "Electric cars and chargers",
+    "Solar and wind power",
+    "Trains and industrial motors"
+   ],
+   "facts": [
+    [
+     "Opened",
+     "September 2021",
+     1
+    ],
+    [
+     "Investment",
+     "1.6 billion euros",
+     1
+    ],
+    [
+     "Sister factory for 300 mm thin wafers",
+     "Dresden",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Campeon_Luftbild.JPG/500px-Campeon_Luftbild.JPG",
+     "w": 500,
+     "h": 281,
+     "fullW": 4032,
+     "fullH": 2268,
+     "alt": "Infineon's head office Campeon near Munich from the air",
+     "by": "HardDisk",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Campeon_Luftbild.JPG"
+    }
+   ],
+   "videos": [
+    "eJTtBV2_7jc",
+    "SgWOk46eQTQ",
+    "Lxh7stAYnac",
+    "lW5bXNLt5XE"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Infineon Austria: Opening of the chip factory in Villach",
+     "url": "https://www.infineon.com/regional/austria/press-release/2021/mission-future"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Infineon Technologies",
+     "url": "https://en.wikipedia.org/wiki/Infineon_Technologies"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "ti-sherman",
+   "name": "Texas Instruments wafer fabs in Sherman",
+   "kind": "factory",
+   "maker": "Texas Instruments",
+   "country": [
+    "United States"
+   ],
+   "place": "Sherman, Texas",
+   "year": "production since 2025",
+   "topics": [
+    "fab",
+    "manufacturing"
+   ],
+   "line": "From an empty field to finished wafers in three and a half years.",
+   "explain": [
+    "Texas Instruments makes analog and embedded chips. They measure, control and supply power, and almost every device has some of them. They do not need the smallest transistors, but they are needed in huge numbers and for many years.",
+    "Building work in Sherman began in May 2022. In December 2025 the company reported that the first factory, SM1, had started production. Up to four connected factories are planned at the site."
+   ],
+   "how": [
+    "300 mm wafers go through the clean room in closed boxes.",
+    "Transistors, resistors and capacitors for analog circuits are built on them.",
+    "Copper or aluminium wires connect the parts.",
+    "Each chip on the wafer is tested with fine needles.",
+    "The wafer goes to packaging plants, partly owned by TI."
+   ],
+   "parts": [
+    [
+     "300 mm wafers",
+     "2.3 times the area of 200 mm wafers"
+    ],
+    [
+     "Clean room",
+     "automatic transport on rails"
+    ],
+    [
+     "Water recycling",
+     "uses rinse water again"
+    ],
+    [
+     "Test floor",
+     "checks every chip"
+    ]
+   ],
+   "process": [
+    "Build the shell and the clean room",
+    "Bring in and connect the machines",
+    "Run test wafers until the results are stable",
+    "Start production for customers"
+   ],
+   "processNote": "",
+   "uses": [
+    "Power supply chips",
+    "Sensors and motor control",
+    "Cars, machines and medical devices"
+   ],
+   "facts": [
+    [
+     "Start of building work",
+     "May 2022",
+     2
+    ],
+    [
+     "Start of production",
+     "announced on 17 December 2025",
+     1
+    ],
+    [
+     "Plan for the site",
+     "up to four connected fabs",
+     3
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/TI_signboard_Dallas.png/500px-TI_signboard_Dallas.png",
+     "w": 500,
+     "h": 369,
+     "fullW": 2070,
+     "fullH": 1527,
+     "alt": "Sign at the Texas Instruments site in Dallas",
+     "by": "Texas Instruments",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:TI_signboard_Dallas.png"
+    }
+   ],
+   "videos": [
+    "ycyip5q-AF8"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "TI: Production begins in Sherman (2025)",
+     "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2025/texas-instruments-begins-production-at-its-newest-300mm-semiconductor-manufacturing-facility-in-sherman-texas"
+    },
+    {
+     "kind": "official",
+     "title": "TI: Groundbreaking in Sherman (2022)",
+     "url": "https://www.ti.com/about-ti/newsroom/news-releases/2022/2022-05-18-texas-instruments-breaks-ground-on-new-300-mm-semiconductor-wafer-fabrication-plants-in-sherman--texas.html"
+    },
+    {
+     "kind": "official",
+     "title": "TI: Sherman, 300 mm wafer fabs",
+     "url": "https://www.ti.com/about-ti/company/ti-at-a-glance/manufacturing/sherman.html"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "micron-idaho",
+   "name": "Micron's memory fab ID1 in Boise",
+   "kind": "factory",
+   "maker": "Micron Technology",
+   "country": [
+    "United States"
+   ],
+   "place": "Boise, Idaho",
+   "year": "under construction since 2023",
+   "topics": [
+    "fab",
+    "cleanroom",
+    "memory"
+   ],
+   "line": "Watch a clean room for DRAM memory being built, from the first steel beam to the filter ceiling.",
+   "explain": [
+    "Most memory chips come from Asia. Micron is building a large new factory next to its head office and research centre in Boise, so that new memory can go from research to production in the same place.",
+    "The films show what a clean room needs: a steel frame that does not vibrate, thousands of filters in the ceiling, a raised floor for the air and space for the machines."
+   ],
+   "how": [
+    "A strong steel and concrete frame is built first, because machines must not shake.",
+    "The clean room gets a filter ceiling and a floor with holes.",
+    "Pipes for water, gases and chemicals are laid below.",
+    "The room is cleaned again and again, and the particles are counted.",
+    "Only then the first machines move in."
+   ],
+   "parts": [
+    [
+     "Steel frame",
+     "long spans without columns"
+    ],
+    [
+     "Filter ceiling",
+     "cleans the air"
+    ],
+    [
+     "Raised floor",
+     "lets the air flow down"
+    ],
+    [
+     "Utility building",
+     "makes ultrapure water and cooling"
+    ]
+   ],
+   "process": [
+    "Earthworks and foundations",
+    "Steel frame and roof",
+    "Clean-room walls, ceiling and floor",
+    "Machines and pipes",
+    "Test wafers"
+   ],
+   "processNote": "",
+   "uses": [
+    "DRAM for computers and phones",
+    "Memory for data centres"
+   ],
+   "facts": [
+    [
+     "Start of construction",
+     "October 2023",
+     1
+    ],
+    [
+     "First wafers expected",
+     "middle of 2027",
+     2
+    ],
+    [
+     "Clean room planned",
+     "about 600,000 square feet (56,000 square metres)",
+     3
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "l6o7VH8lJk4",
+    "drpMOrkvEC0"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Micron: Boise expansion",
+     "url": "https://my.micron.com/manufacturing-expansion/boise"
+    },
+    {
+     "kind": "official",
+     "title": "Micron: US investments and first concrete in New York (2026)",
+     "url": "https://investors.micron.com/news/press-release/2026/Micron-Accelerates-U-S--Investments-Pours-First-Concrete-at-New-York-Fab/default.aspx"
+    },
+    {
+     "kind": "paper",
+     "title": "NIST: Draft environmental assessment for Micron ID1 (PDF)",
+     "url": "https://www.nist.gov/system/files/documents/2024/07/10/2024-07-10%20Micron%20ID%20Draft%20EA-508C.pdf"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "rapidus",
+   "name": "Rapidus IIM-1",
+   "kind": "factory",
+   "maker": "Rapidus",
+   "country": [
+    "Japan"
+   ],
+   "place": "Chitose, Hokkaido",
+   "year": "pilot line since April 2025",
+   "topics": [
+    "fab",
+    "transistor",
+    "manufacturing"
+   ],
+   "line": "Japan's try to come back to the front of chip making, in a new factory next to an airport in the north.",
+   "explain": [
+    "In the 1980s Japan was the leader in memory chips. For the finest logic chips it now depends on others. Rapidus was founded in 2022 to change that, with know-how from IBM and imec.",
+    "The company treats wafers one by one instead of in groups. This gives more data from each wafer and shortens the waiting time, which helps customers who need small numbers quickly."
+   ],
+   "how": [
+    "A single wafer goes through each step instead of a batch of 25.",
+    "Sensors record data after every step.",
+    "Software uses the data to improve the next wafer.",
+    "Transistors with stacked nanosheets are built and tested."
+   ],
+   "parts": [
+    [
+     "EUV lithography",
+     "prints the finest layers"
+    ],
+    [
+     "Nanosheet transistors",
+     "2 nm generation, gate on all sides"
+    ],
+    [
+     "Single-wafer machines",
+     "treat one wafer at a time"
+    ],
+    [
+     "Automatic transport",
+     "moves wafers day and night"
+    ]
+   ],
+   "process": [
+    "Pilot line with test wafers",
+    "Working transistors in 2 nm technology",
+    "First designs with customers",
+    "Mass production, planned for 2027"
+   ],
+   "processNote": "",
+   "uses": [
+    "Processors for data centres",
+    "Special chips in small numbers"
+   ],
+   "facts": [
+    [
+     "Start of the pilot line",
+     "April 2025",
+     1
+    ],
+    [
+     "Working 2 nm transistors confirmed",
+     "July 2025",
+     1
+    ],
+    [
+     "Mass production planned",
+     "2027",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Rapidus_factory_under_construction.jpg/500px-Rapidus_factory_under_construction.jpg",
+     "w": 500,
+     "h": 375,
+     "fullW": 5184,
+     "fullH": 3888,
+     "alt": "The Rapidus factory in Chitose during construction",
+     "by": "どういたしまして",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Rapidus_factory_under_construction.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Rapidus: The reality of IIM-1",
+     "url": "https://www.rapidus.inc/en/interview/it0005/"
+    },
+    {
+     "kind": "official",
+     "title": "Rapidus: IIM",
+     "url": "https://www.rapidus.inc/en/iim/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Rapidus",
+     "url": "https://en.wikipedia.org/wiki/Rapidus"
+    }
+   ],
+   "learn": [
+    {
+     "title": "IBM Research: Introducing the 2 nm chip",
+     "url": "https://research.ibm.com/blog/2-nm-chip"
+    }
+   ]
+  },
+  {
+   "id": "imec",
+   "name": "imec, where chip makers do research together",
+   "kind": "lab",
+   "maker": "imec",
+   "country": [
+    "Belgium"
+   ],
+   "place": "Leuven",
+   "year": "founded in 1984",
+   "topics": [
+    "cleanroom",
+    "litho",
+    "transistor"
+   ],
+   "line": "Companies that compete in the shop share the cost of chip research here.",
+   "explain": [
+    "A new generation of chips costs billions before the first one is sold. At imec, chip makers, machine makers and universities work on the same problems years before production and share the results.",
+    "It began in 1984 with about 70 people and support from the government of Flanders. Its clean rooms for 300 mm wafers were enlarged in 2016 and hold the newest machines, often before any factory has them."
+   ],
+   "how": [
+    "Partners agree on a common research programme.",
+    "New machines and materials are tried on real wafers.",
+    "Experts of the partner companies work in the same clean room.",
+    "Each partner takes the results home for its own products."
+   ],
+   "parts": [
+    [
+     "300 mm clean rooms",
+     "research under factory conditions"
+    ],
+    [
+     "200 mm line",
+     "special chips, sensors and photonics"
+    ],
+    [
+     "Lithography centre",
+     "work with ASML on EUV"
+    ],
+    [
+     "Test and design labs",
+     "check new transistors"
+    ]
+   ],
+   "process": [
+    "Idea and simulation",
+    "Test structures on wafers",
+    "Electrical tests",
+    "Handover to the partners"
+   ],
+   "processNote": "",
+   "uses": [
+    "New transistor types",
+    "EUV lithography",
+    "Sensors for health and cars"
+   ],
+   "facts": [
+    [
+     "Founded",
+     "1984 with about 70 people",
+     1
+    ],
+    [
+     "New clean room in 2016",
+     "4,000 square metres, 12,000 in total",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "pKJh4U4tlPA"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "imec: History",
+     "url": "https://www.imec-int.com/en/about-imec/history"
+    },
+    {
+     "kind": "official",
+     "title": "imec: New clean room (2016)",
+     "url": "https://www.imec-int.com/en/articles/imec-opens-new-cleanroom-serving-the-global-semiconductor-industry-in-its-search-towards-the-ultimate-ic-technology"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: imec",
+     "url": "https://en.wikipedia.org/wiki/IMEC"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Six crucial steps of chip making",
+     "url": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    }
+   ]
+  },
+  {
+   "id": "scl-vikram",
+   "name": "Semi-Conductor Laboratory and the Vikram processor",
+   "kind": "factory",
+   "maker": "Semi-Conductor Laboratory (SCL) with ISRO",
+   "country": [
+    "India"
+   ],
+   "place": "Mohali, Punjab",
+   "year": "Vikram 3201 in 2025",
+   "topics": [
+    "fab",
+    "cpu",
+    "ic"
+   ],
+   "line": "India's own chip factory builds the processor that steers its rockets.",
+   "explain": [
+    "A rocket computer must work in cold, heat and strong vibration, and a country does not want to depend on others for it. The Semi-Conductor Laboratory in Mohali makes such chips in its own factory with 180 nanometre technology.",
+    "Its best-known chip is Vikram 3201, a 32-bit processor made with the space agency ISRO for launch vehicles. It follows the older 16-bit Vikram 1601. First samples flew in space on an experiment platform at the end of a rocket mission."
+   ],
+   "how": [
+    "ISRO's centre in Thiruvananthapuram designs the processor for its flight software.",
+    "SCL makes the masks and the wafers in Mohali.",
+    "Chips are put into a ceramic housing that stands heat and cold.",
+    "Every chip is tested between -55 °C and +125 °C.",
+    "First samples are tried on a real flight."
+   ],
+   "parts": [
+    [
+     "8-inch CMOS line",
+     "makes the wafers"
+    ],
+    [
+     "180 nm transistors",
+     "larger, robust and proven"
+    ],
+    [
+     "Ceramic package with 181 pins",
+     "protects the chip"
+    ],
+    [
+     "Floating-point unit",
+     "calculates the flight path"
+    ]
+   ],
+   "process": [
+    "Design and simulation",
+    "Wafer production in 180 nm CMOS",
+    "Packaging and test at SCL",
+    "Qualification for space",
+    "Flight test"
+   ],
+   "processNote": "",
+   "uses": [
+    "Navigation and control of launch vehicles",
+    "Satellites and defence",
+    "Training of Indian chip designers"
+   ],
+   "facts": [
+    [
+     "Technology",
+     "180 nm CMOS at SCL",
+     1
+    ],
+    [
+     "First lots handed over",
+     "5 March 2025",
+     1
+    ],
+    [
+     "Clock speed",
+     "100 MHz",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Semi-Conductor_Laboratory_-_Sector_72_-_SAS_Nagar_2016-08-07_8888.JPG/500px-Semi-Conductor_Laboratory_-_Sector_72_-_SAS_Nagar_2016-08-07_8888.JPG",
+     "w": 500,
+     "h": 332,
+     "fullW": 5831,
+     "fullH": 3875,
+     "alt": "The Semi-Conductor Laboratory in Mohali, India",
+     "by": "Biswarup Ganguly",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Semi-Conductor_Laboratory_-_Sector_72_-_SAS_Nagar_2016-08-07_8888.JPG"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "ISRO: 32-bit microprocessors for space",
+     "url": "https://www.isro.gov.in/vikram3201.html"
+    },
+    {
+     "kind": "official",
+     "title": "SCL: Vikram 3201 data sheet (PDF)",
+     "url": "https://www.scl.gov.in/products_pdf/SC1130-0_Information_sheet.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "Semi-Conductor Laboratory",
+     "url": "https://www.scl.gov.in/"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Nand to Tetris: build a computer, project by project",
+     "url": "https://www.nand2tetris.org/course"
+    }
+   ]
+  },
+  {
+   "id": "skywater-pdk",
+   "name": "SKY130, the open chip recipe",
+   "kind": "technology",
+   "maker": "SkyWater Technology with Google",
+   "country": [
+    "United States"
+   ],
+   "place": "Bloomington, Minnesota",
+   "year": "2020",
+   "topics": [
+    "fab",
+    "ic",
+    "riscv"
+   ],
+   "line": "The rules of a real chip factory, free on the internet, so that anyone can design a real chip.",
+   "explain": [
+    "To design a chip you need the rules of the factory: how thin a wire may be, how a transistor behaves, which layers exist. These files are called a process design kit, or PDK, and are usually secret.",
+    "In 2020 Google and SkyWater published the kit for a 130 nanometre process as open source. Since then students and hobby designers have drawn their own chips with free software and had them made."
+   ],
+   "how": [
+    "A designer describes the circuit in a hardware language.",
+    "Free tools turn it into logic gates from the open library.",
+    "The gates are placed and wired on the chip area.",
+    "Programs check the drawing against the factory rules.",
+    "Many small designs share one wafer, so each costs less."
+   ],
+   "parts": [
+    [
+     "Design rules",
+     "smallest sizes and distances"
+    ],
+    [
+     "Transistor models",
+     "for simulation"
+    ],
+    [
+     "Cell libraries",
+     "ready-made gates"
+    ],
+    [
+     "Example designs",
+     "help to begin"
+    ]
+   ],
+   "process": [
+    "Write and simulate the circuit",
+    "Synthesis, placement and wiring",
+    "Check of rules and connections",
+    "Mask making and wafer production at SkyWater",
+    "Packaging and test"
+   ],
+   "processNote": "",
+   "uses": [
+    "University courses",
+    "Open RISC-V chips",
+    "Low-cost prototypes"
+   ],
+   "facts": [
+    [
+     "Process",
+     "130 nm (SKY130)",
+     1
+    ],
+    [
+     "Licence",
+     "open source, Apache 2.0",
+     1
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "EczW2IWdnOM"
+   ],
+   "refs": [
+    {
+     "kind": "code",
+     "title": "GitHub: google/skywater-pdk",
+     "url": "https://github.com/google/skywater-pdk"
+    },
+    {
+     "kind": "official",
+     "title": "SkyWater PDK documentation",
+     "url": "https://skywater-pdk.readthedocs.io/en/main/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: SkyWater Technology",
+     "url": "https://en.wikipedia.org/wiki/SkyWater_Technology"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Tiny Tapeout: from idea to chip",
+     "url": "https://tinytapeout.com/"
+    }
+   ]
+  },
+  {
+   "id": "first-transistor",
+   "name": "The first transistor",
+   "kind": "component",
+   "maker": "Bell Labs (John Bardeen, Walter Brattain, William Shockley)",
+   "country": [
+    "United States"
+   ],
+   "place": "Murray Hill, New Jersey",
+   "year": "1947",
+   "topics": [
+    "transistor",
+    "material"
+   ],
+   "line": "A piece of germanium, two gold contacts and a spring: in December 1947 a solid crystal made a signal stronger.",
+   "explain": [
+    "Before 1947, radios and telephones used vacuum tubes to make weak signals stronger. Tubes were large, hot and burnt out. At Bell Labs John Bardeen and Walter Brattain looked for a solid replacement.",
+    "Their device was made by hand. A plastic wedge pressed two strips of gold foil, very close together, onto a slab of germanium. A small current at one contact controlled a larger one at the other. That is what every transistor does to this day."
+   ],
+   "how": [
+    "The germanium has a few extra electrons, so it conducts a little.",
+    "A small current at the first contact brings positive charges into the surface.",
+    "These charges reach the second contact, which is only a hair's width away.",
+    "There they let a much larger current flow.",
+    "A weak signal at the input becomes a strong copy at the output."
+   ],
+   "parts": [
+    [
+     "Germanium slab",
+     "the semiconductor"
+    ],
+    [
+     "Two gold contacts",
+     "input and output"
+    ],
+    [
+     "Plastic wedge",
+     "holds the contacts close together"
+    ],
+    [
+     "Metal base",
+     "third connection"
+    ],
+    [
+     "Spring",
+     "presses everything together"
+    ]
+   ],
+   "process": [
+    "Wrap a plastic wedge with gold foil",
+    "Cut the foil at the tip, so that two contacts appear",
+    "Press the wedge onto the germanium with a spring",
+    "Connect the batteries and measure"
+   ],
+   "processNote": "",
+   "uses": [
+    "First hearing aids and radios with transistors",
+    "Replaced soon by junction transistors, which were easier to make"
+   ],
+   "facts": [
+    [
+     "Key experiment",
+     "16 December 1947",
+     3
+    ],
+    [
+     "Shown to the managers of Bell Labs",
+     "23 December 1947",
+     1
+    ],
+    [
+     "Nobel Prize in Physics",
+     "1956 for Shockley, Bardeen and Brattain",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Replica-of-first-transistor.jpg",
+     "w": 500,
+     "h": 448,
+     "fullW": 500,
+     "fullH": 448,
+     "alt": "Replica of the first transistor from 1947",
+     "by": "Federal employee",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg"
+    }
+   ],
+   "videos": [
+    "LRJZtuqCoMw"
+   ],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Demonstration on 23 December 1947",
+     "url": "https://www.computerhistory.org/tdih/december/23/"
+    },
+    {
+     "kind": "official",
+     "title": "Nokia Bell Labs: 1956 Nobel Prize in Physics",
+     "url": "https://www.bell-labs.com/about/awards/1956-nobel-prize-physics/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Point-contact transistor",
+     "url": "https://en.wikipedia.org/wiki/Point-contact_transistor"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: Inventing the transistor",
+     "url": "https://www.computerhistory.org/revolution/digital-logic/12/273"
+    }
+   ]
+  },
+  {
+   "id": "mosfet",
+   "name": "MOSFET, the most common transistor",
+   "kind": "component",
+   "maker": "Bell Labs (Mohamed Atalla, Dawon Kahng)",
+   "country": [
+    "United States"
+   ],
+   "place": "",
+   "year": "1959 to 1960",
+   "topics": [
+    "transistor",
+    "ic"
+   ],
+   "line": "A switch without moving parts, opened and closed by a voltage. Billions of them work in every phone.",
+   "explain": [
+    "A MOSFET has a gate that lies on a very thin layer of glass. The gate touches nothing, so almost no current flows into it. Its voltage alone decides whether current can pass below it.",
+    "This makes the MOSFET easy to shrink and cheap to repeat, and it needs very little power while it waits. Atalla and Kahng showed the first working one at Bell Labs in 1960. Large versions switch motors and power supplies, tiny ones calculate in chips."
+   ],
+   "how": [
+    "Source and drain are two areas that conduct well. Between them lies silicon that does not.",
+    "A voltage at the gate pulls electrons to the surface below it.",
+    "They form a thin conducting channel from source to drain.",
+    "Without the voltage the channel disappears, and the switch is open.",
+    "Two kinds, NMOS and PMOS, work in pairs (CMOS), so that hardly any current is wasted."
+   ],
+   "parts": [
+    [
+     "Gate",
+     "controls the switch"
+    ],
+    [
+     "Gate oxide",
+     "very thin insulator"
+    ],
+    [
+     "Source and drain",
+     "the two ends of the switch"
+    ],
+    [
+     "Body",
+     "the silicon below"
+    ],
+    [
+     "Package, here D2PAK",
+     "carries heat away from power MOSFETs"
+    ]
+   ],
+   "process": [
+    "Grow the gate oxide on clean silicon",
+    "Form the gate",
+    "Implant source and drain next to it",
+    "Cover with glass, open the contacts and add metal"
+   ],
+   "processNote": "",
+   "uses": [
+    "Logic in every processor",
+    "Power supplies and motor drives",
+    "Memory cells"
+   ],
+   "facts": [
+    [
+     "First demonstration",
+     "1960, Kahng and Atalla",
+     1
+    ],
+    [
+     "Terminals",
+     "gate, source, drain and body",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/D2PAK.JPG/500px-D2PAK.JPG",
+     "w": 500,
+     "h": 365,
+     "fullW": 1110,
+     "fullH": 810,
+     "alt": "Two power MOSFETs in D2PAK housings for circuit boards",
+     "by": "Cyril Buttay",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:D2PAK.JPG"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: MOS transistor demonstrated (1960)",
+     "url": "https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: MOSFET",
+     "url": "https://en.wikipedia.org/wiki/MOSFET"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Microelectronic Devices and Circuits",
+     "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/"
+    }
+   ]
+  },
+  {
+   "id": "planar-process",
+   "name": "The planar process",
+   "kind": "technology",
+   "maker": "Fairchild Semiconductor (Jean Hoerni, Robert Noyce)",
+   "country": [
+    "United States"
+   ],
+   "place": "Palo Alto, California",
+   "year": "1959",
+   "topics": [
+    "manufacturing",
+    "ic",
+    "transistor"
+   ],
+   "line": "Leave the glass on the silicon: this simple idea made it possible to print whole circuits.",
+   "explain": [
+    "Early transistors were etched into small hills, and dirt on the open edges ruined them. Jean Hoerni kept the layer of silicon dioxide on the surface and built the transistor below it. Everything stayed flat and protected.",
+    "On such a flat surface Robert Noyce could lay metal lines over the glass and connect several parts. That is the integrated circuit as it is still made today: layer by layer, with light and chemistry."
+   ],
+   "how": [
+    "Silicon is covered with a layer of its own glass.",
+    "Windows are opened in the glass with photolithography.",
+    "Dopants enter through the windows and form the parts of the transistor.",
+    "New glass covers the sensitive borders at once.",
+    "Metal is laid on top and touches the silicon only where windows are open."
+   ],
+   "parts": [
+    [
+     "Silicon wafer",
+     "base of all parts"
+    ],
+    [
+     "Silicon dioxide",
+     "mask during production, protection afterwards"
+    ],
+    [
+     "Dopants",
+     "make the areas of the transistor"
+    ],
+    [
+     "Aluminium lines",
+     "connect the parts"
+    ]
+   ],
+   "process": [
+    "Oxidise the wafer",
+    "Print and etch the windows",
+    "Diffuse the dopants",
+    "Repeat with the next mask",
+    "Deposit and pattern the metal"
+   ],
+   "processNote": "",
+   "uses": [
+    "All integrated circuits",
+    "Transistors and diodes that last for decades"
+   ],
+   "facts": [
+    [
+     "First planar transistor",
+     "March 1959",
+     1
+    ],
+    [
+     "Metal lines over the oxide",
+     "idea of Robert Noyce, 1959",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/74LS244_F_8314_annotated_sm.jpg/500px-74LS244_F_8314_annotated_sm.jpg",
+     "w": 500,
+     "h": 326,
+     "fullW": 4096,
+     "fullH": 2670,
+     "alt": "Under the microscope: a simple logic chip with its parts marked",
+     "by": "Robert.Baruch",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:74LS244_F_8314_annotated_sm.jpg"
+    }
+   ],
+   "videos": [
+    "aaSmQVjJprg"
+   ],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Invention of the planar process",
+     "url": "https://www.computerhistory.org/siliconengine/invention-of-the-planar-manufacturing-process/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Planar process",
+     "url": "https://en.wikipedia.org/wiki/Planar_process"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: The Silicon Engine",
+     "url": "https://www.computerhistory.org/siliconengine/timeline/"
+    }
+   ]
+  },
+  {
+   "id": "finfet",
+   "name": "FinFET: Intel's 22 nm Tri-Gate transistor",
+   "kind": "technology",
+   "maker": "Intel; research at Hitachi and UC Berkeley",
+   "country": [
+    "United States",
+    "Japan"
+   ],
+   "place": "",
+   "year": "announced in 2011",
+   "topics": [
+    "transistor",
+    "cpu",
+    "manufacturing"
+   ],
+   "line": "When flat transistors began to leak, engineers turned the channel up on its edge, like a fin.",
+   "explain": [
+    "The smaller a flat transistor gets, the worse its gate can close it. Current leaks through below, and the chip becomes hot even when it does nothing.",
+    "In a FinFET the channel is a thin wall of silicon that stands up from the wafer. The gate wraps around three sides of it and holds the current much better. Hitachi researchers built the first one in 1989; Intel announced it for mass production in May 2011."
+   ],
+   "how": [
+    "A thin fin of silicon stands upright on the wafer.",
+    "The gate covers its left side, right side and top.",
+    "Voltage at the gate opens a channel on all three sides.",
+    "Without voltage the thin fin is emptied of electrons, so little leaks.",
+    "Several fins side by side give more current."
+   ],
+   "parts": [
+    [
+     "Silicon fin",
+     "the channel"
+    ],
+    [
+     "Metal gate with a special insulator",
+     "controls three sides"
+    ],
+    [
+     "Source and drain",
+     "grown at the ends of the fin"
+    ],
+    [
+     "Glass between the fins",
+     "keeps them apart"
+    ]
+   ],
+   "process": [
+    "Etch the fins into the silicon",
+    "Fill the gaps with glass and etch it back",
+    "Form a temporary gate",
+    "Grow source and drain",
+    "Replace the temporary gate with metal"
+   ],
+   "processNote": "",
+   "uses": [
+    "Processors and graphics chips from the 22 nm generation on",
+    "Phone chips",
+    "Many modern processes down to 3 nm"
+   ],
+   "facts": [
+    [
+     "Announcement by Intel",
+     "May 2011, 22 nm",
+     1
+    ],
+    [
+     "Gate",
+     "on three sides of the fin",
+     1
+    ],
+    [
+     "First transistor of this type",
+     "Hitachi, 1989",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "d9SWNLZvA8g"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Intel: 22 nm transistor technology (PDF)",
+     "url": "https://www.intel.com/content/dam/www/public/us/en/documents/presentation/revolutionary-22nm-transistor-technology-presentation.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Fin field-effect transistor",
+     "url": "https://en.wikipedia.org/wiki/Fin_field-effect_transistor"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Microelectronic Devices and Circuits",
+     "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/"
+    }
+   ]
+  },
+  {
+   "id": "ibm-2nm",
+   "name": "IBM's 2 nm nanosheet chip",
+   "kind": "technology",
+   "maker": "IBM Research",
+   "country": [
+    "United States"
+   ],
+   "place": "Albany, New York",
+   "year": "2021",
+   "topics": [
+    "transistor",
+    "manufacturing"
+   ],
+   "line": "Stacked sheets of silicon, each only a few atoms high, with the gate around every one of them.",
+   "explain": [
+    "A fin can only be made so thin before it breaks or behaves differently from its neighbours. The next step is to lay thin sheets of silicon on top of each other and let the gate surround each one completely.",
+    "In May 2021 IBM showed a test chip with such nanosheet transistors, made in its research centre in Albany. Names like 2 nm are the name of a generation today, not the length of a part on the chip."
+   ],
+   "how": [
+    "Thin layers of silicon and silicon-germanium are grown in turns.",
+    "The silicon-germanium is etched away later, and free silicon sheets remain.",
+    "Gate material fills the space around every sheet.",
+    "Current flows through all sheets at once.",
+    "Wider sheets give more current, narrow ones save power."
+   ],
+   "parts": [
+    [
+     "Silicon nanosheets",
+     "the channels"
+    ],
+    [
+     "Gate metal and insulator",
+     "around every sheet"
+    ],
+    [
+     "Inner spacers",
+     "separate gate and source"
+    ],
+    [
+     "EUV lithography",
+     "prints the fine layers"
+    ]
+   ],
+   "process": [
+    "Grow the stack of layers",
+    "Etch it into narrow towers",
+    "Form source and drain",
+    "Remove the silicon-germanium",
+    "Fill in the gate and add the wiring"
+   ],
+   "processNote": "",
+   "uses": [
+    "Basis for processes of several chip makers",
+    "Future processors for phones and servers"
+   ],
+   "facts": [
+    [
+     "Transistors on a chip of fingernail size",
+     "about 50 billion",
+     2
+    ],
+    [
+     "Compared with 7 nm chips",
+     "45 percent more speed or 75 percent less energy, projected by IBM",
+     2
+    ],
+    [
+     "Shown",
+     "6 May 2021",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "WnixQGx4aIY"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "IBM Research: Introducing the 2 nm chip",
+     "url": "https://research.ibm.com/blog/2-nm-chip"
+    },
+    {
+     "kind": "official",
+     "title": "IBM Newsroom: 2 nanometer chip technology (2021)",
+     "url": "https://newsroom.ibm.com/2021-05-06-IBM-Unveils-Worlds-First-2-Nanometer-Chip-Technology,-Opening-a-New-Frontier-for-Semiconductors"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Rapidus: What are 2 nm semiconductors?",
+     "url": "https://www.rapidus.inc/en/tech/te0006/"
+    }
+   ]
+  },
+  {
+   "id": "igbt",
+   "name": "IGBT power module",
+   "kind": "component",
+   "maker": "Invented by B. Jayant Baliga at General Electric; module by Mitsubishi Electric",
+   "country": [
+    "United States",
+    "Japan"
+   ],
+   "place": "",
+   "year": "1980s to today",
+   "topics": [
+    "transistor",
+    "package",
+    "material"
+   ],
+   "line": "The strong switch in trains, wind turbines and induction cookers: easy to control, made for high power.",
+   "explain": [
+    "A MOSFET is easy to control but wastes energy at high voltage. A bipolar transistor carries large currents but needs a strong control current. The insulated-gate bipolar transistor, or IGBT, joins the good sides of both.",
+    "A module holds several IGBT chips and diodes on a ceramic plate. The module in the photo switches up to 1,200 amperes and blocks 3,300 volts, enough for a train."
+   ],
+   "how": [
+    "A voltage at the insulated gate opens a channel, as in a MOSFET.",
+    "The channel feeds a bipolar transistor below it.",
+    "This fills the thick silicon layer with charges, and it conducts very well.",
+    "To switch off, the gate is emptied and the charges must leave first.",
+    "Fast switching in pulses gives the motor exactly the power it needs."
+   ],
+   "parts": [
+    [
+     "IGBT chips",
+     "do the switching"
+    ],
+    [
+     "Diodes",
+     "take over the current when the switch is off"
+    ],
+    [
+     "Ceramic plate with copper",
+     "insulates and carries heat away"
+    ],
+    [
+     "Thick bond wires",
+     "connect the chips"
+    ],
+    [
+     "Plastic housing with gel",
+     "protects the parts"
+    ]
+   ],
+   "process": [
+    "Build the cells on a thin wafer",
+    "Thin the wafer and dope its back",
+    "Solder chips to the ceramic plate",
+    "Bond the wires",
+    "Fill with gel, close and test"
+   ],
+   "processNote": "",
+   "uses": [
+    "Electric trains and cars",
+    "Wind and solar power",
+    "Induction cookers and industrial motors"
+   ],
+   "facts": [
+    [
+     "Inventor honoured",
+     "B. Jayant Baliga, National Inventors Hall of Fame",
+     1
+    ],
+    [
+     "Module in the photo",
+     "3,300 V and 1,200 A",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/IGBT_3300V_1200A_Mitsubishi.jpg/500px-IGBT_3300V_1200A_Mitsubishi.jpg",
+     "w": 500,
+     "h": 353,
+     "fullW": 525,
+     "fullH": 371,
+     "alt": "An IGBT module for 3,300 volts and 1,200 amperes",
+     "by": "User:ArséniureDeGallium (2005)",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:IGBT_3300V_1200A_Mitsubishi.jpg"
+    }
+   ],
+   "videos": [
+    "lW5bXNLt5XE"
+   ],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "National Inventors Hall of Fame: Bantval Jayant Baliga",
+     "url": "https://www.invent.org/inductees/bantval-jayant-baliga"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Insulated-gate bipolar transistor",
+     "url": "https://en.wikipedia.org/wiki/Insulated-gate_bipolar_transistor"
+    },
+    {
+     "kind": "official",
+     "title": "onsemi: IGBT applications handbook (PDF)",
+     "url": "https://www.onsemi.com/pub/collateral/hbd871-d.pdf"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Power Electronics",
+     "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/"
+    }
+   ]
+  },
+  {
+   "id": "kilby-ic",
+   "name": "Kilby's first integrated circuit",
+   "kind": "chip",
+   "maker": "Texas Instruments (Jack Kilby)",
+   "country": [
+    "United States"
+   ],
+   "place": "Dallas, Texas",
+   "year": "1958",
+   "topics": [
+    "ic",
+    "transistor"
+   ],
+   "line": "All parts of a circuit in one piece of germanium, held together with wax and wires.",
+   "explain": [
+    "In 1958 a computer was made of thousands of single parts that people soldered together by hand. Jack Kilby was new at Texas Instruments and stayed in the laboratory while the others were on holiday. His idea was to make every part, even resistors and capacitors, from the same semiconductor.",
+    "On 12 September 1958 he showed a small bar of germanium with a circuit on it. When he pressed the switch, a wave appeared on the screen. In 2000 he received the Nobel Prize in Physics."
+   ],
+   "how": [
+    "One bar of germanium holds a transistor, resistors and a capacitor.",
+    "The parts are separated by etching.",
+    "Fine gold wires connect them above the surface.",
+    "The circuit makes a steady oscillation from a constant voltage."
+   ],
+   "parts": [
+    [
+     "Germanium bar",
+     "holds all parts, 7/16 by 1/16 inch"
+    ],
+    [
+     "Gold wires",
+     "connections, still fixed by hand"
+    ],
+    [
+     "Glass plate",
+     "carries the bar"
+    ]
+   ],
+   "process": [
+    "Take a prepared piece of germanium",
+    "Etch the parts",
+    "Fix it on glass",
+    "Connect it by hand with thin wires"
+   ],
+   "processNote": "",
+   "uses": [
+    "Proof that a whole circuit fits into one piece",
+    "Soon after: chips for rockets, computers and the pocket calculator"
+   ],
+   "facts": [
+    [
+     "First demonstration",
+     "12 September 1958",
+     1
+    ],
+    [
+     "Size of the germanium",
+     "7/16 by 1/16 inch (11 by 1.6 mm)",
+     1
+    ],
+    [
+     "Nobel Prize in Physics",
+     "2000",
+     3
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "rF3FWHQa-wM"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Texas Instruments: The chip that changed the world",
+     "url": "https://www.ti.com/about-ti/newsroom/company-blog/the-chip-that-changed-the-world.html"
+    },
+    {
+     "kind": "museum",
+     "title": "ETHW: First semiconductor integrated circuit, IEEE Milestone",
+     "url": "https://ethw.org/Milestones:First_Semiconductor_Integrated_Circuit_(IC),_1958"
+    },
+    {
+     "kind": "official",
+     "title": "Nobel Prize in Physics 2000",
+     "url": "https://www.nobelprize.org/prizes/physics/2000/summary/"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: The Silicon Engine",
+     "url": "https://www.computerhistory.org/siliconengine/timeline/"
+    }
+   ]
+  },
+  {
+   "id": "apollo-agc",
+   "name": "Apollo Guidance Computer",
+   "kind": "chip",
+   "maker": "MIT Instrumentation Laboratory and Raytheon, with chips from Fairchild",
+   "country": [
+    "United States"
+   ],
+   "place": "Cambridge, Massachusetts",
+   "year": "1960s",
+   "topics": [
+    "ic",
+    "cpu",
+    "memory"
+   ],
+   "line": "Thousands of the simplest possible chips, all the same kind, took people to the Moon and back.",
+   "explain": [
+    "The computer in the Apollo spacecraft had to be small, light and absolutely reliable. In 1962 MIT chose integrated circuits, which were almost new and expensive. The whole computer was built from one single type of logic gate.",
+    "About 4,000 chips from Fairchild were used in the first version. Because NASA bought so many, factories learned to make them better and cheaper. That helped the whole chip industry to grow."
+   ],
+   "how": [
+    "Astronauts typed numbers for actions and things on a small keyboard.",
+    "The computer read sensors for position and speed.",
+    "It calculated the course and controlled the engines.",
+    "The programs were woven into rope memory: a wire through a magnetic core meant one, a wire around it zero.",
+    "If there was too much work, it dropped the less important tasks and went on."
+   ],
+   "parts": [
+    [
+     "NOR-gate chips",
+     "all logic from one type"
+    ],
+    [
+     "Rope memory",
+     "holds the programs, woven by hand"
+    ],
+    [
+     "Core memory",
+     "holds changing numbers"
+    ],
+    [
+     "Keyboard and display (DSKY)",
+     "connection to the astronauts"
+    ],
+    [
+     "Sealed metal case",
+     "protects against moisture and heat"
+    ]
+   ],
+   "process": [
+    "Test every chip and reject all that differ",
+    "Weld the chips into modules",
+    "Weave the program memory",
+    "Seal the modules in plastic and test them with vibration and heat"
+   ],
+   "processNote": "",
+   "uses": [
+    "Navigation and landing in the Apollo missions",
+    "Example for fly-by-wire control of aircraft"
+   ],
+   "facts": [
+    [
+     "Logic",
+     "about 4,000 three-input NOR-gate chips in the first design",
+     1
+    ],
+    [
+     "Chips used in the whole programme",
+     "about 200,000",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Agc_view.jpg/500px-Agc_view.jpg",
+     "w": 500,
+     "h": 342,
+     "fullW": 2709,
+     "fullH": 1854,
+     "alt": "The Apollo Guidance Computer with its keyboard and display",
+     "by": "The original uploader was Grabert at German Wikipedia .",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:Agc_view.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Aerospace systems and the first ICs",
+     "url": "https://www.computerhistory.org/siliconengine/aerospace-systems-are-first-the-applications-for-ics-in-computers/"
+    },
+    {
+     "kind": "official",
+     "title": "MIT News: Behind the scenes of the Apollo mission",
+     "url": "https://news.mit.edu/2019/behind-scenes-apollo-mission-0718"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Apollo Guidance Computer",
+     "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+    }
+   ],
+   "learn": [
+    {
+     "title": "GitHub: Apollo 11 source code",
+     "url": "https://github.com/chrislgarry/Apollo-11"
+    }
+   ]
+  },
+  {
+   "id": "ne555",
+   "name": "The 555 timer",
+   "kind": "chip",
+   "maker": "Signetics (Hans Camenzind)",
+   "country": [
+    "United States"
+   ],
+   "place": "",
+   "year": "designed in 1971, sold since 1972",
+   "topics": [
+    "ic",
+    "transistor"
+   ],
+   "line": "Eight pins, a resistor and a capacitor: probably the first chip that many hobby builders ever use.",
+   "explain": [
+    "The 555 makes a pulse or a steady beat. How long it lasts depends only on a resistor and a capacitor outside the chip, not on the battery voltage. This makes it forgiving and useful for almost anything that blinks, beeps or waits.",
+    "Hans Camenzind designed it in 1971 for Signetics and drew the layout by hand. More than fifty years later it is still made by many companies."
+   ],
+   "how": [
+    "A capacitor is slowly charged through a resistor.",
+    "Two comparators watch its voltage. One reacts at one third, the other at two thirds of the supply.",
+    "They set and reset a small memory, the flip-flop.",
+    "The flip-flop switches the output and a transistor that empties the capacitor.",
+    "Then the cycle begins again."
+   ],
+   "parts": [
+    [
+     "Three 5 kΩ resistors",
+     "divide the supply voltage"
+    ],
+    [
+     "Two comparators",
+     "watch the capacitor"
+    ],
+    [
+     "Flip-flop",
+     "remembers the state"
+    ],
+    [
+     "Discharge transistor",
+     "empties the capacitor"
+    ],
+    [
+     "Output stage",
+     "drives a lamp or loudspeaker"
+    ]
+   ],
+   "process": [
+    "Bipolar chip process on silicon",
+    "Test on the wafer",
+    "Bond the chip into a plastic housing with eight pins"
+   ],
+   "processNote": "",
+   "uses": [
+    "Blinking lights and alarms",
+    "Timers and motor control",
+    "Teaching electronics"
+   ],
+   "facts": [
+    [
+     "Designer",
+     "Hans Camenzind, 1971, for Signetics",
+     1
+    ],
+    [
+     "On the market",
+     "since 1972",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Signetics_NE555N.JPG/500px-Signetics_NE555N.JPG",
+     "w": 500,
+     "h": 375,
+     "fullW": 800,
+     "fullH": 600,
+     "alt": "A Signetics NE555N timer chip",
+     "by": "de:User:Stefan506",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Signetics_NE555N.JPG"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: 555 timer IC",
+     "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+    },
+    {
+     "kind": "press",
+     "title": "IEEE Spectrum: 25 microchips that shook the world",
+     "url": "https://spectrum.ieee.org/25-microchips-that-shook-the-world"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Texas Instruments: NE555 product page and data sheet",
+     "url": "https://www.ti.com/product/NE555"
+    }
+   ]
+  },
+  {
+   "id": "cmos-image-sensor",
+   "name": "CMOS image sensor",
+   "kind": "chip",
+   "maker": "NASA Jet Propulsion Laboratory (Eric Fossum) and others",
+   "country": [
+    "United States",
+    "Japan"
+   ],
+   "place": "Pasadena, California",
+   "year": "1990s",
+   "topics": [
+    "ic",
+    "transistor"
+   ],
+   "line": "The camera chip in almost every phone, first made small for spacecraft.",
+   "explain": [
+    "Older camera chips, called CCDs, need special factories and much power. At NASA's Jet Propulsion Laboratory Eric Fossum's team put an amplifier into every pixel. Then the sensor could be made like a normal chip, together with its control circuits.",
+    "NASA wanted small cameras for spacecraft. The same idea made cameras cheap enough for phones, cars and medicine."
+   ],
+   "how": [
+    "Light hits a photodiode in each pixel and frees electrons.",
+    "The electrons are collected for a short time.",
+    "Transistors inside the pixel turn the charge into a voltage and amplify it.",
+    "Rows are read one after the other, and converters turn the voltage into numbers.",
+    "Colour filters in red, green and blue let a computer work out the colours."
+   ],
+   "parts": [
+    [
+     "Photodiode",
+     "catches the light"
+    ],
+    [
+     "Pixel transistors",
+     "reset, amplify and select"
+    ],
+    [
+     "Micro-lenses and colour filters",
+     "guide and sort the light"
+    ],
+    [
+     "Converters",
+     "turn voltages into numbers"
+    ]
+   ],
+   "process": [
+    "Make the photodiodes and transistors like in other CMOS chips",
+    "Add the metal wiring",
+    "For better light, thin the wafer and turn it over",
+    "Add colour filters and lenses",
+    "Test, cut and package under glass"
+   ],
+   "processNote": "",
+   "uses": [
+    "Phones and cameras",
+    "Cars and robots",
+    "Medicine and spacecraft"
+   ],
+   "facts": [
+    [
+     "Development at JPL",
+     "1990s, led by Eric Fossum",
+     1
+    ],
+    [
+     "Difference to a CCD",
+     "an amplifier in every pixel",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Matrixw.jpg/500px-Matrixw.jpg",
+     "w": 500,
+     "h": 420,
+     "fullW": 800,
+     "fullH": 672,
+     "alt": "An image sensor on a flexible circuit",
+     "by": "Filya1",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Matrixw.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "NASA Spinoff: CMOS sensors enable phone cameras",
+     "url": "https://spinoff.nasa.gov/Spinoff2017/cg_1.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Active-pixel sensor",
+     "url": "https://en.wikipedia.org/wiki/Active-pixel_sensor"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Image sensor",
+     "url": "https://en.wikipedia.org/wiki/Image_sensor"
+    }
+   ]
+  },
+  {
+   "id": "ccd",
+   "name": "CCD image sensor",
+   "kind": "chip",
+   "maker": "Bell Labs (Willard Boyle, George Smith); chip shown by NASA JPL",
+   "country": [
+    "United States"
+   ],
+   "place": "Murray Hill, New Jersey",
+   "year": "1969",
+   "topics": [
+    "ic",
+    "memory"
+   ],
+   "line": "Buckets of electrons are passed from hand to hand to the exit: this is how telescopes see faint stars.",
+   "explain": [
+    "In October 1969 Willard Boyle and George Smith at Bell Labs sketched a new kind of memory in less than an hour. Charges sit in rows under small electrodes and can be moved step by step. Soon it was clear that light can fill these buckets too.",
+    "For decades CCDs were the best eyes for cameras and telescopes. They are still used where very little light must be measured exactly. Boyle and Smith received the Nobel Prize in 2009."
+   ],
+   "how": [
+    "Light frees electrons in the silicon.",
+    "Voltages on small electrodes hold them like water in buckets.",
+    "After the exposure the voltages change in turn, and each bucket is poured into the next.",
+    "At the edge the charges are measured one after the other.",
+    "A computer puts the numbers together to a picture."
+   ],
+   "parts": [
+    [
+     "Silicon chip",
+     "turns light into electrons"
+    ],
+    [
+     "Electrodes",
+     "hold and move the charges"
+    ],
+    [
+     "Output amplifier",
+     "measures each packet"
+    ],
+    [
+     "Cooling",
+     "lowers the noise in telescopes"
+    ]
+   ],
+   "process": [
+    "Make the electrodes in several layers on oxide",
+    "Thin the back of the chip for blue and ultraviolet light",
+    "Treat the back so that it does not trap electrons",
+    "Package under glass or in a vacuum housing"
+   ],
+   "processNote": "",
+   "uses": [
+    "Telescopes and space probes",
+    "Microscopes and X-ray pictures",
+    "Older digital cameras"
+   ],
+   "facts": [
+    [
+     "Invention",
+     "17 October 1969",
+     1
+    ],
+    [
+     "Nobel Prize in Physics",
+     "2009, Boyle and Smith",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Delta-Doped_Charged_Coupled_Devices_%28CCD%29_for_Ultra-Violet_and_Visible_Detection.jpg/500px-Delta-Doped_Charged_Coupled_Devices_%28CCD%29_for_Ultra-Violet_and_Visible_Detection.jpg",
+     "w": 500,
+     "h": 456,
+     "fullW": 2061,
+     "fullH": 1878,
+     "alt": "A CCD chip for ultraviolet and visible light from NASA's Jet Propulsion Laboratory",
+     "by": "NASA/JPL",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:Delta-Doped_Charged_Coupled_Devices_(CCD)_for_Ultra-Violet_and_Visible_Detection.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Nobel lecture: The invention and early history of the CCD (PDF)",
+     "url": "https://www.nobelprize.org/uploads/2018/06/smith_lecture.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Charge-coupled device",
+     "url": "https://en.wikipedia.org/wiki/Charge-coupled_device"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Image sensor",
+     "url": "https://en.wikipedia.org/wiki/Image_sensor"
+    }
+   ]
+  },
+  {
+   "id": "fpga",
+   "name": "FPGA, the chip you can rewire",
+   "kind": "chip",
+   "maker": "Xilinx (XC2064); board in the photo with a chip from Altera",
+   "country": [
+    "United States"
+   ],
+   "place": "San Jose, California",
+   "year": "1985",
+   "topics": [
+    "ic",
+    "cpu"
+   ],
+   "line": "A chip whose circuits are loaded like a program and can be changed after it is sold.",
+   "explain": [
+    "A normal chip does what its masks say, for ever. A field-programmable gate array holds thousands of small logic blocks and switches between them. A file decides what each block does and how they are connected.",
+    "Ross Freeman, one of the founders of Xilinx, had this idea when transistors were still expensive. He was sure that they would become cheap. The first product, the XC2064 of 1985, had 64 logic blocks. Today's chips have millions of cells."
+   ],
+   "how": [
+    "The designer describes a circuit in a language such as Verilog or VHDL.",
+    "Software turns it into small tables and connections.",
+    "At power-on this file is loaded into memory cells on the chip.",
+    "The cells set the tables and the switches between the wires.",
+    "All blocks work at the same time, so many tasks run in parallel."
+   ],
+   "parts": [
+    [
+     "Lookup tables",
+     "small memories that act as logic"
+    ],
+    [
+     "Flip-flops",
+     "store one bit each"
+    ],
+    [
+     "Switch matrix",
+     "connects blocks and wires"
+    ],
+    [
+     "Input and output blocks",
+     "talk to other chips"
+    ],
+    [
+     "Memory and multiplier blocks",
+     "ready-made helpers"
+    ]
+   ],
+   "process": [
+    "Made like other CMOS chips",
+    "Tested with test circuits",
+    "Programmed later by the customer"
+   ],
+   "processNote": "",
+   "uses": [
+    "Testing new processors before production",
+    "Radio, video and data centres",
+    "Space probes and medical devices"
+   ],
+   "facts": [
+    [
+     "First commercial FPGA",
+     "Xilinx XC2064, 1985",
+     1
+    ],
+    [
+     "Logic blocks in the XC2064",
+     "64",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Altera_StratixIVGX_FPGA.jpg/500px-Altera_StratixIVGX_FPGA.jpg",
+     "w": 500,
+     "h": 334,
+     "fullW": 504,
+     "fullH": 337,
+     "alt": "An Altera Stratix IV GX FPGA on a circuit board",
+     "by": "Altera Corporation",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Altera_StratixIVGX_FPGA.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "press",
+     "title": "IEEE Spectrum: Chip Hall of Fame, Xilinx XC2064",
+     "url": "https://spectrum.ieee.org/chip-hall-of-fame-xilinx-xc2064-fpga"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Field-programmable gate array",
+     "url": "https://en.wikipedia.org/wiki/Field-programmable_gate_array"
+    }
+   ],
+   "learn": [
+    {
+     "title": "FPGA4fun: projects for beginners",
+     "url": "https://www.fpga4fun.com/"
+    }
+   ]
+  },
+  {
+   "id": "silicon-photonics",
+   "name": "Silicon photonics",
+   "kind": "technology",
+   "maker": "Intel, CEA-Leti, imec, GlobalFoundries and others",
+   "country": [
+    "United States",
+    "France",
+    "Belgium"
+   ],
+   "place": "",
+   "year": "2000s to today",
+   "topics": [
+    "ic",
+    "wafer",
+    "package"
+   ],
+   "line": "Light instead of electric current: chips that send data through glass fibres.",
+   "explain": [
+    "Copper wires get hot and lose signal when the data rate rises. Light in a glass fibre does not have this problem. Silicon photonics puts the parts for light, such as guides, switches and detectors, onto a normal silicon wafer.",
+    "One part is difficult: silicon hardly gives light itself. So the laser is made from another material. Intel bonds small pieces of indium phosphide onto a 300 mm wafer and finishes the laser there."
+   ],
+   "how": [
+    "A laser sends out steady infrared light.",
+    "The light runs through thin silicon lines, held inside because glass around them bends it back.",
+    "A modulator changes the light in step with the data.",
+    "Several colours share one fibre and are sorted at the end.",
+    "A germanium detector turns the light back into current."
+   ],
+   "parts": [
+    [
+     "Silicon-on-insulator wafer",
+     "base for the light guides"
+    ],
+    [
+     "Indium phosphide laser",
+     "light source"
+    ],
+    [
+     "Modulator",
+     "writes data into the light"
+    ],
+    [
+     "Germanium photodiode",
+     "reads the light"
+    ],
+    [
+     "Fibre connector",
+     "way out of the chip"
+    ]
+   ],
+   "process": [
+    "Etch the light guides into the thin silicon layer",
+    "Bond the laser material",
+    "Grow the germanium detectors",
+    "Add the metal wiring",
+    "Test with light on the wafer, then attach the fibre"
+   ],
+   "processNote": "",
+   "uses": [
+    "Links between computers in data centres",
+    "Sensors and distance measurement",
+    "Research on quantum computers"
+   ],
+   "facts": [
+    [
+     "Example product",
+     "100 gigabit per second module, four wavelengths on one fibre",
+     2
+    ],
+    [
+     "Laser",
+     "small III-V chip bonded to a 300 mm silicon wafer",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Silicon_Photonics_300mm_wafer.JPG/500px-Silicon_Photonics_300mm_wafer.JPG",
+     "w": 500,
+     "h": 461,
+     "fullW": 2432,
+     "fullH": 2242,
+     "alt": "A 300 mm wafer with silicon photonics chips",
+     "by": "Ehsanshahoseini",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Silicon_Photonics_300mm_wafer.JPG"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "paper",
+     "title": "Intel: Hybrid laser paper, SPIE Photonics West 2025 (PDF)",
+     "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-09/spie-pw-2025-hybrid-laser-rel-published-1-.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "Intel: Silicon photonics for 5G fronthaul (PDF)",
+     "url": "https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/exploring-5g-fronthaul-network-architecture-white-paper.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Silicon photonics",
+     "url": "https://en.wikipedia.org/wiki/Silicon_photonics"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Photonic integrated circuit",
+     "url": "https://en.wikipedia.org/wiki/Photonic_integrated_circuit"
+    }
+   ]
+  },
+  {
+   "id": "intel-4004",
+   "name": "Intel 4004",
+   "kind": "chip",
+   "maker": "Intel, for the calculator company Busicom",
+   "country": [
+    "United States",
+    "Japan"
+   ],
+   "place": "Santa Clara, California",
+   "year": "1971",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "The first microprocessor you could buy: a computer's brain that fits on a fingertip.",
+   "explain": [
+    "The Japanese company Busicom wanted a set of special chips for a desk calculator. Ted Hoff and Stan Mazor at Intel suggested something else: one general chip that is told by a program what to do. Federico Faggin and Masatoshi Shima turned the idea into silicon.",
+    "Intel bought back the rights and offered the 4004 to everyone in November 1971. It works with only four bits at a time, which is enough for one digit of a number."
+   ],
+   "how": [
+    "The chip fetches an instruction from the memory chip.",
+    "It decodes which numbers are needed and what to do with them.",
+    "The calculating unit adds or compares four bits.",
+    "The result goes into a register or back to memory.",
+    "Then the next instruction follows, thousands of times a second."
+   ],
+   "parts": [
+    [
+     "2,300 transistors",
+     "the whole processor"
+    ],
+    [
+     "16 small registers",
+     "hold numbers of four bits"
+    ],
+    [
+     "Calculating unit",
+     "adds and compares"
+    ],
+    [
+     "Ceramic package with 16 pins",
+     "connection to the board"
+    ]
+   ],
+   "process": [
+    "Drawn by hand and cut into large masks of red film",
+    "Made with 10 micrometre lines and silicon gates",
+    "Tested, then bonded into the ceramic package"
+   ],
+   "processNote": "",
+   "uses": [
+    "Busicom 141-PF calculator",
+    "Traffic lights, scales and other machines"
+   ],
+   "facts": [
+    [
+     "Transistors",
+     "2,300",
+     1
+    ],
+    [
+     "First product with it",
+     "Busicom 141-PF calculator",
+     2
+    ],
+    [
+     "Line width",
+     "10 micrometres",
+     3
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Intel_C4004.jpg/500px-Intel_C4004.jpg",
+     "w": 500,
+     "h": 333,
+     "fullW": 6000,
+     "fullH": 4000,
+     "alt": "An Intel C4004 in a white ceramic housing with gold contacts",
+     "by": "Thomas Nguyen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Intel_C4004.jpg"
+    }
+   ],
+   "videos": [
+    "j00AULJLCNo",
+    "4XxYtJnMeVw"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Intel: The story of the Intel 4004",
+     "url": "https://www.intel.com/content/www/us/en/history/museum-story-of-intel-4004.html"
+    },
+    {
+     "kind": "official",
+     "title": "Intel Timeline: The 4004",
+     "url": "https://timeline.intel.com/1971/the-first-programmable-microprocessor:-the-4004"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Intel 4004",
+     "url": "https://en.wikipedia.org/wiki/Intel_4004"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Nand to Tetris: build a computer, project by project",
+     "url": "https://www.nand2tetris.org/course"
+    }
+   ]
+  },
+  {
+   "id": "mos-6502",
+   "name": "MOS Technology 6502",
+   "kind": "chip",
+   "maker": "MOS Technology (Chuck Peddle and team)",
+   "country": [
+    "United States"
+   ],
+   "place": "Norristown, Pennsylvania",
+   "year": "1975",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "A processor for 25 dollars when others cost close to 200: it opened the way for home computers.",
+   "explain": [
+    "Chuck Peddle and his colleagues left Motorola because nobody there wanted a cheap processor. At MOS Technology they made one with few transistors and a clever way to repair masks, so that more chips on each wafer worked.",
+    "In September 1975 they sold it at a show in San Francisco for 25 dollars. Young builders like Steve Wozniak could suddenly afford a processor. The Apple II, the Commodore PET and early game consoles used it or a close relative."
+   ],
+   "how": [
+    "The chip reads an instruction byte from memory.",
+    "It works with three small registers and uses the first 256 bytes of memory like extra ones.",
+    "While one instruction ends, the next one is already being read.",
+    "So it does much work in every clock cycle."
+   ],
+   "parts": [
+    [
+     "About 3,500 transistors",
+     "the whole processor"
+    ],
+    [
+     "Accumulator, X and Y registers",
+     "hold the numbers"
+    ],
+    [
+     "8-bit data bus and 16-bit address bus",
+     "reach 64 kilobytes"
+    ],
+    [
+     "Package with 40 pins",
+     "connection to the board"
+    ]
+   ],
+   "process": [
+    "Layout drawn by hand",
+    "NMOS process with one metal layer",
+    "Masks could be corrected, which gave more good chips",
+    "Test and packaging in ceramic or plastic"
+   ],
+   "processNote": "",
+   "uses": [
+    "Apple II, Commodore PET and other home computers",
+    "Game consoles",
+    "Newer versions still work in small devices"
+   ],
+   "facts": [
+    [
+     "Launched",
+     "September 1975",
+     2
+    ],
+    [
+     "Price",
+     "25 dollars",
+     1
+    ],
+    [
+     "Bits",
+     "8",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/MOS_6502AD_4585_top.jpg/500px-MOS_6502AD_4585_top.jpg",
+     "w": 500,
+     "h": 182,
+     "fullW": 790,
+     "fullH": 287,
+     "alt": "A MOS 6502AD processor made in 1985",
+     "by": "Dirk Oppelt",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:MOS_6502AD_4585_top.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "press",
+     "title": "IEEE Spectrum: 25 microchips that shook the world",
+     "url": "https://spectrum.ieee.org/25-microchips-that-shook-the-world"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: MOS Technology 6502",
+     "url": "https://en.wikipedia.org/wiki/MOS_Technology_6502"
+    },
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Oral history of Chuck Peddle",
+     "url": "https://www.computerhistory.org/collections/catalog/102739939"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Visual 6502: see the transistors work in your browser",
+     "url": "http://www.visual6502.org/"
+    }
+   ]
+  },
+  {
+   "id": "intel-8086",
+   "name": "Intel 8086",
+   "kind": "chip",
+   "maker": "Intel",
+   "country": [
+    "United States"
+   ],
+   "place": "Santa Clara, California",
+   "year": "1978",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "The great-grandfather of today's PC processors: their basic instructions still go back to it.",
+   "explain": [
+    "The 8086 was planned as a quick solution until a bigger project was ready. It became the start of a family that lives on. A close relative, the 8088, went into the IBM PC of 1981, and since then PC processors have been able to run the older programs too.",
+    "It works with 16 bits at a time and can reach one megabyte of memory, sixteen times more than the 8-bit processors before it."
+   ],
+   "how": [
+    "One part of the chip fetches instructions and keeps up to six bytes in a queue.",
+    "The other part takes them from there and executes them.",
+    "Both work at the same time, a simple form of a pipeline.",
+    "Addresses are made of two numbers, so 16-bit registers can reach one megabyte."
+   ],
+   "parts": [
+    [
+     "Bus unit",
+     "fetches and stores"
+    ],
+    [
+     "Execution unit",
+     "calculates"
+    ],
+    [
+     "Eight 16-bit registers",
+     "hold numbers and addresses"
+    ],
+    [
+     "Four segment registers",
+     "help to reach more memory"
+    ],
+    [
+     "Package with 40 pins",
+     "connection to the board"
+    ]
+   ],
+   "process": [
+    "NMOS process with lines of about 3 micrometres",
+    "Test on the wafer",
+    "Bonding into a ceramic or plastic package"
+   ],
+   "processNote": "",
+   "uses": [
+    "Personal computers and industrial control",
+    "Basis of the x86 instruction set"
+   ],
+   "facts": [
+    [
+     "Introduced",
+     "June 1978",
+     2
+    ],
+    [
+     "Transistors",
+     "about 29,000",
+     1
+    ],
+    [
+     "Memory it can address",
+     "1 megabyte",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Intel_C8086.jpg/500px-Intel_C8086.jpg",
+     "w": 500,
+     "h": 333,
+     "fullW": 6000,
+     "fullH": 4000,
+     "alt": "An Intel C8086 in a ceramic housing",
+     "by": "Thomas Nguyen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Intel_C8086.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Intel: Chips timeline (PDF)",
+     "url": "https://www.intel.com/content/dam/www/public/us/en/documents/corporate-information/history-intel-chips-timeline-poster.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Intel 8086",
+     "url": "https://en.wikipedia.org/wiki/Intel_8086"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Computation Structures",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    }
+   ]
+  },
+  {
+   "id": "arm1",
+   "name": "ARM1, the first Arm processor",
+   "kind": "chip",
+   "maker": "Acorn Computers (Sophie Wilson, Steve Furber)",
+   "country": [
+    "United Kingdom"
+   ],
+   "place": "Cambridge",
+   "year": "1985",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "A small team in Cambridge kept its processor simple. Its descendants now run in nearly every phone.",
+   "explain": [
+    "Acorn had made the BBC Micro, a school computer, and needed a faster processor for the next one. The processors on sale did not fit. So Sophie Wilson wrote a simple instruction set, and Steve Furber designed the chip for it.",
+    "The first chips came back from the factory on 26 April 1985 and worked at once. Because the design had so few transistors, it needed very little power. That was not even planned, but it made Arm the choice for mobile devices."
+   ],
+   "how": [
+    "All instructions have the same length and are simple.",
+    "A pipeline with three steps works on three instructions at once: fetch, decode, execute.",
+    "Numbers are taken from registers, not directly from memory.",
+    "Almost every instruction can carry a condition, which saves jumps."
+   ],
+   "parts": [
+    [
+     "About 25,000 transistors",
+     "very few for a 32-bit processor"
+    ],
+    [
+     "Register bank",
+     "32-bit numbers"
+    ],
+    [
+     "Barrel shifter",
+     "shifts numbers in the same step"
+    ],
+    [
+     "Calculating unit",
+     "adds and compares"
+    ]
+   ],
+   "process": [
+    "Design and simulation on an Acorn computer",
+    "Made by VLSI Technology in a 3 micrometre process",
+    "Used first as a second processor for the BBC Micro"
+   ],
+   "processNote": "",
+   "uses": [
+    "Development of the Acorn Archimedes computer",
+    "Basis of all later Arm processors"
+   ],
+   "facts": [
+    [
+     "First chip switched on",
+     "26 April 1985",
+     2
+    ],
+    [
+     "Transistors",
+     "about 25,000",
+     3
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "IASlQ9kjRRA"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Arm: The official history of Arm",
+     "url": "https://newsroom.arm.com/blog/arm-official-history"
+    },
+    {
+     "kind": "museum",
+     "title": "Centre for Computing History: First ARM processor powered up",
+     "url": "https://www.computinghistory.org.uk/det/5440/First-ARM-processor-powered-up/"
+    },
+    {
+     "kind": "official",
+     "title": "Arm: 40 years of the Arm architecture",
+     "url": "https://newsroom.arm.com/blog/40-year-anniversary-of-arm-architecture"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Computation Structures",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    }
+   ]
+  },
+  {
+   "id": "apple-m1",
+   "name": "Apple M1",
+   "kind": "chip",
+   "maker": "Apple, made by TSMC",
+   "country": [
+    "United States",
+    "Taiwan"
+   ],
+   "place": "Cupertino, California",
+   "year": "2020",
+   "topics": [
+    "cpu",
+    "ic",
+    "memory"
+   ],
+   "line": "Processor, graphics and memory in one package: a laptop chip that grew out of phone chips.",
+   "explain": [
+    "For years a laptop had a processor, a graphics chip and memory in different places on the board. Data had to be copied from one to the other. Apple put the processors on one chip and the memory right next to it, and all parts share it.",
+    "The M1 has four fast cores for hard work and four small cores that save power. Apple designs the chip itself; it was the company's first processor for the Mac."
+   ],
+   "how": [
+    "The system decides whether a task goes to a fast or to a small core.",
+    "Graphics cores handle pictures and other parallel work.",
+    "A neural engine multiplies large tables for speech and image recognition.",
+    "All of them read the same memory, so nothing has to be copied.",
+    "Special blocks play and record video with little power."
+   ],
+   "parts": [
+    [
+     "4 fast and 4 efficient processor cores",
+     "general work"
+    ],
+    [
+     "Up to 8 graphics cores",
+     "pictures and video"
+    ],
+    [
+     "Neural engine with 16 cores",
+     "machine learning"
+    ],
+    [
+     "Two memory chips in the package",
+     "shared by all"
+    ],
+    [
+     "Security block",
+     "protects keys"
+    ]
+   ],
+   "process": [
+    "Design by Apple with the Arm instruction set",
+    "Production in a 5 nanometre process",
+    "Chip and memory are mounted together on one carrier"
+   ],
+   "processNote": "",
+   "uses": [
+    "MacBook Air, MacBook Pro, Mac mini and iMac",
+    "iPad Pro"
+   ],
+   "facts": [
+    [
+     "Transistors",
+     "16 billion",
+     1
+    ],
+    [
+     "Process",
+     "5 nm",
+     1
+    ],
+    [
+     "Announced",
+     "November 2020",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Mac_Mini_M1_chip.jpg/500px-Mac_Mini_M1_chip.jpg",
+     "w": 500,
+     "h": 571,
+     "fullW": 1304,
+     "fullH": 1488,
+     "alt": "The M1 chip on the board of a Mac mini, with its two memory chips",
+     "by": "Sonic8400",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mac_Mini_M1_chip.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Apple: Apple unleashes M1",
+     "url": "https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Apple M1",
+     "url": "https://en.wikipedia.org/wiki/Apple_M1"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Computation Structures",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    }
+   ]
+  },
+  {
+   "id": "geforce-256",
+   "name": "NVIDIA GeForce 256",
+   "kind": "chip",
+   "maker": "NVIDIA",
+   "country": [
+    "United States"
+   ],
+   "place": "Santa Clara, California",
+   "year": "1999",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "The card that made the word GPU popular: it took the geometry of 3D games off the processor.",
+   "explain": [
+    "In a 3D game every object is made of triangles. Someone has to turn them, move them and work out how light falls on them. Until 1999 this was mostly the job of the main processor in a home computer.",
+    "The GeForce 256 did this step, called transform and lighting, in its own hardware. NVIDIA called it a graphics processing unit. Later such chips learned to run free programs, and today they do science and machine learning as well."
+   ],
+   "how": [
+    "The game sends the corners of triangles to the card.",
+    "The transform unit works out where each corner is on the screen.",
+    "The lighting unit works out how bright it is.",
+    "Four pixel pipelines fill the triangles with colours and textures.",
+    "The finished picture goes from memory to the monitor."
+   ],
+   "parts": [
+    [
+     "Transform and lighting unit",
+     "geometry in hardware"
+    ],
+    [
+     "Four pixel pipelines",
+     "colour the points"
+    ],
+    [
+     "Graphics memory",
+     "holds pictures and textures"
+    ],
+    [
+     "AGP connector",
+     "link to the computer"
+    ]
+   ],
+   "process": [
+    "Production by TSMC in a 220 nm process",
+    "Test and packaging",
+    "Card makers solder chip and memory onto the board"
+   ],
+   "processNote": "",
+   "uses": [
+    "3D games",
+    "Design programs"
+   ],
+   "facts": [
+    [
+     "On sale",
+     "October 1999",
+     3
+    ],
+    [
+     "Transistors",
+     "17 million",
+     2
+    ],
+    [
+     "Pixel pipelines",
+     "4",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VisionTek_GeForce_256.jpg/500px-VisionTek_GeForce_256.jpg",
+     "w": 500,
+     "h": 297,
+     "fullW": 2048,
+     "fullH": 1216,
+     "alt": "A VisionTek graphics card with the GeForce 256 chip",
+     "by": "Hyins",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:VisionTek_GeForce_256.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "NVIDIA: How the first GPU changed gaming",
+     "url": "https://blogs.nvidia.com/blog/first-gpu-gaming-ai/"
+    },
+    {
+     "kind": "press",
+     "title": "IEEE Computer Society: Famous graphics chips, GeForce 256",
+     "url": "https://www.computer.org/publications/tech-news/chasing-pixels/nvidias-geforce-256"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: GeForce 256",
+     "url": "https://en.wikipedia.org/wiki/GeForce_256"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Learn OpenGL: how 3D graphics work",
+     "url": "https://learnopengl.com/"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-h100",
+   "name": "NVIDIA H100",
+   "kind": "chip",
+   "maker": "NVIDIA, made by TSMC",
+   "country": [
+    "United States",
+    "Taiwan"
+   ],
+   "place": "Santa Clara, California",
+   "year": "2022",
+   "topics": [
+    "cpu",
+    "memory",
+    "package"
+   ],
+   "line": "80 billion transistors for one main purpose: multiplying huge tables of numbers.",
+   "explain": [
+    "Large language models and simulations need the same simple calculation again and again: multiply and add. A graphics chip does thousands of these at the same time. The H100 is built for data centres and has no connector for a monitor.",
+    "The chip is as large as the lithography machine can print in one step. Next to it sit stacks of fast memory, all on one silicon base, because the calculating units wait for data most of the time."
+   ],
+   "how": [
+    "The computer sends a program with thousands of small threads.",
+    "They are spread over many streaming multiprocessors.",
+    "Tensor cores multiply small blocks of a table in one step.",
+    "Memory stacks deliver up to three terabytes each second.",
+    "Fast links join several chips so that they work like one."
+   ],
+   "parts": [
+    [
+     "Graphics chip with 814 square millimetres",
+     "does the calculations"
+    ],
+    [
+     "HBM3 memory stacks",
+     "feed it with data"
+    ],
+    [
+     "Silicon interposer",
+     "joins chip and memory with fine wires"
+    ],
+    [
+     "NVLink",
+     "connection to other chips"
+    ],
+    [
+     "Power stages",
+     "supply up to 700 watts"
+    ]
+   ],
+   "process": [
+    "Chip production at TSMC in the 4N process",
+    "Memory stacks come from memory makers",
+    "Both are mounted on a silicon base (CoWoS)",
+    "Test, then assembly on a module"
+   ],
+   "processNote": "",
+   "uses": [
+    "Training and running language models",
+    "Weather and climate simulation",
+    "Research on medicine and materials"
+   ],
+   "facts": [
+    [
+     "Transistors",
+     "80 billion",
+     1
+    ],
+    [
+     "Chip area",
+     "814 square millimetres",
+     1
+    ],
+    [
+     "Memory bandwidth",
+     "3 terabytes per second",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_025.png/500px-NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_025.png",
+     "w": 500,
+     "h": 281,
+     "fullW": 3840,
+     "fullH": 2160,
+     "alt": "An NVIDIA H100 module, seen from above",
+     "by": "极客湾Geekerwan",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_025.png"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "NVIDIA: Hopper architecture in depth",
+     "url": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Hopper (microarchitecture)",
+     "url": "https://en.wikipedia.org/wiki/Hopper_(microarchitecture)"
+    }
+   ],
+   "learn": [
+    {
+     "title": "NVIDIA: CUDA programming guide",
+     "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+    }
+   ]
+  },
+  {
+   "id": "google-tpu",
+   "name": "Google Tensor Processing Unit",
+   "kind": "chip",
+   "maker": "Google",
+   "country": [
+    "United States"
+   ],
+   "place": "Mountain View, California",
+   "year": "in use since 2015",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "Numbers flow through a grid of multipliers like blood through the heart.",
+   "explain": [
+    "In 2013 Google worked out that its data centres would have to double if everyone used speech search for a few minutes a day. So it built its own chip that does only what neural networks need, and does it with little energy.",
+    "The heart of the first version is a grid of 256 by 256 small multipliers. Data enters at the edges and moves one step in each clock cycle. Every number is read from memory once but used many times."
+   ],
+   "how": [
+    "Weights of the network are loaded into the grid.",
+    "Input numbers enter from the left, one row after another.",
+    "Each cell multiplies, adds the result from above and passes it on.",
+    "Finished sums leave at the bottom.",
+    "This way 65,536 calculations happen in one cycle."
+   ],
+   "parts": [
+    [
+     "Systolic array of 256 by 256 cells",
+     "multiplies and adds"
+    ],
+    [
+     "Unified buffer",
+     "holds data between the steps"
+    ],
+    [
+     "Accumulators",
+     "collect the sums"
+    ],
+    [
+     "Water cooling",
+     "needed from the third version on"
+    ]
+   ],
+   "process": [
+    "First version made in a 28 nm process",
+    "Designed, checked and used in data centres within about 15 months",
+    "Later versions with fast memory in the same package"
+   ],
+   "processNote": "",
+   "uses": [
+    "Search, translation and photos at Google",
+    "Training of large models",
+    "Rented over the internet"
+   ],
+   "facts": [
+    [
+     "Multipliers in the first version",
+     "65,536",
+     1
+    ],
+    [
+     "Peak performance of the first version",
+     "92 trillion operations per second",
+     2
+    ],
+    [
+     "Process and clock of the first version",
+     "28 nm, 700 MHz",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tensor_Processing_Unit_3.0.jpg/500px-Tensor_Processing_Unit_3.0.jpg",
+     "w": 500,
+     "h": 357,
+     "fullW": 1960,
+     "fullH": 1398,
+     "alt": "A TPU board of the third version",
+     "by": "Zinskauf",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg"
+    }
+   ],
+   "videos": [
+    "FsxthdQ_sL4",
+    "zDAYZU4A3w0"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Google Cloud: An in-depth look at the first TPU",
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu"
+    },
+    {
+     "kind": "paper",
+     "title": "arXiv: In-datacenter performance analysis of a TPU",
+     "url": "https://arxiv.org/abs/1704.04760"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Tensor Processing Unit",
+     "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Google: Machine Learning Crash Course",
+     "url": "https://developers.google.com/machine-learning/crash-course"
+    }
+   ]
+  },
+  {
+   "id": "cerebras-wse3",
+   "name": "Cerebras WSE-3, a chip as large as a wafer",
+   "kind": "chip",
+   "maker": "Cerebras Systems, made by TSMC",
+   "country": [
+    "United States",
+    "Taiwan"
+   ],
+   "place": "Sunnyvale, California",
+   "year": "2024",
+   "topics": [
+    "cpu",
+    "wafer",
+    "package"
+   ],
+   "line": "Everyone else cuts a wafer into hundreds of chips. This company leaves it in one piece.",
+   "explain": [
+    "When many chips work together, most of the time and energy goes into sending data between them. Cerebras avoids this: the whole wafer is one chip, and the data stays on it.",
+    "For a long time this was thought to be impossible, because every wafer has faults. The solution is to have many small cores and spare ones. Faulty cores are switched off and the data takes another way. Cooling and power come from above and below, not from the edge."
+   ],
+   "how": [
+    "The wafer holds 900,000 small cores, each with its own memory.",
+    "Fine wires cross the lines where a wafer is normally cut.",
+    "Test programs find faulty cores, and the network goes around them.",
+    "A neural network is spread over the surface.",
+    "Water-cooled plates carry the heat away."
+   ],
+   "parts": [
+    [
+     "Silicon square of 46,225 square millimetres",
+     "the chip"
+    ],
+    [
+     "900,000 cores",
+     "calculate"
+    ],
+    [
+     "44 gigabytes of memory on the chip",
+     "very close to the cores"
+    ],
+    [
+     "Special connector",
+     "moves with the silicon when it gets warm"
+    ],
+    [
+     "Cold plate",
+     "cools with water"
+    ]
+   ],
+   "process": [
+    "Normal wafer production in a 5 nm process",
+    "Extra wires across the cutting lines",
+    "Test and mapping of faulty cores",
+    "Mounting with a special connector and cold plate"
+   ],
+   "processNote": "",
+   "uses": [
+    "Training and running of language models",
+    "Simulations in science"
+   ],
+   "facts": [
+    [
+     "Transistors",
+     "4 trillion",
+     1
+    ],
+    [
+     "Cores",
+     "900,000",
+     1
+    ],
+    [
+     "Area",
+     "46,225 square millimetres",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/1237_E._Arques_Avenue.jpg/500px-1237_E._Arques_Avenue.jpg",
+     "w": 500,
+     "h": 259,
+     "fullW": 5990,
+     "fullH": 3102,
+     "alt": "The Cerebras office in Sunnyvale, California",
+     "by": "Coolcaesar",
+     "lic": "CC BY 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:1237_E._Arques_Avenue.jpg"
+    }
+   ],
+   "videos": [
+    "ViBWRctuDV4"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Cerebras: Product page of the chip",
+     "url": "https://www.cerebras.ai/chip"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Cerebras",
+     "url": "https://en.wikipedia.org/wiki/Cerebras"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Wafer-scale integration",
+     "url": "https://en.wikipedia.org/wiki/Wafer-scale_integration"
+    }
+   ]
+  },
+  {
+   "id": "ibm-telum",
+   "name": "IBM Telum",
+   "kind": "chip",
+   "maker": "IBM, made by Samsung",
+   "country": [
+    "United States",
+    "South Korea"
+   ],
+   "place": "",
+   "year": "2021",
+   "topics": [
+    "cpu",
+    "memory",
+    "ic"
+   ],
+   "line": "A processor for banks: it can check a payment for fraud while the payment is still running.",
+   "explain": [
+    "Mainframes handle card payments and flights. They must never stop, and each payment has only a few thousandths of a second. A check for fraud on another computer would take too long. So IBM placed a unit for neural networks directly on the processor chip.",
+    "Telum also handles its cache memory in a new way. Each core has a large private cache, and unused parts are lent to the others."
+   ],
+   "how": [
+    "Eight cores work with more than five gigahertz.",
+    "A payment arrives and is handled by one core.",
+    "The core passes the data to the unit for neural networks on the same chip.",
+    "The answer comes back before the payment is finished.",
+    "If a cache is damaged, the data can be restored from the others."
+   ],
+   "parts": [
+    [
+     "8 cores",
+     "run the programs"
+    ],
+    [
+     "32 megabytes of level 2 cache for each core",
+     "quick access"
+    ],
+    [
+     "On-chip accelerator",
+     "neural networks"
+    ],
+    [
+     "Dual-chip module",
+     "two chips in one package"
+    ]
+   ],
+   "process": [
+    "Developed in IBM's research centre and labs",
+    "Production by Samsung in a 7 nm process with EUV",
+    "Two chips are mounted on one module"
+   ],
+   "processNote": "",
+   "uses": [
+    "IBM z16 mainframes",
+    "Banks, insurers and airlines"
+   ],
+   "facts": [
+    [
+     "Transistors",
+     "about 22 billion",
+     1
+    ],
+    [
+     "Cores",
+     "8, more than 5 GHz",
+     1
+    ],
+    [
+     "Wire on one chip",
+     "19 miles (30 kilometres) on 17 metal layers",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/IBM_Telum.png/500px-IBM_Telum.png",
+     "w": 500,
+     "h": 256,
+     "fullW": 1392,
+     "fullH": 712,
+     "alt": "An IBM Telum chip",
+     "by": "IBM Research",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:IBM_Telum.png"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "IBM Newsroom: Telum processor (2021)",
+     "url": "https://newsroom.ibm.com/2021-08-23-IBM-Unveils-On-Chip-Accelerated-Artificial-Intelligence-Processor"
+    },
+    {
+     "kind": "official",
+     "title": "IBM Research: Telum",
+     "url": "https://research.ibm.com/blog/telum-processor"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: IBM Telum",
+     "url": "https://en.wikipedia.org/wiki/IBM_Telum"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Computation Structures",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    }
+   ]
+  },
+  {
+   "id": "power9-summit",
+   "name": "IBM POWER9 and the Summit supercomputer",
+   "kind": "chip",
+   "maker": "IBM with NVIDIA, for Oak Ridge National Laboratory",
+   "country": [
+    "United States"
+   ],
+   "place": "Oak Ridge, Tennessee",
+   "year": "2018",
+   "topics": [
+    "cpu",
+    "wafer"
+   ],
+   "line": "Two processors and six graphics chips in each of 4,608 servers made the fastest computer of its time.",
+   "explain": [
+    "A supercomputer is limited by how fast data reaches the calculating chips. In Summit the POWER9 processors were joined to the graphics chips by special fast links, so that both could work on the same data.",
+    "In June 2018 Summit became number one in the world. Researchers used it for climate, energy, medicine and the search for new materials."
+   ],
+   "how": [
+    "A big problem is cut into thousands of pieces.",
+    "Each server gets one piece.",
+    "The POWER9 processors organise the work and prepare the data.",
+    "Six graphics chips do most of the calculations.",
+    "A fast network exchanges the results at the borders of the pieces."
+   ],
+   "parts": [
+    [
+     "Two POWER9 processors with 22 cores",
+     "organise the work"
+    ],
+    [
+     "Six NVIDIA Volta graphics chips",
+     "calculate"
+    ],
+    [
+     "NVLink",
+     "fast link between both"
+    ],
+    [
+     "Memory of more than 10 petabytes in all",
+     "holds the data"
+    ],
+    [
+     "Water cooling",
+     "carries the heat away"
+    ]
+   ],
+   "process": [
+    "POWER9 was made in a 14 nm FinFET process",
+    "Servers were built and tested by IBM",
+    "They were installed in long rows of cabinets in Oak Ridge"
+   ],
+   "processNote": "",
+   "uses": [
+    "Climate and fusion research",
+    "Medicine and genetics",
+    "Development of new materials"
+   ],
+   "facts": [
+    [
+     "Servers",
+     "4,608",
+     1
+    ],
+    [
+     "Processors and graphics chips in each server",
+     "2 and 6",
+     1
+    ],
+    [
+     "Measured speed in June 2018",
+     "122.3 petaflops, number one in the world",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/POWER9_%2838486053844%29.jpg/500px-POWER9_%2838486053844%29.jpg",
+     "w": 500,
+     "h": 304,
+     "fullW": 3000,
+     "fullH": 1826,
+     "alt": "A wafer with POWER9 processors",
+     "by": "IBM España",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:POWER9_(38486053844).jpg"
+    }
+   ],
+   "videos": [
+    "27VRdI2BGWg"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Oak Ridge National Laboratory: Launch of Summit",
+     "url": "https://www.ornl.gov/news/ornl-launches-summit-supercomputer/"
+    },
+    {
+     "kind": "official",
+     "title": "Oak Ridge National Laboratory: Summit is the fastest",
+     "url": "https://www.ornl.gov/news/ornls-summit-supercomputer-named-worlds-fastest/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: POWER9",
+     "url": "https://en.wikipedia.org/wiki/POWER9"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Oak Ridge Leadership Computing Facility: archive of courses",
+     "url": "https://docs.olcf.ornl.gov/training/training_archive.html"
+    }
+   ]
+  },
+  {
+   "id": "a64fx-fugaku",
+   "name": "Fujitsu A64FX and the Fugaku supercomputer",
+   "kind": "chip",
+   "maker": "Fujitsu and RIKEN, made by TSMC",
+   "country": [
+    "Japan"
+   ],
+   "place": "Kobe",
+   "year": "2020",
+   "topics": [
+    "cpu",
+    "memory",
+    "package"
+   ],
+   "line": "A phone-style instruction set, fast memory in the package and about 159,000 of them in one hall.",
+   "explain": [
+    "Most fast supercomputers use graphics chips. Fujitsu and RIKEN took another way: a processor so strong in calculating long rows of numbers that no extra chip is needed. Existing programs run on it with few changes.",
+    "The A64FX uses the Arm instruction set with a new addition for long vectors. Four stacks of memory sit in the same package, so data arrives very quickly."
+   ],
+   "how": [
+    "48 cores work side by side in four groups.",
+    "Each core handles 512 bits, for example eight large numbers, in one step.",
+    "Memory stacks next to the chip deliver about one terabyte per second.",
+    "Extra assistant cores do the housekeeping, so the others are not disturbed.",
+    "A network in the shape of a six-dimensional grid joins the processors."
+   ],
+   "parts": [
+    [
+     "48 compute cores",
+     "calculate"
+    ],
+    [
+     "Assistant cores",
+     "system tasks"
+    ],
+    [
+     "Four HBM2 stacks with 32 gigabytes",
+     "memory"
+    ],
+    [
+     "Tofu network unit",
+     "connection to other processors"
+    ]
+   ],
+   "process": [
+    "Design by Fujitsu with RIKEN and Arm",
+    "Production in a 7 nm process",
+    "Processor and memory are mounted on a silicon base",
+    "Assembly on boards with water cooling"
+   ],
+   "processNote": "",
+   "uses": [
+    "Weather and earthquake research",
+    "Medicine, for example how droplets spread",
+    "New materials"
+   ],
+   "facts": [
+    [
+     "Compute cores",
+     "48",
+     1
+    ],
+    [
+     "Memory",
+     "32 GiB HBM2 with 1,024 GB/s",
+     1
+    ],
+    [
+     "Rank of Fugaku",
+     "fastest in the world from June 2020 until 2022",
+     3
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "3TYVqodc8w4"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Fujitsu: PRIMEHPC FX1000, A64FX (PDF)",
+     "url": "https://www.fujitsu.com/downloads/SUPER/topics/isc21/primehpc-fx1000-fx700-a64fx-fugaku-en.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "RIKEN: Specifications of Fugaku",
+     "url": "https://postk-web.r-ccs.riken.jp/spec.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Fujitsu A64FX",
+     "url": "https://en.wikipedia.org/wiki/Fujitsu_A64FX"
+    }
+   ],
+   "learn": [
+    {
+     "title": "RIKEN Center for Computational Science",
+     "url": "https://www.r-ccs.riken.jp/en/"
+    }
+   ]
+  },
+  {
+   "id": "rp2040",
+   "name": "Raspberry Pi RP2040",
+   "kind": "chip",
+   "maker": "Raspberry Pi",
+   "country": [
+    "United Kingdom"
+   ],
+   "place": "Cambridge",
+   "year": "2021",
+   "topics": [
+    "cpu",
+    "ic"
+   ],
+   "line": "A small chip for makers with a clever trick: tiny helpers that can speak almost any signal language.",
+   "explain": [
+    "A microcontroller is a whole small computer on one chip. It reads buttons and sensors and switches lamps and motors. Raspberry Pi had used chips from others before; the RP2040 was its first own one.",
+    "Its special feature is called PIO. Eight small state machines can create or read signals with exact timing, even for devices that the chip was never made for. Thanks to good documentation many beginners start with it."
+   ],
+   "how": [
+    "A program is loaded over USB into an external flash memory.",
+    "Two processor cores run it, or two different programs.",
+    "Six memory banks let both cores and helpers work at the same time.",
+    "PIO state machines handle fast signals without disturbing the cores.",
+    "Pins read or switch the world outside."
+   ],
+   "parts": [
+    [
+     "Two Arm Cortex-M0+ cores",
+     "run the programs"
+    ],
+    [
+     "264 kilobytes of memory",
+     "in six banks"
+    ],
+    [
+     "Eight PIO state machines",
+     "flexible inputs and outputs"
+    ],
+    [
+     "USB",
+     "for programming and devices"
+    ],
+    [
+     "56-pin package of 7 by 7 millimetres",
+     "small housing"
+    ]
+   ],
+   "process": [
+    "Design by Raspberry Pi",
+    "Production in a 40 nm process",
+    "Test, packaging and soldering onto boards such as the Pico"
+   ],
+   "processNote": "",
+   "uses": [
+    "Learning to program and to build circuits",
+    "Robots, keyboards and music devices",
+    "Industrial controls"
+   ],
+   "facts": [
+    [
+     "Cores",
+     "two Cortex-M0+, up to 133 MHz at launch",
+     2
+    ],
+    [
+     "Memory",
+     "264 KB",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/RP2040.jpg/500px-RP2040.jpg",
+     "w": 500,
+     "h": 500,
+     "fullW": 1848,
+     "fullH": 1848,
+     "alt": "The RP2040 chip on a Raspberry Pi Pico board",
+     "by": "Phiarc",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:RP2040.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Raspberry Pi: Microcontroller chips",
+     "url": "https://www.raspberrypi.com/documentation/microcontrollers/microcontroller-chips.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: RP2040",
+     "url": "https://en.wikipedia.org/wiki/RP2040"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Raspberry Pi: Pico documentation",
+     "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    }
+   ]
+  },
+  {
+   "id": "bga",
+   "name": "Ball grid array packages",
+   "kind": "technology",
+   "maker": "Used by Intel, Texas Instruments and nearly all chip makers",
+   "country": [
+    "United States",
+    "Japan",
+    "Taiwan"
+   ],
+   "place": "",
+   "year": "1990s to today",
+   "topics": [
+    "package",
+    "manufacturing"
+   ],
+   "line": "Hundreds of solder balls under the chip replace the metal legs at its edge.",
+   "explain": [
+    "Old chips have legs along the sides. With more and more signals the legs became so thin and close that they bent and touched. A ball grid array uses the whole underside: small balls of solder in rows and columns.",
+    "When the board is heated, all balls melt at once and even pull the chip into the right place. The price: the joints are hidden, so X-rays are needed to check them."
+   ],
+   "how": [
+    "The chip is glued or soldered onto a small circuit board, the substrate.",
+    "Wires inside the substrate lead every signal to a ball below.",
+    "A machine places the package on paste printed on the main board.",
+    "In the oven the solder melts, and surface tension centres the part.",
+    "Heat leaves through many short paths into the board."
+   ],
+   "parts": [
+    [
+     "Chip",
+     "the silicon part"
+    ],
+    [
+     "Substrate",
+     "small board with fine wires"
+    ],
+    [
+     "Solder balls",
+     "electrical and mechanical connection"
+    ],
+    [
+     "Underfill",
+     "resin that protects against bending and shock"
+    ],
+    [
+     "Lid or moulding",
+     "protection above"
+    ]
+   ],
+   "process": [
+    "Attach the chip to the substrate",
+    "Bond wires or solder bumps",
+    "Fill with resin",
+    "Place the solder balls and melt them on",
+    "Test, then solder the package to the board"
+   ],
+   "processNote": "",
+   "uses": [
+    "Processors, graphics chips and memory",
+    "Phones and laptops",
+    "Spacecraft, after special tests"
+   ],
+   "facts": [
+    [
+     "Place of the contacts",
+     "whole underside, not only the edge",
+     2
+    ],
+    [
+     "Inspection of the joints",
+     "with X-rays",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Solder_ball_grid.jpg/500px-Solder_ball_grid.jpg",
+     "w": 500,
+     "h": 375,
+     "fullW": 3648,
+     "fullH": 2736,
+     "alt": "Solder balls left on a board after the chip was removed",
+     "by": "Janke",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Solder_ball_grid.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Celeron_mobile.jpg/500px-Celeron_mobile.jpg",
+     "w": 500,
+     "h": 328,
+     "fullW": 815,
+     "fullH": 534,
+     "alt": "A mobile Celeron processor with its ball side visible",
+     "by": "Alecv",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Celeron_mobile.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "NASA: Guidelines for ball grid arrays (PDF)",
+     "url": "https://nepp.nasa.gov/docs/tasks/076-Packaging-Assurance/Guidelines-BGA-DSBGA-Ghaffarian-2022July20-CL22-3574.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Ball grid array",
+     "url": "https://en.wikipedia.org/wiki/Ball_grid_array"
+    },
+    {
+     "kind": "official",
+     "title": "Texas Instruments: Plastic ball grid array, application note",
+     "url": "https://www.ti.com/lit/pdf/ssza002"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Integrated circuit packaging",
+     "url": "https://en.wikipedia.org/wiki/Integrated_circuit_packaging"
+    }
+   ]
+  },
+  {
+   "id": "hybrid-bonding",
+   "name": "Hybrid bonding: chips joined copper to copper",
+   "kind": "technology",
+   "maker": "CEA-Leti, imec, Applied Materials, Besi and others",
+   "country": [
+    "France",
+    "Belgium",
+    "United States"
+   ],
+   "place": "Grenoble",
+   "year": "2010s to today",
+   "topics": [
+    "package",
+    "wafer",
+    "manufacturing"
+   ],
+   "line": "Two polished chips are laid on each other and stick at once. Then heat joins thousands of copper points.",
+   "explain": [
+    "Solder bumps cannot be made as small as one likes, because melted solder flows together. Hybrid bonding does without solder. The surfaces of two chips are polished until they are almost perfectly flat, and glass bonds to glass and copper to copper.",
+    "The connections can be a few micrometres apart or even less. Two chips then work nearly like one. Image sensors and stacked memory already use it."
+   ],
+   "how": [
+    "Both surfaces have copper points in a layer of glass.",
+    "Polishing makes them flat; the copper lies a few nanometres lower.",
+    "A plasma prepares the glass, and the chips are placed on each other.",
+    "The glass sticks at room temperature.",
+    "Heat makes the copper grow, touch and join."
+   ],
+   "parts": [
+    [
+     "Silicon dioxide layer",
+     "sticks at once"
+    ],
+    [
+     "Copper pads",
+     "electrical connection"
+    ],
+    [
+     "Alignment marks",
+     "help to place the chips exactly"
+    ],
+    [
+     "Bonding machine",
+     "places chips with sub-micrometre accuracy"
+    ]
+   ],
+   "process": [
+    "Polish both surfaces",
+    "Activate them with plasma and rinse",
+    "Align and place chip or wafer",
+    "Heat to about 200 to 400 °C",
+    "Thin the upper part and go on"
+   ],
+   "processNote": "",
+   "uses": [
+    "Camera sensors",
+    "Processors with extra memory on top",
+    "3D flash memory"
+   ],
+   "facts": [
+    [
+     "Smallest distance shown for single chips on a wafer",
+     "1 micrometre, CEA-Leti in 2026",
+     1
+    ],
+    [
+     "Solder",
+     "none",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "pM--zW-beA4",
+    "ky0-JlfuuM8",
+    "1RYfxVdE8PU"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "CEA-Leti: Die-to-wafer hybrid bonding at 1 µm pitch",
+     "url": "https://www.leti-cea.com/cea-tech/leti/english/Pages/What's-On/Press%20release/Die-to-Wafer-Hybrid-Bonding-Press-Release.aspx"
+    },
+    {
+     "kind": "official",
+     "title": "CEA-Leti: Hybrid bonding",
+     "url": "https://www.leti-cea.com/cea-tech/leti/english/Pages/Industrial-Innovation/Demos/Hybrid-Bonding.aspx"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Three-dimensional integrated circuit",
+     "url": "https://en.wikipedia.org/wiki/Three-dimensional_integrated_circuit"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Integrated circuit packaging",
+     "url": "https://en.wikipedia.org/wiki/Integrated_circuit_packaging"
+    }
+   ]
+  },
+  {
+   "id": "amkor-packaging",
+   "name": "Packaging and test at Amkor",
+   "kind": "factory",
+   "maker": "Amkor Technology",
+   "country": [
+    "South Korea",
+    "Portugal",
+    "United States"
+   ],
+   "place": "Songdo and Gwangju (South Korea), Porto (Portugal)",
+   "year": "company founded in 1968",
+   "topics": [
+    "package",
+    "manufacturing"
+   ],
+   "line": "A finished wafer is not yet a product. Here it is cut, wired, sealed and tested.",
+   "explain": [
+    "A bare chip is thin, brittle and sensitive to moisture. Its contacts are far too small for a circuit board. Packaging companies give it a housing, connections and a way for the heat to leave.",
+    "Amkor works for many chip makers. The films show how a chip gets into its package and what the test floor looks like, where machines check every single part, often hot and cold."
+   ],
+   "how": [
+    "The wafer is ground thin and cut into chips.",
+    "Good chips are picked up and placed on a carrier.",
+    "They are connected with fine wires or with solder bumps.",
+    "Resin closes the package.",
+    "Test machines run programs on every part and sort them."
+   ],
+   "parts": [
+    [
+     "Lead frame or substrate",
+     "carries the chip"
+    ],
+    [
+     "Bond wires or bumps",
+     "connect it"
+    ],
+    [
+     "Moulding resin",
+     "protects it"
+    ],
+    [
+     "Tester and handler",
+     "check and sort"
+    ]
+   ],
+   "process": [
+    "Wafer test",
+    "Thinning and dicing",
+    "Die attach",
+    "Wire bonding or flip chip",
+    "Moulding, marking and separation",
+    "Final test"
+   ],
+   "processNote": "",
+   "uses": [
+    "Phones, cars and computers",
+    "Sensors",
+    "Chips that combine several parts in one housing"
+   ],
+   "facts": [
+    [
+     "Steps after the wafer factory",
+     "wafer probe, packaging and final test",
+     1
+    ],
+    [
+     "Flip chip",
+     "connections are bumps directly on the chip",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "TRNPu1XgUNM",
+    "VSX-tFSwCtE"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Amkor: Test services",
+     "url": "https://amkor.com/test-services/"
+    },
+    {
+     "kind": "official",
+     "title": "Amkor: Wafer bumping",
+     "url": "https://amkor.com/services/wafer-bumping/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Amkor Technology",
+     "url": "https://en.wikipedia.org/wiki/Amkor_Technology"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Integrated circuit packaging",
+     "url": "https://en.wikipedia.org/wiki/Integrated_circuit_packaging"
+    }
+   ]
+  },
+  {
+   "id": "intel-1103",
+   "name": "Intel 1103",
+   "kind": "chip",
+   "maker": "Intel",
+   "country": [
+    "United States"
+   ],
+   "place": "Santa Clara, California",
+   "year": "1970",
+   "topics": [
+    "memory",
+    "ic"
+   ],
+   "line": "1,024 bits on one chip: the part that ended the age of magnetic core memory.",
+   "explain": [
+    "Until 1970 computers kept their data in small magnetic rings, threaded on wires by hand. The Intel 1103 stored a bit as an electric charge on a chip. It was hard to use, and customers complained, but it cost only about one cent per bit.",
+    "By the end of 1971 it was the best-selling semiconductor device in the world, as Intel reports. In 1972 fourteen of the eighteen makers of large computers in the USA, Europe and Japan relied on it."
+   ],
+   "how": [
+    "Each bit is a small charge held by a transistor.",
+    "The charge leaks away within thousandths of a second.",
+    "So every row is read and written again all the time. This is called refresh.",
+    "A row and a column select one cell.",
+    "An amplifier tells a full cell from an empty one."
+   ],
+   "parts": [
+    [
+     "Cells with three transistors",
+     "hold one bit each"
+    ],
+    [
+     "32 rows and 32 columns",
+     "1,024 cells"
+    ],
+    [
+     "Row and column decoders",
+     "find the cell"
+    ],
+    [
+     "Refresh amplifiers",
+     "write the charge again"
+    ]
+   ],
+   "process": [
+    "PMOS process with silicon gates",
+    "First chips had many faults; the masks were changed several times",
+    "Test and packaging with 18 pins"
+   ],
+   "processNote": "",
+   "uses": [
+    "Main memory of computers in the 1970s, for example the PDP-11",
+    "Desk computers of the HP 9800 series"
+   ],
+   "facts": [
+    [
+     "Size",
+     "1,024 bits",
+     1
+    ],
+    [
+     "Price",
+     "about 1 cent per bit",
+     1
+    ],
+    [
+     "Introduced",
+     "October 1970",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Intel_C1103.jpg/500px-Intel_C1103.jpg",
+     "w": 500,
+     "h": 333,
+     "fullW": 6000,
+     "fullH": 4000,
+     "alt": "An Intel C1103 memory chip in a ceramic housing",
+     "by": "Thomas Nguyen",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Intel_C1103.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: MOS dynamic RAM competes with core memory",
+     "url": "https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Intel 1103",
+     "url": "https://en.wikipedia.org/wiki/Intel_1103"
+    },
+    {
+     "kind": "official",
+     "title": "Intel: history of the 1103",
+     "url": "https://timeline.intel.com/1970/the-intel-1103-dram"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: timeline of memory and storage",
+     "url": "https://www.computerhistory.org/timeline/memory-storage/"
+    }
+   ]
+  },
+  {
+   "id": "dram-cell",
+   "name": "The DRAM cell",
+   "kind": "technology",
+   "maker": "IBM (Robert Dennard); chips in the photos by Texas Instruments and Micron",
+   "country": [
+    "United States"
+   ],
+   "place": "Yorktown Heights, New York",
+   "year": "patent of 1968",
+   "topics": [
+    "memory",
+    "ic",
+    "transistor"
+   ],
+   "line": "One transistor and one tiny capacitor for each bit: the simplest memory there is, and the most used.",
+   "explain": [
+    "Robert Dennard at IBM asked himself how small a memory cell can get. His answer: keep the bit as a charge in one capacitor and use one transistor as the door. This is still how the main memory of every computer and phone works.",
+    "The charge is lost every time it is read and also leaks away by itself. So the chip writes every cell again many times a second. That is why it is called dynamic."
+   ],
+   "how": [
+    "To write, the transistor opens and the capacitor is filled or emptied.",
+    "To read, it opens again and the charge changes the voltage on a long line a little.",
+    "A sense amplifier recognises this small change.",
+    "It writes the full value back at once.",
+    "All rows are refreshed regularly, usually within 64 thousandths of a second."
+   ],
+   "parts": [
+    [
+     "Capacitor",
+     "holds the charge"
+    ],
+    [
+     "Access transistor",
+     "the door"
+    ],
+    [
+     "Word line",
+     "opens a whole row"
+    ],
+    [
+     "Bit line",
+     "carries the charge out"
+    ],
+    [
+     "Sense amplifier",
+     "reads and refreshes"
+    ]
+   ],
+   "process": [
+    "Make the access transistors",
+    "Etch deep, very narrow holes and build the capacitors in or above them",
+    "Add word lines, bit lines and wiring",
+    "Test and replace faulty rows with spare ones"
+   ],
+   "processNote": "",
+   "uses": [
+    "Main memory in computers and phones",
+    "Graphics memory",
+    "Stacked as HBM next to large processors"
+   ],
+   "facts": [
+    [
+     "Patent",
+     "US 3,387,286, issued on 4 June 1968",
+     1
+    ],
+    [
+     "Cell",
+     "one transistor and one capacitor",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/TMS4116_die_02.jpg/500px-TMS4116_die_02.jpg",
+     "w": 500,
+     "h": 312,
+     "fullW": 3850,
+     "fullH": 2400,
+     "alt": "Under the microscope: part of a 16-kilobit DRAM chip by Texas Instruments",
+     "by": "Mister rf",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:TMS4116_die_02.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/MT4C1024-HD.jpg/500px-MT4C1024-HD.jpg",
+     "w": 500,
+     "h": 243,
+     "fullW": 10944,
+     "fullH": 5312,
+     "alt": "A 1-megabit DRAM chip by Micron without its housing",
+     "by": "ZeptoBars",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:MT4C1024-HD.jpg"
+    }
+   ],
+   "videos": [
+    "l6o7VH8lJk4"
+   ],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "National Inventors Hall of Fame: Robert H. Dennard",
+     "url": "https://www.invent.org/inductees/robert-h-dennard"
+    },
+    {
+     "kind": "official",
+     "title": "IBM Research: Remembering Bob Dennard",
+     "url": "https://research.ibm.com/blog/bob-dennard-in-memoriam"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Dynamic random-access memory",
+     "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: timeline of memory and storage",
+     "url": "https://www.computerhistory.org/timeline/memory-storage/"
+    }
+   ]
+  },
+  {
+   "id": "sram",
+   "name": "SRAM, the memory that keeps up with the processor",
+   "kind": "technology",
+   "maker": "Many makers; chips in the photos by Hyundai and Motorola",
+   "country": [
+    "United States",
+    "South Korea"
+   ],
+   "place": "",
+   "year": "1960s to today",
+   "topics": [
+    "memory",
+    "ic",
+    "cpu"
+   ],
+   "line": "Six transistors hold one bit like a seesaw that stays where you push it.",
+   "explain": [
+    "A processor is much faster than main memory. So it keeps the data it needs most on its own chip, in a cache made of SRAM. The bit stays as long as there is power. Nothing has to be refreshed.",
+    "An SRAM cell needs six transistors instead of one, so it takes more room and costs more. That is why a computer has gigabytes of DRAM but only megabytes of SRAM."
+   ],
+   "how": [
+    "Two inverters are connected in a ring, and each keeps the other in its state.",
+    "The ring has two stable states: these are 0 and 1.",
+    "Two more transistors connect the ring to the lines outside.",
+    "To read, the lines feel which side is high.",
+    "To write, the lines push the seesaw to the other side."
+   ],
+   "parts": [
+    [
+     "Two pairs of transistors",
+     "the ring that holds the bit"
+    ],
+    [
+     "Two access transistors",
+     "the doors"
+    ],
+    [
+     "Bit lines",
+     "carry the value and its opposite"
+    ],
+    [
+     "Sense amplifiers",
+     "read quickly"
+    ]
+   ],
+   "process": [
+    "Made with the same steps as logic, on the same chip",
+    "The cells are drawn as small as the process allows",
+    "Spare rows replace faulty ones"
+   ],
+   "processNote": "",
+   "uses": [
+    "Caches in processors and graphics chips",
+    "Small devices with a battery",
+    "Network switches"
+   ],
+   "facts": [
+    [
+     "Usual cell",
+     "six transistors",
+     1
+    ],
+    [
+     "Refresh",
+     "not needed",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hyundai_RAM_HY6116AP-10.jpg/500px-Hyundai_RAM_HY6116AP-10.jpg",
+     "w": 500,
+     "h": 301,
+     "fullW": 708,
+     "fullH": 426,
+     "alt": "A Hyundai SRAM chip with 2 kilobytes",
+     "by": "Satyamfifa",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:Hyundai_RAM_HY6116AP-10.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/MCM66330AL20_die.jpg/500px-MCM66330AL20_die.jpg",
+     "w": 500,
+     "h": 333,
+     "fullW": 6804,
+     "fullH": 4532,
+     "alt": "Under the microscope: a Motorola memory chip",
+     "by": "Mister rf",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:MCM66330AL20_die.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Static random-access memory",
+     "url": "https://en.wikipedia.org/wiki/Static_random-access_memory"
+    },
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Semiconductors compete with magnetic cores",
+     "url": "https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Computation Structures",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    }
+   ]
+  },
+  {
+   "id": "eprom",
+   "name": "EPROM, memory with a window",
+   "kind": "chip",
+   "maker": "Intel (Dov Frohman); chips in the photos by Microchip and Texas Instruments",
+   "country": [
+    "United States"
+   ],
+   "place": "Santa Clara, California",
+   "year": "1971",
+   "topics": [
+    "memory",
+    "ic"
+   ],
+   "line": "A small window in the chip: let ultraviolet light shine in, and the program is erased.",
+   "explain": [
+    "Dov Frohman examined faulty chips at Intel and saw that a gate without any connection could hold a charge for years. He turned the fault into a memory. Programs could now be stored, tested, erased and written again.",
+    "This made the development of the first microprocessors much faster. Flash memory in today's phones uses the same idea, but is erased with electricity."
+   ],
+   "how": [
+    "Each cell has a gate that is surrounded by glass on all sides.",
+    "A high voltage shoots electrons through the glass onto this floating gate.",
+    "They stay there for many years, even without power.",
+    "Their charge changes when the transistor switches on. This is the stored bit.",
+    "Ultraviolet light gives the electrons enough energy to escape."
+   ],
+   "parts": [
+    [
+     "Floating gate",
+     "holds the electrons"
+    ],
+    [
+     "Control gate",
+     "selects and reads the cell"
+    ],
+    [
+     "Quartz window",
+     "lets ultraviolet light in"
+    ],
+    [
+     "Ceramic package",
+     "holds chip and window"
+    ]
+   ],
+   "process": [
+    "NMOS or CMOS process with two gate layers",
+    "Bonding into a ceramic housing",
+    "Sealing with a quartz window",
+    "Programming by the customer in a small device"
+   ],
+   "processNote": "",
+   "uses": [
+    "Programs in early computers and machines",
+    "Arcade games",
+    "Today mostly replaced by flash memory"
+   ],
+   "facts": [
+    [
+     "First product",
+     "Intel 1702 with 2,048 bits, 1971",
+     1
+    ],
+    [
+     "Erased with",
+     "ultraviolet light through a quartz window",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/EPROM_Microchip_SuperMacro.jpg/500px-EPROM_Microchip_SuperMacro.jpg",
+     "w": 500,
+     "h": 333,
+     "fullW": 4290,
+     "fullH": 2856,
+     "alt": "The chip behind the window of an EPROM",
+     "by": "Zephyris",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:EPROM_Microchip_SuperMacro.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/4Mbit_EPROM_Texas_Instruments_TMS27C040_%281%29.jpg/500px-4Mbit_EPROM_Texas_Instruments_TMS27C040_%281%29.jpg",
+     "w": 500,
+     "h": 376,
+     "fullW": 2832,
+     "fullH": 2128,
+     "alt": "A 4-megabit EPROM by Texas Instruments with its round window",
+     "by": "yellowcloud from Germany",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:4Mbit_EPROM_Texas_Instruments_TMS27C040_(1).jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "museum",
+     "title": "Computer History Museum: Reusable semiconductor ROM (1971)",
+     "url": "https://www.computerhistory.org/storageengine/reusable-semiconductor-rom-introduced/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: EPROM",
+     "url": "https://en.wikipedia.org/wiki/EPROM"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: timeline of memory and storage",
+     "url": "https://www.computerhistory.org/timeline/memory-storage/"
+    }
+   ]
+  },
+  {
+   "id": "nand-3d",
+   "name": "3D NAND flash memory (BiCS FLASH)",
+   "kind": "technology",
+   "maker": "KIOXIA (formerly Toshiba Memory) with Western Digital and Sandisk",
+   "country": [
+    "Japan"
+   ],
+   "place": "Yokkaichi and Kitakami",
+   "year": "shown in 2007",
+   "topics": [
+    "memory",
+    "manufacturing",
+    "fab"
+   ],
+   "line": "When the cells could not get smaller any more, engineers built them upwards like a tower block.",
+   "explain": [
+    "Flash memory keeps photos and programs without power. Toshiba invented NAND flash in 1987. For years the cells were made smaller, until too few electrons were left in each one.",
+    "The answer was a third dimension. Many layers are stacked, and then holes are etched through all of them at once. In each hole every layer forms a cell. Today's chips have hundreds of layers."
+   ],
+   "how": [
+    "Layers of two materials are laid on each other, one after the other.",
+    "Very deep and narrow holes are etched through the whole stack.",
+    "The walls of the holes are coated with thin films that can trap electrons.",
+    "Where a hole crosses a layer, there is a memory cell.",
+    "A voltage pushes electrons into the film or pulls them out."
+   ],
+   "parts": [
+    [
+     "Word-line layers",
+     "control the cells of one level"
+    ],
+    [
+     "Memory holes",
+     "vertical strings of cells"
+    ],
+    [
+     "Charge-trap film",
+     "holds the electrons"
+    ],
+    [
+     "Staircase at the edge",
+     "lets contacts reach every layer"
+    ],
+    [
+     "Control circuits",
+     "below, or on a second wafer bonded on top"
+    ]
+   ],
+   "process": [
+    "Deposit many layer pairs",
+    "Etch the holes",
+    "Coat the walls and fill the holes",
+    "Replace one kind of layer with metal",
+    "Add contacts, wiring and control circuits"
+   ],
+   "processNote": "",
+   "uses": [
+    "SSDs and phones",
+    "Memory cards and USB sticks",
+    "Data centres"
+   ],
+   "facts": [
+    [
+     "NAND flash invented",
+     "1987 at Toshiba",
+     1
+    ],
+    [
+     "3D cell BiCS presented",
+     "2007",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Flash_memory_cards_size.jpg/500px-Flash_memory_cards_size.jpg",
+     "w": 500,
+     "h": 531,
+     "fullW": 1247,
+     "fullH": 1325,
+     "alt": "Flash memory cards of different sizes",
+     "by": "Xell",
+     "lic": "CC BY-SA 2.0 at",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/at/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Flash_memory_cards_size.jpg"
+    }
+   ],
+   "videos": [
+    "-RHTfdrX_ME",
+    "hglK1cf3meM",
+    "4BZpT_uI7N4"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "KIOXIA: History of our technology",
+     "url": "https://www.kioxia.com/en-jp/rd/technology/history.html"
+    },
+    {
+     "kind": "official",
+     "title": "KIOXIA: BiCS FLASH technology",
+     "url": "https://www.kioxia.com/en-jp/business/memory/bics/technology.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Flash memory",
+     "url": "https://en.wikipedia.org/wiki/Flash_memory"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: timeline of memory and storage",
+     "url": "https://www.computerhistory.org/timeline/memory-storage/"
+    }
+   ]
+  },
+  {
+   "id": "hbm",
+   "name": "High Bandwidth Memory",
+   "kind": "technology",
+   "maker": "SK hynix, Samsung and Micron",
+   "country": [
+    "South Korea",
+    "United States"
+   ],
+   "place": "Icheon",
+   "year": "first chip in 2013",
+   "topics": [
+    "memory",
+    "package"
+   ],
+   "line": "Memory chips stacked like pancakes, with thousands of tiny copper columns through them.",
+   "explain": [
+    "Large processors are often hungry: they could calculate more if the data came faster. High Bandwidth Memory solves this with width instead of speed. It moves 1,024 bits at once over a very short way, where a normal memory chip moves 16 or 32.",
+    "For this the chips are ground until they are thinner than a hair, drilled, filled with copper and stacked. The stack sits right beside the processor on the same base."
+   ],
+   "how": [
+    "Each memory chip gets thousands of holes filled with copper, called through-silicon vias.",
+    "Eight, twelve or sixteen chips are stacked on a control chip.",
+    "Tiny bumps join the columns of all layers.",
+    "The stack is placed next to the processor on a silicon base with fine wires.",
+    "Data flows over all lines at the same time."
+   ],
+   "parts": [
+    [
+     "DRAM chips",
+     "hold the data"
+    ],
+    [
+     "Through-silicon vias",
+     "copper columns through the chips"
+    ],
+    [
+     "Micro bumps",
+     "join the layers"
+    ],
+    [
+     "Base chip",
+     "controls the stack"
+    ],
+    [
+     "Filling material",
+     "holds the stack and carries heat away"
+    ]
+   ],
+   "process": [
+    "Make DRAM wafers with vias",
+    "Grind them thin from the back",
+    "Stack and join the chips",
+    "Fill the gaps with resin",
+    "Test and mount next to the processor"
+   ],
+   "processNote": "",
+   "uses": [
+    "Chips for machine learning",
+    "Supercomputers",
+    "Fast network devices"
+   ],
+   "facts": [
+    [
+     "First HBM chip",
+     "SK hynix, 2013",
+     1
+    ],
+    [
+     "Width of one stack",
+     "1,024 bits, up to 2,048 bits in HBM4",
+     3
+    ],
+    [
+     "16 layers",
+     "announced for HBM3E in 2024",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "bhQSy2wFjuI"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "SK hynix: The story of HBM",
+     "url": "https://news.skhynix.com/en/the-story-of-sk-hynixs-hbm-development/"
+    },
+    {
+     "kind": "official",
+     "title": "SK hynix: 16-layer HBM3E (2024)",
+     "url": "https://news.skhynix.com/en/sk-hynix-announces-16-layer-hbm3e-at-sk-ai-summit-2024/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: High Bandwidth Memory",
+     "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Through-silicon via",
+     "url": "https://en.wikipedia.org/wiki/Through-silicon_via"
+    }
+   ]
+  },
+  {
+   "id": "riscv-berkeley",
+   "name": "RISC-V, the open instruction set",
+   "kind": "technology",
+   "maker": "University of California, Berkeley",
+   "country": [
+    "United States"
+   ],
+   "place": "Berkeley, California",
+   "year": "2010",
+   "topics": [
+    "riscv",
+    "cpu"
+   ],
+   "line": "A summer project at a university became a processor language that anyone may use without paying.",
+   "explain": [
+    "An instruction set is the language between programs and the processor. The common ones belong to companies: whoever wants to build such a processor needs a licence. In May 2010 Krste Asanović, Yunsup Lee and Andrew Waterman began a new one for teaching and research, with David Patterson as head of the laboratory.",
+    "They made it small, clean and free. A tiny controller needs only about 40 instructions. Everything else is an extension that can be added. Since then thousands of companies and universities use RISC-V."
+   ],
+   "how": [
+    "A base set handles whole numbers, memory and jumps.",
+    "Extensions add multiplication, decimal numbers or long vectors.",
+    "A chip maker chooses what is needed and may add own instructions.",
+    "Compilers know the extensions and build programs that fit.",
+    "Anyone may design a processor for it, open or closed."
+   ],
+   "parts": [
+    [
+     "Base instructions RV32I and RV64I",
+     "the common core"
+    ],
+    [
+     "Extensions M, A, F, D, C and V",
+     "extra abilities"
+    ],
+    [
+     "Privileged part",
+     "for operating systems"
+    ],
+    [
+     "Compilers and simulators",
+     "free software"
+    ]
+   ],
+   "process": [
+    "Write the specification",
+    "Design processors in the hardware language Chisel at Berkeley",
+    "Make test chips",
+    "Publish designs and results",
+    "Hand over to a foundation, today RISC-V International"
+   ],
+   "processNote": "",
+   "uses": [
+    "Controllers in storage drives and earphones",
+    "Teaching at universities",
+    "Accelerators and space computers"
+   ],
+   "facts": [
+    [
+     "Start",
+     "May 2010 at UC Berkeley",
+     1
+    ],
+    [
+     "First user manual",
+     "May 2011",
+     1
+    ],
+    [
+     "Meaning of the V",
+     "fifth generation of RISC designs at Berkeley",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Yunsup_Lee_holding_RISC_V_prototype_chip.jpg/500px-Yunsup_Lee_holding_RISC_V_prototype_chip.jpg",
+     "w": 500,
+     "h": 334,
+     "fullW": 4776,
+     "fullH": 3187,
+     "alt": "Yunsup Lee with a RISC-V test chip, 2013",
+     "by": "Derrick Coetzee ( User:Dcoetzee )",
+     "lic": "CC0",
+     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:Yunsup_Lee_holding_RISC_V_prototype_chip.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/RISC_V_prototype_chip_-_closeup.jpg/500px-RISC_V_prototype_chip_-_closeup.jpg",
+     "w": 500,
+     "h": 439,
+     "fullW": 1304,
+     "fullH": 1145,
+     "alt": "A RISC-V test chip, close up",
+     "by": "Derrick Coetzee ( User:Dcoetzee )",
+     "lic": "CC0",
+     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:RISC_V_prototype_chip_-_closeup.jpg"
+    }
+   ],
+   "videos": [
+    "mD-njD2QKN0",
+    "VWJrb3MP38A",
+    "CmGIJMYwWNw"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "RISC-V International: About",
+     "url": "https://riscv.org/about/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: RISC-V",
+     "url": "https://en.wikipedia.org/wiki/RISC-V"
+    },
+    {
+     "kind": "paper",
+     "title": "UC Berkeley: Instruction sets should be free (PDF)",
+     "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2014/Archive/EECS-2014-146.pdf"
+    }
+   ],
+   "learn": [
+    {
+     "title": "GitHub: RISC-V instruction set manual",
+     "url": "https://github.com/riscv/riscv-isa-manual"
+    }
+   ]
+  },
+  {
+   "id": "shakti",
+   "name": "SHAKTI processors",
+   "kind": "chip",
+   "maker": "IIT Madras",
+   "country": [
+    "India"
+   ],
+   "place": "Chennai",
+   "year": "first chips in 2018",
+   "topics": [
+    "riscv",
+    "cpu",
+    "ic"
+   ],
+   "line": "An open processor family from India, from tiny controllers to chips that start Linux and fly in space.",
+   "explain": [
+    "A group at IIT Madras began to design its own processors and chose RISC-V because it is free. The designs are open source, so students, companies and the state can use and check them.",
+    "The first chip that ran Linux, RISECREEK, was made by Intel in 2018. Then RIMO and MOUSHIK followed from India's own factory in Mohali. In 2025 the institute and the space agency ISRO started a controller called IRIS that is based on SHAKTI."
+   ],
+   "how": [
+    "The processors are described in the hardware language Bluespec.",
+    "The E-class is small, for sensors and motors.",
+    "The C-class has a longer pipeline and memory protection and can run Linux.",
+    "Test boards with programmable chips try the design first.",
+    "Then a factory makes the real chip."
+   ],
+   "parts": [
+    [
+     "E-class core",
+     "three steps, for small devices"
+    ],
+    [
+     "C-class core",
+     "64 bits, for operating systems"
+    ],
+    [
+     "Memory and device controllers",
+     "around the core"
+    ],
+    [
+     "Development board and software kit",
+     "for learning"
+    ]
+   ],
+   "process": [
+    "Design and simulation",
+    "Test on an FPGA",
+    "Chip production: RISECREEK in 22 nm, RIMO in 180 nm",
+    "Boot test with Linux or a small system"
+   ],
+   "processNote": "",
+   "uses": [
+    "Teaching and competitions",
+    "Smart cards and motor control",
+    "Space systems of ISRO"
+   ],
+   "facts": [
+    [
+     "RISECREEK",
+     "made by Intel in 22 nm, started Linux in July 2018",
+     4
+    ],
+    [
+     "RIMO",
+     "made at SCL in India in 180 nm",
+     1
+    ],
+    [
+     "IRIS chip with ISRO",
+     "180 nm, announced in February 2025",
+     3
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Shakti_microcontroller.png/500px-Shakti_microcontroller.png",
+     "w": 500,
+     "h": 285,
+     "fullW": 655,
+     "fullH": 374,
+     "alt": "A SHAKTI chip on its board",
+     "by": "Martin.J",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Shakti_microcontroller.png"
+    }
+   ],
+   "videos": [
+    "72N7YeRoVHk",
+    "HjYdUx9LPTA"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "SHAKTI: Chips made so far",
+     "url": "https://shakti.org.in/tapeout.html"
+    },
+    {
+     "kind": "official",
+     "title": "SHAKTI: Development board manual (PDF)",
+     "url": "https://shakti.org.in/docs/user_manual.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "IIT Madras: SHAKTI-based chip with ISRO",
+     "url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-isro-jointly-developed-and-successfully-booted"
+    },
+    {
+     "kind": "press",
+     "title": "RISC-V International: Linux starts on a SHAKTI chip",
+     "url": "https://riscv.org/news/2018/07/fossbytes-article-linux-boots-on-shakti-indias-first-ever-risc-v-based-silicon-processor"
+    }
+   ],
+   "learn": [
+    {
+     "title": "SHAKTI: Learn with Shakti",
+     "url": "https://shakti.org.in/learn_with_shakti/intro.html"
+    }
+   ]
+  },
+  {
+   "id": "esp32-c3",
+   "name": "ESP32-C3",
+   "kind": "chip",
+   "maker": "Espressif Systems",
+   "country": [
+    "China"
+   ],
+   "place": "Shanghai",
+   "year": "2020",
+   "topics": [
+    "riscv",
+    "cpu",
+    "ic"
+   ],
+   "line": "A tiny RISC-V chip with Wi-Fi and Bluetooth that turns a lamp or a sensor into a connected device.",
+   "explain": [
+    "Many smart devices need only a little computing power but a radio link. The ESP32-C3 has both on one chip. Earlier chips of the company used a licensed processor; this one uses RISC-V.",
+    "Boards with it cost little and can be programmed with free tools. That makes it popular in schools and with hobby builders."
+   ],
+   "how": [
+    "The program sits in a flash memory next to or inside the chip.",
+    "One RISC-V core runs it with up to 160 megahertz.",
+    "The radio part sends and receives in the 2.4 gigahertz band.",
+    "Hardware for encryption protects the data.",
+    "In deep sleep the chip needs only millionths of an ampere."
+   ],
+   "parts": [
+    [
+     "32-bit RISC-V core",
+     "runs the program"
+    ],
+    [
+     "400 kilobytes of memory",
+     "for data and programs"
+    ],
+    [
+     "Radio for Wi-Fi 4 and Bluetooth 5 LE",
+     "connection"
+    ],
+    [
+     "Encryption blocks",
+     "protect keys and data"
+    ],
+    [
+     "Input and output pins",
+     "sensors, lamps and motors"
+    ]
+   ],
+   "process": [
+    "Design by Espressif",
+    "Production at a chip factory",
+    "Assembly on small modules with an antenna",
+    "Radio test and approval"
+   ],
+   "processNote": "",
+   "uses": [
+    "Smart home devices",
+    "Sensors for weather and energy",
+    "Learning projects"
+   ],
+   "facts": [
+    [
+     "Processor",
+     "one 32-bit RISC-V core, up to 160 MHz",
+     1
+    ],
+    [
+     "Memory",
+     "400 KB SRAM, 384 KB ROM",
+     1
+    ],
+    [
+     "Radio",
+     "Wi-Fi 802.11 b/g/n and Bluetooth 5 LE",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/ESP32-C3_RISC-V_NodeMCU_board.jpg/500px-ESP32-C3_RISC-V_NodeMCU_board.jpg",
+     "w": 500,
+     "h": 794,
+     "fullW": 1683,
+     "fullH": 2673,
+     "alt": "A small board with an ESP32-C3 module",
+     "by": "Popolon",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:ESP32-C3_RISC-V_NodeMCU_board.jpg"
+    }
+   ],
+   "videos": [
+    "AuO-pQbbZCE",
+    "Evgo6pquTNA"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Espressif: ESP32-C3 data sheet (PDF)",
+     "url": "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "Espressif: Introducing ESP32-C3",
+     "url": "https://www.espressif.com/en/news/ESP32_C3"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: ESP32",
+     "url": "https://en.wikipedia.org/wiki/ESP32"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Espressif: ESP-IDF, get started with the ESP32-C3",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/get-started/index.html"
+    }
+   ]
+  },
+  {
+   "id": "visionfive-2",
+   "name": "StarFive VisionFive 2",
+   "kind": "chip",
+   "maker": "StarFive",
+   "country": [
+    "China"
+   ],
+   "place": "Shanghai",
+   "year": "2022",
+   "topics": [
+    "riscv",
+    "cpu"
+   ],
+   "line": "A small computer board with a RISC-V processor that runs Linux with a desktop.",
+   "explain": [
+    "For a long time RISC-V existed mostly in small controllers. People who wanted to develop real programs for it needed a computer with it. The VisionFive 2 is one of the first affordable boards with four cores and a graphics unit.",
+    "Its processor, the JH7110, uses U74 cores that were developed by SiFive. Developers use the board to bring Linux and many programs to RISC-V."
+   ],
+   "how": [
+    "The board starts from a small memory chip or a card.",
+    "Four cores with up to 1.5 gigahertz share the work.",
+    "A graphics unit draws the desktop.",
+    "Drives, network and USB devices are connected as with other small computers."
+   ],
+   "parts": [
+    [
+     "JH7110 with four U74 cores",
+     "the processor"
+    ],
+    [
+     "2, 4 or 8 gigabytes of memory",
+     "for programs"
+    ],
+    [
+     "Graphics unit",
+     "pictures and video"
+    ],
+    [
+     "Two network sockets, USB and HDMI",
+     "connections"
+    ],
+    [
+     "40-pin header",
+     "for sensors and circuits"
+    ]
+   ],
+   "process": [
+    "Processor design by StarFive with cores by SiFive",
+    "Chip production and packaging",
+    "Assembly on the board and test"
+   ],
+   "processNote": "",
+   "uses": [
+    "Developing software for RISC-V",
+    "Small servers and network devices",
+    "Teaching"
+   ],
+   "facts": [
+    [
+     "Processor",
+     "64-bit, four cores, up to 1.5 GHz",
+     1
+    ],
+    [
+     "Memory",
+     "2, 4 or 8 GB LPDDR4",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Starfive_VisionFive2_Single_Board_Computer.jpg/500px-Starfive_VisionFive2_Single_Board_Computer.jpg",
+     "w": 500,
+     "h": 376,
+     "fullW": 4080,
+     "fullH": 3072,
+     "alt": "The VisionFive 2 board seen from above",
+     "by": "Teeks99",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Starfive_VisionFive2_Single_Board_Computer.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "StarFive: VisionFive 2 data sheet (PDF)",
+     "url": "https://doc-en.rvspace.org/VisionFive2/PDF/VisionFive2_Datasheet.pdf"
+    },
+    {
+     "kind": "official",
+     "title": "StarFive: VisionFive 2",
+     "url": "https://www.starfivetech.com/en/index.php?s=hardware&c=show&id=14"
+    }
+   ],
+   "learn": [
+    {
+     "title": "GitHub: RISC-V instruction set manual",
+     "url": "https://github.com/riscv/riscv-isa-manual"
+    }
+   ]
+  },
+  {
+   "id": "rp2350-hazard3",
+   "name": "RP2350 with Hazard3 cores",
+   "kind": "chip",
+   "maker": "Raspberry Pi (Hazard3 by Luke Wren)",
+   "country": [
+    "United Kingdom"
+   ],
+   "place": "Cambridge",
+   "year": "2024",
+   "topics": [
+    "riscv",
+    "cpu",
+    "ic"
+   ],
+   "line": "Two Arm cores and two RISC-V cores on one chip: you choose at start which pair works.",
+   "explain": [
+    "When Raspberry Pi planned its second microcontroller, there was a little space left. One engineer, Luke Wren, had designed a RISC-V processor called Hazard3 in the free time and published it. So both kinds of cores went onto the chip.",
+    "For learners this is rare: the same board, the same memory and the same pins, but two different processor languages to compare."
+   ],
+   "how": [
+    "At start the chip reads a setting and wakes up two of the four cores.",
+    "They run the program from an external or internal flash memory.",
+    "Memory in ten banks lets several parts work at once.",
+    "PIO state machines handle fast signals, as on the RP2040.",
+    "A security part can check that only signed programs run."
+   ],
+   "parts": [
+    [
+     "Two Arm Cortex-M33 cores",
+     "first choice"
+    ],
+    [
+     "Two Hazard3 RISC-V cores",
+     "second choice"
+    ],
+    [
+     "520 kilobytes of memory",
+     "in ten banks"
+    ],
+    [
+     "Twelve PIO state machines",
+     "flexible inputs and outputs"
+    ],
+    [
+     "Secure start and one-time memory",
+     "protection"
+    ]
+   ],
+   "process": [
+    "Design by Raspberry Pi, Hazard3 is open source on GitHub",
+    "Production in a 40 nm process",
+    "Test, packaging and assembly on boards such as the Pico 2"
+   ],
+   "processNote": "",
+   "uses": [
+    "Learning two instruction sets on one board",
+    "Robots, measuring devices and music devices",
+    "Industrial controls"
+   ],
+   "facts": [
+    [
+     "Cores",
+     "2 Cortex-M33 and 2 Hazard3, two of them active, 150 MHz",
+     1
+    ],
+    [
+     "Memory",
+     "520 KB",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/DEV-24870-Pro-Micro-RP2350-Scale.jpg/500px-DEV-24870-Pro-Micro-RP2350-Scale.jpg",
+     "w": 500,
+     "h": 500,
+     "fullW": 1000,
+     "fullH": 1000,
+     "alt": "A small SparkFun board with the RP2350, next to a coin",
+     "by": "SparkFun Electronics",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:DEV-24870-Pro-Micro-RP2350-Scale.jpg"
+    }
+   ],
+   "videos": [
+    "zvQ-2onciJM"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Raspberry Pi: RP2350",
+     "url": "https://www.raspberrypi.com/products/rp2350/"
+    },
+    {
+     "kind": "official",
+     "title": "Raspberry Pi: RISC-V on Raspberry Pi Pico 2",
+     "url": "https://www.raspberrypi.com/news/risc-v-on-raspberry-pi-pico-2/"
+    },
+    {
+     "kind": "code",
+     "title": "GitHub: Hazard3",
+     "url": "https://github.com/Wren6991/Hazard3"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Raspberry Pi: Pico documentation",
+     "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
     }
    ]
   }
