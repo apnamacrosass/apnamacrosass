@@ -1,6 +1,6 @@
 // Checks the library itself: the fields, unique ids, links between projects and videos in both directions,
 // author and licence of every photo, and that every address leads where it may.
-const KINDS = ['technology', 'machine', 'factory', 'lab', 'chip', 'robot', 'component', 'software', 'event'], REFS = ['official', 'paper', 'museum', 'encyclopedia', 'code', 'press'];
+const KINDS = ['technology', 'machine', 'factory', 'lab', 'chip', 'robot', 'component', 'software', 'event'], REFS = ['official', 'agency', 'paper', 'museum', 'encyclopedia', 'code', 'press'];
 const CHANNELS = ['maker', 'university', 'research', 'museum', 'agency', 'press', 'community'], PHOTOS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
 const text = v => typeof v === 'string' && v.trim() !== '', list = (v, ok = text) => Array.isArray(v) && v.every(ok), size = v => Number.isFinite(v) && v > 0;
 const link = (u, ...hosts) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && (!hosts.length || (x.protocol === 'https:' && hosts.includes(x.hostname))); } catch { return false; } };

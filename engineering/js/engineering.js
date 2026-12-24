@@ -3,7 +3,7 @@
 //   #t=litho&q=euv    topic and search words (also g= group of videos, c= country, k= kind)
 //   #e=euv-nxe        one project,   #v=Jv40Viz-KTc    one video
 // The long texts in engineering/data are loaded only when somebody searches or opens a project.
-import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=d02bf29d6b';
+import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=4bb6497b47';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], quiet = () => { /* works without it */ };
 const list = $('.en-list'), input = $('[data-search]'), count = $('[data-count]'), empty = $('[data-empty]'), line = $('p[data-line]'), root = document.documentElement;

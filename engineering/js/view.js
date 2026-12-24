@@ -18,7 +18,7 @@ export function toDom(x) {
 /* ---------- words ---------- */
 export const VIDEO = { maker: 'Official maker', university: 'University', research: 'Research institute', museum: 'Museum', agency: 'Space agency', press: 'Press', community: 'Community' };
 export const KIND = { technology: 'Technology', machine: 'Machine', factory: 'Factory', lab: 'Laboratory', chip: 'Chip', robot: 'Robot', component: 'Component', software: 'Software', event: 'Event' };
-const REF = { official: 'Official', paper: 'Paper', museum: 'Museum', encyclopedia: 'Encyclopedia', code: 'Code', press: 'Press' };
+const REF = { official: 'Official', agency: 'Public agency', paper: 'Paper', museum: 'Museum', encyclopedia: 'Encyclopedia', code: 'Code', press: 'Press' };
 export const word = (words, key) => (Object.hasOwn(words, key) ? words[key] : String(key ?? ''));
 // for the search: small letters without accents, one kind of hyphen and quotation mark, one space between words
 const OTHER = { ø: 'o', ł: 'l', đ: 'd', ı: 'i', ß: 'ss', æ: 'ae', œ: 'oe', '‘': "'", '’': "'", '“': '"', '”': '"' };
