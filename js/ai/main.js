@@ -1,6 +1,7 @@
 // The assistant page. Every question gets a quick answer from the site's own pages (find.js). When the visitor has
 // loaded the offline AI, a small model on the device (worker.js) adds a few sentences. Nothing typed here is sent anywhere.
 import { makeHelper } from './find.js';
+import { orLibrary } from './library.js';
 import { checkDevice } from './device.js';
 import { MB, MIN_GB, FREE_MB } from './models.js';
 import { country } from '../data/zones.js';
@@ -58,7 +59,7 @@ const mine = q => el('div', { className: 'amsg me' }, el('p', { className: 'atxt
 async function ask(q) {
   q = q.trim().slice(0, 400); if (!q) { box.focus(); return; }
   stop(); $('aEx').hidden = true; show(mine(q));
-  let a; try { await helperReady; a = await helper.ask(q, loadSos); }
+  let a; try { await helperReady; a = await orLibrary(await helper.ask(q, loadSos), q, loadSos); }
   catch { show(el('div', { className: 'amsg bot' }, el('p', { className: 'atxt' }, 'The list of answers did not load. Please check the internet and reload this page. In danger, call your emergency number (112 in India).'))); return; }
   a.hint = hint(a); a.mute = a.kind === 'make' && ai.on && a.lang === 'en'; const m = show(draw(a, q)); m.scrollIntoView({ block: 'nearest' }); const entry = [q, a, null]; chat.push(entry); keep();
   if (!ai.on || a.care) return;

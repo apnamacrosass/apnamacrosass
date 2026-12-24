@@ -6,6 +6,7 @@ import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = 'js/ai/offline-files.json';
 // saved on the first visit already, so that help is there without internet too
 const FIRST = ['offline.html', 'assistant.html', 'safety.html'];
+const LATER = 'js/ai/engineering-index.json'; // the assistant asks it only when the main list has no answer: it comes with the whole website
 // needs the internet anyway, or is too big: AI program (saved with the AI), map, videos, sounds, photos of the lessons
 const NEVER = /^(?:js\/vendor\/(?:ai|maplibre)\/|assets\/(?:hub|people|tunes)\/|videos\/|server\/|db\/|tools\/|node_modules\/|sw\.js)|\.(?:mp4|webm|mp3|m4a|ogg|zip|md|py|sql)$/;
 const EXT = /\.(?:html|js|mjs|css|json|svg|png|jpg|jpeg|webp|webmanifest|ico|wasm|glb|woff2)$/;
@@ -19,15 +20,15 @@ function follow(start, seen) {
   for (let f; (f = todo.shift()) !== undefined;) {
     if (seen.has(f) || !has(f)) continue; seen.add(f); if (!/\.(?:html|js|mjs|css|webmanifest)$/.test(f)) continue;
     const t = fs.readFileSync(path.join(ROOT, f), 'utf8'), dir = path.posix.dirname(f), found = new Set();
-    if (f.endsWith('.html')) for (const m of t.matchAll(/(?:src|href)="([^"#?:]+)(?:[?#][^"]*)?"/g)) { if (!m[1].endsWith('.html')) found.add(m[1]); }
+    if (f.endsWith('.html')) for (const m of t.matchAll(/(?:src|href)="([^"#?:]+)(?:[?#][^"]*)?"/g)) found.add(m[1].replace(/\.html$/, '.json')); // not the other pages, but the data file beside a page if it has one (engineering/)
     if (f.endsWith('.css')) for (const m of t.matchAll(/url\(["']?([^"')#?:]+)/g)) found.add(path.posix.join(dir, m[1]));
     if (/js$/.test(f)) for (const m of t.matchAll(/(["'`])((?:\.{1,2}\/)?[\w$@{}./()[\]-]+\.(?:js|mjs|json|css|svg|png|jpg|webp|wasm))(?:\?[^"'`]*)?\1/g)) { if (m[1] === '`' && m[2].includes('${')) like(dir, m[2]).concat(like('.', m[2])).forEach(x => found.add(x)); else { found.add(path.posix.normalize(path.posix.join(dir, m[2]))); found.add(path.posix.normalize(m[2])); } }
     for (const x of found) if (!x.endsWith('.html')) todo.push(x);
   }
   return seen;
 }
-const first = follow([...FIRST, OUT], new Set()); first.delete(OUT);
-const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), all = follow(pages, new Set(first)); all.delete(OUT);
+const first = follow([...FIRST, OUT], new Set()); first.delete(OUT); first.delete(LATER);
+const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), all = follow([...pages, LATER], new Set(first)); all.delete(OUT);
 const files = [...first, ...[...all].filter(f => !first.has(f)).sort()], size = l => l.reduce((a, f) => a + fs.statSync(path.join(ROOT, f)).size, 0);
 const text = JSON.stringify({ first: first.size, files }, null, 0).replace(/","/g, '",\n"') + '\n', file = path.join(ROOT, OUT), old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
 console.log(`${files.length} files, ${(size(files) / 1e6).toFixed(1)} MB; on the first visit ${first.size} files, ${(size([...first]) / 1e6).toFixed(2)} MB`);

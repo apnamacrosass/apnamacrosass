@@ -21,6 +21,8 @@ The site is static (HTML, CSS, JavaScript, three.js). It needs no build step and
 | 11 Library | All 47 components, with search and zone filters |
 | GPU and CPU cloud | 54 GPUs and CPUs with a 3D model and a 30-second design video each, a server builder priced in tokens per hour, saved servers, compare, and a request by email or Instagram |
 | Buy tokens | Token packs. With the server: account, balance, history and payment through Razorpay. Without it: example packs and an email or Instagram link |
+| Semiconductor engineering (`semiconductors.html`) and humanoid robotics (`humanoids.html`) | 74 and 81 real projects, products and research robots: maker, country, photo with author and licence, how it works, parts and materials, how it is made where that is documented, uses, videos and official sources. Search and filters. Everything comes from `engineering/data/*.json`; after a change run `node engineering/tools/build.mjs`. More in `engineering/README.md` |
+| Real engineering videos (`engineering-videos.html`) | 182 videos in six groups, from the channels of manufacturers, universities, museums and research institutes. The YouTube player loads only after a click |
 | Robotics lab (`robots.html`) | 50 robots as original 3D learning models. Tap parts, follow colour-coded wires, a wiring quiz, seven build steps, a small command language that moves the robot, a deployment checklist and a practice mission. Wiring is typical for each robot type, not the maker's own drawings. Data in `js/robots/data.js`, models in `js/robots/build3d.js` |
 | Robotics course (`robots.html#course`) | Ten lessons (`js/robots/course.js`): each has an idea, a formula with a live calculator, a check question and a Listen button. Progress stays in the browser. |
 | Robot Design Studio (`robots.html#design`) | Nine missions for mobile robots, arms and drones. Physics in `js/robots/design-calc.js`: torque, grip, tipping, beam sag, stress, thrust and battery time. Motors are generic teaching parts. |
@@ -120,7 +122,7 @@ python3 tools/security.py
 node tools/offline_files.mjs
 ```
 
-The first writes the search list, the last the list of files that "Save the website on this device" keeps (6 MB, without videos, HumindHub and other big files).
+The first writes the search list, the last the list of files that "Save the website on this device" keeps (7 MB, without videos, HumindHub and other big files).
 
 **Service worker** (`sw.js`): the newest version always wins when the network answers; the saved copy is used only without a connection, after 5 seconds of silence, or on a server error. To switch it off for all visitors, publish `sw.js` with only the two lines shown at its top.
 

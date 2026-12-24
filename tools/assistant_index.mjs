@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds js/ai/site-index.json, the list the offline assistant searches. Everything in it is copied
+// Builds js/ai/site-index.json and js/ai/engineering-index.json, the lists the offline assistant searches. Everything in them is copied
 // from this site's own pages and data files, so an answer never says more than the site does.
 //     node tools/assistant_index.mjs          (run it after you change a page or a data file)
 //     node tools/assistant_index.mjs --check  (only tells you whether the list is out of date)
@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'js/ai/site-index.json');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'js/ai/site-index.json'), LIB = join(ROOT, 'js/ai/engineering-index.json');
 const read = f => readFileSync(join(ROOT, f), 'utf8'), load = f => import(join(ROOT, 'js', f));
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', apos: "'" };
 const plain = s => s.replace(/<(script|style|svg|select|datalist)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
@@ -99,13 +99,25 @@ const { COUNTRIES } = await load('data/countries.js');
 const inHindi = new Intl.DisplayNames(['hi'], { type: 'region' }), ALSO = { US: 'usa america', GB: 'uk britain england scotland', AE: 'uae dubai', KR: 'korea', KP: 'korea', RU: 'roos', CN: 'cheen', NL: 'holland', CZ: 'czech republic' };
 COUNTRIES.forEach(c => add(c.n, `Capital: ${c.cap || 'none'}. Region: ${c.sub || c.reg}. Area: ${Number(c.area).toLocaleString('en-US')} km².${c.cur ? ` Money: ${c.cur[1]} (${c.cur[0]}).` : ''}${c.lang ? ` Languages: ${c.lang}.` : ''} People drive on the ${c.left ? 'left' : 'right'}.`, `space.html#c=${c.id}`, `country capital currency language ${c.cap ?? ''} ${c.nat ?? ''} ${inHindi.of(c.id)} ${ALSO[c.id] ?? ''}`, 'country'));
 
+/* ---------- the engineering library: a list of its own, asked after this one (js/ai/library.js) ---------- */
+const low = s => s.toLowerCase().match(/[\p{L}\p{N}-]{4,}/gu) ?? [], library = [];
+for (const [p, words] of [['semiconductors', 'semiconductor chip engineering project'], ['humanoids', 'humanoid robot engineering project']]) {
+  const { entries, topics } = JSON.parse(read(`engineering/data/${p}.json`)), topic = Object.fromEntries(topics.map(t => [t.id, t.name.toLowerCase()]));
+  for (const e of entries) {
+    const has = new Set(low(`${e.name} ${e.line} ${e.explain[0]}`)), more = new Set(low([...e.parts.map(x => x[0]), ...e.explain.slice(1)].join(' ')).filter(w => !has.has(w)));
+    library.push([e.name, cut(`${e.maker}, ${[].concat(e.country).join(' and ')}. ${e.line} ${e.explain[0]}`), `${p}.html#e=${e.id}`, [words, ...e.topics.map(t => topic[t]), ...more].join(' '), 'project']);
+  }
+}
+const films = JSON.parse(read('engineering/data/videos.json'));
+for (const g of films.groups) library.push([g.name, `${g.line} ${films.videos.filter(v => v.groups.includes(g.id)).length} videos from the companies, universities and museums themselves.`, 'engineering-videos.html', 'real engineering video film factory laboratory', 'project']);
+
 /* ---------- check every link, then write ---------- */
 const html = {}, ids = f => (html[f] ??= read(f));
-for (const [t, , link] of list) {
+for (const [t, , link] of [...list, ...library]) {
   const [f, h] = link.split('#'); if (f.endsWith('/') ? !existsSync(join(ROOT, f, 'index.html')) : !existsSync(join(ROOT, f))) throw Error(`${t}: no page ${f}`);
-  if (h && !f.endsWith('/') && !/^(s|r|p|c|m)=|^art-|^s-/.test(h) && !ids(f).includes(`id="${h}"`) && f !== 'tools.html') throw Error(`${t}: ${f} has no part #${h}`);
+  if (h && !f.endsWith('/') && !/^(s|r|p|c|m|e)=|^art-|^s-/.test(h) && !ids(f).includes(`id="${h}"`) && f !== 'tools.html') throw Error(`${t}: ${f} has no part #${h}`);
 }
-const text = `[\n${list.map(e => JSON.stringify(e)).join(',\n')}\n]\n`;
-if (process.argv.includes('--check')) { const ok = existsSync(OUT) && readFileSync(OUT, 'utf8') === text; console.log(ok ? 'The search list is up to date.' : 'The search list is OLD: run  node tools/assistant_index.mjs'); process.exit(ok ? 0 : 1); }
-writeFileSync(OUT, text);
-const n = {}; list.forEach(e => n[e[4]] = (n[e[4]] ?? 0) + 1); console.log(list.length, 'entries,', Math.round(text.length / 1024), 'KB', JSON.stringify(n));
+const lines = l => `[\n${l.map(e => JSON.stringify(e)).join(',\n')}\n]\n`, text = lines(list), text2 = lines(library), same = (f, t) => existsSync(f) && readFileSync(f, 'utf8') === t;
+if (process.argv.includes('--check')) { const ok = same(OUT, text) && same(LIB, text2); console.log(ok ? 'The search list is up to date.' : 'The search list is OLD: run  node tools/assistant_index.mjs'); process.exit(ok ? 0 : 1); }
+writeFileSync(OUT, text); writeFileSync(LIB, text2);
+const n = {}; list.forEach(e => n[e[4]] = (n[e[4]] ?? 0) + 1); console.log(list.length, 'entries,', Math.round(text.length / 1024), 'KB', JSON.stringify(n), `+ ${library.length} of the engineering library, ${Math.round(text2.length / 1024)} KB`);

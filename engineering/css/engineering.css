@@ -152,3 +152,19 @@ ol.en-refs li { position: relative; padding-left: 30px; counter-increment: s; } 
 .en-other a { height: auto; min-height: 44px; padding: 8px 14px; line-height: 1.35; }
 .en-back { margin-left: auto; } .en-back a { display: inline-flex; align-items: center; min-height: 44px; }
 .en-single + .pfoot a { display: inline-block; padding: 11px 0; }
+
+/* ---------- on paper: dark words on white, and nothing that only works on a screen ---------- */
+@media print {
+  :root, html[data-bg] { --bg: #fff; --bg2: #fff; --panel: #fff; --panel2: #fff; --line: #bbb; --ink: #111; --mute: #444; --acc: #0b4f68; --shadow: none; color-scheme: light; }
+  .skip, .en-nav, .en-back, .en-other, .en-tools, .en-chips, .en-info, .en-bar, .en-cover i { display: none !important; }
+  .en-list:not(.en-all) > :nth-child(n+4) { content-visibility: visible; }
+  .en-card, .en-vid, .en-fig, .en-rows > div, .en-steps li, .en-refs li { break-inside: avoid; }
+  /* while a project is open, only this project is printed, and all of it */
+  .en-lock { overflow: visible; }
+  .en-lock body > :not(.en-dialog) { display: none !important; }
+  .en-dialog { position: absolute; inset: 0 0 auto; width: auto; height: auto; margin: 0; overflow: visible; border: 0; box-shadow: none; }
+  .en-dialog[open] { display: block; }
+  .en-page { overflow: visible; }
+  .en-detail { padding: 0; }
+  .en-uses li::before { print-color-adjust: exact; }
+}

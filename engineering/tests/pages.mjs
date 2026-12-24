@@ -10,7 +10,7 @@ const settled = p => p.waitForFunction(() => !/searching/.test(document.querySel
 const active = p => p.evaluate(() => document.activeElement?.closest('[data-entry]')?.dataset.entry ?? document.activeElement?.tagName);
 
 export default function (test) {
-  test('how the search compares words', async t => { for (const [a, b] of [['Zürich ASML’s SiO₂', "zurich asml's sio2"], ['Łukasiewicz  Tromsø\n', 'lukasiewicz tromso'], ['X‑ray – 5 µm', 'x-ray - 5 μm'], ['ＣＰＵ ÉTÉ İ', 'cpu ete i'], [null, ''], ['産総研', '産総研']]) t(plain(a) === b, `"${a}" is compared as "${plain(a)}"`); });
+  test('how the search compares words', async t => { for (const [a, b] of [['Zürich ASML’s SiO₂', "zurich asml's sio2"], ['Łukasiewicz  Tromsø\n', 'lukasiewicz tromso'], ['X‑ray – 5 µm', 'x-ray - 5 μm'], ['ＣＰＵ ÉTÉ İ', 'cpu ete i'], [null, ''], ['産総研', '産総研'], ['300mm wafers', '300 mm wafers'], ['5µm, 1.25kWh', '5 μm, 1.25 kwh'], ['a 4K chip 2N3055', 'a 4k chip 2n3055']]) t(plain(a) === b, `"${a}" is compared as "${plain(a)}"`); });
 
   for (const sec of SECTIONS) {
     const d = data[sec], all = d.entries, ids = all.map(e => e.id), names = new Map(d.topics.map(t => [t.id, t.name])), page = `${sec}.html`, n = all.length;
@@ -48,6 +48,7 @@ export default function (test) {
       const w = from.explanation[0] ?? from.name[0]; t(same(await ask(w.toUpperCase()), find(w)), 'capital letters do not matter'); t(same(await ask(w.replace(/[aeiou]/, '$&\u0301')), find(w)), 'accents do not matter');
       await p.goto(`${url}${page}?again`, { waitUntil: 'load' }); await p.focus('[data-search]'); await p.keyboard.type(w, { delay: 5 }); await settled(p); t(same(await shown(p), find(w)) && await hash(p) === `#q=${enc(w)}`, 'typing letter by letter, and the address follows');
       t((await ask('qqqzzz')).length === 0 && await p.isVisible('[data-empty]') && await count(p) === 0, 'nothing found: a message'); await p.click('[data-empty] button'); t(await count(p) === n && !await p.isVisible('[data-empty]') && await p.inputValue('[data-search]') === '' && await hash(p) === '', 'its button clears the search');
+      for (const unit of ['mm', 'nm', 'kg', 'cm', 'MHz']) { const x = all.map(e => new RegExp(`\\d+(?= ${unit}\\b)`).exec([e.line, ...e.explain, ...e.parts.flat(), ...e.uses].join(' '))?.[0]).find(Boolean); if (x) { const got = await ask(`${x}${unit}`); t(got.length > 0 && same(got, await ask(`${x} ${unit}`)), `"${x}${unit}" finds the same as "${x} ${unit}"`); } }
       t((await p.getAttribute('[data-search]', 'type')) === 'search' && await p.$eval('[data-search]', x => x.labels.length === 1), 'the search field has a label'); await t.calm(p);
     });
 
@@ -136,6 +137,18 @@ export default function (test) {
   test('no bigger photo than needed', async (t, b, url) => {
     const [s, e] = SECTIONS.flatMap(k => data[k].entries.map(y => [k, y])).find(y => y[1].photos[0]?.fullW > 960 && y[1].photos[0].src.includes('/500px-')) ?? []; if (!e) return;
     for (const [w, sharp, size] of [[1366, 1, 500], [1366, 2, 960], [390, 3, 500]]) { const p = await visit(b, `${url}${s}.html#e=${enc(e.id)}`, { w, sharp }); await opened(p, e.id); await p.waitForFunction(() => document.querySelector('.en-shot img').complete); t((await p.$eval('.en-shot img', x => x.currentSrc)).includes(`/${size}px-`), `screen of ${w} px with ${sharp} dots for one px: the photo of ${size} px`); await p.context().close(); }
+  });
+
+  test('on paper', async (t, b, url) => {
+    for (const sec of SECTIONS) for (const bg of ['dark', 'blue']) {
+      const e = data[sec].entries.find(x => x.explain.length > 1 && x.refs.length > 2) ?? data[sec].entries[0], p = await visit(b, `${url}${sec}.html`, { bg }); await p.emulateMedia({ media: 'print' });
+      const look = () => p.evaluate(() => { const see = x => !!x && x.checkVisibility() && x.getClientRects().length > 0, light = c => c.match(/[\d.]+/g).slice(0, 3).reduce((n, x) => n + +x, 0) / 3; const d = document.querySelector('.en-dialog'), g = d?.querySelector('.en-page'); return {
+        list: [...document.querySelectorAll('.en-card')].filter(see).length, tools: ['.ptop', '.en-tools', '.en-chips', '.en-bar', '.en-nav'].filter(q => see(document.querySelector(q))), dark: light(getComputedStyle(document.querySelector('.en-line')).color) < 90 && (!d || light(getComputedStyle(d).color) < 90),
+        whole: !g || (g.scrollHeight <= g.clientHeight + 1 && d.scrollHeight <= d.clientHeight + 1 && getComputedStyle(d).position === 'absolute' && getComputedStyle(document.documentElement).overflow === 'visible') }; });
+      let r = await look(); t(r.list === data[sec].entries.length && !r.tools.length && r.dark, `${sec}, ${bg}: the whole list in dark letters, without buttons: ${JSON.stringify(r)}`);
+      await p.evaluate(x => { location.hash = `#e=${x}`; }, enc(e.id)); await opened(p, e.id); r = await look(); t(!r.list && !r.tools.length && r.dark && r.whole, `${sec}, ${bg}: with a project open only this one, and all of it: ${JSON.stringify(r)}`);
+      await p.emulateMedia({ media: 'screen' }); await p.keyboard.press('Escape'); await closed(p); t((await shown(p)).length === data[sec].entries.length, `${sec}, ${bg}: afterwards the list is there again`); await t.calm(p); await p.context().close();
+    }
   });
 
   test('without JavaScript', async (t, b, url) => {

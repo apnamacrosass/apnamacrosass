@@ -104,7 +104,7 @@ ${html([
 <body>
 ${html([
     h('a', { class: 'skip', href: '#main' }, 'Skip to content'),
-    h('header', { class: 'ptop' }, h('div', { class: 'wrap' }, h('a', { class: 'brand', href: '../../index.html' }, h('img', { src: '../../assets/ams-logo.svg', alt: '', width: 38, height: 38 }), h('span', { class: 'bname' }, 'ApNamaCroSasS')),
+    h('header', { class: 'ptop' }, h('div', { class: 'wrap' }, h('a', { class: 'brand', href: '../../index.html', 'aria-label': 'ApNamaCroSasS, home page' }, h('img', { src: '../../assets/ams-logo.svg', alt: '', width: 38, height: 38 }), h('span', { class: 'bname' }, 'ApNamaCroSasS')),
       h('nav', { class: 'en-back', 'aria-label': 'Main' }, h('a', { href: `../../${p.file}` }, `All ${ctx.total} projects`)), h('div', { class: 'pact' }, h('div', { class: 'themesw' })))),
     h('main', { id: 'main', class: 'wrap en-single' }, '\n', detail(e, { ...ctx, one: true, list: `../../${p.file}` }), '\n', h('nav', { class: 'en-other', 'aria-label': 'Other projects' }, step(before, 'Previous'), step(after, 'Next'))),
     h('footer', { class: 'pfoot' }, h('div', { class: 'wrap' }, h('p', null, 'Photos: Wikimedia Commons, with author and licence. Videos: the original channels on YouTube. The descriptions are our own words, and the facts link to their sources.'),

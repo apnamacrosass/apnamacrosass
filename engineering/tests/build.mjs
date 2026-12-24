@@ -11,10 +11,15 @@ export default function (test) {
     for (const sec of SECTIONS) for (const e of load(sec).entries) {
       const s = read(`engineering/${sec}/${e.id}.html`); if (!s) { t(false, `${sec}/${e.id}.html is missing`); continue; } const has = text(s);
       const gone = [e.name, e.maker, e.line, ...e.country, ...e.explain, ...e.how, ...e.parts.flat(), ...(e.process ?? [e.processNote]), ...e.uses, ...e.facts.flatMap(f => [f[0], String(f[1])]), ...e.photos.map(p => p.by), ...e.refs.map(r => r.title), ...e.learn.map(r => r.title)].filter(x => !has.includes(x.replace(/\s+/g, ' ').trim()));
-      t(!gone.length, `${e.id}: missing ${JSON.stringify(gone).slice(0, 200)}`); t((s.match(/<script/g) ?? []).length === 1 && s.includes("default-src 'none'"), `${e.id}: strict rules, one script`);
+      t(!gone.length, `${e.id}: missing ${JSON.stringify(gone).slice(0, 200)}`); t((s.match(/<script/g) ?? []).length === 1 && s.includes("default-src 'none'"), `${e.id}: strict rules, one script`); t(/<a class="brand"[^>]* aria-label="/.test(s), `${e.id}: the logo has a name on a phone too`);
       for (const [, a] of s.matchAll(/(?:href|src)="(\.\.?\/[^"#?]*)/g)) t(fs.existsSync(path.join(ROOT, 'engineering', sec, a)), `${e.id}: ${a} does not exist`);
     }
     for (const f of [...SECTIONS.map(s => `${s}.html`), 'engineering-videos.html']) { const s = read(f); for (const [, a] of s.matchAll(/(?:href|src|data-src|data-films-src)="(?!https?:|#|mailto:|data:)([^"#?]+)/g)) t(fs.existsSync(path.join(ROOT, a)), `${f}: ${a} does not exist`); t(!/<script(?![^>]*\ssrc=)/.test(s) && s.includes('Content-Security-Policy'), `${f}: rules, and no script inside the page`); }
+  });
+
+  test('the library without internet', async t => { // "Save the website" keeps every project (tools/offline_files.mjs)
+    const kept = new Set(JSON.parse(read('js/ai/offline-files.json')).files);
+    for (const sec of SECTIONS) { const gone = [`${sec}.html`, `engineering/search/${sec}.json`, ...load(sec).entries.map(e => `engineering/${sec}/${e.id}.json`)].filter(f => !kept.has(f)); t(!gone.length, `${sec}: not in js/ai/offline-files.json, run  node tools/offline_files.mjs: ${gone.slice(0, 5)}`); }
   });
 
   test('the frame of the website', async t => {
