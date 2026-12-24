@@ -93,7 +93,7 @@ def picture(key):
     w, h = p['share']
     credit = f'{OWNER}; {p["also"]}' if p.get('also') else OWNER
     return {'@type': 'ImageObject', '@id': f'{BASE}#picture-{key}', 'contentUrl': f'{BASE}assets/share/{key}.jpg', 'url': f'{BASE}assets/share/{key}.jpg',
-            'name': p['name'], 'caption': p['alt'], 'width': w, 'height': h, 'encodingFormat': 'image/jpeg', **MINE,
+            'name': p['name'], 'caption': p['alt'], 'width': f'{w} px', 'height': f'{h} px', 'encodingFormat': 'image/jpeg', **MINE,
             'creditText': credit, 'license': f'{BASE}policy.html#copyright', 'acquireLicensePage': f'{BASE}policy.html#copyright'}
 
 

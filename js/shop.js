@@ -75,7 +75,7 @@ function drawList(focus) {
 const text = () => 'Shopping list\n' + book.list.map(x => `${x.d ? '✓' : '•'} ${x.t}${x.n > 1 ? ' × ' + x.n : ''}`).join('\n');
 function sum() {
   const c = curOf(land), t = book.list.reduce((s, x) => s + num(x.p) * x.n, 0), left = book.list.filter(x => !x.d).length, none = book.list.filter(x => !num(x.p)).length;
-  $('glSum').textContent = book.list.length ? `${left} left to buy.${t ? ` Total ${money(t, c)}${none ? `, ${none} without a price` : ''}.` : ''}${kept ? '' : ' This browser does not let the page save, so the list is lost when you close it.'}` : ''; $('glWa').href = 'https://wa.me/?text=' + encodeURIComponent(text());
+  $('glSum').textContent = book.list.length ? `${left} left to buy.${t ? ` Total ${money(t, c)}${none ? `, ${none} without a price` : ''}.` : ''}${kept ? '' : ' This browser does not let the page save, so the list is lost when you close it.'}` : ''; Object.assign($('glWa'), { href: 'https://wa.me/?text=' + encodeURIComponent(text()), target: '_blank', rel: 'noopener noreferrer' });
   for (const i of ['glWa', 'glCopy', 'glPrint', 'glBought']) $(i).hidden = !book.list.length;
 }
 $('glPick').replaceChildren(...BASKET.map(([h, l]) => el('div', { className: 'glgrp' }, el('h3', { textContent: h }), el('div', {}, ...l.map(t => el('button', { type: 'button', textContent: t, onclick: () => { if (has(t)) { book.list = book.list.filter(x => x.t.toLowerCase() !== t.toLowerCase()); save(); drawList(); } else add(t); } }))))));

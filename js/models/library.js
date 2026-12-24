@@ -201,7 +201,7 @@ function open(id, push = true) {
   for (const [k, val] of curRes.specs) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = String(val); dl.append(dt, dd); }
   setStar($('mvStar'), saved.has(id)); $('mvStar').textContent = saved.has(id) ? '★ Saved' : '☆ Save';
   $('mvMsg').textContent = '';
-  if (FRAMED) { const a = $('mvLive'); a.hidden = false; a.href = `${LIVE_URL}models.html#m=${id}`; }
+  if (FRAMED) { Object.assign($('mvLive'), { hidden: false, href: `${LIVE_URL}models.html#m=${id}`, target: '_blank', rel: 'noopener' }); }
   const dlg = $('mv');
   if (!dlg.open) { dlg.showModal(); }
   v.size(); v.start();

@@ -53,7 +53,7 @@ function load(id, scroll) {
   s.r.domElement.setAttribute('aria-label', `3D model of ${r.n}. Drag to turn it.`);
   heading = 0; phase = 0; amount = 0; selected = null; checks = new Set(); challenge = null; buildStep = 0; order = [...new Set(K.net.map((_, i) => i))];
   $('rbName').textContent = r.n; $('rbMeta').textContent = `${r.maker} · ${r.country}`; $('rbUse').textContent = r.use; $('rbFact').textContent = r.fact; const w = WHY[r.id]; $('rbWhy').textContent = w[0]; $('rbInstead').textContent = w[1]; $('rbLimit').textContent = w[2]; hush();
-  const a = $('rbSite'), v = $('rbSay'); v.hidden = !canSay; v.onclick = () => say(`${r.n}, made by ${r.maker}. It is used for this: ${r.use}. ${r.fact} Why was it built? ${w[0]} Why a robot? ${w[1]} What it cannot do well: ${w[2]}`, v); a.hidden = !r.url; if (r.url) a.href = r.url; $('rbNum').textContent = `Robot ${r.num} of ${ROBOTS.length}`;
+  const a = $('rbSite'), v = $('rbSay'); v.hidden = !canSay; v.onclick = () => say(`${r.n}, made by ${r.maker}. It is used for this: ${r.use}. ${r.fact} Why was it built? ${w[0]} Why a robot? ${w[1]} What it cannot do well: ${w[2]}`, v); a.hidden = !r.url; if (r.url) Object.assign(a, { href: r.url, target: '_blank', rel: 'noopener noreferrer' }); $('rbNum').textContent = `Robot ${r.num} of ${ROBOTS.length}`;
   document.querySelectorAll('#rbList .open').forEach(b => b.setAttribute('aria-current', b.dataset.id === r.id)); setTab(tab);
   if (booted) history.replaceState(null, '', '#r=' + r.id); booted = true; if (scroll) $('studio').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
