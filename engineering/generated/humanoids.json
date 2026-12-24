@@ -1,0 +1,20 @@
+{"section":"humanoids","words":"b2b7baa6a4","topics":[
+{"id":"arch","name":"Robot architecture"},
+{"id":"mech","name":"Mechanical engineering"},
+{"id":"motor","name":"Actuators and motors"},
+{"id":"sensor","name":"Sensors"},
+{"id":"hand","name":"Robotic hands"},
+{"id":"balance","name":"Walking and balance"},
+{"id":"move","name":"Locomotion"},
+{"id":"control","name":"Control systems"},
+{"id":"vision","name":"Computer vision"},
+{"id":"ai","name":"AI and machine learning"},
+{"id":"nn","name":"Neural networks"},
+{"id":"ros","name":"ROS and software"},
+{"id":"battery","name":"Batteries and power"},
+{"id":"build","name":"Manufacturing and assembly"}
+],"entries":[
+{"id":"asimo","name":"ASIMO","kind":"robot","maker":"Honda","country":["Japan"],"topics":["arch","balance","move","sensor"],"line":"The robot that made walking machines famous: it climbed stairs, ran and shook hands with visitors for more than 20 years.","v":"adc4f9edd3","photo":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg/500px-Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg","w":500,"h":784,"alt":"ASIMO of 2011 at the Tokyo Motor Show","by":"Morio","lic":"CC BY-SA 3.0","licUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Honda_ASIMO_(ver._2011)_2011_Tokyo_Motor_Show.jpg"}},
+{"id":"atlas-hydraulic","name":"Atlas, the hydraulic robot","kind":"robot","maker":"Boston Dynamics","country":["United States"],"topics":["arch","motor","move","balance","control"],"line":"A robot moved by oil pressure that learned to run, jump and do backflips.","v":"268888ba5b","photo":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Atlas_during_testing.jpg/500px-Atlas_during_testing.jpg","w":500,"h":750,"alt":"The first Atlas robot in 2013","by":"DARPA","lic":"Public domain","licUrl":"https://commons.wikimedia.org/wiki/Commons:Licensing","page":"https://commons.wikimedia.org/wiki/File:Atlas_during_testing.jpg"}},
+{"id":"shadow-hand","name":"Shadow Dexterous Hand","kind":"component","maker":"Shadow Robot Company","country":["United Kingdom"],"topics":["hand","motor","sensor","ros"],"line":"A robot hand with the size and nearly all the joints of a human hand, used in laboratories all over the world.","v":"1e8f11ffad","cover":{"id":"W0p3Ry6TDtI","title":"Shadow Dexterous Hand with a wrench","by":"Shadow Robot","kind":"maker"}}
+]}

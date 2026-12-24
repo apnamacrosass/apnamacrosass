@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://i.ytimg.com; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- security: end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid robotics: real robots and their parts | ApNamaCroSasS</title>
+<meta name="description" content="Real humanoid robots and the hands, motors, sensors and software inside them: how they work, what they are made of, photos, official videos and sources.">
+<meta name="theme-color" content="#0c1d47">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="js/theme.js?v=0c6fc16ee5"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css?v=0c6fc16ee5">
+<link rel="stylesheet" href="engineering/engineering.css?v=d09b6d6799">
+<!-- engineering early: start -->
+<link rel="preconnect" href="https://thumb.wikimedia.org">
+<link rel="preload" as="fetch" crossorigin="anonymous" id="en-index" href="engineering/generated/humanoids.json?v=86c6ddeaf3">
+<link rel="preload" as="image" fetchpriority="high" referrerpolicy="no-referrer" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg/500px-Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg">
+<link rel="modulepreload" href="engineering/js/library.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/text.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/address.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/start.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/dom.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/photo.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/card.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/labels.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/list.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/details.js?v=d09b6d6799">
+<link rel="modulepreload" href="engineering/js/player.js?v=d09b6d6799">
+<!-- engineering early: end -->
+<noscript><style>.en-tools, .en-count, .en-list { display: none; }</style></noscript>
+<script src="js/site.js?v=0c6fc16ee5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Videos</p><a href="videos/">▶ 6,454 videos in 150 topics</a><a href="videos/categories/">Video categories</a><a href="videos/browse/">Search all videos</a><a href="videos/playlists/">My video playlists</a><a href="engineering-videos.html">Real engineering videos: factories and labs</a></div><div class="mg"><p class="mhd">Safety</p><a href="safety.html">🆘 In danger: what to do first</a><a href="safety.html#women">Women's safety and rights</a><a href="safety.html#learn">Self-defence: 13 lessons</a><a href="safety.html#arts">🥋 12 martial arts</a><a href="safety.html#help">Emergency numbers</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a><a href="semiconductors.html">Semiconductor engineering: real projects</a></div></div></div></details><details class="more on" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html" aria-current="page">Humanoid robotics: real robots</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a><a href="assistant.html">Offline assistant: ask anything</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and Earth</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and Earth</b><span>Fly to every planet and explore the real streets of any city.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Real world</p><a href="drive.html">World Explorer: any city</a><a href="listen.html">Drive and Listen: 3D drives and radio</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb7185"><summary>Games</summary><div class="morelist"><a class="mmain" href="battle.html"><b>🎮 Games</b><span>Full 3D games: a battle royale in India and an ambulance in city traffic.</span></a><div class="mcols"><div class="mg"><p class="mhd">Games</p><a href="battle.html">🎯 Battle royale: Last Zone India</a><a href="ambulance.html">🚑 Ambulance Run: 20 cities</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="sheets.html">Sheets: Excel files</a><a href="docs.html">Docs: Word files</a><a href="mail.html">Mail: send with Outlook</a><a href="mail.html#calendar">Calendar and tasks</a><a href="templates.html">1,038 work templates</a><a href="files.html">My drive</a></div><div class="mg"><p class="mhd">Developer</p><a href="code.html">Code playground</a><a href="code.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Shopping</p><a href="shop.html">🛒 Find a product in any country</a><a href="shop.html#compare">Compare prices</a><a href="shop.html#list">Grocery list</a><a href="shop.html#prices">My price list</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>50 kinds of part-time work with colleges, schools, companies and cafes.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html#work">50 kinds of part-time work</a><a href="earn.html#hours">Hourly pay and work log</a><a href="earn.html#offers">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="feed.html"><b>👥 Community</b><span>HumindHub: free account, photos, videos, stories and songs.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="feed.html">📸 HumindHub: photos, stories, songs</a><a href="community.html">Ideas and problem board</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">Contact</p><a href="mailto:humindhub@gmail.com">HumindHub: humindhub@gmail.com</a><a href="mailto:apnamacrosass@gmail.com">Website: apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/">@apnamacrosass on Instagram</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/">LinkedIn</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="install.html">⬇ Install the free app</a><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
+  <div class="pact">
+    <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<nav class="en-nav" aria-label="Engineering"><div class="wrap"><a href="semiconductors.html">Semiconductors</a><a href="humanoids.html" aria-current="page">Humanoids</a><a href="engineering-videos.html">Videos</a></div></nav>
+<section class="psec" aria-labelledby="en-h"><div class="wrap">
+  <div class="head"><h1 id="en-h">Humanoid robotics</h1><p>Real robots that walk, grip and learn, and the motors, sensors, hands and software inside them. Open a card to see how it works, what it is made of and where it is used.</p></div>
+  <form class="en-tools" role="search">
+    <label class="en-find"><span>Search</span><input type="search" data-search placeholder="Hand, motor, balance, Honda" maxlength="120" autocomplete="off" enterkeyhint="search"></label>
+    <label><span>Country</span><select data-country><option value="">All countries</option>
+<!-- engineering countries: start -->
+<option value="Japan">Japan</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option>
+<!-- engineering countries: end -->
+    </select></label>
+    <label><span>Kind</span><select data-kind><option value="">All kinds</option>
+<!-- engineering kinds: start -->
+<option value="component">Component</option>
+<option value="robot">Robot</option>
+<!-- engineering kinds: end -->
+    </select></label>
+    <div class="en-chips" role="group" aria-label="Topics">
+<!-- engineering topics: start -->
+<button type="button" data-topic="" value="" aria-pressed="true">All topics <span>3</span></button>
+<button type="button" data-topic="arch" value="arch" aria-pressed="false">Robot architecture <span>2</span></button>
+<button type="button" data-topic="mech" value="mech" aria-pressed="false">Mechanical engineering <span>0</span></button>
+<button type="button" data-topic="motor" value="motor" aria-pressed="false">Actuators and motors <span>2</span></button>
+<button type="button" data-topic="sensor" value="sensor" aria-pressed="false">Sensors <span>2</span></button>
+<button type="button" data-topic="hand" value="hand" aria-pressed="false">Robotic hands <span>1</span></button>
+<button type="button" data-topic="balance" value="balance" aria-pressed="false">Walking and balance <span>2</span></button>
+<button type="button" data-topic="move" value="move" aria-pressed="false">Locomotion <span>2</span></button>
+<button type="button" data-topic="control" value="control" aria-pressed="false">Control systems <span>1</span></button>
+<button type="button" data-topic="vision" value="vision" aria-pressed="false">Computer vision <span>0</span></button>
+<button type="button" data-topic="ai" value="ai" aria-pressed="false">AI and machine learning <span>0</span></button>
+<button type="button" data-topic="nn" value="nn" aria-pressed="false">Neural networks <span>0</span></button>
+<button type="button" data-topic="ros" value="ros" aria-pressed="false">ROS and software <span>1</span></button>
+<button type="button" data-topic="battery" value="battery" aria-pressed="false">Batteries and power <span>0</span></button>
+<button type="button" data-topic="build" value="build" aria-pressed="false">Manufacturing and assembly <span>0</span></button>
+<!-- engineering topics: end -->
+    </div>
+  </form>
+  <div class="en-count"><p data-count role="status"></p><button type="button" data-clear hidden>Clear</button></div>
+  <div class="empty" data-empty hidden><p>No project fits your search. Try another word, or start again.</p><button type="button">Clear</button></div>
+  <ul class="en-list" data-list role="list"></ul>
+<!-- engineering noscript: start -->
+<noscript><p class="note info">Search, pictures and details need JavaScript. This is the plain list of all 3 projects.</p>
+<ul class="en-plain">
+<li><b>ASIMO</b> Honda · Japan<br>The robot that made walking machines famous: it climbed stairs, ran and shook hands with visitors for more than 20 years. <a href="https://global.honda/en/robotics/asimo.html" target="_blank" rel="noopener noreferrer">Honda: ASIMO and its history</a></li>
+<li><b>Atlas, the hydraulic robot</b> Boston Dynamics · United States<br>A robot moved by oil pressure that learned to run, jump and do backflips. <a href="https://bostondynamics.com/atlas/" target="_blank" rel="noopener noreferrer">Boston Dynamics: Atlas</a></li>
+<li><b>Shadow Dexterous Hand</b> Shadow Robot Company · United Kingdom<br>A robot hand with the size and nearly all the joints of a human hand, used in laboratories all over the world. <a href="https://www.shadowrobot.com/dexterous-hand-series/" target="_blank" rel="noopener noreferrer">Shadow Robot: Dexterous Hand</a></li>
+</ul></noscript>
+<!-- engineering noscript: end -->
+  <p class="note info en-note">Photos come from Wikimedia Commons, each with its author and licence. Videos come from the original channels on YouTube: the player loads only after you press play, and YouTube then sees your IP address. Wikimedia sees it when a photo loads, and the picture server of YouTube when a video cover loads. The descriptions are our own words, and the facts link to their sources.</p>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p><p class="fsoc"><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>
+  <nav aria-label="Main areas"><b>Main areas</b><a href="learn.html">Learn</a><a href="robots.html">Robotics</a><a href="index.html#gpus">GPU and AI</a><a href="space.html">Space and Earth</a><a href="battle.html">Games</a><a href="tools.html">Tools</a><a href="jobs.html">Jobs</a><a href="earn.html">Earn</a><a href="feed.html">Community</a></nav>
+  <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a></nav>
+  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+</div></footer>
+<script type="module" src="engineering/js/library.js?v=d09b6d6799"></script>
+</body>
+</html>
