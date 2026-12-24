@@ -1,5 +1,5 @@
 // Photos from Wikimedia Commons with the credit that their licences ask for, and covers of videos.
-import { h, outside } from './dom.js?v=a6d3883f93';
+import { h, outside } from './dom.js?v=6606a1753d';
 
 const image = (src, alt, width, height) => h('img', { alt, width, height, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', src });
 

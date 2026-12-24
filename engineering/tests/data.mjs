@@ -4,7 +4,7 @@ import { SECTIONS } from './setup.mjs';
 
 const KINDS = ['technology', 'machine', 'factory', 'lab', 'chip', 'robot', 'component', 'software', 'event'];
 const VIDEO_KINDS = ['maker', 'university', 'research', 'museum', 'agency', 'press', 'community'];
-const SOURCE_KINDS = ['official', 'paper', 'museum', 'encyclopedia', 'code', 'press'];
+const SOURCE_KINDS = ['official', 'paper', 'museum', 'encyclopedia', 'code', 'press', 'agency'];
 
 const filled = value => typeof value === 'string' && value.trim() !== '';
 const texts = value => Array.isArray(value) && value.every(filled);
@@ -33,7 +33,8 @@ export const tests = {
         expect(e.parts.length > 0 && e.parts.every(part => part.length === 2 && texts(part)), `${at} parts`);
         expect(e.process === null ? filled(e.processNote) : texts(e.process) && e.process.length > 0, `${at} neither process nor note`);
         expect(e.facts.every(([label, value, number]) => filled(label) && filled(value) && Number.isInteger(number) && number >= 0 && number <= e.refs.length), `${at} facts`);
-        expect(e.refs.length > 0 && e.refs.every(ref => SOURCE_KINDS.includes(ref.kind) && filled(ref.title) && web(ref.url)), `${at} references`);
+        expect(e.refs.length > 0 && e.refs.every(ref => filled(ref.title) && web(ref.url)), `${at} references`);
+        for (const { kind } of e.refs) expect(SOURCE_KINDS.includes(kind), `${at} unknown kind of reference: ${kind}`);
         expect(e.learn.every(item => filled(item.title) && web(item.url)), `${at} learning resources`);
         expect(e.photos.length + e.videos.length > 0, `${at} neither photo nor video`);
       }

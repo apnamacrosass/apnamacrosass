@@ -1,8 +1,8 @@
 // The window with everything about one project. It exists only while it is open.
-import { h, outside, webAddress } from './dom.js?v=a6d3883f93';
-import { photoImage, photoCredit } from './photo.js?v=a6d3883f93';
-import { videoCard, stopVideo } from './player.js?v=a6d3883f93';
-import { projectKind, sourceKind } from './labels.js?v=a6d3883f93';
+import { h, outside, webAddress } from './dom.js?v=6606a1753d';
+import { photoImage, photoCredit } from './photo.js?v=6606a1753d';
+import { videoCard, stopVideo } from './player.js?v=6606a1753d';
+import { projectKind, sourceKind } from './labels.js?v=6606a1753d';
 
 const website = url => new URL(url).hostname.replace(/^www\./, '');
 const list = (tag, attributes, items) => h(tag, attributes, items.map(item => h('li', {}, item)));
@@ -21,7 +21,7 @@ function facts(project) {
 }
 
 const sources = items => h('ul', { class: 'en-sources' }, items.map(({ kind, title, url }) =>
-  h('li', {}, outside(url, {}, h('b', {}, title, ' ↗'), h('span', {}, [kind && sourceKind(kind), webAddress(url) && website(url)].filter(Boolean).join(' · '))))));
+  h('li', {}, outside(url, {}, h('b', {}, title, '\u00a0↗'), h('span', {}, [kind && sourceKind(kind), webAddress(url) && website(url)].filter(Boolean).join(' · '))))));
 
 function about(entry, topics) {
   const rows = [['Maker', entry.maker], ['Country', entry.country.join(', ')], ['Where', entry.place], ['When', entry.year]].filter(([, value]) => value);

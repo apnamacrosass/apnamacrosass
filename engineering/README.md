@@ -20,7 +20,7 @@ node engineering/tests/run.mjs              # all tests, about one minute, exit 
 node engineering/tests/run.mjs videos       # only the tests with this word in their name
 ```
 
-The tool can run as often as you like: the second time it writes nothing. If the head, menu or footer of the pages changed, run `python3 tools/nav.py && python3 tools/security.py` as for every other page. The two do not disturb each other.
+The tool can run as often as you like: the second time it writes nothing. It needs Node 22.7 or newer (tested with 22.23). If the head, menu or footer of the pages changed, run `python3 tools/nav.py && python3 tools/security.py` as for every other page. The two do not disturb each other.
 
 ## Folders
 
