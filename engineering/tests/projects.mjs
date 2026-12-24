@@ -160,6 +160,11 @@ const behaviour = {
       assert.equal(await page.locator('[data-detail]').count(), 0, 'the window came back');
       assert.equal(hash(page).get('e'), null);
     }
+    const page = await ready(await visit(t, t.page)), topic = t.entries[0].topics[0]; // a card, and at once a topic
+    await slowFiles(page, 400);
+    await page.evaluate(async ([card, button]) => { document.querySelector(card).click(); await new Promise(done => setTimeout(done, 50)); document.querySelector(button).click(); }, [`${by('entry', first.id)} h2 a`, by('topic', topic)]);
+    await open(page, first.id);
+    assert.deepEqual([hash(page).get('e'), hash(page).get('t')], [first.id, topic], 'the address does not say what the page shows');
   },
 
   'a double click opens a project and touches nothing in the window': async t => {

@@ -8,13 +8,13 @@ const THEMES = ['dark', 'white', 'blue'];
 const longest = entries => entries.reduce((a, b) => (JSON.stringify(b).length > JSON.stringify(a).length ? b : a));
 const withDetails = (data, name) => { const section = name.replace('.html', ''); return SECTIONS.includes(section) ? `${name}#e=${longest(data[section].entries).id}` : name; };
 
-/** Addresses with a filter: the smallest topic or group, and a word that only the long texts have, because it is found last. */
+/** Addresses with a filter: the smallest topic or group, a word that only the long texts have (it is found last), and a word that nothing has. */
 function filtered(data, name) {
   const section = name.replace('.html', ''), smallest = (all, items, key) => all.map(({ id }) => [id, items.filter(item => item[key].includes(id)).length]).filter(([, count]) => count).sort((a, b) => a[1] - b[1])[0][0];
-  if (!SECTIONS.includes(section)) return [`${name}#g=${smallest(data.videos.groups, data.videos.videos, 'groups')}`];
+  if (!SECTIONS.includes(section)) return [`${name}#g=${smallest(data.videos.groups, data.videos.videos, 'groups')}`, `${name}#q=qqqqqq`];
   const { topics, entries } = data[section], short = JSON.stringify([topics, entries.map(e => [e.name, e.maker, e.country, e.line])]).toLowerCase();
   const word = entries.flatMap(e => e.explain.join(' ').split(/[^a-z]+/)).find(text => text.length > 7 && !short.includes(text));
-  return [`${name}#t=${smallest(topics, entries, 'topics')}`, `${name}#q=${word}`];
+  return [`${name}#t=${smallest(topics, entries, 'topics')}`, `${name}#q=${word}`, `${name}#q=qqqqqq`];
 }
 async function show(t, address, options) {
   const page = await ready(await visit(t, address, options));
@@ -77,8 +77,8 @@ export const tests = {
     }
   },
 
-  'nothing moves while the page loads': async t => {
-    for (const name of PAGES.flatMap(name => [name, ...filtered(t.data, name)])) for (const width of [390, 1366]) {
+  ...Object.fromEntries(PAGES.map(file => [`nothing moves while ${file} loads`, async t => {
+    for (const name of [file, ...filtered(t.data, file)]) for (const width of [390, 1366]) {
       const page = await visit(t, 'policy.html', { width, height: 844 });
       await slowFiles(page, 150);
       await page.addInitScript(() => {
@@ -91,7 +91,7 @@ export const tests = {
       const heights = await page.evaluate(() => { const h = document.querySelector('h1'); return [-0.05, -0.02, 0].map(space => { h.style.letterSpacing = `${space}em`; return h.offsetHeight; }); });
       assert.equal(new Set(heights).size, 1, `${name} at ${width} px: the heading needs another number of lines in a narrower or wider font`);
     }
-  },
+  }])),
 
   'links to other websites open in a new tab without giving anything away': async t => {
     for (const name of PAGES) {
