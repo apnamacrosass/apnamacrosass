@@ -1,8 +1,8 @@
 // The window with everything about one project. It exists only while it is open.
-import { h, outside, webAddress } from './dom.js?v=6606a1753d';
-import { photoImage, photoCredit } from './photo.js?v=6606a1753d';
-import { videoCard, stopVideo } from './player.js?v=6606a1753d';
-import { projectKind, sourceKind } from './labels.js?v=6606a1753d';
+import { h, outside, webAddress } from './dom.js?v=e263a9a224';
+import { photoImage, photoCredit } from './photo.js?v=e263a9a224';
+import { videoCard, stopVideo } from './player.js?v=e263a9a224';
+import { projectKind, sourceKind } from './labels.js?v=e263a9a224';
 
 const website = url => new URL(url).hostname.replace(/^www\./, '');
 const list = (tag, attributes, items) => h(tag, attributes, items.map(item => h('li', {}, item)));

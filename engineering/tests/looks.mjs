@@ -41,11 +41,11 @@ function weakTexts() {
 
 export const tests = {
   'nothing is wider than the screen, from 320 to 1920 px': async t => {
-    for (const address of new Set(PAGES.flatMap(name => [name, withDetails(t.data, name)]))) for (const page = await show(t, address), widths = [320, 390, 768, 1366, 1920]; widths.length;) {
+    for (const address of new Set(PAGES.flatMap(name => [name, withDetails(t.data, name)]))) for (const page = await show(t, address), widths = [320, 360, 390, 768, 1366, 1920]; widths.length;) {
       const width = widths.shift();
       await page.setViewportSize({ width, height: 800 });
       const wide = await page.evaluate(() => {
-        const box = document.querySelector('[data-detail]') ?? document.documentElement, scrolls = element => element.closest('.en-chips, .en-nav .wrap'), edge = box.getBoundingClientRect().right;
+        const box = document.querySelector('[data-detail]') ?? document.documentElement, scrolls = element => element.closest('.en-chips'), edge = box.getBoundingClientRect().right;
         return { page: document.documentElement.scrollWidth > innerWidth, box: box.scrollWidth > box.clientWidth, parts: [...box.querySelectorAll('main *, .en-page *, .en-bar *')].filter(e => !scrolls(e) && !e.closest('.sr, .en-word, .en-pic') && e.getBoundingClientRect().right > edge + 1).map(e => e.className || e.tagName) };
       });
       assert.deepEqual(wide, { page: false, box: false, parts: [] }, `${address} at ${width} px`);
