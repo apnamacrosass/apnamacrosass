@@ -19,7 +19,7 @@ const start = (tool, args, cwd) =>
   }); // the other tests go on meanwhile
 export default function (test) {
   test('the pages belong to the data', async t => {
-    for (const [f, s] of build(read)) t(read(f) === s, `${f} is old: run  node ${TOOL} && python3 tools/nav.py && python3 tools/security.py`);
+    for (const [f, s] of build(read)) t(read(f) === s, `${f} is old: run  python3 tools/build.py`);
   });
 
   test('the plain page of each project', async t => {

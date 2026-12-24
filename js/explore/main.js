@@ -1,6 +1,6 @@
 // World Explorer: walk, ride or drive along the real streets of any city, with live time and weather, real photos and real places.
 import * as ML from '../vendor/maplibre/maplibre-gl.mjs';
-import { Roads, PACE, turn, away } from './roads.js';
+import { Roads, turn, away } from './roads.js';
 import { find, where, weather, sunUp, places, photos } from './live.js';
 import { CITIES, VIDEOS } from './cities.js';
 import { COUNTRIES } from '../data/countries.js';

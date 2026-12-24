@@ -232,7 +232,6 @@ $('.die.gpu').innerHTML = Array.from({length:48*28}, (_,i) => (i % 48 < 2 || i %
 {
   const cc = $('#rc').getContext('2d'), gc = $('#rg').getContext('2d');
   let cd = 0, gd = 0, raf = 0;
-  const ink = () => getComputedStyle(document.body).color;
   const paint = (ctx, from, to, c) => { ctx.fillStyle = c; for (let i=from;i<to;i++) ctx.fillRect(i%64, (i/64)|0, 1, 1); };
   const reset = () => { cancelAnimationFrame(raf); raf = 0; cd = gd = 0; cc.clearRect(0,0,64,64); gc.clearRect(0,0,64,64); $('#rcn').textContent = $('#rgn').textContent = '0'; $('#rrun').setAttribute('aria-pressed', false); };
   const step = () => {
@@ -713,20 +712,6 @@ const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
 const seg = (p,a,b) => clamp((p-a)/(b-a));
 const ease = t => t*t*(3-2*t);
 const lerp = (a,b,t) => a + (b-a)*t;
-
-/* Path helper: list of [x,z] -> position at s in [0,1] */
-function pathOf(pts){
-  const L=[0];
-  for (let i=1;i<pts.length;i++) L.push(L[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
-  const tot = L[L.length-1];
-  return s => {
-    const d = clamp(s)*tot; let i = 1;
-    while (i < L.length-1 && L[i] < d) i++;
-    const t = (d - L[i-1]) / ((L[i]-L[i-1]) || 1);
-    return [lerp(pts[i-1][0], pts[i][0], t), lerp(pts[i-1][1], pts[i][1], t)];
-  };
-}
-
 
 /* Generic 2D profile cutter: waterjet, plasma, wire EDM */
 function profileCut(o){

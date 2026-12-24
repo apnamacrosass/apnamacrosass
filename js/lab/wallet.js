@@ -3,7 +3,7 @@
 // Without it, the panel shows example packs and the email or Instagram route; it never pretends to charge.
 const cfg = window.APNAMA_CONFIG || {};
 const $ = s => document.querySelector(s);
-const MAIL = 'apnamacrosass@gmail.com', IG = 'https://ig.me/m/apnamacrosass';
+const MAIL = 'apnamacrosass@gmail.com';
 // Shown only on copies without the server. Keep in step with server/packs.json.
 const EXAMPLE = { currency: 'INR', packs: [
   { id: 'starter', name: 'Starter', tokens: 500, amount: 49900 },

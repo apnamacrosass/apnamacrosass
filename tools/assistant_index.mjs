@@ -77,7 +77,7 @@ EQUIP.forEach(e => add(e.n, `${e.p} ${e.w}`, 'index.html#library', 'data center 
 const { SUBJECTS, LEVELS } = await load('data/learn.js');
 SUBJECTS.forEach(s => { add(`${s.name} course`, `${s.why} Three levels: ${LEVELS.join(', ')}. First ideas: ${s.levels[0].ideas.map(i => i[0]).join(', ')}.`, `learn.html#s=${s.id}`, 'learn study subject course', 'learn', s.name); s.levels.forEach((l, i) => l.ideas.forEach(([t, x]) => add(t, x, `learn.html#s=${s.id}&l=${i}`, s.name.toLowerCase(), 'learn'))); });
 
-const { ROBOTS, CATS, group } = await load('robots/data.js'), { WHY } = await load('robots/why.js');
+const { ROBOTS, CATS } = await load('robots/data.js'), { WHY } = await load('robots/why.js');
 ROBOTS.forEach(r => add(r.n, `${r.maker}, ${r.country}. Used for: ${r.use[0].toLowerCase() + r.use.slice(1).replace(/\.?$/, '.')} ${r.fact} ${(WHY[r.id] ?? []).join(' ')}`, `robots.html#r=${r.id}`, `robot ${CATS.find(c => c.id === r.cat)?.n ?? ''}`.toLowerCase(), 'robot'));
 (await load('robots/course.js')).LESSONS.forEach(l => add(l.t, l.x + (l.fx ? ` Formula: ${l.fx}.` : ''), 'robots.html#course', 'robotics course lesson', 'learn'));
 

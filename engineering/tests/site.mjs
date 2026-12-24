@@ -110,8 +110,6 @@ export async function visit(b, url, o = {}) {
           ? r.abort()
           : r.fulfill({ contentType: 'image/svg+xml', body: paint(host === 'i.ytimg.com' ? [480, 360] : (sizes.get(u.href) ?? [500, 375])) });
       if (host === 'www.youtube-nocookie.com') return r.fulfill({ contentType: 'text/html', body: '<!DOCTYPE html><title>player</title><p>player' });
-      if (host === 'fonts.googleapis.com') return r.fulfill({ contentType: 'text/css', body: '' });
-      if (host === 'fonts.gstatic.com') return r.fulfill({ status: 204, body: '' });
       log.unknown.push(u.href);
       return r.abort();
     },

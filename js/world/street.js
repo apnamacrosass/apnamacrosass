@@ -1,5 +1,5 @@
 // A 3D city street that you can drive along. Units are metres. In the games "forward" (y) is -z here.
-import { rng, lin, Kit, MAT, canvas, ground, building, trees, stage, people, Actor, CROWD, speckle, blotch } from './kit.js';
+import { rng, Kit, canvas, ground, building, trees, stage, people, Actor, CROWD } from './kit.js';
 const T = window.THREE;
 const IN = ['MEDICAL', 'CHAI POINT', 'KIRANA STORE', 'MOBILE REPAIR', 'SWEETS', 'BAKERY', 'TAILOR', 'HARDWARE', 'DOSA CORNER', 'JUICE CENTRE', 'BOOK DEPOT', 'SAREE HOUSE', 'ELECTRICALS', 'OPTICALS'], EN = ['CAFE', 'BOOKS', 'PHARMACY', 'BAKERY', 'FLOWERS', 'DINER', 'GROCERY', 'BARBER', 'SHOES', 'PIZZA', 'GALLERY', 'MUSIC'];
 // kinds of house, floors from-to, wall colours, signs, tree, landmark

@@ -11,13 +11,12 @@ Three pages of the website are built from the library in `engineering/data`:
 ## After every change
 
 ```
-node engineering/tools/build.mjs                        # writes the pages
-python3 tools/nav.py && python3 tools/security.py       # menu, footer and security rules, as for every page
+python3 tools/build.py                                  # writes the pages (engineering/tools/build.mjs), then menu, footer, owner data and security rules, and checks all links
 export NODE_PATH=$(npm root -g)                         # so that the tests find Playwright
 node engineering/tests/run.mjs                          # tests everything
 ```
 
-Keep this order. All three tools can run any number of times: a second run changes nothing.
+`tools/build.py` keeps the right order. It can run any number of times: a second run changes nothing.
 `node engineering/tools/build.mjs --check` writes nothing. It only says whether the pages are up to date (exit code 0 or 1).
 
 ## Files
