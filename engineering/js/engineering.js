@@ -169,3 +169,5 @@ if (!films) {
 }
 addEventListener('popstate', () => { route(); left(); }); addEventListener('hashchange', () => { if (location.hash !== seen) route(); });
 route();
+// first.js has hidden the list if the address asks for a part of it. The cards take their places first and are shown one frame later.
+(state.q && !films ? texts().catch(quiet) : Promise.resolve()).then(() => requestAnimationFrame(() => setTimeout(() => root.classList.remove('en-wait'))));

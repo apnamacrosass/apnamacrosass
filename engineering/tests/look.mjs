@@ -16,6 +16,7 @@ const inspect = where => {
   return { out: out.slice(0, 5), small: small.slice(0, 5), pale: pale.slice(0, 5), n: all.length };
 };
 
+const wait = p => p.waitForFunction(() => !document.documentElement.classList.contains('en-wait'));
 export default function (test) {
   const some = s => { const all = load(s).entries, score = e => JSON.stringify(e).length; return [...all].sort((a, b) => score(b) - score(a))[0].id; }, none = SECTIONS.flatMap(s => load(s).entries.filter(e => !e.photos.length).slice(0, 1).map(e => [s, e.id]))[0];
   const places = [...SECTIONS.map(s => [`${s}.html`, 'main']), ['engineering-videos.html', 'main'], [`semiconductors.html#e=${some('semiconductors')}`, '.en-dialog'], none ? [`${none[0]}.html#e=${none[1]}`, '.en-dialog'] : [`humanoids.html#e=${some('humanoids')}`, '.en-dialog'], [`engineering/semiconductors/${some('semiconductors')}.html`, 'main, footer']];
@@ -24,10 +25,14 @@ export default function (test) {
     for (const [page, where] of places) {
       await p.goto(`${url}${page.replace(/(#|$)/, `?${w}$1`)}`, { waitUntil: 'load' }); if (where === '.en-dialog') await p.waitForSelector('[data-detail]');
       const r = await p.evaluate(inspect, where); t(r.n > 20 && !r.out.length, `${page}: sticks out: ${r.out}`); t(!r.small.length, `${page}: too small to tap: ${r.small}`);
+      await p.waitForTimeout(200); // time for something to come late
       await p.evaluate(async () => { const x = document.querySelector('.en-page') ?? document.scrollingElement; for (let y = 0; y < Math.min(x.scrollHeight, 9000); y += innerHeight) { x.scrollTop = y; await new Promise(k => setTimeout(k, 25)); } x.scrollTop = 0; });
       const s = await p.evaluate(() => window.shift); t(s < .01, `${page}: things move while loading (${s.toFixed(3)})`);
       t(await p.evaluate(() => { scrollTo(500, scrollY); return scrollX; }) === 0, `${page}: the page scrolls sideways`);
     }
+    // an address with a filter: the other cards must not flash up first (each with another ?…, so that it is a new page and not only a new filter)
+    const d = load('semiconductors'), v = load('videos'), word = d.entries[0].explain.join(' ').split(/[^a-zA-Z]+/).sort((x, y) => y.length - x.length)[0];
+    for (const page of [`semiconductors.html#t=${d.entries.at(-1).topics[0]}`, `semiconductors.html#q=${word}`, `engineering-videos.html#g=${v.groups.at(-1).id}`]) { await p.goto(`${url}${page.replace(/#(.)/, `?${w}$1#$1`)}`, { waitUntil: 'load' }); await wait(p); await p.waitForTimeout(200); const s = await p.evaluate(() => window.shift); t(s < .01, `${page}: things move while loading (${s.toFixed(3)})`); }
     await t.calm(p);
   });
   for (const bg of ['dark', 'white', 'blue']) test(`contrast on ${bg}`, async (t, b, url) => {

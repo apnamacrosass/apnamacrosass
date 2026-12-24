@@ -132,7 +132,7 @@ export function build(read) {
   const ver = f => `${f}?v=${hash(made.get(f) ?? read(f))}`;
   // engineering.js names the version of view.js that belongs to it
   made.set('engineering/js/engineering.js', read('engineering/js/engineering.js').replace(/(from '\.\/view\.js)(?:\?v=\w*)?'/, (_, a) => `${a}?v=${hash(read('engineering/js/view.js'))}'`));
-  const css = ver('engineering/css/engineering.css'), head = html([h('link', { rel: 'stylesheet', href: css }), h('link', { rel: 'modulepreload', href: ver('engineering/js/view.js') }), h('script', { type: 'module', src: ver('engineering/js/engineering.js') }),
+  const css = ver('engineering/css/engineering.css'), head = html([h('script', { src: ver('engineering/js/first.js') }), h('link', { rel: 'stylesheet', href: css }), h('link', { rel: 'modulepreload', href: ver('engineering/js/view.js') }), h('script', { type: 'module', src: ver('engineering/js/engineering.js') }),
     h('noscript', null, h('style', null, '.en-tools, .en-chips { display: none }'))]);
   const film = J('videos'), videos = new Map(arr(film.videos).filter(videoOk).map(v => [v.id, v])), where = new Map(), count = (l, id, f) => l.filter(x => arr(x[f]).includes(id)).length;
   const page = (key, n, main) => { const p = PAGES[key]; made.set(p.file, fill(p.file, read(p.file) ?? frame(read('shop.html')), { title: p.title, about: p.about(n), head, main: html(main) })); };

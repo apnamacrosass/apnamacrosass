@@ -34,6 +34,9 @@
 @media (max-width: 359px) { .en-nav .wrap { gap: 2px; } .en-nav a { padding: 0 8px; font-size: 14px; } }
 :is(.en-nav, .en-chips) :focus-visible { outline-offset: -3px; }
 
+/* the address asks for a part of the list: nothing is shown until the right cards are chosen (js/first.js) */
+.en-wait :is(.en-chips ~ *, footer) { visibility: hidden; }
+
 /* ---------- cards ---------- */
 .en-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .en-card, .en-vid { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, var(--panel), var(--panel2)); scroll-margin-top: 84px; }

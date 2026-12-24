@@ -17,6 +17,14 @@ export default function (test) {
     for (const f of [...SECTIONS.map(s => `${s}.html`), 'engineering-videos.html']) { const s = read(f); for (const [, a] of s.matchAll(/(?:href|src|data-src|data-films-src)="(?!https?:|#|mailto:|data:)([^"#?]+)/g)) t(fs.existsSync(path.join(ROOT, a)), `${f}: ${a} does not exist`); t(!/<script(?![^>]*\ssrc=)/.test(s) && s.includes('Content-Security-Policy'), `${f}: rules, and no script inside the page`); }
   });
 
+  test('the frame of the website', async t => {
+    const part = (s, tag) => s.match(new RegExp(`<${tag} class="p(top|foot)"[\\s\\S]*?</${tag}>`))?.[0] ?? '', bare = s => s.replace(/<[^>]+>/g, x => x.replace(/ (class|aria-current)="[^"]*"/g, '')), shop = read('shop.html'), own = /<(link|script)[^>]*(?:href|src)="((?:css|js)\/(?!shop|currency)[^"]*|manifest[^"]*|assets[^"]*)"/g;
+    for (const f of [...SECTIONS.map(s => `${s}.html`), 'engineering-videos.html']) {
+      const s = read(f), of = x => [...x.matchAll(own)].map(m => m[2]); t(part(s, 'footer') === part(shop, 'footer') && part(shop, 'footer').length > 500, `${f}: the footer of the other pages`); t(bare(part(s, 'header')) === bare(part(shop, 'header')) && part(shop, 'header').length > 500, `${f}: the header and the menu of the other pages`);
+      t(of(shop).every(x => of(s).includes(x)), `${f}: styles, scripts and icons of the website`); t(s.includes('class="skip"') && (s.match(/<h1/g) ?? []).length === 1 && (s.match(/<title>/g) ?? []).length === 1 && /<html lang="en">/.test(s), `${f}: one title, one heading, language, link to the content`);
+    }
+  });
+
   test('three tools, twice', async t => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engineering-')), put = (f, s) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), s); };
     try {

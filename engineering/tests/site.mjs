@@ -32,7 +32,7 @@ const paint = ([w, h]) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" 
 export async function visit(b, url, o = {}) {
   const { w = 1366, h = 900, js = true, bg, lost = false, slow = 0, less = false } = o, log = { outside: [], unknown: [], errors: [], data: [] }, touch = w < 700;
   const c = await b.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: js, hasTouch: touch, isMobile: touch, serviceWorkers: 'block', reducedMotion: less ? 'reduce' : 'no-preference' }); c.setDefaultTimeout(8000);
-  if (js) await c.addInitScript(x => { if (x) localStorage['apnama-theme'] = x; window.shift = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); }, bg);
+  if (js) await c.addInitScript(x => { if (x) localStorage['apnama-theme'] = x; window.shift = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); }, bg);
   await c.route(u => u.hostname !== '127.0.0.1', r => {
     const u = new URL(r.request().url()), host = u.hostname; log.outside.push(u.href);
     if (/^(upload|thumb)\.wikimedia\.org$|^i\.ytimg\.com$/.test(host)) return lost ? r.abort() : r.fulfill({ contentType: 'image/svg+xml', body: paint(host === 'i.ytimg.com' ? [480, 360] : sizes.get(u.href) ?? [500, 375]) });
