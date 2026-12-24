@@ -1,11 +1,11 @@
 // Page code of engineering-videos.html: all videos with search, groups and kinds.
-import { h } from './dom.js?v=d09b6d6799';
-import { searchText } from './text.js?v=d09b6d6799';
-import { readAddress, writeAddress, cleanAddress } from './address.js?v=d09b6d6799';
-import { start } from './start.js?v=d09b6d6799';
-import { loadFirst } from './photo.js?v=d09b6d6799';
-import { videoCard, stopVideo } from './player.js?v=d09b6d6799';
-import { createList } from './list.js?v=d09b6d6799';
+import { h } from './dom.js?v=1f1cab5d0b';
+import { searchText } from './text.js?v=1f1cab5d0b';
+import { readAddress, writeAddress, cleanAddress } from './address.js?v=1f1cab5d0b';
+import { start } from './start.js?v=1f1cab5d0b';
+import { loadFirst } from './photo.js?v=1f1cab5d0b';
+import { videoCard, stopVideo } from './player.js?v=1f1cab5d0b';
+import { createList } from './list.js?v=1f1cab5d0b';
 
 start((index, grid) => {
   const project = ({ page, id, name }) => h('a', { href: `${page}#e=${encodeURIComponent(id)}` }, name);
@@ -45,5 +45,5 @@ start((index, grid) => {
   const item = follow();
   loadFirst(item ? [item.card] : videos.shown().map(({ card }) => card));
   grid.replaceChildren(...items.map(({ card }) => card));
-  visit(item);
+  return () => visit(item);
 });

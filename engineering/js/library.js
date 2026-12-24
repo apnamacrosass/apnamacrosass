@@ -1,11 +1,11 @@
 // Page code of semiconductors.html and humanoids.html: shows the list, filters it and opens the projects.
-import { searchText } from './text.js?v=d09b6d6799';
-import { readAddress, writeAddress, cleanAddress, pushed, goBack } from './address.js?v=d09b6d6799';
-import { start, getJson } from './start.js?v=d09b6d6799';
-import { loadFirst } from './photo.js?v=d09b6d6799';
-import { projectCard } from './card.js?v=d09b6d6799';
-import { createList } from './list.js?v=d09b6d6799';
-import { createDetails } from './details.js?v=d09b6d6799';
+import { searchText } from './text.js?v=1f1cab5d0b';
+import { readAddress, writeAddress, cleanAddress, pushed, goBack } from './address.js?v=1f1cab5d0b';
+import { start, getJson } from './start.js?v=1f1cab5d0b';
+import { loadFirst } from './photo.js?v=1f1cab5d0b';
+import { projectCard } from './card.js?v=1f1cab5d0b';
+import { createList } from './list.js?v=1f1cab5d0b';
+import { createDetails } from './details.js?v=1f1cab5d0b';
 
 const file = (name, version) => new URL(`../generated/${name}.json?v=${version}`, import.meta.url);
 

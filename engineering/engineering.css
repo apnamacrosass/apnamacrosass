@@ -31,6 +31,7 @@
 .en-list:not(.en-ready) { min-height: 100vh; align-content: start; } /* keeps the end of the page away until the cards are there */
 .en-list:empty::before { content: "Loading…"; color: var(--mute); animation: en-late 1s step-end; } /* says so only if it takes longer than a moment */
 @keyframes en-late { from { opacity: 0; } to { opacity: 1; } }
+.en-first > li { content-visibility: auto; contain-intrinsic-size: auto 450px; } /* only for a moment: cards below the screen wait */
 .en-failed { grid-column: 1 / -1; }
 .en-films { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 

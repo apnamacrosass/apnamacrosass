@@ -1,5 +1,5 @@
 // Search, buttons and menus above a list of cards. They are in the page already: engineering/tools/build.mjs writes them from the data.
-import { words, matches } from './text.js?v=d09b6d6799';
+import { words, matches } from './text.js?v=1f1cab5d0b';
 
 const find = selector => document.querySelector(selector);
 
