@@ -3,7 +3,7 @@
 //   #t=litho&q=euv    topic and search words (also g= group of videos, c= country, k= kind)
 //   #e=euv-nxe        one project,   #v=Jv40Viz-KTc    one video
 // The long texts in engineering/data are loaded only when somebody searches or opens a project.
-import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=43fb15b4f8';
+import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=d02bf29d6b';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], quiet = () => { /* works without it */ };
 const list = $('.en-list'), input = $('[data-search]'), count = $('[data-count]'), empty = $('[data-empty]'), line = $('p[data-line]'), root = document.documentElement;
@@ -54,7 +54,7 @@ function route() {
   if (state.q) more();
   filter(); reveal(); $('.en-miss')?.remove();
   if (byId.has(one)) { if (films) mark(one); else if (state.one !== one || !dlg?.open) { near(byId.get(one).el); open(one); } return; }
-  if (films) mark(''); else if (dlg?.open) dlg.close();
+  if (films) mark(''); else if (dlg?.open) shut();
   if (inside) { $('.en-tools').scrollIntoView(); tabs.find(t => t.id === state.tab).el.focus({ preventScroll: true }); }
   if (one) { // a wrong or old address: say so and show the list
     $('.en-tools').before(toDom(h('p', { class: 'note en-miss', role: 'status' }, `The address you opened belongs to nothing on this page. Here are all the ${list.dataset.unit} we have.`))); state.one = ''; write('replace');
@@ -76,7 +76,7 @@ const clips = once(async () => { for (const v of arr((await get(list.dataset.fil
 const more = () => { if (films || library.size || loading) return; loading = true; texts().then(() => { failed = false; }, () => { failed = true; }).finally(() => { loading = false; filter(); }); };
 
 /* ---------- details view ---------- */
-let dlg, page, opener, leaving = false, wanted = ''; const title = document.title;
+let dlg, page, opener, up = false, leaving = false, wanted = '', late; const title = document.title; // up: the window is open and must be tidied after closing
 const button = (name, attr, sign, side) => h('button', { type: 'button', [attr]: true }, side && h('span', { class: 'en-sign', 'aria-hidden': 'true' }, sign), h('span', { class: 'en-word' }, name), !side && h('span', { class: 'en-sign', 'aria-hidden': 'true' }, sign));
 function make() {
   dlg = toDom(h('dialog', { class: 'en-dialog', 'aria-labelledby': 'en-title' },
@@ -84,7 +84,7 @@ function make() {
   page = $('.en-page', dlg); document.body.append(dlg); let down;
   dlg.addEventListener('pointerdown', e => { down = e.target; });
   dlg.addEventListener('click', e => {
-    if (e.target.closest('[data-close]') || (e.target === dlg && down === dlg)) dlg.close(); // the button, or a click beside the window
+    if (e.target.closest('[data-close]') || (e.target === dlg && down === dlg)) shut(); // the button, or a click beside the window
     const b = e.target.closest('[data-prev], [data-next]'); if (b) { state.one = b.dataset.to; write('replace', history.state); open(state.one, true); }
     if (e.target.closest('[data-again]')) open(state.one);
   });
@@ -92,20 +92,23 @@ function make() {
     if (e.key !== 'Tab') return; const all = $$('a[href], button, iframe', dlg).filter(x => x.getClientRects().length), end = e.shiftKey ? all[0] : all.at(-1);
     if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); }
   });
-  dlg.addEventListener('close', () => { // after the button, Escape or Back
-    stop(); page.replaceChildren(); dlg.removeAttribute('data-detail'); dlg.removeAttribute('data-id'); root.classList.remove('en-lock', 'en-gutter'); document.title = title; state.one = '';
-    if (read().has(ONE)) { // not with Back: take the project out of the address, and the step we added out of the history
-      const ours = history.state?.en; write('replace'); if (ours) { leaving = true; history.back(); setTimeout(left, 600); }
-    }
-    const at = document.activeElement; if (!at || at === document.body || dlg.contains(at)) $('.en-open', opener.el).focus({ preventScroll: true }); // most browsers have done this already
-  });
+  dlg.addEventListener('close', () => { if (!dlg.open) tidy(); }); // Escape. The event comes a little late: another project may be open by then
 }
-function left() { if (!leaving) return; leaving = false; if (wanted) { const id = wanted; wanted = ''; visit(id); } }
+function shut() { dlg.close(); tidy(); }
+function tidy() {
+  if (!up) return; up = false; stop(); page.replaceChildren(); dlg.removeAttribute('data-detail'); dlg.removeAttribute('data-id'); root.classList.remove('en-lock', 'en-gutter'); document.title = title; state.one = '';
+  if (read().has(ONE)) { // not with Back: take the project out of the address, and the step we added out of the history
+    const ours = history.state?.en; write('replace'); if (ours) { leaving = true; history.back(); late = setTimeout(left, 600); }
+  }
+  const at = document.activeElement; if (!at || at === document.body || dlg.contains(at)) $('.en-open', opener.el).focus({ preventScroll: true }); // most browsers have done this already
+}
+// The step back takes a moment. A project that is opened in this moment waits for it.
+function left() { clearTimeout(late); if (!leaving) return; leaving = false; if (wanted) { const id = wanted; wanted = ''; visit(id); } }
 function visit(id) { if (leaving) { wanted = id; return; } state.one = id; write('push', { en: 1 }); open(id); }
 
 async function open(id, stay = false) {
   const card = byId.get(id); if (!dlg) make(); state.one = id;
-  if (!dlg.open) { opener = card; root.classList.toggle('en-gutter', innerWidth > root.clientWidth); root.classList.add('en-lock'); dlg.showModal(); } // the gutter: the page keeps its width without its scrollbar
+  if (!dlg.open) { opener = card; up = true; root.classList.toggle('en-gutter', innerWidth > root.clientWidth); root.classList.add('en-lock'); dlg.showModal(); } // the gutter: the page keeps its width without its scrollbar
   const row = cards.filter(c => !c.el.hidden), seq = row.includes(card) ? row : cards, i = seq.indexOf(card), n = seq.length;
   for (const [b, to] of [['prev', seq[(i + n - 1) % n]], ['next', seq[(i + 1) % n]]]) { const el = $(`[data-${b}]`, dlg), name = $('h2', to.el).textContent; el.dataset.to = to.id; el.hidden = n < 2; el.setAttribute('aria-label', `${b === 'prev' ? 'Previous' : 'Next'}: ${name}`); el.title = name; }
   $('.en-pos', dlg).replaceChildren(`${i + 1} of ${n}`, toDom(h('span', { class: 'sr' }, `: ${$('h2', card.el).textContent}`)));
@@ -141,7 +144,7 @@ function play(button) {
 // #v=ID on the page of the videos: show this one, even if a filter would hide it. It plays only after a click.
 function mark(id) {
   $('.en-mark')?.classList.remove('en-mark'); state.one = id; if (!id) return; const c = byId.get(id);
-  if (c.el.hidden) { Object.assign(state, { tab: '', q: '', c: '', k: '' }); input.value = ''; picks.k.value = ''; filter(); }
+  if (c.el.hidden) { Object.assign(state, { tab: '', q: '', c: '', k: '' }); input.value = ''; picks.k.value = ''; filter(); write('replace'); }
   c.el.classList.add('en-mark'); c.el.scrollIntoView({ block: 'center' }); $('[data-video]', c.el)?.focus({ preventScroll: true });
 }
 

@@ -1,7 +1,8 @@
 // The behaviour of the three pages, in a real browser. What is expected is always worked out from the data files.
 import { load, read, SECTIONS, visit } from './site.mjs';
+import { plain } from '../js/view.js';
 
-const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), squeeze = s => s.replace(/\s+/g, ' ').trim(), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const squeeze = s => s.replace(/\s+/g, ' ').trim(), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const enc = encodeURIComponent, videos = load('videos'), film = new Map(videos.videos.map(v => [v.id, v])), data = Object.fromEntries(SECTIONS.map(s => [s, load(s)]));
 const shown = p => p.$$eval('[data-entry]', l => l.filter(x => x.getClientRects().length).map(x => x.dataset.entry)), seen = p => p.$$eval('.en-list > li', l => l.filter(x => x.getClientRects().length).map(x => x.id.slice(2)));
 const count = async p => +(await p.textContent('[data-count]')).match(/\d+/)[0], hash = p => p.evaluate(() => location.hash), top = p => p.evaluate(() => scrollY);
@@ -9,6 +10,8 @@ const settled = p => p.waitForFunction(() => !/searching/.test(document.querySel
 const active = p => p.evaluate(() => document.activeElement?.closest('[data-entry]')?.dataset.entry ?? document.activeElement?.tagName);
 
 export default function (test) {
+  test('how the search compares words', async t => { for (const [a, b] of [['Zürich ASML’s SiO₂', "zurich asml's sio2"], ['Łukasiewicz  Tromsø\n', 'lukasiewicz tromso'], ['X‑ray – 5 µm', 'x-ray - 5 μm'], ['ＣＰＵ ÉTÉ İ', 'cpu ete i'], [null, ''], ['産総研', '産総研']]) t(plain(a) === b, `"${a}" is compared as "${plain(a)}"`); });
+
   for (const sec of SECTIONS) {
     const d = data[sec], all = d.entries, ids = all.map(e => e.id), names = new Map(d.topics.map(t => [t.id, t.name])), page = `${sec}.html`, n = all.length;
     const words = e => plain([e.name, e.maker, ...e.country, ...e.topics.map(t => names.get(t)), e.line, ...e.explain, ...e.parts.flat(), ...e.uses].join(' ').replace(/\s+/g, ' ')), text = new Map(all.map(e => [e.id, words(e)]));
@@ -31,7 +34,7 @@ export default function (test) {
       const lands = [...new Set(all.flatMap(e => e.country))], kinds = [...new Set(all.map(e => e.kind))], options = s => p.$$eval(`select[data-${s}] option`, l => l.map(o => o.value));
       t(same((await options('country')).sort(), ['', ...lands].sort()) && same((await options('kind')).sort(), ['', ...kinds].sort()) && (await options('country'))[0] === '' && (await options('kind'))[0] === '', 'the lists of countries and kinds');
       for (const c of lands) { await p.selectOption('[data-country]', c); t(same(await shown(p), ids.filter((_, i) => all[i].country.includes(c))), `country ${c}`); }
-      for (const k of kinds) { await p.selectOption('[data-country]', ''); await p.selectOption('[data-kind]', k); const l = ids.filter((_, i) => all[i].kind === k); t(same(await shown(p), l), `kind ${k}`); const c = all.find(e => e.kind === k).country[0]; await p.selectOption('[data-country]', c); t(same(await shown(p), l.filter(id => all[ids.indexOf(id)].country.includes(c))), `kind ${k} in ${c}`); }
+      for (const k of kinds) { await p.selectOption('[data-country]', ''); await p.selectOption('[data-kind]', k); const l = ids.filter((_, i) => all[i].kind === k); t(same(await shown(p), l), `kind ${k}`); const c = all.find(e => e.kind === k && e.country.length)?.country[0]; if (c) { await p.selectOption('[data-country]', c); t(same(await shown(p), l.filter(id => all[ids.indexOf(id)].country.includes(c))), `kind ${k} in ${c}`); } }
       await p.click('.en-info [data-reset]'); t(await count(p) === n && !await p.isVisible('.en-info [data-reset]'), 'Clear shows everything');
       t(!p.log.data.length, 'the long texts are not loaded before somebody needs them'); t(!p.log.outside.some(u => /nocookie/.test(u)), 'nothing from YouTube’s player'); await t.calm(p);
     });
@@ -42,7 +45,7 @@ export default function (test) {
       Object.entries(from).forEach(([what, f], i) => { from[what] = [0, 1, 2].map(k => { const e = all[(i * 5 + k * 7) % n], l = long(f(e)); return l[(i + k) % l.length]; }).filter(Boolean); });
       for (const [what, l] of Object.entries(from)) for (const w of l) { const want = find(w), got = await ask(w); t(want.length > 0 && same(got, want), `${what}: "${w}" finds ${want.length}, page shows ${got.length}`); }
       const two = [long(all[0].name)[0] ?? all[0].name, long(all[0].explain.join(' ')).at(-1) ?? all[0].maker].join('   '); t(same(await ask(two), find(two)) && find(two).includes(ids[0]), `several words: "${two}"`);
-      const w = from.explanation[0]; t(same(await ask(w.toUpperCase()), find(w)), 'capital letters do not matter'); t(same(await ask(w.replace(/[aeiou]/, '$&\u0301')), find(w)), 'accents do not matter');
+      const w = from.explanation[0] ?? from.name[0]; t(same(await ask(w.toUpperCase()), find(w)), 'capital letters do not matter'); t(same(await ask(w.replace(/[aeiou]/, '$&\u0301')), find(w)), 'accents do not matter');
       await p.goto(`${url}${page}?again`, { waitUntil: 'load' }); await p.focus('[data-search]'); await p.keyboard.type(w, { delay: 5 }); await settled(p); t(same(await shown(p), find(w)) && await hash(p) === `#q=${enc(w)}`, 'typing letter by letter, and the address follows');
       t((await ask('qqqzzz')).length === 0 && await p.isVisible('[data-empty]') && await count(p) === 0, 'nothing found: a message'); await p.click('[data-empty] button'); t(await count(p) === n && !await p.isVisible('[data-empty]') && await p.inputValue('[data-search]') === '' && await hash(p) === '', 'its button clears the search');
       t((await p.getAttribute('[data-search]', 'type')) === 'search' && await p.$eval('[data-search]', x => x.labels.length === 1), 'the search field has a label'); await t.calm(p);
@@ -72,6 +75,7 @@ export default function (test) {
         t(await active(p) === last, `${how}: the focus comes back to the card`); t(Math.abs(await top(p) - at) < 2, `${how}: the page does not jump`); t(await p.title() === title, `${how}: title`); t(same(await shown(p), ids), `${how}: list`);
       }
       t(await p.evaluate(() => history.length) <= long + 1, 'opening and closing does not fill the history');
+      if (n > 1) { await p.evaluate(l => { const o = x => document.querySelector(`[data-entry="${x}"] .en-open`).click(); o(l[0]); document.querySelector('[data-close]').click(); o(l[1]); }, ids); await opened(p, ids[1]); await p.keyboard.press('Escape'); await closed(p); await p.waitForFunction(() => !location.hash); await p.waitForTimeout(100); t(!await p.$('[data-detail]') && await hash(p) === '', 'closed and another opened in the same moment'); }
       await p.focus(link(ids[0])); await p.keyboard.press('Enter'); await opened(p, ids[0]); await p.keyboard.press('Tab'); for (let i = 0; i < 60; i++) { await p.keyboard.press('Tab'); if (!await p.$eval('[data-detail]', x => x.contains(document.activeElement))) { t(false, 'Tab leaves the window'); break; } }
       await p.keyboard.press('Escape'); await closed(p); t(await active(p) === ids[0], 'keyboard: Enter opens, Escape goes back to the card');
       // previous and next go through the list as it is filtered now
@@ -106,10 +110,10 @@ export default function (test) {
     t(same(await seen(p), ids) && await count(p) === n, 'all videos in the order of the file');
     const cards = await p.$$eval('.en-list > li', l => l.map(x => { const y = x.querySelector('[data-video]'), i = y.querySelector('img'); return { id: y.dataset.video, tag: y.tagName, text: y.textContent, all: x.textContent, src: i.getAttribute('src'), size: `${i.getAttribute('width')}x${i.getAttribute('height')}`, lazy: i.loading, a: [...x.querySelectorAll('a')].map(z => z.getAttribute('href')) }; }));
     const label = { maker: 'Official maker', university: 'University', research: 'Research institute', museum: 'Museum', agency: 'Space agency', press: 'Press', community: 'Community' };
-    cards.forEach((c, i) => { const v = all[i]; t(c.id === v.id && c.tag === 'BUTTON' && c.src === `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` && c.size === '480x360' && (c.lazy === 'lazy') === (i > 2), `${v.id}: button with cover`); t([v.title, v.by, label[v.kind]].every(x => squeeze(c.text).includes(squeeze(x))) && c.all.includes(v.about), `${v.id}: title, channel, kind`); t(same(c.a, [`https://www.youtube.com/watch?v=${v.id}`, ...v.entries.map(id => `${who.get(id)[0]}.html#e=${enc(id)}`)]), `${v.id}: links ${c.a}`); });
+    cards.forEach((c, i) => { const v = all[i]; t(c.id === v.id && c.tag === 'BUTTON' && c.src === `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` && c.size === '480x360' && (c.lazy === 'lazy') === (i > 2), `${v.id}: button with cover`); t([v.title, v.by, label[v.kind]].every(x => squeeze(c.text).includes(squeeze(x))) && c.all.includes(v.about), `${v.id}: title, channel, kind`); t(same(c.a, [`https://www.youtube.com/watch?v=${v.id}`, ...v.entries.filter(id => who.has(id)).map(id => `${who.get(id)[0]}.html#e=${enc(id)}`)]), `${v.id}: links ${c.a}`); });
     for (const g of videos.groups) { await p.click(`[data-group="${g.id}"]`); const l = all.filter(v => v.groups.includes(g.id)).map(v => v.id); t(same(await seen(p), l) && await count(p) === l.length && await hash(p) === `#g=${g.id}` && (await p.textContent(`[data-group="${g.id}"]`)).trim().endsWith(String(l.length)) && (await p.textContent('p[data-line]')) === g.line, `group ${g.id}`); }
     await p.click('[data-group=""]'); for (const k of new Set(all.map(v => v.kind))) { await p.selectOption('[data-kind]', k); t(same(await seen(p), all.filter(v => v.kind === k).map(v => v.id)), `kind ${k}`); } await p.selectOption('[data-kind]', '');
-    const words = v => plain([v.title, v.by, v.about, ...v.entries.map(id => who.get(id)[1].name)].join(' ')); for (const i of [0, 1, 2, 3, 4]) { const v = all[(i * 37) % n], w = (i % 2 ? v.by : v.title).split(/[^\p{L}\p{N}]+/u).sort((x, y) => y.length - x.length)[0]; await p.fill('[data-search]', w); t(same(await seen(p), all.filter(x => words(x).includes(plain(w))).map(x => x.id)), `search "${w}"`); }
+    const words = v => plain([v.title, v.by, v.about, ...v.entries.map(id => who.get(id)?.[1].name)].join(' ')); for (const i of [0, 1, 2, 3, 4]) { const v = all[(i * 37) % n], w = (i % 2 ? v.by : v.title).split(/[^\p{L}\p{N}]+/u).sort((x, y) => y.length - x.length)[0]; await p.fill('[data-search]', w); t(same(await seen(p), all.filter(x => words(x).includes(plain(w))).map(x => x.id)), `search "${w}"`); }
     await p.fill('[data-search]', 'qqqzzz'); t(await p.isVisible('[data-empty]') && await count(p) === 0, 'nothing found: a message'); await p.click('[data-empty] button'); t(await count(p) === n, 'its button clears the search'); t(!p.log.data.length && !p.log.outside.some(u => /nocookie/.test(u)), 'neither data nor player loaded so far'); await t.calm(p);
   });
 

@@ -14,9 +14,10 @@ export function checkData({ semiconductors, humanoids, videos }) {
     need(d.entries.length > 0, name, 'no projects'); const topics = new Set(d.topics.map(t => t.id)); need(topics.size === d.topics.length, name, 'a topic id is used twice');
     for (const e of d.entries) {
       const at = `${name} ${e.id}`; need(/^[\w-]+$/.test(e.id), at, 'the id may hold letters, digits and - only'); need(!entries.has(e.id), at, 'this id is used twice'); entries.set(e.id, e);
-      for (const f of ['name', 'maker', 'line']) need(text(e[f]), at, `"${f}" is missing`);
-      for (const f of ['place', 'year']) need(typeof e[f] === 'string', at, `"${f}" is no text`); // may be empty: some methods are used everywhere
-      need(KINDS.includes(e.kind), at, `unknown kind "${e.kind}"`); need(list(e.country) && e.country.length > 0, at, 'country'); need(list(e.topics, t => topics.has(t)) && e.topics.length > 0, at, `topics: ${e.topics}`);
+      for (const f of ['name', 'line']) need(text(e[f]), at, `"${f}" is missing`);
+      for (const f of ['maker', 'place', 'year']) need(typeof e[f] === 'string', at, `"${f}" is no text`); // may be empty: some methods are used everywhere
+      if (!text(e.maker) || !e.country?.length) odd.push(`${at}: no maker or no country`);
+      need(KINDS.includes(e.kind), at, `unknown kind "${e.kind}"`); need(list(e.country), at, 'country'); need(list(e.topics, t => topics.has(t)) && e.topics.length > 0, at, `topics: ${e.topics}`);
       for (const f of ['explain', 'how', 'uses']) need(list(e[f]), at, f);
       for (const f of ['explain', 'how', 'uses', 'parts', 'refs']) if (!e[f]?.length) odd.push(`${at}: "${f}" is empty; this part is left out`);
       need(list(e.parts, p => Array.isArray(p) && p.length === 2 && p.every(text)), at, 'parts are pairs: name, what it is for');

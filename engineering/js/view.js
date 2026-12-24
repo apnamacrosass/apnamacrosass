@@ -20,8 +20,9 @@ export const VIDEO = { maker: 'Official maker', university: 'University', resear
 export const KIND = { technology: 'Technology', machine: 'Machine', factory: 'Factory', lab: 'Laboratory', chip: 'Chip', robot: 'Robot', component: 'Component', software: 'Software', event: 'Event' };
 const REF = { official: 'Official', paper: 'Paper', museum: 'Museum', encyclopedia: 'Encyclopedia', code: 'Code', press: 'Press' };
 export const word = (words, key) => (Object.hasOwn(words, key) ? words[key] : String(key ?? ''));
-// for the search: small letters without accents, one space between words
-export const plain = s => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim();
+// for the search: small letters without accents, one kind of hyphen and quotation mark, one space between words
+const OTHER = { ø: 'o', ł: 'l', đ: 'd', ı: 'i', ß: 'ss', æ: 'ae', œ: 'oe', '‘': "'", '’': "'", '“': '"', '”': '"' };
+export const plain = s => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[øłđıßæœ‘’“”]/g, x => OTHER[x]).replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
 
 /* ---------- addresses: only what we expect ---------- */
 export const arr = x => (Array.isArray(x) ? x : []);
