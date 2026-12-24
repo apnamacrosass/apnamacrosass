@@ -57,7 +57,9 @@
    ],
    "about": "How Intel makes a 22 nm chip with 3D (FinFET) transistors, step by step.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "finfet"
+   ]
   },
   {
    "id": "bor0qLifjz4",
@@ -84,7 +86,9 @@
    ],
    "about": "GlobalFoundries: from sand to silicon.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "gf-dresden"
+   ]
   },
   {
    "id": "xsQZlHcT91w",
@@ -172,7 +176,8 @@
    "about": "CEA-Leti and Soitec on 30 years of work together on SOI wafers.",
    "tall": false,
    "entries": [
-    "smart-cut"
+    "smart-cut",
+    "leti-cleanroom"
    ]
   },
   {
@@ -264,7 +269,9 @@
    ],
    "about": "Inside Infineon's 300 mm factory for thin wafers.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "infineon-villach"
+   ]
   },
   {
    "id": "SgWOk46eQTQ",
@@ -277,7 +284,9 @@
    ],
    "about": "A closer look at Infineon's factory in Villach, Austria.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "infineon-villach"
+   ]
   },
   {
    "id": "eJTtBV2_7jc",
@@ -290,7 +299,9 @@
    ],
    "about": "Infineon's Villach factory as a 360° tour: turn the view yourself.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "infineon-villach"
+   ]
   },
   {
    "id": "lW5bXNLt5XE",
@@ -304,7 +315,10 @@
    ],
    "about": "KUKA robots handle wafers in an Infineon clean room.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "infineon-villach",
+    "igbt"
+   ]
   },
   {
    "id": "uTb06c6LP7Y",
@@ -317,7 +331,9 @@
    ],
    "about": "Bosch presents its 300 mm wafer factory in Dresden.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "bosch-dresden"
+   ]
   },
   {
    "id": "DwkyqNS3cDE",
@@ -330,7 +346,9 @@
    ],
    "about": "A 360° tour through the Bosch wafer factory in Dresden.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "bosch-dresden"
+   ]
   },
   {
    "id": "Fo8TWPomHiQ",
@@ -343,7 +361,9 @@
    ],
    "about": "A visit to the Bosch wafer factory in Dresden.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "bosch-dresden"
+   ]
   },
   {
    "id": "divOKxuYklM",
@@ -357,7 +377,9 @@
    ],
    "about": "The TSMC Museum of Innovation takes you through a TSMC factory.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "tsmc"
+   ]
   },
   {
    "id": "ycyip5q-AF8",
@@ -370,7 +392,9 @@
    ],
    "about": "Texas Instruments on building its 300 mm wafer factory in Sherman, Texas.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ti-sherman"
+   ]
   },
   {
    "id": "l6o7VH8lJk4",
@@ -383,7 +407,10 @@
    ],
    "about": "Micron shows what it takes to build a semiconductor clean room.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "micron-idaho",
+    "dram-cell"
+   ]
   },
   {
    "id": "drpMOrkvEC0",
@@ -396,7 +423,9 @@
    ],
    "about": "Building work on Micron's first Idaho factory.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "micron-idaho"
+   ]
   },
   {
    "id": "Jv40Viz-KTc",
@@ -411,7 +440,8 @@
    "about": "Intel opens the door to its EUV lithography machine.",
    "tall": false,
    "entries": [
-    "euv-nxe"
+    "euv-nxe",
+    "intel-subfab"
    ]
   },
   {
@@ -425,7 +455,9 @@
    ],
    "about": "The level below the clean room of an Intel factory, full of pumps and pipes.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "intel-subfab"
+   ]
   },
   {
    "id": "ONkv4dM6SVM",
@@ -573,7 +605,9 @@
    ],
    "about": "Lam Research explains multi-patterning, a way to print lines finer than the light allows.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "plasma-etch"
+   ]
   },
   {
    "id": "TWibpFrn45U",
@@ -586,7 +620,9 @@
    ],
    "about": "Lam Research on its Akara plasma etch system.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "plasma-etch"
+   ]
   },
   {
    "id": "1tW_ebhUeIA",
@@ -599,7 +635,9 @@
    ],
    "about": "Lam Research on its Sense.i etch system.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "plasma-etch"
+   ]
   },
   {
    "id": "hglK1cf3meM",
@@ -613,7 +651,9 @@
    ],
    "about": "Lam Research on making 3D NAND memory in large numbers.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nand-3d"
+   ]
   },
   {
    "id": "4BZpT_uI7N4",
@@ -626,7 +666,9 @@
    ],
    "about": "Lam Research explains how 3D NAND memory grows taller.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nand-3d"
+   ]
   },
   {
    "id": "VSX-tFSwCtE",
@@ -640,7 +682,9 @@
    ],
    "about": "Lam Research on advanced packaging of chips.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "amkor-packaging"
+   ]
   },
   {
    "id": "RuSAEUWT6Es",
@@ -667,7 +711,9 @@
    ],
    "about": "Advantest, a maker of chip test machines, visits GlobalFoundries.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "gf-dresden"
+   ]
   },
   {
    "id": "1RYfxVdE8PU",
@@ -680,7 +726,9 @@
    ],
    "about": "X-ray pictures in 3D of the joints between two stacked chips.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "hybrid-bonding"
+   ]
   },
   {
    "id": "pM--zW-beA4",
@@ -694,7 +742,10 @@
    ],
    "about": "CEA-Leti shows how two whole wafers are joined copper to copper.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "leti-cleanroom",
+    "hybrid-bonding"
+   ]
   },
   {
    "id": "ky0-JlfuuM8",
@@ -708,7 +759,9 @@
    ],
    "about": "CEA-Leti shows how single chips are joined to a wafer.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "hybrid-bonding"
+   ]
   },
   {
    "id": "x2X9yzNFUnY",
@@ -721,7 +774,9 @@
    ],
    "about": "Inside the clean room of CEA-Leti in Grenoble, France.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "leti-cleanroom"
+   ]
   },
   {
    "id": "TRNPu1XgUNM",
@@ -735,7 +790,9 @@
    ],
    "about": "Amkor explains packaging and testing, the last steps of chip making.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "amkor-packaging"
+   ]
   },
   {
    "id": "bhQSy2wFjuI",
@@ -748,7 +805,9 @@
    ],
    "about": "SK hynix on the road to its HBM memory.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "hbm"
+   ]
   },
   {
    "id": "-RHTfdrX_ME",
@@ -761,7 +820,9 @@
    ],
    "about": "KIOXIA explains its BiCS FLASH 3D memory.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nand-3d"
+   ]
   },
   {
    "id": "pKJh4U4tlPA",
@@ -774,7 +835,9 @@
    ],
    "about": "How the research centre imec in Belgium grew.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "imec"
+   ]
   },
   {
    "id": "SiW8ZsalYIQ",
@@ -788,7 +851,8 @@
    "about": "Stanford's clean room for patterns a few nanometres wide.",
    "tall": false,
    "entries": [
-    "ebeam"
+    "ebeam",
+    "stanford-nanofab"
    ]
   },
   {
@@ -802,7 +866,9 @@
    ],
    "about": "A safety tour of a Stanford clean room lab: what every new user must know.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "stanford-nanofab"
+   ]
   },
   {
    "id": "TVuXT7b4JgM",
@@ -816,7 +882,8 @@
    "about": "Safety tour of Stanford's nanopatterning clean room.",
    "tall": false,
    "entries": [
-    "ebeam"
+    "ebeam",
+    "stanford-nanofab"
    ]
   },
   {
@@ -830,7 +897,9 @@
    ],
    "about": "The nanofabrication facility of UC Santa Barbara.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "stanford-nanofab"
+   ]
   },
   {
    "id": "ZCEIiFUHQSE",
@@ -856,7 +925,9 @@
    ],
    "about": "MIT.nano, the nanotechnology building of MIT.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "mit-nano"
+   ]
   },
   {
    "id": "qCX2iEi5X1o",
@@ -869,7 +940,9 @@
    ],
    "about": "A virtual campus tour of MIT.nano.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "mit-nano"
+   ]
   },
   {
    "id": "Atub7bHvF0Q",
@@ -882,7 +955,9 @@
    ],
    "about": "The clean room and nanofabrication hub of TIFR Hyderabad, India.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "tifr-cleanroom"
+   ]
   },
   {
    "id": "NrLQhaZ0IsE",
@@ -942,7 +1017,9 @@
    ],
    "about": "AT&T Archives film about the invention of the transistor.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "first-transistor"
+   ]
   },
   {
    "id": "JnSS5qI3Cwo",
@@ -969,7 +1046,9 @@
    ],
    "about": "Texas Instruments on Jack Kilby and the first integrated circuit.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "kilby-ic"
+   ]
   },
   {
    "id": "aaSmQVjJprg",
@@ -982,7 +1061,9 @@
    ],
    "about": "The Computer History Museum on the planar integrated circuit.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "planar-process"
+   ]
   },
   {
    "id": "j00AULJLCNo",
@@ -995,7 +1076,9 @@
    ],
    "about": "The people behind the Intel 4004 microprocessor, recorded at its 35th anniversary.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "intel-4004"
+   ]
   },
   {
    "id": "4XxYtJnMeVw",
@@ -1008,7 +1091,9 @@
    ],
    "about": "50 years of the Intel 4004 at the Computer History Museum.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "intel-4004"
+   ]
   },
   {
    "id": "WnixQGx4aIY",
@@ -1022,7 +1107,9 @@
    ],
    "about": "Huiming Bu of IBM Research explains nanosheet transistors.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ibm-2nm"
+   ]
   },
   {
    "id": "FsxthdQ_sL4",
@@ -1035,7 +1122,9 @@
    ],
    "about": "Inside a Google data centre full of TPU chips.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "google-tpu"
+   ]
   },
   {
    "id": "zDAYZU4A3w0",
@@ -1048,7 +1137,9 @@
    ],
    "about": "A 360° tour of a Google data centre.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "google-tpu"
+   ]
   },
   {
    "id": "ViBWRctuDV4",
@@ -1062,7 +1153,9 @@
    ],
    "about": "The Cerebras engineers who built the CS-4 computer.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "cerebras-wse3"
+   ]
   },
   {
    "id": "27VRdI2BGWg",
@@ -1075,7 +1168,9 @@
    ],
    "about": "Two IBM engineers present the POWER10 processor.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "power9-summit"
+   ]
   },
   {
    "id": "3TYVqodc8w4",
@@ -1089,7 +1184,9 @@
    ],
    "about": "Fujitsu presents the Fugaku supercomputer and its A64FX processor.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "a64fx-fugaku"
+   ]
   },
   {
    "id": "IASlQ9kjRRA",
@@ -1102,7 +1199,9 @@
    ],
    "about": "Arm talks with Sophie Wilson, who designed the first ARM instruction set.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "arm1"
+   ]
   },
   {
    "id": "zvQ-2onciJM",
@@ -1116,7 +1215,9 @@
    ],
    "about": "Raspberry Pi introduces the Pico 2 board with the RP2350 chip.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "rp2350-hazard3"
+   ]
   },
   {
    "id": "EczW2IWdnOM",
@@ -1129,7 +1230,9 @@
    ],
    "about": "Tim Ansell presents the open design kit for SkyWater's 130 nm process.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "skywater-pdk"
+   ]
   },
   {
    "id": "mD-njD2QKN0",
@@ -1142,7 +1245,9 @@
    ],
    "about": "Why instruction sets should be free: the case for RISC-V, a talk at the University of Washington.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "riscv-berkeley"
+   ]
   },
   {
    "id": "VWJrb3MP38A",
@@ -1155,7 +1260,9 @@
    ],
    "about": "Krste Asanović of UC Berkeley about RISC-V, a talk at UNICAMP, Brazil.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "riscv-berkeley"
+   ]
   },
   {
    "id": "CmGIJMYwWNw",
@@ -1168,7 +1275,9 @@
    ],
    "about": "Krste Asanović, co-inventor of RISC-V, on how it began.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "riscv-berkeley"
+   ]
   },
   {
    "id": "72N7YeRoVHk",
@@ -1181,7 +1290,9 @@
    ],
    "about": "MOUSHIK, a RISC-V processor of the SHAKTI family designed at IIT Madras, India.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "shakti"
+   ]
   },
   {
    "id": "HjYdUx9LPTA",
@@ -1195,7 +1306,9 @@
    ],
    "about": "A SHAKTI chip made by IIT Madras together with ISRO.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "shakti"
+   ]
   },
   {
    "id": "AuO-pQbbZCE",
@@ -1208,7 +1321,9 @@
    ],
    "about": "Espressif introduces the ESP32-C3 and ESP32-S3 chips.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "esp32-c3"
+   ]
   },
   {
    "id": "Evgo6pquTNA",
@@ -1221,7 +1336,9 @@
    ],
    "about": "An Espressif engineer presents the RISC-V chip ESP32-C3.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "esp32-c3"
+   ]
   },
   {
    "id": "DeACKzFL_Bk",
@@ -1234,7 +1351,9 @@
    ],
    "about": "WABIAN-2R of Waseda University walks with heel contact and toe-off, like a person.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "wabian-2r"
+   ]
   },
   {
    "id": "o78bOwRlOck",
@@ -1247,7 +1366,9 @@
    ],
    "about": "WABIAN-2R walks on a slope.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "wabian-2r"
+   ]
   },
   {
    "id": "lFbZ4N_0tV8",
@@ -1260,7 +1381,9 @@
    ],
    "about": "WABIAN-2R walks outdoors.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "wabian-2r"
+   ]
   },
   {
    "id": "ARpd5J5gDMk",
@@ -1273,7 +1396,9 @@
    ],
    "about": "AIST's HRP-5P puts up a plasterboard wall by itself.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "hrp-5p"
+   ]
   },
   {
    "id": "YvbAqw0sk6M",
@@ -1286,7 +1411,9 @@
    ],
    "about": "HRP-4C walks with a human-like step.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "hrp-4c"
+   ]
   },
   {
    "id": "qBqmKnOmJSY",
@@ -1300,7 +1427,9 @@
    ],
    "about": "Toyota explains T-HR3, a humanoid moved by a person in a control chair.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "t-hr3"
+   ]
   },
   {
    "id": "QWEFLGoaobk",
@@ -1314,7 +1443,9 @@
    ],
    "about": "More pictures of Toyota's T-HR3 at work.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "t-hr3"
+   ]
   },
   {
    "id": "PomkJ4l9CMU",
@@ -1327,7 +1458,10 @@
    ],
    "about": "Team KAIST's full run at the DARPA Robotics Challenge 2015.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "drc-hubo",
+    "darpa-robotics-challenge"
+   ]
   },
   {
    "id": "Dd3pMeAnl8c",
@@ -1341,7 +1475,9 @@
    ],
    "about": "Team KAIST practises the eight tasks of the DARPA Robotics Challenge.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "drc-hubo"
+   ]
   },
   {
    "id": "6qZxYnsa2k8",
@@ -1355,7 +1491,9 @@
    ],
    "about": "A DRC-Hubo takes its first steps in a robot test hall in the USA.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "drc-hubo"
+   ]
   },
   {
    "id": "rVlhMGQgDkY",
@@ -1413,7 +1551,9 @@
    ],
    "about": "The first look at the all-electric Atlas.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "atlas-electric"
+   ]
   },
   {
    "id": "F_7IPm7f1vI",
@@ -1427,7 +1567,9 @@
    ],
    "about": "The electric Atlas moves engine covers by itself.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "atlas-electric"
+   ]
   },
   {
    "id": "vfDXzkFHnz0",
@@ -1441,7 +1583,9 @@
    ],
    "about": "NASA on Robonaut, the humanoid on the space station.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "robonaut-2"
+   ]
   },
   {
    "id": "V2MEFDalpZw",
@@ -1456,7 +1600,9 @@
    ],
    "about": "MIT CSAIL puts NASA's Valkyrie robot together.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "valkyrie"
+   ]
   },
   {
    "id": "MkZWjgzhCrs",
@@ -1471,7 +1617,9 @@
    ],
    "about": "How the arms and actuators of NASA's Valkyrie were developed, by UT Austin.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "valkyrie"
+   ]
   },
   {
    "id": "AjSP8iZyhTE",
@@ -1485,7 +1633,9 @@
    ],
    "about": "First steps of the Valkyrie robot at the University of Edinburgh.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "valkyrie"
+   ]
   },
   {
    "id": "HfUHrl8-59c",
@@ -1498,7 +1648,9 @@
    ],
    "about": "First steps of an iCub with springs in its legs.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "icub"
+   ]
   },
   {
    "id": "Fb_R6IDDU4A",
@@ -1511,7 +1663,9 @@
    ],
    "about": "iCub keeps walking when it is pushed.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "icub"
+   ]
   },
   {
    "id": "VrPBSSQEr3A",
@@ -1524,7 +1678,9 @@
    ],
    "about": "iCub balances on one foot while a person touches it.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "icub"
+   ]
   },
   {
    "id": "QQG_kwMi3o0",
@@ -1537,7 +1693,9 @@
    ],
    "about": "A robot walks while carrying a load, by the lab behind ergoCub.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ergocub"
+   ]
   },
   {
    "id": "7UectbjusCI",
@@ -1550,7 +1708,9 @@
    ],
    "about": "WALK-MAN works in a damaged building.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "walk-man"
+   ]
   },
   {
    "id": "kZzwVwzAWME",
@@ -1563,7 +1723,9 @@
    ],
    "about": "WALK-MAN before the DARPA Robotics Challenge 2015.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "walk-man"
+   ]
   },
   {
    "id": "kmv6I5r1Rik",
@@ -1577,7 +1739,9 @@
    ],
    "about": "A tour of the DLR laboratory with the humanoid TORO.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "toro"
+   ]
   },
   {
    "id": "LBeml9AmTT4",
@@ -1590,7 +1754,9 @@
    ],
    "about": "What torque control lets TORO do.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "toro"
+   ]
   },
   {
    "id": "TqvW_6PmBIA",
@@ -1604,7 +1770,9 @@
    ],
    "about": "DLR's robot Justin and the Hand Arm System.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "justin"
+   ]
   },
   {
    "id": "cNkQT2SUegE",
@@ -1617,7 +1785,9 @@
    ],
    "about": "LOLA of TU Munich walks outside.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "lola"
+   ]
   },
   {
    "id": "VceqNJucPiw",
@@ -1630,7 +1800,9 @@
    ],
    "about": "How LOLA sees platforms and moving obstacles.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "lola"
+   ]
   },
   {
    "id": "pmtKv8VEItY",
@@ -1643,7 +1815,9 @@
    ],
    "about": "LOLA walks over uneven ground without using its cameras.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "lola"
+   ]
   },
   {
    "id": "5BEVluiEqcI",
@@ -1657,7 +1831,9 @@
    ],
    "about": "KIT's ARMAR-6, made to help technicians in a warehouse.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "armar-6"
+   ]
   },
   {
    "id": "6cDgVrwchSg",
@@ -1670,7 +1846,9 @@
    ],
    "about": "ARMAR-6 notices that a person needs help and gives it.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "armar-6"
+   ]
   },
   {
    "id": "SxdNvP2jKcc",
@@ -1683,7 +1861,9 @@
    ],
    "about": "PAL Robotics presents TALOS.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "talos"
+   ]
   },
   {
    "id": "lX6Q0zgFut0",
@@ -1696,7 +1876,9 @@
    ],
    "about": "TALOS keeps its balance with torque control.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "talos"
+   ]
   },
   {
    "id": "oRplPT4IIWc",
@@ -1710,7 +1892,9 @@
    ],
    "about": "PAL Robotics, a robot maker in Barcelona, in short.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "reem-c"
+   ]
   },
   {
    "id": "nNbj2G3GmAo",
@@ -1723,7 +1907,9 @@
    ],
    "about": "The NAO robot of Aldebaran.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nao"
+   ]
   },
   {
    "id": "lqlyxg1-gE0",
@@ -1736,7 +1922,9 @@
    ],
    "about": "IEEE Spectrum meets Pepper.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "pepper"
+   ]
   },
   {
    "id": "52Lqz3xDBvc",
@@ -1750,7 +1938,9 @@
    ],
    "about": "The 3D-printed Poppy humanoid is put together, as a time lapse.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "poppy"
+   ]
   },
   {
    "id": "H4Z09edx52E",
@@ -1764,7 +1954,9 @@
    ],
    "about": "InMoov, the open-source robot that anyone can print.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "inmoov"
+   ]
   },
   {
    "id": "b3O45Gr71bk",
@@ -1777,7 +1969,9 @@
    ],
    "about": "The inside of InMoov's back.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "inmoov"
+   ]
   },
   {
    "id": "zsFpiawg-sA",
@@ -1790,7 +1984,9 @@
    ],
    "about": "Reachy of Pollen Robotics on a mobile base.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "reachy-2"
+   ]
   },
   {
    "id": "tn1uSz6YseI",
@@ -1803,7 +1999,9 @@
    ],
    "about": "NimbRo-OP, an open robot platform of the University of Bonn.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nimbro-op2x"
+   ]
   },
   {
    "id": "gtJXGo8WEMY",
@@ -1816,7 +2014,10 @@
    ],
    "about": "Two adult-size humanoid teams play football at RoboCup 2024.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nimbro-op2x",
+    "robocup-humanoid"
+   ]
   },
   {
    "id": "isMC56j8we4",
@@ -1829,7 +2030,10 @@
    ],
    "about": "NimbRo plays against ARTEMIS at RoboCup 2023.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nimbro-op2x",
+    "robocup-humanoid"
+   ]
   },
   {
    "id": "HqZa0LVjk2Y",
@@ -1842,7 +2046,9 @@
    ],
    "about": "ROBOTIS shows its walking robot OP3 (in Korean).",
    "tall": false,
-   "entries": []
+   "entries": [
+    "robotis-op3"
+   ]
   },
   {
    "id": "f5L7phEXBws",
@@ -1856,7 +2062,9 @@
    ],
    "about": "ROBOTIS: a humanoid built in seven days.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ai-sapiens"
+   ]
   },
   {
    "id": "eFRftVHCwUs",
@@ -1869,7 +2077,9 @@
    ],
    "about": "ROBOTIS presents its humanoid AI Sapiens.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ai-sapiens"
+   ]
   },
   {
    "id": "oE1fM2MrsxQ",
@@ -1883,7 +2093,9 @@
    ],
    "about": "DYNAMIXEL-P, a motor, gearbox and controller in one housing.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "dynamixel"
+   ]
   },
   {
    "id": "CBF75M3Q2Zw",
@@ -1897,7 +2109,9 @@
    ],
    "about": "DYNAMIXEL-Y, a drive for robot joints.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "dynamixel"
+   ]
   },
   {
    "id": "479Xay-Ulrs",
@@ -1911,7 +2125,9 @@
    ],
    "about": "How a strain wave gear works, explained by its maker.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "strain-wave-gear"
+   ]
   },
   {
    "id": "3mWemlMEzFk",
@@ -1925,7 +2141,9 @@
    ],
    "about": "Why a strain wave gear has no play between its teeth.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "strain-wave-gear"
+   ]
   },
   {
    "id": "C6Qc_z_oJ80",
@@ -1939,7 +2157,9 @@
    ],
    "about": "Inside strain wave gears and new robot drives.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "strain-wave-gear"
+   ]
   },
   {
    "id": "OyoYNqJUxCE",
@@ -1967,7 +2187,9 @@
    ],
    "about": "ARTEMIS, a humanoid of the RoMeLa lab at UCLA.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "artemis"
+   ]
   },
   {
    "id": "ZmtE0E42KQ8",
@@ -1980,7 +2202,9 @@
    ],
    "about": "ARTEMIS takes a walk indoors.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "artemis"
+   ]
   },
   {
    "id": "_mQJw8VhZ7w",
@@ -1993,7 +2217,9 @@
    ],
    "about": "IHMC presents its humanoid Nadia.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nadia"
+   ]
   },
   {
    "id": "aM-qb1yd5mU",
@@ -2006,7 +2232,9 @@
    ],
    "about": "Nadia keeps its balance with a cross-over step.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "nadia"
+   ]
   },
   {
    "id": "-3jMROamWpk",
@@ -2019,7 +2247,9 @@
    ],
    "about": "The MIT Humanoid: design and motion planning, by one of its authors.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "mit-humanoid"
+   ]
   },
   {
    "id": "FKSQG4IC1qE",
@@ -2046,7 +2276,9 @@
    ],
    "about": "Torobo of Tokyo Robotics walks and moves its whole body.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "torobo"
+   ]
   },
   {
    "id": "P03Hi4ytxuQ",
@@ -2059,7 +2291,9 @@
    ],
    "about": "IEEE Spectrum shows Surena IV of the University of Tehran.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "surena-iv"
+   ]
   },
   {
    "id": "514IZJENQ3s",
@@ -2073,7 +2307,9 @@
    ],
    "about": "Agility announces RoboFab, its factory for humanoid robots.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "digit"
+   ]
   },
   {
    "id": "DdojWYOK0Nc",
@@ -2086,7 +2322,9 @@
    ],
    "about": "Cassie runs 100 metres.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "cassie"
+   ]
   },
   {
    "id": "cpraXaw7dyc",
@@ -2100,7 +2338,9 @@
    ],
    "about": "Tesla's Optimus Gen 2, with its new hands and feet.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "optimus"
+   ]
   },
   {
    "id": "bCkl9hIEb6k",
@@ -2114,7 +2354,9 @@
    ],
    "about": "A humanoid robot at work in BMW's Spartanburg factory.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "figure-bmw"
+   ]
   },
   {
    "id": "2QAcz8IUh2A",
@@ -2128,7 +2370,9 @@
    ],
    "about": "Apptronik's robot Apollo in a GXO warehouse project.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "apollo"
+   ]
   },
   {
    "id": "bUrLuUxv9gE",
@@ -2141,7 +2385,9 @@
    ],
    "about": "1X shows NEO Beta, a humanoid for the home.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "neo"
+   ]
   },
   {
    "id": "GtPs_ygfaEA",
@@ -2154,7 +2400,9 @@
    ],
    "about": "Unitree introduces the H1.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "unitree-h1"
+   ]
   },
   {
    "id": "83ShvgtyFAg",
@@ -2167,7 +2415,9 @@
    ],
    "about": "Unitree's H1 runs at its speed record.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "unitree-h1"
+   ]
   },
   {
    "id": "GzX1qOIO1bE",
@@ -2180,7 +2430,9 @@
    ],
    "about": "Unitree introduces the smaller G1.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "unitree-g1"
+   ]
   },
   {
    "id": "UCt7qPpTt-g",
@@ -2194,7 +2446,9 @@
    ],
    "about": "UBTECH's Walker S helps on a car assembly line.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "walker-s"
+   ]
   },
   {
    "id": "MCbGeC-kuBM",
@@ -2208,7 +2462,9 @@
    ],
    "about": "UBTECH's Walker S Lite in a Zeekr car factory.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "walker-s"
+   ]
   },
   {
    "id": "nzflxCHT4vw",
@@ -2222,7 +2478,9 @@
    ],
    "about": "UBTECH on its first large delivery of Walker S2 robots.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "walker-s"
+   ]
   },
   {
    "id": "IPukuYb9xWw",
@@ -2235,7 +2493,9 @@
    ],
    "about": "Engineered Arts presents Ameca.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ameca"
+   ]
   },
   {
    "id": "yBmrS5gyAdg",
@@ -2248,7 +2508,9 @@
    ],
    "about": "Hanson Robotics introduces Sophia.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "sophia"
+   ]
   },
   {
    "id": "nFMRb1SCs1Q",
@@ -2262,7 +2524,9 @@
    ],
    "about": "Muscles that pull against each other: control work for a musculoskeletal humanoid in Tokyo.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "kojiro-kengoro"
+   ]
   },
   {
    "id": "UF4TKJ6GXOA",
@@ -2276,7 +2540,9 @@
    ],
    "about": "The science society AAAS on robots with a human-like skeleton and muscles.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "kojiro-kengoro"
+   ]
   },
   {
    "id": "w3TGMjJLOl8",
@@ -2289,7 +2555,9 @@
    ],
    "about": "IEEE Spectrum shows Kojiro, a robot with a spine and muscles.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "kojiro-kengoro"
+   ]
   },
   {
    "id": "FfKQSUhYjlY",
@@ -2303,7 +2571,9 @@
    ],
    "about": "A walker without any motor goes down a slope.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "passive-walkers"
+   ]
   },
   {
    "id": "CrSe4rVu-oM",
@@ -2317,7 +2587,9 @@
    ],
    "about": "Passive dynamic walking at the Ruina Lab.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "passive-walkers"
+   ]
   },
   {
    "id": "-XrvIPGH-DE",
@@ -2330,7 +2602,9 @@
    ],
    "about": "Cornell Ranger walks a record distance on one battery charge.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "passive-walkers"
+   ]
   },
   {
    "id": "2ggpvigfEZE",
@@ -2393,7 +2667,8 @@
    "about": "Two Shadow hands with touch sensors in the fingertips.",
    "tall": false,
    "entries": [
-    "shadow-hand"
+    "shadow-hand",
+    "biotac"
    ]
   },
   {
@@ -2408,7 +2683,9 @@
    ],
    "about": "A robot picks fruit with BioTac touch sensors.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "biotac"
+   ]
   },
   {
    "id": "UyLq4lfBsI0",
@@ -2422,7 +2699,9 @@
    ],
    "about": "Willow Garage on its PR2 research robot.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ros-pr2"
+   ]
   },
   {
    "id": "HMx1xW2E4Gg",
@@ -2435,7 +2714,9 @@
    ],
    "about": "A PR2 plays pool.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "ros-pr2"
+   ]
   },
   {
    "id": "Oyon1QDpU6g",
@@ -2448,7 +2729,9 @@
    ],
    "about": "NVIDIA talk: an introduction to building humanoid robots.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "gr00t"
+   ]
   },
   {
    "id": "x4O8pojMF0w",
@@ -2462,7 +2745,9 @@
    ],
    "about": "A robot hand solves a Rubik's cube, by OpenAI.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "dactyl"
+   ]
   },
   {
    "id": "4MvGnmmP3c0",
@@ -2475,7 +2760,9 @@
    ],
    "about": "Google DeepMind presents its robot model Gemini Robotics.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "gemini-robotics"
+   ]
   },
   {
    "id": "w-CGSQAO5-Q",
@@ -2489,7 +2776,9 @@
    ],
    "about": "Toyota Research Institute teaches robots new skills by showing them.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "diffusion-policy"
+   ]
   },
   {
    "id": "6DL5M9b2j6I",
@@ -2502,7 +2791,9 @@
    ],
    "about": "MATLAB explains how a walking robot learns by trying.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "learning-to-walk"
+   ]
   },
   {
    "id": "ByOEOfv7HpA",
@@ -2515,7 +2806,9 @@
    ],
    "about": "NDTV meets Vyommitra, ISRO's half-humanoid for the Gaganyaan mission.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "vyommitra"
+   ]
   },
   {
    "id": "g0TaYhjpOfo",
@@ -2528,7 +2821,9 @@
    ],
    "about": "Robots fall at the DARPA Robotics Challenge, collected by IEEE Spectrum.",
    "tall": false,
-   "entries": []
+   "entries": [
+    "darpa-robotics-challenge"
+   ]
   }
  ]
 }
