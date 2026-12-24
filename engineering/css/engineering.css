@@ -40,6 +40,7 @@
 /* ---------- cards ---------- */
 .en-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .en-card, .en-vid { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, var(--panel), var(--panel2)); scroll-margin-top: 84px; }
+.en-list:not(.en-all) > :nth-child(n+4) { content-visibility: auto; contain-intrinsic-size: auto 480px; } /* only until the first paint: engineering.js adds en-all */
 .en-list > li { box-shadow: var(--shadow); transition: border-color .2s; }
 .en-list > li:hover { border-color: var(--acc); }
 .en-card:focus { outline: none; }

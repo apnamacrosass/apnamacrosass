@@ -2,8 +2,8 @@
 // This file adds search, filters, the details view, the video player, and addresses that can be shared:
 //   #t=litho&q=euv    topic and search words (also g= group of videos, c= country, k= kind)
 //   #e=euv-nxe        one project,   #v=Jv40Viz-KTc    one video
-// The long texts in engineering/data are loaded only when somebody searches or opens a project.
-import { h, toDom, detail, plain, arr, videoOk } from './view.js?v=4bb6497b47';
+// The words of the long texts are loaded when somebody searches, and the file of a project when somebody opens it.
+import { h, toDom, detail, plain, arr } from './view.js?v=2b119e40d4';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], quiet = () => { /* works without it */ };
 const list = $('.en-list'), input = $('[data-search]'), count = $('[data-count]'), empty = $('[data-empty]'), line = $('p[data-line]'), root = document.documentElement;
@@ -67,13 +67,16 @@ const near = el => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r
 let loading = false, failed = false;
 const once = job => { let run; return () => (run ??= job().catch(e => { run = undefined; throw e; })); }; // after a failure the next call tries again
 const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); };
-const library = new Map(), videos = new Map();
-const texts = once(async () => {
-  for (const e of arr((await get(list.dataset.src)).entries)) { library.set(e.id, e); const c = byId.get(e.id); if (c) c.text += ` ${plain([arr(e.explain), arr(e.parts), arr(e.uses)].flat(2).join(' '))}`; }
-});
-const clips = once(async () => { for (const v of arr((await get(list.dataset.filmsSrc)).videos)) if (videoOk(v)) videos.set(v.id, v); });
-// until they are here, or without a connection, the search looks at the cards
-const more = () => { if (films || library.size || loading) return; loading = true; texts().then(() => { failed = false; }, () => { failed = true; }).finally(() => { loading = false; filter(); }); };
+// the words of the long texts, for the search. Until they are here, or without a connection, the search looks at the cards
+let full = films; const texts = once(async () => { for (const [id, words] of Object.entries(await get(list.dataset.src))) { const c = byId.get(id); if (c) c.text += ` ${words}`; } full = true; });
+const more = () => { if (full || loading) return; loading = true; texts().then(() => { failed = false; }, () => { failed = true; }).finally(() => { loading = false; filter(); }); };
+// everything about one project: a small file beside its plain page
+const library = new Map(), asked = new Map(); // id → project, id → request on its way
+function load(id) {
+  if (library.has(id)) return Promise.resolve(library.get(id));
+  if (!asked.has(id)) asked.set(id, get($('.en-open', byId.get(id).el).getAttribute('href').replace(/html$/, `json?v=${list.dataset.v}`)).then(e => { library.set(id, e); return e; }).finally(() => asked.delete(id)));
+  return asked.get(id);
+}
 
 /* ---------- details view ---------- */
 let dlg, page, opener, up = false, leaving = false, wanted = '', late; const title = document.title; // up: the window is open and must be tidied after closing
@@ -84,7 +87,7 @@ function make() {
   page = $('.en-page', dlg); document.body.append(dlg); let down;
   dlg.addEventListener('pointerdown', e => { down = e.target; });
   dlg.addEventListener('click', e => {
-    if (e.target.closest('[data-close]') || (e.target === dlg && down === dlg)) shut(); // the button, or a click beside the window
+    if (e.target.closest('[data-close]') || (e.target === dlg && down === dlg && e.detail < 2)) shut(); // the button, or a click beside the window, but not the second one of a double click on a card
     const b = e.target.closest('[data-prev], [data-next]'); if (b) { state.one = b.dataset.to; write('replace', history.state); open(state.one, true); }
     if (e.target.closest('[data-again]')) open(state.one);
   });
@@ -112,16 +115,16 @@ async function open(id, stay = false) {
   const row = cards.filter(c => !c.el.hidden), seq = row.includes(card) ? row : cards, i = seq.indexOf(card), n = seq.length;
   for (const [b, to] of [['prev', seq[(i + n - 1) % n]], ['next', seq[(i + 1) % n]]]) { const el = $(`[data-${b}]`, dlg), name = $('h2', to.el).textContent; el.dataset.to = to.id; el.hidden = n < 2; el.setAttribute('aria-label', `${b === 'prev' ? 'Previous' : 'Next'}: ${name}`); el.title = name; }
   $('.en-pos', dlg).replaceChildren(`${i + 1} of ${n}`, toDom(h('span', { class: 'sr' }, `: ${$('h2', card.el).textContent}`)));
-  if (!library.size || !videos.size) { draft(card, h('p', { class: 'en-quiet' }, 'Loading the details …')); focus(stay); stay = true; }
-  try { await Promise.all([texts(), clips().catch(quiet)]); if (!library.has(id)) throw Error(`${id} is not in the data`); } catch {
+  if (!library.has(id)) { draft(card, h('p', { class: 'en-quiet' }, 'Loading the details …')); focus(stay); stay = true; }
+  try { await load(id); } catch {
     if (state.one !== id || !dlg.open) return;
-    draft(card, h('p', { class: 'en-quiet', role: 'alert' }, 'The details could not be loaded. Please check your connection.'), h('p', { class: 'row' }, h('button', { type: 'button', 'data-again': true }, 'Try again'), h('a', { class: 'btn', href: $('.en-open', card.el).getAttribute('href') }, 'Open the plain page')));
+    draft(card, h('p', { class: 'en-quiet', role: 'alert' }, 'The details could not be loaded. Please check your connection.'), h('p', { class: 'row' }, h('button', { type: 'button', 'data-again': true }, 'Try again'), navigator.onLine && h('a', { class: 'btn', href: $('.en-open', card.el).getAttribute('href') }, 'Open the plain page')));
     focus(stay); return;
   }
   if (state.one !== id || !dlg.open) return; // closed or moved on while loading
-  const e = library.get(id); stop(); page.replaceChildren(toDom(detail(e, { topics: names, videos }))); page.scrollTop = 0;
-  if (!videos.size && arr(e.videos).length) $('.en-detail', page).append(toDom(h('p', { class: 'en-quiet', role: 'alert' }, 'The videos of this project could not be loaded. Please check your connection and open it again.')));
+  const e = library.get(id); stop(); page.replaceChildren(toDom(detail(e, { topics: names, videos: new Map(arr(e.films).map(v => [v.id, v])) }))); page.scrollTop = 0;
   dlg.dataset.id = id; dlg.dataset.detail = ''; document.title = `${e.name} | ApNamaCroSasS`; focus(stay);
+  for (const b of ['prev', 'next']) load($(`[data-${b}]`, dlg).dataset.to).catch(quiet); // so that the next step is quick
 }
 const focus = stay => { if (!stay || !dlg.contains(document.activeElement)) $('#en-title', dlg).focus({ preventScroll: true }); };
 // what the card knows already, while the texts are on their way
@@ -136,16 +139,18 @@ let playing = null;
 function stop() { if (!playing) return; playing.box.remove(); playing.button.hidden = false; playing = null; }
 function play(button) {
   stop(); const id = button.dataset.video, name = $('b', button).textContent, words = $('.en-vtext', button).cloneNode(true); $('.sr', words)?.remove();
-  const box = toDom(h('div', { class: `en-play en-on${button.dataset.tall === undefined ? '' : ' en-high'}` }, h('div', { class: 'en-cover' }, h('iframe', {
+  const box = toDom(h('div', { class: `en-play en-on${button.dataset.tall === undefined ? '' : ' en-high'}`, tabindex: '-1' }, h('div', { class: 'en-cover' }, h('iframe', {
     src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`, title: name, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }))));
-  box.append(words); button.after(box); button.hidden = true; playing = { box, button }; $('iframe', box).focus();
+  box.append(words); button.after(box); button.hidden = true; playing = { box, button };
+  box.focus({ preventScroll: true }); // not the player itself: keys pressed there never reach this page, and Escape could not close the window
   if (films) { state.one = id; write('replace'); } // so the address can be shared
 }
 // #v=ID on the page of the videos: show this one, even if a filter would hide it. It plays only after a click.
 function mark(id) {
   $('.en-mark')?.classList.remove('en-mark'); state.one = id; if (!id) return; const c = byId.get(id);
   if (c.el.hidden) { Object.assign(state, { tab: '', q: '', c: '', k: '' }); input.value = ''; picks.k.value = ''; filter(); write('replace'); }
-  c.el.classList.add('en-mark'); c.el.scrollIntoView({ block: 'center' }); $('[data-video]', c.el)?.focus({ preventScroll: true });
+  c.el.classList.add('en-mark'); const show = () => { if (state.one !== id || playing) return; c.el.scrollIntoView({ block: 'center' }); $('[data-video]', c.el)?.focus({ preventScroll: true }); };
+  show(); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(show), { once: true }); // at the start the browser also goes to #v=ID, and takes the focus away
 }
 
 /* ---------- pictures that do not load leave a calm grey field ---------- */
@@ -168,9 +173,13 @@ if (!films) {
   // a click with Ctrl, Shift or the middle button opens the plain page in a new tab, as with any link
   list.addEventListener('click', e => { if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) pick(e); });
   cards.forEach(c => { c.el.tabIndex = -1; }); list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.en-card')) pick(e); });
-  list.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { more(); clips().catch(quiet); } }, { once: true }); // a mouse over the cards: a click may follow
 }
-addEventListener('popstate', () => { route(); left(); }); addEventListener('hashchange', () => { if (location.hash !== seen) route(); });
+// after our own step back the page is right already, and the address follows it
+addEventListener('popstate', () => { if (leaving) { write('replace'); left(); } else route(); }); addEventListener('hashchange', () => { if (location.hash !== seen) route(); });
+// For a quick first paint the cards further down are not drawn at once (see the styles). They get their real size when the browser says that
+// it has painted, or before that if the address leads to one of them. So nothing jumps while somebody scrolls.
+const whole = () => list.classList.add('en-all');
+if (read().has(ONE)) whole(); else new PerformanceObserver((_, o) => { o.disconnect(); whole(); }).observe({ type: 'paint', buffered: true });
 route();
 // first.js has hidden the list if the address asks for a part of it. The cards take their places first and are shown one frame later.
 (state.q && !films ? texts().catch(quiet) : Promise.resolve()).then(() => requestAnimationFrame(() => setTimeout(() => root.classList.remove('en-wait'))));

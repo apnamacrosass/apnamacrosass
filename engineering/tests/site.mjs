@@ -28,10 +28,10 @@ export async function browser() {
 
 const sizes = new Map(SECTIONS.flatMap(s => load(s).entries.flatMap(e => e.photos.flatMap(p => [[p.src, [p.w, p.h]], [p.src.replace('/500px-', '/960px-'), [960, Math.round((960 * p.h) / p.w)]]]))));
 const paint = ([w, h]) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#7a8"/></svg>`;
-// A page with its log. o: w, h, js, bg (dark, white, blue), lost (pictures do not load), slow (milliseconds for the data), less (reduced motion)
+// A page with its log. o: w, h, js, bg (dark, white, blue), lost (pictures do not load), slow (milliseconds for the data), less (reduced motion), sharp (screen dots for one px)
 export async function visit(b, url, o = {}) {
-  const { w = 1366, h = 900, js = true, bg, lost = false, slow = 0, less = false } = o, log = { outside: [], unknown: [], errors: [], data: [] }, touch = w < 700;
-  const c = await b.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: js, hasTouch: touch, isMobile: touch, serviceWorkers: 'block', reducedMotion: less ? 'reduce' : 'no-preference' }); c.setDefaultTimeout(8000);
+  const { w = 1366, h = 900, js = true, bg, lost = false, slow = 0, less = false, sharp = 1 } = o, log = { outside: [], unknown: [], errors: [], data: [] }, touch = w < 700;
+  const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: sharp, javaScriptEnabled: js, hasTouch: touch, isMobile: touch, serviceWorkers: 'block', reducedMotion: less ? 'reduce' : 'no-preference' }); c.setDefaultTimeout(8000);
   if (js) await c.addInitScript(x => { if (x) localStorage['apnama-theme'] = x; window.shift = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); }, bg);
   await c.route(u => u.hostname !== '127.0.0.1', r => {
     const u = new URL(r.request().url()), host = u.hostname; log.outside.push(u.href);
@@ -41,7 +41,7 @@ export async function visit(b, url, o = {}) {
     if (host === 'fonts.gstatic.com') return r.fulfill({ status: 204, body: '' });
     log.unknown.push(u.href); return r.abort();
   });
-  await c.route('**/engineering/data/*.json*', async r => { log.data.push(r.request().url()); if (log.cut) return r.abort(); if (slow) await new Promise(x => setTimeout(x, slow)); return r.continue().catch(() => {}); });
+  await c.route(u => /\/engineering\/(data|search|semiconductors|humanoids)\/[^/]*\.json$/.test(u.pathname), async r => { log.data.push(r.request().url()); if (log.cut) return r.abort(); if (slow) await new Promise(x => setTimeout(x, slow)); return r.continue().catch(() => {}); });
   const p = await c.newPage(); p.log = log; p.on('pageerror', e => log.errors.push(`${e.message}`)); p.on('console', m => { if (m.type() === 'error') log.errors.push(m.text()); });
   if (url) await p.goto(url, { waitUntil: 'load' }); return p;
 }

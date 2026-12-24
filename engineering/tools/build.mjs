@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Builds the engineering pages from the library in engineering/data/*.json:
 //   semiconductors.html, humanoids.html, engineering-videos.html      the lists with search and filters
+//   engineering/semiconductors/ID.json, engineering/humanoids/ID.json  one small file for each project, for the details view
+//   engineering/search/semiconductors.json, humanoids.json             the words of the long texts, for the search
 //   engineering/semiconductors/ID.html, engineering/humanoids/ID.html  one plain page for each project: for search engines,
 //                                                                      and for visitors whose browser runs no JavaScript
 // and writes the ?v= version of our own styles, scripts and data into them.
@@ -12,7 +14,7 @@
 // so it can run any number of times.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { El, h, attrsOf, arr, word, KIND, VIDEO, PHOTO_HOSTS, photoOk, videoOk, photo, cover, credit, video, official, best, detail, out, watch } from '../js/view.js';
+import { El, h, attrsOf, arr, plain, word, KIND, VIDEO, PHOTO_HOSTS, photoOk, videoOk, photo, cover, credit, video, official, best, detail, out, watch } from '../js/view.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap';
@@ -50,6 +52,7 @@ const chips = (label, attr, all, total, list) => h('div', { class: 'en-chips', r
 const kinds = (words, items) => { const has = new Set(items.map(x => x.kind)); return [...Object.keys(words).filter(k => has.delete(k)), ...has].map(k => [k, word(words, k)]); };
 const note = updated => h('p', { class: 'note info en-note' }, h('b', null, 'Where this comes from. '),
   'Photos come from Wikimedia Commons, each with its author and licence. Videos come from the original channels on YouTube: the player loads only after you press play, and YouTube then sees your IP address. ',
+  'Your browser gets the photos from Wikimedia and the covers of the videos from YouTube’s picture server, so these two see it too. ',
   'The descriptions are our own words, and the facts link to their sources. ', updated && `Last update: ${day(updated)}. `, 'Did you find a mistake? ', h('a', { href: 'feedback.html' }, 'Tell us'), '.');
 
 function list(key, n, { hint, selects, tabs, attrs, items, updated, noscript }) {
@@ -111,6 +114,13 @@ ${html([
 `;
 }
 
+// The words of the long texts that are not on the card already. The search looks for words inside of these, so a word that is a part of
+// another one can be left out: this makes the file much smaller and finds the same.
+function rest(e, topics) {
+  const card = plain([e.name, e.maker, arr(e.country).join(', '), e.line, ...arr(e.topics).map(t => topics.get(t))].join(' ')), all = [...new Set(plain([arr(e.explain), arr(e.parts), arr(e.uses)].flat(2).join(' ')).split(' '))].filter(w => !card.includes(w));
+  return all.filter(w => !all.some(x => x !== w && x.includes(w))).join(' ');
+}
+
 /* ---------- the three lists: our own parts in the frame of shop.html ---------- */
 const START = '<!-- engineering: start -->', END = '<!-- engineering: end -->';
 function frame(shop) { // for a page that does not exist yet
@@ -139,16 +149,18 @@ export function build(read) {
 
   for (const sec of ['semiconductors', 'humanoids']) {
     const d = J(sec), all = arr(d.entries), n = all.length, topics = new Map(arr(d.topics).map(t => [t.id, t.name])), lands = [...new Set(all.flatMap(e => arr(e.country)))].sort((a, b) => (a < b ? -1 : 1));
+    all.forEach((e, i) => {
+      const f = `engineering/${sec}/${file(e.id)}`; if (made.has(`${f}.html`)) throw Error(`Two projects of ${sec}.json would share the page ${f}.html`);
+      where.set(e.id, { href: `${PAGES[sec].file}#e=${encodeURIComponent(e.id)}`, name: e.name });
+      made.set(`${f}.html`, single(e, sec, { topics, videos, total: n }, css.split('=')[1], all[i - 1], all[i + 1]));
+      made.set(`${f}.json`, `${JSON.stringify({ ...e, films: arr(e.videos).map(id => videos.get(id)).filter(Boolean).map(({ id, title, by, kind, about, tall }) => ({ id, title, by, kind, about, tall })) })}\n`);
+    });
+    const search = `engineering/search/${sec}.json`; made.set(search, `${JSON.stringify(Object.fromEntries(all.map(e => [e.id, rest(e, topics)])), null, 0)}\n`);
     page(sec, n, list(sec, n, { updated: d.updated, hint: 'Name, company, part or use', noscript: 'Search and filters need JavaScript. Without it, every project opens as its own page.',
       selects: [choice('Country', 'data-country', 'All countries', lands.map(c => [c, c])), choice('Kind', 'data-kind', 'All kinds', kinds(KIND, all))],
       tabs: chips('Topics', 'data-topic', 'All topics', n, arr(d.topics).map(t => ({ ...t, line: null, n: count(all, t.id, 'topics') }))),
-      attrs: { 'data-src': ver(`engineering/data/${sec}.json`), 'data-films-src': ver('engineering/data/videos.json') },
+      attrs: { 'data-src': ver(search), 'data-v': hash(all.map(e => made.get(`engineering/${sec}/${file(e.id)}.json`)).join('')) },
       items: all.map((e, i) => card(e, i, sec, arr(e.videos).map(id => videos.get(id)).filter(Boolean))) }));
-    all.forEach((e, i) => {
-      const f = `engineering/${sec}/${file(e.id)}.html`; if (made.has(f)) throw Error(`Two projects of ${sec}.json would share the page ${f}`);
-      where.set(e.id, { href: `${PAGES[sec].file}#e=${encodeURIComponent(e.id)}`, name: e.name });
-      made.set(f, single(e, sec, { topics, videos, total: n }, css.split('=')[1], all[i - 1], all[i + 1]));
-    });
   }
 
   const all = [...videos.values()], n = all.length;
@@ -163,8 +175,8 @@ export function build(read) {
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const at = f => path.join(ROOT, f), read = f => (fs.existsSync(at(f)) ? fs.readFileSync(at(f), 'utf8') : null), made = build(read);
   const changed = [...made].filter(([f, text]) => read(f) !== text).map(([f]) => f);
-  // pages of projects that are no longer in the data
-  const gone = ['semiconductors', 'humanoids'].map(s => `engineering/${s}`).filter(d => fs.existsSync(at(d))).flatMap(d => fs.readdirSync(at(d)).map(f => `${d}/${f}`)).filter(f => f.endsWith('.html') && !made.has(f) && read(f).includes(MARK));
+  // pages and files of projects that are no longer in the data
+  const gone = ['semiconductors', 'humanoids'].map(s => `engineering/${s}`).filter(d => fs.existsSync(at(d))).flatMap(d => fs.readdirSync(at(d)).map(f => `${d}/${f}`)).filter(f => !made.has(f) && (f.endsWith('.json') || (f.endsWith('.html') && read(f).includes(MARK))));
   if (process.argv.includes('--check')) {
     if (changed.length + gone.length) { console.log(`The engineering pages are OLD (${[...changed, ...gone].slice(0, 6).join(', ')}${changed.length + gone.length > 6 ? ' …' : ''}): run  node engineering/tools/build.mjs`); process.exit(1); }
     console.log(`The engineering pages are up to date (${made.size} files).`);

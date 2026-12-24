@@ -39,9 +39,9 @@ export const out = (to, text, attrs = {}) => (web(to) ? h('a', { href: to, targe
 /* ---------- photos ---------- */
 const CALM = { decoding: 'async', referrerpolicy: 'no-referrer' }; // src comes last in a picture: some browsers follow only what is set before it
 export const credit = p => h('span', { class: 'en-cred' }, h('span', null, `Photo: ${p.by}`), h('span', { class: 'en-links' }, out(p.licUrl, p.lic), out(p.page, 'Wikimedia Commons')));
-// The 500 px file is enough for cards. In the details view the browser may take the 960 px file on a large, sharp screen. A phone
-// keeps the 500 px file, which the card has loaded already, so the photo is there at once ("160px" makes the browser choose it).
-const LEAD = '(max-width: 500px) 160px, (max-width: 700px) 100vw, 510px', MORE = '(max-width: 500px) 160px, 350px';
+// The 500 px file is enough for cards, and in the details view for screens with one pixel per point. Large, sharp screens take the 960 px
+// file there. A phone keeps the 500 px file, which the card has loaded already, so the photo is there at once ("160px" makes the browser choose it).
+const LEAD = '(max-width: 500px) 160px, 500px', MORE = '(max-width: 500px) 160px, 350px';
 export function photo(p, { eager = false, first = false, sizes = '' } = {}) {
   const src = String(p.src).trim().replace(/\s/g, '%20'), big = sizes && p.fullW > 960 && src.includes('/500px-') ? src.replace('/500px-', '/960px-') : '';
   return h('img', { ...CALM, loading: !eager && 'lazy', fetchpriority: first && 'high', width: p.w, height: p.h, alt: p.alt ?? '', sizes: big ? sizes : null, srcset: big ? `${src} 500w, ${big} 960w` : null, src });
