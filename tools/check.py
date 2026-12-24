@@ -154,6 +154,11 @@ class Site:
                 if (thing.get(role) or {}).get('name') != SITE['owner']:
                     self.wrong.append(f'{name}: {thing["@type"]} has no {role}')
 
+    def pictures(self):
+        """Our own pictures carry the owner inside the file, written by tools/pictures.py."""
+        mark = f'© {SITE["year"]} {html.escape(SITE["owner"])}. All Rights Reserved.'.encode()
+        self.wrong += [f'{f}: the owner is not in the file' for f in sorted(self.files) if re.match(r'assets/(?:home|share)/', f) and mark not in (ROOT / f).read_bytes()]
+
     def sitemap(self):
         for address in re.findall(r'<(?:image:)?loc>([^<]+)<', (ROOT / 'sitemap.xml').read_text(encoding='utf-8')):
             if not address.startswith(SITE['url']) or not self.find('index.html', html.unescape(address[len(SITE['url']):]) or 'index.html'):
@@ -165,6 +170,7 @@ def main():
     site.scan()
     site.pages()
     site.sitemap()
+    site.pictures()
     site.wrong += [f'{p}: no link leads to this page' for p in site.orphans()]
     pages = sum(f.endswith('.html') for f in site.files)
     print(f'{len(site.files)} files, {pages} pages, {site.links} links, imports and pictures followed: {len(site.wrong)} problems')
