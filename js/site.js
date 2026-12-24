@@ -27,7 +27,16 @@
     a.className = 'fbfab'; a.href = 'feedback.html?from=' + encodeURIComponent((location.pathname.split('/').pop() || 'index.html') + location.hash);
     a.innerHTML = '<span aria-hidden="true">💬</span><b>Feedback</b>';
     a.setAttribute('aria-label', 'Send feedback or get support');
-    document.body.append(a);
+    const q = document.createElement('a');
+    q.className = 'fbfab askfab'; q.href = 'assistant.html'; q.innerHTML = '<span aria-hidden="true">💡</span><b>Ask</b>'; q.setAttribute('aria-label', 'Ask the assistant');
+    document.body.append(q, a);
+  }
+
+  // sw.js keeps a copy of every opened page, so that the website also works without internet
+  function offline() {
+    if (!('serviceWorker' in navigator)) return;
+    const go = () => navigator.serviceWorker.register('sw.js').catch(() => { /* private window or blocked: the site works as before */ });
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
   }
 
   function tilt() {
@@ -55,6 +64,22 @@
 
   // Home tiles: opening one closes the other, which moves the page. Bring the opened tile back into view.
   function hubTiles() { document.querySelectorAll('.hub details').forEach(d => d.addEventListener('toggle', () => { if (!d.open) return; const t = d.getBoundingClientRect().top; if (t < 70 || t > innerHeight * .6) d.parentNode.scrollIntoView({ block: 'start' }); })); }
-  function init() { hubTiles(); navMenu(); feedbackFab(); tilt(); reveal(); }
+  // "?find=…" in the address (the assistant's answers have it): go to that entry of a long page and mark it.
+  // Lists are drawn late and pages jump while they load, so look a few times, and stop as soon as the visitor moves.
+  function seek() {
+    const plain = s => s.toLowerCase().replace(/^\W*\d+\.\s/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), want = plain(new URLSearchParams(location.search).get('find') ?? ''); if (!want) return;
+    const same = e => { const x = plain(e.textContent); return x === want || (x.startsWith(want + ' ') && x.length < want.length + 16); }, end = Date.now() + 7000; let hit = null, calm = 0;
+    const stop = () => { clearInterval(t); MOVES.forEach(m => removeEventListener(m, stop)); }, MOVES = ['wheel', 'touchstart', 'pointerdown', 'keydown'], t = setInterval(() => {
+      if (Date.now() > end) { stop(); return; }
+      if (!hit?.isConnected) { const l = ['h2, h3, h4', 'b, dt, summary'].flatMap(x => [...document.querySelectorAll(x)]).filter(e => !e.closest('body > header, nav, footer') && same(e)); hit = l.find(e => e.getClientRects().length) ?? l[0]; calm = 0; if (!hit) return; }
+      const d = hit.closest('details'), box = d ?? hit.closest('li, article, .card, dl > div') ?? hit; if (d) d.open = true;
+      const r = hit.getBoundingClientRect(); if (r.height && r.top > 70 && r.bottom < innerHeight) { if (++calm < 3) return; } else { calm = 0; box.style.scrollMarginTop = '90px'; box.scrollIntoView({ block: box.offsetHeight > innerHeight * .6 ? 'start' : 'center' }); return; }
+      stop(); box.animate?.([{ boxShadow: '0 0 0 4px #f59e0b' }, { boxShadow: '0 0 0 4px #f59e0b', offset: .7 }, { boxShadow: '0 0 0 4px transparent' }], 3500);
+      const f = d?.querySelector('summary') ?? hit; if (f === hit && !hit.matches('summary')) hit.tabIndex = -1; f.focus({ preventScroll: true });
+    }, 200);
+    MOVES.forEach(m => addEventListener(m, stop, { passive: true }));
+  }
+
+  function init() { hubTiles(); navMenu(); feedbackFab(); tilt(); reveal(); offline(); seek(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

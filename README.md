@@ -45,6 +45,7 @@ All pages share one header (Home, Learn, Explore, Create, Projects, Community, E
 | explore.html | One page linking every existing feature | scratchpad generator (static HTML) |
 | community.html | Guidelines, share an idea, problem, research, collaboration request or project by email, open problem board, live-vs-planned table | js/data/studio.js (problems) |
 | safety.html | 12 dangerous situations step by step in 15 languages, emergency numbers by country, women's safety and rights, 13 lessons, 12 martial arts with a coach, loud alarm, location message | js/data/sos, js/data/emergency.js, js/data/safety.js, js/data/safety.hi.js, js/data/artsMore.js, js/data/safetyMedia.js |
+| assistant.html | Answers questions in English, Hinglish and Hindi from the site's own pages, on the device. Can also load a small AI that runs in the browser without internet. See [Offline assistant](#offline-assistant) | js/ai/faq.js (ready answers), js/ai/urgent.js (danger), js/ai/words.js (synonyms) |
 | install.html | Installs the site as an app from the browser, steps for Android, iPhone and computer, share link and QR code | js/install.js |
 | shop.html | Opens one product search in the shops of a country, compares price per kilo or litre, grocery list, price list. Shows no prices of its own | js/data/shops.js |
 | earn.html (work, hours) | 50 kinds of part-time work with a ready message, hourly pay planner, shift clock. No pay figures and no invented openings | js/data/work.js |
@@ -59,7 +60,7 @@ Navigation uses the same seven groups everywhere (home sidebar, the More menu, E
 
 Shared scripts: `js/currency.js` (18 currencies, daily rates from open.er-api.com with Frankfurter as backup, 12-hour cache, labelled fallback rates), `js/progress.js` (learning progress, projects and badges in localStorage), `js/site.js` (mobile menu, feedback button, card tilt, reveal on scroll).
 
-**Needs a backend before it can exist (not built):** accounts and sync across devices, the community showcase gallery, real-time collaboration, a server-side email form, and live job openings.
+**Needs a backend before it can exist (not built):** sync of projects and progress across devices, real-time collaboration, a server-side email form, and live job openings. (HumindHub has its own backend with accounts, see below.)
 
 ## Files
 
@@ -79,6 +80,8 @@ js/lab/compute3d.js   Home page 3D energy chain: Sun to algorithm, cloud, LLM an
 js/lab/catalog.js     The 54 GPUs and CPUs of the cloud console, sizes, regions, example token rates
 js/lab/cloud3d.js     3D model and 30-second design video for each chip
 js/lab/wallet.js      Buy tokens panel: account, balance, token packs, Razorpay Checkout
+assistant.html        The assistant page; js/ai/ holds its code, js/vendor/ai/ the engine (README.txt there: sources, licences, checksums)
+sw.js, offline.html   Service worker: pages open again without internet
 server/app.mjs        The server: site, accounts, token payments, optional AI answers
 server/db.mjs         SQLite tables and the token ledger (credits each payment once)
 server/auth.mjs       Password hashing (scrypt) and login sessions
@@ -89,6 +92,37 @@ server/test-payments.mjs  npm test: 25 checks against a fake Razorpay
 .env.example          Settings to copy into .env
 package.json          Only for the server
 ```
+
+## Offline assistant
+
+No server, no API key, no cost per question. Two parts:
+
+1. **Quick answers** (`js/ai/find.js`): plain JavaScript that searches the site's own pages (`site-index.json`) and ready answers (`faq.js`), does sums, and shows first steps and emergency numbers in danger. Works on every phone, at once.
+2. **Offline AI** (`js/ai/worker.js`): Qwen2.5 0.5B through WebLLM on WebGPU, in a worker. Nothing is downloaded until the visitor presses "Load Offline AI (~300 MB)". The device is checked first (WebGPU, graphics limits, memory, free space). Weights come once from Hugging Face, in parts that survive a lost connection, and stay in the browser's Cache storage. It answers questions that the pages do not answer, and explains facts from our pages; every such sentence is checked against the page (`guard.js`). It stays quiet on health, law, money, news and danger, and on questions with a ready answer.
+
+Know its limits: a model this small is often wrong, and it writes only English. WebGPU is needed; on other devices the quick answers still work.
+
+After changing texts, pages or files, run these four, in this order:
+
+```bash
+node tools/assistant_index.mjs
+```
+
+```bash
+python3 tools/nav.py
+```
+
+```bash
+python3 tools/security.py
+```
+
+```bash
+node tools/offline_files.mjs
+```
+
+The first writes the search list, the last the list of files that "Save the website on this device" keeps (6 MB, without videos, HumindHub and other big files).
+
+**Service worker** (`sw.js`): the newest version always wins when the network answers; the saved copy is used only without a connection, after 5 seconds of silence, or on a server error. To switch it off for all visitors, publish `sw.js` with only the two lines shown at its top.
 
 ## Run locally
 
@@ -106,9 +140,9 @@ Then open http://localhost:8080. Any static server works, for example `npx serve
 
 ## Deploy
 
-Upload `index.html`, `css/` and `js/` to any static host, such as GitHub Pages, Netlify, Vercel or Cloudflare Pages. Do not upload `server/`, `.env` or `node_modules/` to a static host. A static host cannot take payments; for that, run the server below.
+Upload this folder to any static host, such as GitHub Pages, Netlify, Vercel or Cloudflare Pages, but leave out `server/`, `.env` and `node_modules/`. All links are relative, so it also works in a subfolder like `username.github.io/repo-name/`. The site must be open over https (localhost counts too), otherwise browsers switch off the offline copy and the offline AI. A static host cannot take payments; for that, run the server below.
 
-three.js r128 loads from cdnjs and jsDelivr. To host it yourself, download `three.min.js` and `OrbitControls.js` from the three 0.128.0 package and change the two `<script src>` tags at the bottom of `index.html`.
+three.js r128 is part of the site (`js/vendor/three/`), so no CDN is needed.
 
 ## The server: buying tokens and live AI answers
 

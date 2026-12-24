@@ -884,7 +884,8 @@ $('#orgFilt')?.addEventListener('click', e => {
   const colOf = c => CATS[catOf(c)].col;
   const store = { get(k, d) { try { const v = localStorage.getItem('apnama-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('apnama-' + k, JSON.stringify(v)); } catch (e) { } } };
   const byC = Object.fromEntries(CATALOG.map(c => [c.id, c]));
-  let cf = 'all', sel = store.get('cloud-sel', 'h200'); if (!byC[sel]) sel = 'h200';
+  const asked = new URLSearchParams(location.search).get('find'); // from an answer of the assistant
+  let cf = 'all', sel = CATALOG.find(c => c.n === asked)?.id ?? store.get('cloud-sel', 'h200'); if (!byC[sel]) sel = 'h200';
   let cmp = store.get('cloud-cmp', []).filter(id => byC[id]);
   const fmt = n => n.toLocaleString('en-IN');
   const memOf = c => c.kind === 'gpu' ? `${c.vram} GB VRAM` : `${c.cores} cores · ${c.threads} threads`;

@@ -22,7 +22,7 @@ GROUPS = [
         ('Make', [('Design and innovation studio', 'create.html'), ('My projects', 'create.html#projects'), ('1000 3D models', 'models.html')])]),
     ('gpu', '🧠', 'GPU and AI', '#38bdf8', 'index.html#gpus', 'Choose a GPU, build a server and see how AI runs.', [
         ('GPU cloud', [('Choose a GPU', 'index.html#gpus'), ('GPU and CPU cloud', 'index.html#cloud'), ('Buy tokens', 'index.html#wallet')]),
-        ('AI', [('AI and LLMs', 'index.html#ai'), ('Quantum computers', 'index.html#quantum'), ('Assistant', 'index.html#assistant')]),
+        ('AI', [('AI and LLMs', 'index.html#ai'), ('Quantum computers', 'index.html#quantum'), ('Assistant', 'index.html#assistant'), ('Offline assistant: ask anything', 'assistant.html')]),
         ('3D data center', [('3D lab', 'index.html#lab'), ('Design lab', 'index.html#designlab'), ('Build a server', 'index.html#assembly'), ('Power and network', 'index.html#connections'), ('Cooling', 'index.html#cooling'), ('Simulation', 'index.html#simulation'), ('Renewables', 'index.html#renewables')])]),
     ('space', '🌍', 'Space and Earth', '#a78bfa', 'space.html', 'Fly to every planet and explore the real streets of any city.', [
         ('Space', [('Planet explorer', 'space.html'), ('Every country on Earth', 'space.html#earth'), ('Space physics', 'space.html#physics'), ('Sun to computers in 3D', 'index.html#home3d')]),

@@ -532,10 +532,11 @@ header .htop a:hover { background: rgba(255,255,255,.12); }
 .cursel select option { color: #0f1a33; }
 header .hcur { margin-right: 8px; display: none; }
 @media (min-width: 1680px) { header .hcur { display: inline-flex; } }
-@media (max-width: 960px) { body:has(.nbar:not([hidden])) .fbfab { bottom: 96px; } }
+@media (max-width: 960px) { body:has(.nbar:not([hidden])) .fbfab { bottom: 96px; } body:has(.nbar:not([hidden])) .askfab { bottom: 150px; } }
 .sidecur .cursel select { background: rgba(255,255,255,.06); }
 .fbfab { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 99px; color: #fff; text-decoration: none; font-weight: 800; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 10px 28px rgba(37,99,235,.45); border: 1px solid rgba(255,255,255,.25); transition: transform .2s; }
 .fbfab:hover { transform: translateY(-2px); }
+.askfab { bottom: 70px; background: linear-gradient(135deg, #0e7490, #2563eb); }
 @media (max-width: 560px) { .fbfab b { display: none; } .fbfab { padding: 12px 14px; font-size: 20px; } }
 .wcur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 14px; }
 .wcur > span:first-child { font-weight: 700; }
@@ -613,7 +614,7 @@ html:not([data-bg=blue]) .lhome { background: radial-gradient(800px 380px at 85%
 .fory { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); } .fory li { background: var(--gr1); border: 1px solid var(--gr3); border-radius: 16px; padding: 16px; display: grid; align-content: start; } .fory h3 { font-size: 18px; margin: 0 0 4px; } .fory p { color: var(--gmute); font-size: 15px; margin: 0 0 8px; } .fory a { display: flex; align-items: center; min-height: 40px; font-weight: 600; text-decoration: none; border-top: 1px solid var(--gr3); }
 .sidesoc a, .sidesoc { align-items: center; } .sidesoc .iglink { display: inline-flex; line-height: 1; }
 /* on a phone the button sits at the end of the page, so it never covers an answer */
-@media (max-width: 700px) { body > .fbfab { position: static; width: max-content; margin: 0 auto 16px; } .fbfab b { display: inline; } .fbfab { font-size: 15px; } }
+@media (max-width: 700px) { body > .fbfab { position: static; margin: 0 0 16px 16px; } .fbfab b { display: inline; } .fbfab { font-size: 15px; } }
 a.iglink { min-width: 40px; justify-content: center; }
 .langhelp { margin-top: 14px; padding: 4px 16px; border-radius: 14px; border: 1px solid var(--gr3); background: var(--gr1); color: #d3defa; } .langhelp summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: #eef4ff; } .langhelp ul { margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; }
 .sidesoc a.lilink { display: inline-flex; font-size: 14px; line-height: 1; gap: 6px; } .sidesoc a { flex: 1 1 auto; box-sizing: border-box; } .sidesoc { flex-wrap: wrap; }

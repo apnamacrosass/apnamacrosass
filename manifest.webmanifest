@@ -39,6 +39,10 @@
   {
    "name": "Safety",
    "url": "./safety.html"
+  },
+  {
+   "name": "Ask the assistant",
+   "url": "./assistant.html"
   }
  ]
 }
