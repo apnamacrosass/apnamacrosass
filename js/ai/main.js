@@ -115,7 +115,7 @@ function say(text, buttons, p, state = '', extra = []) {
   $('aiSt').className = 'dot ' + state; $('aiTxt').replaceChildren(text, ...extra.map(x => el('span', { className: 'awarn' }, x)));
   const old = document.activeElement?.dataset?.b, list = buttons.map(([b, label, main]) => el('button', { type: 'button', className: main ? 'pri' : '', 'data-b': b }, label));
   const same = [...$('aiBtn').children].map(x => x.textContent).join() === list.map(x => x.textContent).join(); if (!same) { $('aiBtn').replaceChildren(...list); if (old) list[0]?.focus({ preventScroll: true }); }
-  $('aiBar').hidden = p === undefined; if (p !== undefined) { const x = Math.min(100, Math.floor(p * 100)); $('aiBar').setAttribute('aria-valuenow', x); $('aiBar').firstElementChild.style.width = x + '%'; $('aiPc').textContent = x + ' %'; } $('aiPc').hidden = p === undefined;
+  $('aiBar').hidden = p === undefined; if (p !== undefined) { const x = Math.min(100, Math.floor(p * 100)); $('aiBar').setAttribute('aria-valuenow', x); $('aiBar').firstElementChild.style.width = x + '%'; $('aiPc').textContent = x + ' %'; } $('aiPc').hidden = p === undefined; if (buttons.length) $('aiBox').removeAttribute('aria-busy');
 }
 $('aiBtn').addEventListener('click', e => { const b = e.target.closest('button')?.dataset.b; if (b) B[b](); });
 

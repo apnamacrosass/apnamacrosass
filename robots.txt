@@ -1,0 +1,6 @@
+# Search engines read this file only at the top of a host. On apnamacrosass.github.io it starts to count
+# when the website has its own address (domain); until then nothing is forbidden, and sitemap.xml can be sent by hand.
+User-agent: *
+Allow: /
+
+Sitemap: https://apnamacrosass.github.io/apnamacrosass/sitemap.xml

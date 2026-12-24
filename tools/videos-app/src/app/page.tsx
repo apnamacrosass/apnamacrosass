@@ -1,2 +1,3 @@
 import { Home } from '@/components/Pages';
-export default function Page() { return <Home />; }
+import { PageData } from '@/components/PageData';
+export default function Page() { return <><PageData name="Videos" about="The videos Hacker News keeps recommending, sorted into 150 topics." /><Home /></>; }

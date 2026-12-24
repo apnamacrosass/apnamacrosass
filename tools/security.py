@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds a Content Security Policy and a referrer policy to every page.
+"""Adds a Content Security Policy and a referrer policy to every page, and names the files that the first view needs.
 
 GitHub Pages cannot send security headers, so the policy goes in a <meta> tag at the top of
 each page's <head>. Run this after editing any page:  python3 tools/security.py
@@ -15,8 +15,8 @@ START, END = '<!-- security: start -->', '<!-- security: end -->'
 BASE = {
     'default-src': ["'self'"],
     'script-src': ["'self'"],
-    'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-    'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+    'style-src': ["'self'", "'unsafe-inline'"],
+    'font-src': ["'self'", 'data:'],
     'img-src': ["'self'", 'data:', 'blob:'],
     'media-src': ["'self'", 'data:', 'blob:'],
     'connect-src': ["'self'"],
@@ -66,7 +66,8 @@ for _p in ('semiconductors.html', 'humanoids.html', 'engineering-videos.html'):
     PAGES[_p] = {'img-src': ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org', 'https://i.ytimg.com'], 'frame-src': ['https://www.youtube-nocookie.com']}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
 
-INLINE = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)
+# the page's own scripts; blocks of data (application/ld+json) are not scripts and need no permission
+INLINE = re.compile(r'<script(?![^>]*\bsrc=)(?![^>]*\btype="application/)[^>]*>(.*?)</script>', re.S)
 
 
 def policy(name, html):
@@ -80,15 +81,45 @@ def policy(name, html):
     return '; '.join(f"{k} {' '.join(v)}" for k, v in d.items()) + '; upgrade-insecure-requests'
 
 
+def early(html):
+    """Names the files that the first view needs right at the top.
+
+    A browser normally looks ahead in the page and fetches them all at once. Chrome does not look ahead in a page that
+    carries its policy in a <meta> tag: it would find every file only after the one before it has arrived and run.
+    On a slow phone that costs about half a second. What stands before the first script of the head is found anyway.
+    """
+    head, links, waiting = html[:html.index('</head>')], [], False
+    for tag, attrs in re.findall(r'<(link|script)\b([^>]*)>', head):
+        get = lambda name: (re.search(rf'\b{name}="([^"]*)"', attrs) or [None, ''])[1]
+        style, script = tag == 'link' and get('rel') == 'stylesheet', tag == 'script' and get('src') and not re.search(r'\b(?:defer|async)\b|type="module"', attrs)
+        if waiting and (style or script):
+            links.append(f'<link rel="preload" as="{"style" if style else "script"}" href="{get("href") or get("src")}">')
+        waiting = waiting or bool(script)
+    for picture in re.findall(r'<picture\b[^>]*>(?:(?!</picture>).)*fetchpriority="high"(?:(?!</picture>).)*</picture>', html, re.S):
+        before = ''
+        for source in re.findall(r'<source\b[^>]*>', picture):
+            get = lambda name: (re.search(rf'\b{name}="([^"]*)"', source) or [None, ''])[1]
+            media = get('media') or before
+            links.append(f'<link rel="preload" as="image" type="{get("type")}"' + (f' media="{media}"' if media else '')
+                         + f' imagesrcset="{get("srcset")}" imagesizes="{get("sizes")}" fetchpriority="high">')
+            before = f'not all and {get("media")}' if get('media') else before
+    return ''.join(link + '\n' for link in links)
+
+
 def apply(path):
     html = path.read_text(encoding='utf-8')
     html = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', html, flags=re.S)
     block = (f'{START}\n<meta http-equiv="Content-Security-Policy" content="{policy(path.name, html)}">\n'
-             f'<meta name="referrer" content="strict-origin-when-cross-origin">\n{END}\n')
+             f'<meta name="referrer" content="strict-origin-when-cross-origin">\n{early(html)}{END}\n')
+    view = re.search(r'<meta name="viewport"[^>]*>\n', html)
+    if not view:
+        sys.exit(f'{path.name}: no line with <meta name="viewport">')
+    html = html[:view.start()] + html[view.end():]
     m = re.search(r'<meta charset="utf-8">\n', html, re.I)
     if not m:
         sys.exit(f'{path.name}: no <meta charset="utf-8"> line to put the policy after')
-    html = html[:m.end()] + block + html[m.end():]
+    # the width of the screen first: the pictures named in the block are chosen by it
+    html = html[:m.end()] + view[0] + block + html[m.end():]
     path.write_text(html, encoding='utf-8')
     return path.name
 

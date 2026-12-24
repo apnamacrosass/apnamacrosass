@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { areaOf, nameOf, taxonomy } from '@/lib/data';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { norm } from '@/lib/list';
-import { MAIN, SITE } from '@/lib/site';
+import { MAIN, OWNER, SITE, YEAR } from '@/lib/site';
 import { LANGS, LANG_NAMES, type Lang } from '@/i18n/ui';
 import { Icon } from './Icon';
 import { AddProvider } from './AddToPlaylist';
@@ -52,6 +52,7 @@ function Frame({ children }: { children: ReactNode }) {
             <p className="text-ink"><a className="underline underline-offset-4" href="https://hackertube.org" target="_blank" rel="noopener">{t('dataFrom')}</a> · <a className="underline underline-offset-4" href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC-By</a> · <a className="underline underline-offset-4" href="https://huggingface.co/datasets/open-index/hacker-news" target="_blank" rel="noopener">open-index/hacker-news</a></p>
             <p className="mt-2 max-w-3xl">{t('disclaimer')}</p>
             <p className="mt-2"><a className="inline-flex min-h-11 items-center text-ink underline underline-offset-4" href={MAIN}>{SITE}: {t('website')}</a></p>
+            <p lang="en" dir="ltr">© {YEAR} {OWNER}. All Rights Reserved. <a className="underline underline-offset-4" href={`${MAIN}policy.html#copyright`}>Videos belong to their channels.</a></p>
           </footer>
         </div>
       </div>

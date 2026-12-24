@@ -30,7 +30,7 @@
   const inside = /Instagram|FBAN|FBAV|Messenger|Snapchat|LinkedInApp|; wv\)/i.test(ua);
   if (inside && ios) { EN.inapp = 'You opened this inside another app, where installing does not work. Press the menu there and choose "Open in browser" or "Open in Safari".'; HI.inapp = 'यह पेज किसी दूसरे ऐप के अंदर खुला है, वहाँ इंस्टॉल नहीं होता। वहाँ के मेनू में "Open in browser" या "Open in Safari" चुनें।'; $('inChrome').hidden = true; }
   if (inside && android) $('inChrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(URL_) + ';end';
-  const mine = $(ios ? 'iphone' : android ? 'android' : /Macintosh/.test(ua) ? 'mac' : 'windows'); mine.parentNode.prepend(mine);
+  const mine = $(document.documentElement.dataset.device); mine.parentNode.prepend(mine); // the head of the page has found out the device; css/install.css already shows this card first
   // The card for this device is marked, unless a link asked for another one (install.html#mac).
   function mark() { const h = $(location.hash.slice(1)), c = h && h.matches('.ingrid article') ? h : mine; document.querySelectorAll('.ingrid article').forEach(a => a.classList.toggle('mine', a === c)); if (c === h) c.scrollIntoView({ block: 'center' }); }
   addEventListener('hashchange', mark); mark();

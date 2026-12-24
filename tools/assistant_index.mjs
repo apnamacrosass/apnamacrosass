@@ -65,7 +65,7 @@ for (const [id, words] of Object.entries(HOME)) {
   }
 }
 for (const m of home.matchAll(/<li class="org"[^>]*>[\s\S]*?<span class="otype">([\s\S]*?)<\/span><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)) add(plain(m[2]), `${plain(m[3])} (${plain(m[1])})`, 'index.html#orgs', 'university research official college', 'org');
-const gloss = /const GLOSS = \[([\s\S]*?)\n\];/.exec(home)[1];
+const gloss = /const GLOSS = \[([\s\S]*?)\n\];/.exec(read('js/home.js'))[1];
 for (const m of gloss.matchAll(/\['((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\]/g)) add(m[1].replace(/\\'/g, "'"), m[2].replace(/\\'/g, "'"), 'index.html#glossary', 'meaning', 'word');
 
 /* ---------- data files ---------- */

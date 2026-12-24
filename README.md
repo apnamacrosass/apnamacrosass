@@ -95,6 +95,30 @@ server/test-payments.mjs  npm test: 25 checks against a fake Razorpay
 package.json          Only for the server
 ```
 
+## Build and check
+
+```bash
+python3 tools/build.py
+```
+
+Run it after every change. It brings all pages up to date in the only order that works, stops at the first error, and ends with a check of the whole website: every link, import and picture, no page without a link to it, one heading per page, a text for every picture, the owner on every page, and an address in `sitemap.xml` that really exists.
+
+| Step | What it does |
+|---|---|
+| `tools/pictures.py` | Makes the sizes of our own pictures from the originals in `tools/pictures`: AVIF for the pages, JPEG for link previews. Texts for them are in `tools/pictures.json`. Needs Pillow 11.3 or newer |
+| `engineering/tools/build.mjs` | The pages of the engineering library (see `engineering/README.md`) |
+| `tools/first_view.mjs` | The first robot, the first city and the number of companies, written into their pages so that nothing moves when the scripts run |
+| `tools/assistant_index.mjs` | What the assistant and the search can find |
+| `tools/nav.py` | Menu, footer, copyright line, home tiles, topic menus and the version number of styles and scripts |
+| `tools/seo.py` | Author, copyright, canonical address, link preview and structured data (JSON-LD) on every page, `sitemap.xml` and `robots.txt` |
+| `tools/security.py` | The security rules in the head of every page |
+| `tools/offline_files.mjs` | The list of files that "Save the website on this device" keeps |
+| `tools/check.py` | The check. `python3 tools/check.py -v` also names own files that nothing uses |
+
+**Owner, year and address** of the website are in `tools/site.json` and nowhere else. Change them there and run the command; for the videos section also run `bash tools/videos.sh`.
+
+**Search engines:** this website lives in a folder of `apnamacrosass.github.io`. Search engines read `robots.txt` only at the top of a host, so it starts to count when the website has its own domain. Until then, send `sitemap.xml` once by hand in Google Search Console.
+
 ## Offline assistant
 
 No server, no API key, no cost per question. Two parts:
@@ -104,27 +128,9 @@ No server, no API key, no cost per question. Two parts:
 
 Know its limits: a model this small is often wrong, and it writes only English. WebGPU is needed; on other devices the quick answers still work.
 
-After changing texts, pages or files, run these four, in this order:
+After changing texts, pages or files, run the one command under "Build and check".
 
-```bash
-node tools/assistant_index.mjs
-```
-
-```bash
-python3 tools/nav.py
-```
-
-```bash
-python3 tools/security.py
-```
-
-```bash
-node tools/offline_files.mjs
-```
-
-The first writes the search list, the last the list of files that "Save the website on this device" keeps (7 MB, without videos, HumindHub and other big files).
-
-**Service worker** (`sw.js`): the newest version always wins when the network answers; the saved copy is used only without a connection, after 5 seconds of silence, or on a server error. To switch it off for all visitors, publish `sw.js` with only the two lines shown at its top.
+**Service worker** (`sw.js`): the newest version always wins when the network answers; a saved page is used only without a connection, after 5 seconds of silence, or on a server error. Files whose address names their version (`?v=…`), and our own pictures and fonts, come from the saved copy at once. To switch it off for all visitors, publish `sw.js` with only the two lines shown at its top.
 
 ## Run locally
 

@@ -4,11 +4,15 @@ sidebar and hub tiles of the home page. Edit GROUPS, then run:
     python3 tools/nav.py && python3 tools/security.py
 Links to pages that do not exist are left out. Safe to run many times.
 """
-import hashlib, pathlib, re
+import hashlib, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IG = 'https://www.instagram.com/apnamacrosass/'
 LI = 'https://www.linkedin.com/in/shankar-kumar-a927b3409/'
+SITE = json.loads((ROOT / 'tools/site.json').read_text(encoding='utf-8'))
+PICTURES = json.loads((ROOT / 'tools/pictures.json').read_text(encoding='utf-8'))
+NOTICE = f'© {SITE["year"]} {SITE["owner"]}. All Rights Reserved.'  # the name is in tools/site.json and nowhere else
+RIGHTS = f'{NOTICE} <a href="policy.html#copyright">Photos, videos, music and maps by other people belong to them.</a>'
 
 # id, icon, name, colour, main page, one line, [(column, [(name, link)])]
 GROUPS = [
@@ -68,6 +72,35 @@ SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel
           f'<a class="pli" href="{LI}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>')
 
 
+def topics(page):
+    """The topic menu of a long page as js/views.js shows it at first, so that the page does not jump when the script runs."""
+    m = re.search(r'<nav id="vnav"([^>]*)>.*?</nav>', page, re.S)
+    if not m:
+        return page
+    get = lambda tag, name: html.unescape((re.search(rf'\s{name}="([^"]*)"', tag) or [None, ''])[1])
+    parts = [(get(t, 'data-view'), get(t, 'data-t'), get(t, 'id'), ' data-home' in t) for t in re.findall(r'<\w+\s[^>]*data-view="[^>]*>', page)]
+    last = [x for x in get(m[0], 'data-last').split('|') if x]
+    kinds = [k for k in dict.fromkeys(p[0] for p in parts) if k not in last] + last
+    parts.sort(key=lambda p: kinds.index(p[0]))
+    home = next((p for p in parts if p[3]), parts[0])
+    kinds = list(dict.fromkeys(p[0] for p in parts))
+    link = lambda to, name, on: f'<a href="#{to}"{" aria-current=" + chr(34) + "true" + chr(34) if on else ""}>{html.escape(name, quote=False)}</a>'
+    row = lambda cls, label, links: f'<div class="{cls}" role="group" aria-label="{label}">{"".join(links)}</div>'
+    same = [p for p in parts if p[0] == home[0]]
+    rows = row('vcats', 'Categories', [link(next(p for p in parts if p[0] == k)[2], k, k == home[0]) for k in kinds]) if len(kinds) > 1 else ''
+    rows += row('vtops', 'Topics', [link(p[2], p[1], p is home) for p in same]) if len(same) > 1 else ''
+    return page[:m.start()] + f'<nav id="vnav"{m[1]}>{rows}</nav>' + page[m.end():]
+
+
+def picture(key, sizes):
+    """One of our own pictures in every size we have (tools/pictures.py). The browser takes the smallest that looks sharp."""
+    p = PICTURES[key]
+    w, h = p['size']
+    several = ', '.join(f'assets/home/{key}-{n}.avif {n}w' for n in p['widths'])
+    return (f'<picture><source type="image/avif" srcset="{several}" sizes="{sizes}"><img src="assets/home/{key}.webp" alt="{html.escape(p["alt"])}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async"></picture>')
+
+
 def topnav(page):
     cur = lambda u: ' aria-current="page"' if u == page else ''
     out = [f'<nav id="pnav" aria-label="Main"><a href="index.html"{cur("index.html")}>Home</a>']
@@ -87,7 +120,8 @@ def footer():
     return ('<footer class="pfoot"><div class="wrap fcols">\n  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p>'
             f'<p class="fsoc"><a href="{IG}" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>\n  '
             + col('Main areas', main) + '\n  ' + col('Labs and games', labs) +
-            '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>\n</div></footer>')
+            '\n  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>'
+            f'\n  <p class="fcopy">{RIGHTS}</p>\n</div></footer>')
 
 
 def sidebar():
@@ -122,7 +156,7 @@ def hubs():
     for gid, name, col, main, line, cols in tiles:
         n = sum(len(ls) for _, ls in cols)
         body = ''.join(f'<div><h3>{h}</h3>' + ''.join(f'<a href="{loc(u)}">{t}</a>' for t, u in ls) + '</div>' for h, ls in cols)
-        out += (f'<li class="hub hub-{gid}" style="--hc:{col}"><details name="hub"><summary class="hubmain"><span class="hubart noinv" aria-hidden="true" style="background-image:url(assets/home/{gid}.webp)"></span>'
+        out += (f'<li class="hub hub-{gid}" style="--hc:{col}"><details name="hub"><summary class="hubmain"><span class="hubart noinv" aria-hidden="true">{picture(gid, "(max-width: 760px) 50vw, (max-width: 1240px) 33vw, 310px")}</span>'
                 f'<b>{name}</b><span>{line}</span><span class="hubmore">{f"See all {n}" if n > 1 else "Open"}</span></summary><div class="hubbody">{body}<p><a class="btn pri" href="{loc(main)}">Open {name} →</a></p></div></details></li>')
     return f'<ul class="hubs">{out}</ul>'
 
@@ -147,9 +181,12 @@ for f in sorted(ROOT.glob('*.html')):
         s = between(s, '<!-- side: start -->', '<!-- side: end -->', '    ' + sidebar())
         s = re.sub(r'<nav class="htop".*?</nav>', lambda _: '<nav class="htop" aria-label="Main areas">' + ''.join(f'<a href="{g[4].replace("index.html#", "#")}">{g[2]}</a>' for g in groups()) + '</nav>', s, count=1, flags=re.S)
         s = between(s, '<!-- hubs: start -->', '<!-- hubs: end -->', hubs())
+        s = re.sub(r'(<a class="spotimg"[^>]*>)(?:<picture>.*?</picture>|<img[^>]*>)(</a>)', lambda m: m[1] + picture(re.search(r'assets/home/(\w+)\.webp', m[0])[1], '(max-width: 760px) 100vw, 580px') + m[2], s, flags=re.S)
+        s = re.sub(r'(?:\s*<span class="fcopy">.*?</span>)?(\s*</div>\s*</footer>)', lambda m: f'\n    <span class="fcopy">{RIGHTS}</span>' + m[1], s, count=1, flags=re.S)
     else:
         s = re.sub(r'<nav id="pnav".*?</details></nav>|<nav id="pnav".*?</nav>(?=\s*<div class="pact">)', lambda _: topnav(f.name), s, count=1, flags=re.S)
         s = re.sub(r'<div class="pact">\s*(<a class="pig".*?</a>|<span class="socpair">.*?</span>)', lambda _: '<div class="pact">\n    ' + SOCIAL, s, count=1, flags=re.S)
         s = re.sub(r'<footer class="pfoot">.*?</footer>', lambda _: footer(), s, count=1, flags=re.S)
+    s = topics(s)
     f.write_text(s, encoding='utf-8')
 print('menus written:', ', '.join(g[2] for g in groups()))

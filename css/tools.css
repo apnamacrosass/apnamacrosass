@@ -27,7 +27,7 @@ mark { background: rgba(250,204,21,.45); color: inherit; border-radius: 3px; }
 /* SIP */
 .sipout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .sipout div { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-.sipout b { display: block; font: 800 22px/1.2 Archivo, sans-serif; }
+.sipout b { display: block; font: 800 22px/1.2 Archivo, 'Archivo stand-in', sans-serif; }
 .sipout span { font-size: 13px; color: var(--mute); }
 #sipChart { width: 100%; height: 260px; display: block; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }

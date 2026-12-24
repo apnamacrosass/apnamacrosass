@@ -8,10 +8,8 @@
 // and writes the ?v= version of our own styles, scripts and data into them.
 //     node engineering/tools/build.mjs            write what has changed
 //     node engineering/tools/build.mjs --check    only say whether everything is up to date
-// Run it after a change in engineering/data, engineering/css or engineering/js, and then the two tools of the website:
-//     python3 tools/nav.py && python3 tools/security.py
-// Those two write the menu, the footer and the security rules of the three lists. This tool leaves these parts as they are,
-// so it can run any number of times.
+// tools/build.py runs it together with the other tools of the website: they write the menu, the footer and the security rules of the
+// three lists, and what search engines read into all pages. This tool leaves these parts as they are, so it can run any number of times.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,7 +38,6 @@ import {
 } from '../js/view.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap';
 const FIRST = 3; // so many pictures at the top load at once, the others when somebody scrolls to them
 
 /* ---------- the words on the pages (n: number of entries in the data) ---------- */
@@ -246,7 +243,10 @@ function card(e, i, sec, films) {
 
 /* ---------- the page of a single project ---------- */
 const MARK = '<!-- Written by engineering/tools/build.mjs. Do not change this file: change engineering/data and run the tool. -->';
-const RULES = `default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${PHOTO_HOSTS.map(x => `https://${x}`).join(' ')} https://i.ytimg.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+const RULES = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: ${PHOTO_HOSTS.map(x => `https://${x}`).join(' ')} https://i.ytimg.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+const STYLES = css => ['../../css/fonts.css', '../../css/pages.css', `../css/engineering.css?v=${css}`];
+// What tools/seo.py has written into the head of a page: author, copyright, address, link preview and data for search engines
+const seo = page => /<!-- seo: start[\s\S]*?<!-- seo: end -->\n/.exec(page ?? '')?.[0] ?? '';
 function single(e, sec, ctx, css, before, after) {
   const p = PAGES[sec],
     step = (x, label) => x && h('a', { class: 'btn', href: `${file(x.id)}.html`, rel: label === 'Next' ? 'next' : 'prev' }, `${label}: ${x.name}`);
@@ -263,13 +263,12 @@ ${html([
   h('meta', { name: 'description', content: e.line }),
   h('meta', { name: 'theme-color', content: '#0c1d47' }),
   h('link', { rel: 'icon', type: 'image/svg+xml', href: '../../assets/ams-logo.svg' }),
+  // Chrome does not look ahead in a page with its rules in a <meta> tag, so the styles are named before the first script (see tools/security.py)
+  ...STYLES(css).map(href => h('link', { rel: 'preload', as: 'style', href })),
   h('script', { src: '../../js/theme.js' }),
-  h('link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }),
-  h('link', { href: FONTS, rel: 'stylesheet' }),
-  h('link', { rel: 'stylesheet', href: '../../css/pages.css' }),
-  h('link', { rel: 'stylesheet', href: `../css/engineering.css?v=${css}` }),
+  ...STYLES(css).map(href => h('link', { rel: 'stylesheet', href })),
 ])}
-</head>
+${ctx.seo}</head>
 <body>
 ${html([
   h('a', { class: 'skip', href: '#main' }, 'Skip to content'),
@@ -309,6 +308,7 @@ ${html([
         'Photos: Wikimedia Commons, with author and licence. Videos: the original channels on YouTube. The descriptions are our own words, and the facts link to their sources.',
       ),
       h('p', null, h('a', { href: `../../${p.file}` }, p.h1), ' · ', h('a', { href: '../../policy.html' }, 'Privacy policy and terms')),
+      h('p', { class: 'fcopy' }, `© ${ctx.site.year} ${ctx.site.owner}. All Rights Reserved. `, h('a', { href: '../../policy.html#copyright' }, 'Photos and videos by other people belong to them.')),
     ),
   ),
 ])}
@@ -374,7 +374,8 @@ export function build(read) {
       h('script', { type: 'module', src: ver('engineering/js/engineering.js') }),
       h('noscript', null, h('style', null, '.en-tools, .en-chips { display: none }')),
     ]);
-  const film = J('videos'),
+  const site = JSON.parse(read('tools/site.json')),
+    film = J('videos'),
     videos = new Map(
       arr(film.videos)
         .filter(videoOk)
@@ -397,7 +398,7 @@ export function build(read) {
       const f = `engineering/${sec}/${file(e.id)}`;
       if (made.has(`${f}.html`)) throw Error(`Two projects of ${sec}.json would share the page ${f}.html`);
       where.set(e.id, { href: `${PAGES[sec].file}#e=${encodeURIComponent(e.id)}`, name: e.name });
-      made.set(`${f}.html`, single(e, sec, { topics, videos, total: n }, css.split('=')[1], all[i - 1], all[i + 1]));
+      made.set(`${f}.html`, single(e, sec, { topics, videos, total: n, site, seo: seo(read(`${f}.html`)) }, css.split('=')[1], all[i - 1], all[i + 1]));
       made.set(
         `${f}.json`,
         `${JSON.stringify({
@@ -512,7 +513,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process
     }
     gone.forEach(f => fs.unlinkSync(at(f)));
     console.log(
-      `${made.size} files: ${changed.length} written, ${gone.length} removed.${changed.some(f => !f.includes('/')) ? ' Now run  python3 tools/nav.py && python3 tools/security.py' : ''}`,
+      `${made.size} files: ${changed.length} written, ${gone.length} removed.${changed.some(f => !f.includes('/')) ? ' Now run  python3 tools/build.py' : ''}`,
     );
   }
 }

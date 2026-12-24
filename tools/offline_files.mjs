@@ -30,6 +30,9 @@ function follow(start, seen) {
 const first = follow([...FIRST, OUT], new Set()); first.delete(OUT); first.delete(LATER);
 const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), all = follow([...pages, LATER], new Set(first)); all.delete(OUT);
 const files = [...first, ...[...all].filter(f => !first.has(f)).sort()], size = l => l.reduce((a, f) => a + fs.statSync(path.join(ROOT, f)).size, 0);
+// the size that visitors read before they press "Save the website" has to be true
+const said = [Number(/SITE_MB = (\d+)/.exec(fs.readFileSync(path.join(ROOT, 'js/ai/offline.js'), 'utf8'))?.[1]), Number(/id="svTxt">About (\d+) MB/.exec(fs.readFileSync(path.join(ROOT, 'assistant.html'), 'utf8'))?.[1])], real = Math.round(size(files) / 1e6);
+if (said.some(n => n !== real)) { console.log(`The website has about ${real} MB, but js/ai/offline.js says ${said[0]} and assistant.html says ${said[1]}: write ${real} in both.`); process.exit(1); }
 const text = JSON.stringify({ first: first.size, files }, null, 0).replace(/","/g, '",\n"') + '\n', file = path.join(ROOT, OUT), old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
 console.log(`${files.length} files, ${(size(files) / 1e6).toFixed(1)} MB; on the first visit ${first.size} files, ${(size([...first]) / 1e6).toFixed(2)} MB`);
 if (process.argv.includes('--big')) console.log([...files].map(f => [fs.statSync(path.join(ROOT, f)).size, f]).sort((a, b) => b[0] - a[0]).slice(0, 25).map(x => `${(x[0] / 1e3).toFixed(0)} KB ${x[1]}`).join('\n'));
