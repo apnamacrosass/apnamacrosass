@@ -49,7 +49,7 @@ export const FAQ = [
     'The ApNamaCroSasS team makes this website. HumindHub, the photo and video community, is run by the HumindHub team. Write to apnamacrosass@gmail.com or humindhub@gmail.com.',
     'Yeh website ApNamaCroSasS team banati hai. Photo aur video wali community HumindHub, HumindHub team chalati hai. Likhiye: apnamacrosass@gmail.com ya humindhub@gmail.com.',
     'यह वेबसाइट ApNamaCroSasS टीम बनाती है। फ़ोटो और वीडियो वाला समुदाय HumindHub, HumindHub टीम चलाती है। लिखिए: apnamacrosass@gmail.com या humindhub@gmail.com.',
-    [['About', 'about.html']]],
+    [['About', 'about.html'], ['Copyright', 'policy.html#copyright']]],
   ['free', 'is it free|is this website free|do i have to pay|how much does it cost|money charge|are there ads|is there a subscription|hidden charges',
     'Yes, it is free, and the website has no ads. Learning, the 3D labs, the games and all tools cost nothing. Only GPU cloud tokens have a price, and online payment is not active here. In the Videos section, YouTube may show its own ads.',
     'Haan, free hai, aur website par koi ad nahi hai. Padhai, 3D labs, games aur saare tools ka koi paisa nahi lagta. Sirf GPU cloud tokens ki keemat likhi hai, aur online payment yahan chalu nahi hai. Videos section mein YouTube apne ad dikha sakta hai.',

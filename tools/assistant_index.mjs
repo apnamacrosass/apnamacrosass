@@ -19,8 +19,9 @@ const cut = (s, n = 420) => { if (s.length <= n) return s; const t = s.slice(0, 
 // headings that say nothing without the page around them: a better name, or '' to leave them out
 const NAMES = {
   'earn.html|All 50': 'About the part-time work ideas', 'earn.html|Be careful with "too good" offers,': 'Offers that sound too good to be true', 'earn.html|Sign up only on the official site': 'Sign up for an offer only on its official site',
-  'robots.html|Robot': '', 'index.html|Configure your server': '', 'index.html|Your progress': '', 'index.html|Step-by-step instructions': '', 'index.html|Email': '', 'index.html|LinkedIn': '', 'about.html|Contact': 'Contact ApNamaCroSasS',
+  'index.html|Configure your server': '', 'index.html|Your progress': '', 'index.html|Step-by-step instructions': '', 'index.html|Email': '', 'index.html|LinkedIn': '', 'about.html|Contact': 'Contact ApNamaCroSasS',
   'about.html|A global space for curious minds': 'What is ApNamaCroSasS', 'sheets.html|Keys': 'Sheets: keys', 'sheets.html|Formulas': 'Sheets: formulas', 'sheets.html|Limits': 'Sheets: limits', 'policy.html|Last Zone India': 'Last Zone India: what it stores', 'policy.html|Engineering': 'Are the engineering numbers real?', 'policy.html|Money': 'SIP calculator: estimates only', 'policy.html|News': 'Who writes the news?', 'policy.html|Children': 'Children and this website',
+  'policy.html|Photos': 'Whose are the photos?', 'policy.html|Videos': 'Whose are the videos?', 'policy.html|Maps': 'Whose are the maps?', 'policy.html|Earth, Moon and cloud maps': 'Whose are the maps of the planets?', 'policy.html|Fonts': 'Whose are the fonts?', 'policy.html|Names and logos': '',
   'install.html|Android': 'Install the app on Android', 'install.html|iPhone, iPad': 'Install the app on iPhone or iPad', 'install.html|Mac': 'Install the app on a Mac', 'install.html|Windows': 'Install the app on Windows', 'install.html|Good to know': 'Good to know about the app', 'install.html|What it asks for': 'What the app asks for', 'install.html|What it cannot do': 'What the app cannot do',
 };
 const list = [], seen = new Set();
@@ -46,6 +47,7 @@ for (const [f, words] of Object.entries(PAGES)) {
   const main = /<main\b[\s\S]*?<\/main>/.exec(read(f))[0], at = i => { const ids = [...main.slice(0, i).matchAll(/<(?:section|article|h[23]|div)\b[^>]*\bid="([\w-]+)"/g)]; return ids.length ? ids.at(-1)[1] : ''; };
   const secs = new Set([...main.matchAll(/<(?:section|article|h[23])\b[^>]*\bid="([\w-]+)"/g)].map(m => m[1]));
   for (const m of main.matchAll(/<h([123])\b[^>]*>([\s\S]*?)<\/h\1>([\s\S]*?)(?=<h[123]\b|<\/main>)/g)) {
+    if (/^<h\d[^>]*\bid="rbName"/.test(m[0])) continue; // the robot that is shown first: all robots come from their data file below
     const id = at(m.index + m[0].indexOf('>')), link = secs.has(id) && !/-h$|H$/.test(id) ? `${f}#${id}` : f, title = plain(m[2]);
     const items = [...m[3].matchAll(/<li\b[^>]*>\s*<(?:b|strong)\b[^>]*>([\s\S]*?)<\/(?:b|strong)>([\s\S]*?)<\/li>/g)];
     items.forEach(i => { const t = plain(i[1]).replace(/[.:]$/, ''), x = plain(i[2]).replace(/^[:.]\s*/, ''); if (x.length > 40) add(t, x, link, `${words} ${title.toLowerCase()}`); });
