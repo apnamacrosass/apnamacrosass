@@ -1,11 +1,11 @@
 // Page code of engineering-videos.html: all videos with search, groups and kinds.
-import { h } from './dom.js?v=1f1cab5d0b';
-import { searchText } from './text.js?v=1f1cab5d0b';
-import { readAddress, writeAddress, cleanAddress } from './address.js?v=1f1cab5d0b';
-import { start } from './start.js?v=1f1cab5d0b';
-import { loadFirst } from './photo.js?v=1f1cab5d0b';
-import { videoCard, stopVideo } from './player.js?v=1f1cab5d0b';
-import { createList } from './list.js?v=1f1cab5d0b';
+import { h } from './dom.js?v=890008df5a';
+import { searchText } from './text.js?v=890008df5a';
+import { readAddress, writeAddress, cleanAddress } from './address.js?v=890008df5a';
+import { start } from './start.js?v=890008df5a';
+import { loadFirst } from './photo.js?v=890008df5a';
+import { videoCard, stopVideo } from './player.js?v=890008df5a';
+import { createList } from './list.js?v=890008df5a';
 
 start((index, grid) => {
   const project = ({ page, id, name }) => h('a', { href: `${page}#e=${encodeURIComponent(id)}` }, name);

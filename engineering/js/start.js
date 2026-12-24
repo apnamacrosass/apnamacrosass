@@ -1,7 +1,7 @@
 // Loads the list of a page and starts it. Without internet a short message with "Try again" stands in its place.
-import { h } from './dom.js?v=1f1cab5d0b';
-import { watchPictures } from './photo.js?v=1f1cab5d0b';
-import { readAddress, writeAddress } from './address.js?v=1f1cab5d0b';
+import { h } from './dom.js?v=890008df5a';
+import { watchPictures } from './photo.js?v=890008df5a';
+import { readAddress, writeAddress } from './address.js?v=890008df5a';
 
 export async function getJson(url) {
   const answer = await fetch(url);
@@ -30,7 +30,7 @@ export function start(show) {
       return;
     }
     keepTyped();
-    place.classList.add('en-first'); // the first picture of the page needs only the cards on the screen (see the styles)
+    if (performance.now() > 600) place.classList.add('en-first'); // a slow phone: draw the cards on the screen first (see the styles)
     const finish = show(index, place);
     place.classList.add('en-ready');
     requestAnimationFrame(() => setTimeout(() => { place.classList.remove('en-first'); finish?.(); }));

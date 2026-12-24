@@ -29,24 +29,27 @@ export function extraWords(entry, card) {
   return all.filter(word => !all.some(other => other !== word && other.includes(word))).sort();
 }
 
+/** The file name of an entry: its id, or a short code if the id has signs that do not belong in a file name. */
+const fileName = id => (/^[\w-]+$/.test(id) ? id : hash(id));
+
 /** Files of one section: the list for the first view, the words for the search, and one file for each entry. */
 function sectionFiles(section, data, videos) {
-  const files = {}, extra = [], topics = data.topics.map(({ id, name }) => ({ id: text(id), name: text(name) }));
+  const files = {}, extra = [], ids = new Set(), topics = data.topics.map(({ id, name }) => ({ id: text(id), name: text(name) }));
   const entries = data.entries.map(raw => {
-    const full = project(raw), { id, name, kind, maker, country, topics: ids, line } = full;
-    if (!/^[\w-]+$/.test(id)) throw new Error(`${section}: the id "${id}" cannot be used in a file name and an address. Allowed are letters, numbers, - and _`);
-    if (files[`${section}.${id}.json`]) throw new Error(`${section}: the id "${id}" is there twice`);
+    const full = project(raw), { id, name, kind, maker, country, topics: own, line } = full, called = fileName(id);
+    if (!id || ids.has(id)) throw new Error(`${section}: "${name}" has no id, or the id "${id}" is there twice`);
+    ids.add(id);
 
     const clips = list(raw.videos).map(clip => videos.get(clip)).filter(Boolean);
-    const file = files[`${section}.${id}.json`] = JSON.stringify({ ...full, clips }) + '\n';
-    extra.push([id, extraWords(full, searchText([name, maker, country, ids.map(topic => topics.find(t => t.id === topic)?.name ?? ''), line])).join(' ')]);
+    const file = files[`${section}.${called}.json`] = JSON.stringify({ ...full, clips }) + '\n';
+    extra.push([id, extraWords(full, searchText([name, maker, country, own.map(topic => topics.find(t => t.id === topic)?.name ?? ''), line])).join(' ')]);
 
-    const [first] = full.photos, [clip] = clips, card = { id, name, kind, maker, country, topics: ids, line, v: hash(file) };
+    const [first] = full.photos, [clip] = clips, card = { id, ...(called !== id && { file: called }), name, kind, maker, country, topics: own, line, v: hash(file) };
     if (first) { const { fullW, ...small } = first; card.photo = small; } else if (clip) card.cover = { id: clip.id, title: clip.title, by: clip.by, kind: clip.kind };
     return card;
   });
-  files[`${section}.words.json`] = `{\n${extra.map(([id, found]) => `${JSON.stringify(id)}:${JSON.stringify(found)}`).join(',\n')}\n}\n`;
-  files[`${section}.json`] = `{"section":${JSON.stringify(section)},"words":"${hash(files[`${section}.words.json`])}","topics":[\n${lines(topics)}\n],"entries":[\n${lines(entries)}\n]}\n`;
+  files[`${section}-words.json`] = `{\n${extra.map(([id, found]) => `${JSON.stringify(id)}:${JSON.stringify(found)}`).join(',\n')}\n}\n`;
+  files[`${section}.json`] = `{"section":${JSON.stringify(section)},"words":"${hash(files[`${section}-words.json`])}","topics":[\n${lines(topics)}\n],"entries":[\n${lines(entries)}\n]}\n`;
   return files;
 }
 

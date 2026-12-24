@@ -27,6 +27,7 @@ function evilData(data) {
       e.learn = e.learn.map(item => ({ title: spoil(item.title), url: SCRIPT }));
     }
     entries[0].id = '__proto__';
+    if (entries[1]) entries[1].id = `words/../${EVIL}`;
   }
   data.videos.groups = data.videos.groups.map(group => ({ ...group, name: spoil(group.name), line: spoil(group.line) }));
   data.videos.videos = data.videos.videos.map(video => ({ ...video, title: spoil(video.title), by: spoil(video.by), about: spoil(video.about), kind: spoil(video.kind) }));

@@ -1,7 +1,7 @@
 // One card in the list of projects. The whole card opens the project: the link in the heading covers it (see .en-open in the styles).
-import { h, outside } from './dom.js?v=1f1cab5d0b';
-import { photoImage, photoCredit, coverImage } from './photo.js?v=1f1cab5d0b';
-import { projectKind, videoKind } from './labels.js?v=1f1cab5d0b';
+import { h, outside } from './dom.js?v=890008df5a';
+import { photoImage, photoCredit, coverImage } from './photo.js?v=890008df5a';
+import { projectKind, videoKind } from './labels.js?v=890008df5a';
 
 /** The upper part: a photo, or the cover of a video if there is no photo. */
 function picture({ kind, photo, cover }) {

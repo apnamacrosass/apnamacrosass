@@ -1,11 +1,11 @@
 // Page code of semiconductors.html and humanoids.html: shows the list, filters it and opens the projects.
-import { searchText } from './text.js?v=1f1cab5d0b';
-import { readAddress, writeAddress, cleanAddress, pushed, goBack } from './address.js?v=1f1cab5d0b';
-import { start, getJson } from './start.js?v=1f1cab5d0b';
-import { loadFirst } from './photo.js?v=1f1cab5d0b';
-import { projectCard } from './card.js?v=1f1cab5d0b';
-import { createList } from './list.js?v=1f1cab5d0b';
-import { createDetails } from './details.js?v=1f1cab5d0b';
+import { searchText } from './text.js?v=890008df5a';
+import { readAddress, writeAddress, cleanAddress, pushed, goBack } from './address.js?v=890008df5a';
+import { start, getJson } from './start.js?v=890008df5a';
+import { loadFirst } from './photo.js?v=890008df5a';
+import { projectCard } from './card.js?v=890008df5a';
+import { createList } from './list.js?v=890008df5a';
+import { createDetails } from './details.js?v=890008df5a';
 
 const file = (name, version) => new URL(`../generated/${name}.json?v=${version}`, import.meta.url);
 
@@ -29,7 +29,7 @@ start((index, grid) => {
   /** The file with everything about a project. It is loaded only once, when it is needed. */
   function load({ id, entry }) {
     if (!files.has(id)) {
-      files.set(id, getJson(file(`${index.section}.${id}`, entry.v)));
+      files.set(id, getJson(file(`${index.section}.${entry.file ?? id}`, entry.v)));
       files.get(id).catch(() => files.delete(id)); // so that it can be tried again
     }
     return files.get(id);
@@ -108,7 +108,7 @@ start((index, grid) => {
   grid.replaceChildren(...items.map(item => item.card));
 
   // The words of explanations, parts and uses come after the list, because only the search needs them.
-  getJson(file(`${index.section}.words`, index.words))
+  getJson(file(`${index.section}-words`, index.words))
     .then(more => { for (const item of items) item.text += ' ' + (more[item.id] ?? ''); })
     .catch(error => console.warn('The search covers only names and short texts now.', error))
     .then(projects.finish);

@@ -55,7 +55,7 @@ export const tests = {
   'every button and link of the new pages is at least 44 px high': async t => {
     for (const name of PAGES) for (const width of [390, 1366]) {
       const page = await show(t, withDetails(t.data, name), { width, height: 800 });
-      const small = await page.evaluate(() => [...document.querySelectorAll('main :is(a, button, input, select), [data-detail] :is(a, button)')].filter(e => e.checkVisibility() && !e.matches('.en-open') && e.getBoundingClientRect().height < 43.9).map(e => `${e.textContent.slice(0, 30)} ${e.getBoundingClientRect().height}`));
+      const small = await page.evaluate(() => [...document.querySelectorAll('main :is(a, button, input, select), [data-detail] :is(a, button)')].filter(e => e.checkVisibility() && e.getBoundingClientRect().height < 43.9).map(e => `${e.textContent.slice(0, 30)} ${e.getBoundingClientRect().height}`));
       assert.deepEqual(small, [], `${name} at ${width} px`);
     }
   },
