@@ -228,7 +228,7 @@ export function createComputeWorld(host, ui) {
 
   // --- Energy flows: tubes with moving particles
   const P = (id, x = 0, y = 0, z = 0) => new T.Vector3(POS[id][0] + x, POS[id][1] + y, POS[id][2] + z);
-  const state = { playing: !reduce, night: false, visible: true, labels: true, selected: null };
+  const state = { playing: !reduce, night: false, visible: false, labels: true, selected: null };
   const LINKS = [
     { a: P('sun'), b: P('solar', 0, 0.7, 0), col: 0xffd34d, n: 10, mode: 'day', lift: 0 },
     { a: P('solar', 1.3, 0.5, 1.2), b: P('grid', 0.6, 0.8, 0.4), col: 0xfbbf24, n: 8, mode: 'day' },

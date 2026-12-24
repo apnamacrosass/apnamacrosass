@@ -3,7 +3,7 @@ const T = window.THREE;
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) a in e && a !== 'list' ? e[a] = v : e.setAttribute(a, v); e.append(...k); return e; };
 const loader = new T.TextureLoader();
-export const tex = n => { const t = loader.load(`assets/space/${n}.webp`); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t; };
+export const tex = (n, done) => { const t = loader.load(`assets/space/${n}.webp`, done); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t; };
 export function stage(box, label, fov = 42) {
   const r = new T.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.outputEncoding = T.sRGBEncoding; const cv = r.domElement; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', label); cv.style.touchAction = 'pan-y'; box.prepend(cv);
   const scene = new T.Scene(); scene.background = new T.Color('#050a1c'); const cam = new T.PerspectiveCamera(fov, 1, 0.01, 4000), ctl = new T.OrbitControls(cam, cv); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.enablePan = false; ctl.enableZoom = true;

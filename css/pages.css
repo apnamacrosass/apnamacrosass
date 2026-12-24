@@ -384,23 +384,32 @@ footer.pfoot .fcopy a { padding: 0; color: inherit; text-decoration: underline; 
    (measured at 390, 768 and 1366 pixels; boxes that reach below the screen only need to be long enough).
    Widths of text are written in em, not in ch: 1ch is the letter 0 of the font (0.63086em in Inter), and it would change when the font arrives. */
 .ptop .themesw { box-sizing: border-box; min-width: 124px; min-height: 42px; }
+#drList:empty { min-height: 79px; } @media (max-width: 480px), (min-width: 861px) and (max-width: 1150px) { #drList:empty { min-height: 104px; } }
 .lvchips:empty { min-height: 59px; } #liTime:empty { display: inline-block; min-width: 2.7em; } #liDay:empty { display: inline-block; min-width: 2em; }
 :is(#sheetApp, #docApp, #driveApp, #mailApp, #calApp, #playApp, #tplApp, #toolGrid, #wkList, #jToday, #subjGrid, #probGrid):is(:empty, [aria-busy=true]) { min-height: 900px; }
 #devApp:is(:empty, [aria-busy=true]) { min-height: 404px; } #mailApp:is(:empty, [aria-busy=true]) { margin-top: 12px; }
 #exCountry:not(:has(option + option)) { min-width: min(501px, calc(100vw - 32px)); }
 /* parts of a headline that stay on one line at these widths, also with the stand-in font */
 @media (max-width: 396px), (min-width: 512px) and (max-width: 1200px) { .one { white-space: nowrap; } } @media (min-width: 1200px) { .one.wide { white-space: nowrap; } }
-#dailyBox:empty { min-height: 359px; } #mToday:empty { min-height: 493px; } #pList:empty { min-height: 40px; } #exChips:empty { min-height: 52px; } #exTabs:empty { min-height: 94px; }
+#dailyBox:empty { min-height: 359px; } #mToday:empty { min-height: 493px; } #exChips:empty { min-height: 52px; }
 #sfTiles:empty { min-height: 242px; } #sfAny:empty { min-height: 126px; } #fdStories:empty { min-height: 98px; } #fdMe:empty { min-height: 95px; }
-#shKinds:empty, #wkPlace:empty, #wkPaid:empty { min-height: 55px; } #shInfo:empty { min-height: 22px; } #shList:empty { min-height: 511px; } #wkToday:empty { min-height: 345px; }
+#shKinds:empty, #wkPlace:empty, #wkPaid:empty { min-height: 55px; } #shList:empty { min-height: 511px; }
 :is(#wkDate, #jDate):empty { display: inline-block; min-width: 11.5em; }
 #rbTabs:empty { min-height: 90px; } #rbPanel:empty { min-height: 585px; }
 .aibox[aria-busy=true] #aiBtn { display: flex; min-height: 44px; } .exhud span:empty:not(#exArea) { min-height: 1.55em; }
 @media (max-width: 900px) {
-  #sfTiles:empty { min-height: 494px; } #wkToday:empty { min-height: 548px; } #shList:empty { min-height: 990px; } #pList:empty { min-height: 86px; } #exTabs:empty { min-height: 0; } .aibox[aria-busy=true] #aiTxt { min-height: 47px; }
+  #sfTiles:empty { min-height: 494px; } #shList:empty { min-height: 990px; } .aibox[aria-busy=true] #aiTxt { min-height: 47px; }
 }
 @media (max-width: 560px) {
   .ptop .themesw { min-width: 106px; }
-  #dailyBox:empty { min-height: 430px; } #mToday:empty { min-height: 885px; } #pList:empty { min-height: 178px; } #sfTiles:empty { min-height: 664px; } #fdMe:empty { min-height: 147px; }
-  #shInfo:empty { min-height: 43px; } #shList:empty { min-height: 1189px; } #wkToday:empty { min-height: 806px; } .aibox[aria-busy=true] #aiTxt { min-height: 70px; }
+  #dailyBox:empty { min-height: 430px; } #mToday:empty { min-height: 885px; } #sfTiles:empty { min-height: 664px; } #fdMe:empty { min-height: 147px; }
+  #shList:empty { min-height: 1189px; } .aibox[aria-busy=true] #aiTxt { min-height: 70px; }
 }
+/* boxes whose content breaks into another number of rows at many widths (measured from 320 to 1400 pixels; #wkToday: the middle of 24 days) */
+:is(#pList, #exTabs, #wkToday, #shInfo):empty { min-height: var(--room); }
+#pList { --room: 40px; } #exTabs { --room: 94px; } #wkToday { --room: 341px; } #shInfo { --room: 22px; }
+@media (max-width: 1143px) { #exTabs { --room: 144px; } #wkToday { --room: 320px; } } @media (max-width: 1085px) { #pList { --room: 86px; } }
+@media (max-width: 983px) { #exTabs { --room: 44px; } } @media (max-width: 927px) { #wkToday { --room: 503px; } }
+@media (max-width: 695px) { #wkToday { --room: 685px; } } @media (max-width: 667px) { #exTabs { --room: 94px; } } @media (max-width: 570px) { #pList { --room: 132px; } #shInfo { --room: 43px; } }
+@media (max-width: 535px) { #wkToday { --room: 770px; } } @media (max-width: 410px) { #pList { --room: 178px; } } @media (max-width: 363px) { #exTabs { --room: 144px; } #wkToday { --room: 827px; } }
+@media (max-width: 330px) { #pList { --room: 224px; } #wkToday { --room: 1001px; } #shInfo { --room: 65px; } }

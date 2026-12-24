@@ -1313,7 +1313,7 @@ const floor = new T.Mesh(new T.PlaneGeometry(40,40), new T.ShadowMaterial({opaci
 const grid = new T.GridHelper(20, 40, 0x4a5058, 0x30353b); grid.position.y = .001; scene.add(grid);
 
 const built = {};
-let cur = null, curP = null, t = 0, playing = !reduce, speed = 1, visible = true;
+let cur = null, curP = null, t = 0, playing = !reduce, speed = 1, visible = false; // the observer below says when the stage can be seen
 const clock = new T.Clock();
 
 function setPlay(v){ playing = v; const b = $('#play'); b.textContent = v ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', v); b.setAttribute('aria-label', v ? 'Pause' : 'Play'); }

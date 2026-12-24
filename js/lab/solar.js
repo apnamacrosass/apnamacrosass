@@ -115,7 +115,7 @@ export function createSolarSystem(host, ui) {
     el.addEventListener('click', () => select(b)); ui.labels.appendChild(el); return { b, el };
   });
 
-  const state = { speed: 1, playing: !reduce, visible: true, selected: null, follow: null };
+  const state = { speed: 1, playing: !reduce, visible: false, selected: null, follow: null };
   function select(b) {
     state.selected = b; state.follow = b === sun ? null : b; state.last = null;
     ui.onSelect(b.userData.body);

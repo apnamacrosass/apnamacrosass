@@ -764,6 +764,9 @@ $('#gPrec').addEventListener('change', calcGpu);
 $('#gpuList').addEventListener('click', e => { const b = e.target.closest('[data-gpu]'); if (!b) return; gpuSel = b.dataset.gpu; $$('#gpuList [data-gpu]').forEach(x => x.setAttribute('aria-pressed', x.dataset.gpu === gpuSel)); calcGpu(); });
 calcGpu();
 
+// Building a 3D world costs a phone a tenth of a second or more, so it waits until its place is close to the screen.
+const near = el => new Promise(go => { const o = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: '400px' }); o.observe(el); });
+
 /* ================= Home: 3D solar system ================= */
 (async () => {
   const load = $('#ssLoad');
@@ -771,7 +774,7 @@ calcGpu();
     if (!window.THREE || !window.THREE.OrbitControls) throw new Error('the 3D engine did not load');
     const c = document.createElement('canvas');
     if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('WebGL is turned off on this device');
-    const { createSolarSystem, PLANETS } = await import('./solar.js');
+    const { createSolarSystem, PLANETS } = await import('./solar.js'); await near($('#ssView'));
     const fmt = n => n.toLocaleString('en-US');
     const ss = createSolarSystem($('#ssView'), {
       labels: $('#ssLabels'),
@@ -808,7 +811,7 @@ calcGpu();
     if (!window.THREE || !window.THREE.OrbitControls) throw new Error('the 3D engine did not load');
     const c = document.createElement('canvas');
     if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('WebGL is turned off on this device');
-    const { createComputeWorld, STOPS, panelsFor, PANEL_W } = await import('./compute3d.js');
+    const { createComputeWorld, STOPS, panelsFor, PANEL_W } = await import('./compute3d.js'); await near($('#cwView'));
     const nf = n => n.toLocaleString('en-IN');
     const panels = kw => {
       const x = panelsFor(kw);

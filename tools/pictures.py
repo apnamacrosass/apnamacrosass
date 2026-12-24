@@ -8,6 +8,8 @@
 assets/home/KEY-WIDTH.avif  for the pages. AVIF keeps the brightness of every pixel and stores the colour at half the
                             size, because the eye sees fine detail in brightness and hardly in colour.
 assets/share/KEY.jpg        for link previews and picture search (JPEG, because not every app can read AVIF)
+assets/space/small/*.webp   small maps of the planets for the first view of space.html, where all of them are on the screen
+                            together. A planet gets its full map (assets/space) when somebody flies to it.
 A picture is never made larger than its original. assets/home/KEY.webp stays as it is, for old browsers.
 Needs Pillow 11.3 or newer (pip install pillow).
 """
@@ -22,6 +24,9 @@ AVIF = {'quality': 62, 'subsampling': '4:2:0', 'speed': 3}
 # On phones the home page shows only the right part of the big picture: 60 % of its width. The cut starts where the
 # position "74%" of css/lab.css stays true: 0.74 × (1 − 0.6) of the width.
 PHONE = {'hero': (0.6, 0.74, (720, 1200))}
+# Width of the small maps: enough for the size each planet has in the first view, also on a sharp screen. The Sun is big there and keeps its full map.
+MAPS = {'jupiter': 768, 'saturn': 768, 'uranus': 512, 'neptune': 512, 'earth': 512, 'clouds': 512, 'venus': 512, 'mars': 512, 'mercury': 384, 'moon': 384}
+MAPS_DONE = ROOT / 'tools/planets.json'
 
 
 def cut(img, ratio):
@@ -46,9 +51,27 @@ def save(img, width, file, kind, **how):
     return f'{file.relative_to(ROOT)} {img.width}×{img.height} {file.stat().st_size / 1024:.0f} KB'
 
 
+def content(file):
+    """Names the content of a file."""
+    return hashlib.sha256(file.read_bytes()).hexdigest()[:12]
+
+
 def number(key):
     """Names the content of an original. Kept in tools/pictures.json to notice when an original has changed."""
-    return hashlib.sha256(next(FROM.glob(f'{key}.*')).read_bytes()).hexdigest()[:12]
+    return content(next(FROM.glob(f'{key}.*')))
+
+
+def planets(again):
+    """The small maps. tools/planets.json remembers which full map each one was made from."""
+    done, made = json.loads(MAPS_DONE.read_text(encoding='utf-8')) if MAPS_DONE.exists() else {}, []
+    for name, width in MAPS.items():
+        full, small = ROOT / f'assets/space/{name}.webp', ROOT / f'assets/space/small/{name}.webp'
+        if again or not small.exists() or done.get(name) != content(full):
+            small.parent.mkdir(exist_ok=True)
+            made.append(save(Image.open(full), width, small, 'WEBP', quality=82, method=6))
+        done[name] = content(full)
+    MAPS_DONE.write_text(json.dumps(done, indent=1) + '\n', encoding='utf-8')
+    return made
 
 
 def make(key, again):
@@ -80,6 +103,8 @@ def main():
         about['widths'] = sorted(int(f.stem.removeprefix(key + '-')) for f in HOME.glob(f'{key}-*.avif') if f.stem.removeprefix(key + '-').isdigit())
     lines = ',\n'.join(f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in texts.items())
     (ROOT / 'tools/pictures.json').write_text('{\n' + lines + '\n}\n', encoding='utf-8')
+    if not names:
+        made += planets('--all' in sys.argv)
     print('\n'.join(made) or 'Every size is there.')
 
 
