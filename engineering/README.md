@@ -32,9 +32,11 @@ Keep this order. All three tools can run any number of times: a second run chang
 | `js/first.js` | Three lines that run before the page is painted, so that nothing moves when an address contains a filter |
 | `css/engineering.css` | The styles. Every class starts with `en-`; the colours come from `css/pages.css` |
 | `semiconductors/ID.html`, `humanoids/ID.html` | Written by the tool: one plain page for each project |
+| `semiconductors/ID.json`, `humanoids/ID.json` | Written by the tool: the same project as data, for the details view |
+| `search/*.json` | Written by the tool: the words of the long texts that are not on the cards, for the search |
 | `tests/` | The tests |
 
-Do not change the plain pages by hand, and in the three pages nothing inside `<main>`: the tool writes them again.
+Do not change by hand what the tool writes, and in the three pages nothing inside `<main>`: the tool writes it again.
 
 ## Add or change a project
 
@@ -43,15 +45,16 @@ Do not change the plain pages by hand, and in the three pages nothing inside `<m
 3. A new video goes into `data/videos.json`. Write its id into `videos` of the project, and the id of the project into `entries` of the video.
 4. Run the commands above. The tests name everything that is missing.
 
-If a project is removed, the tool also removes its plain page.
+If a project is removed, the tool also removes its plain page and its data.
 
 ## How it works
 
 - All cards are in the HTML. The page can be read, and search engines can find it, before any script runs or without one.
-- The long texts (`data/*.json`) are loaded only when somebody searches, opens a project or moves the mouse over the cards.
+- Opening a project loads one small file, and then the files of its two neighbours. The words for the search are loaded when somebody goes to the search field. The browser never loads `data/*.json`.
+- The cards further down are drawn right after the first paint, so that a slow phone shows the page earlier.
 - Without JavaScript a card opens the plain page of its project, and a video opens on YouTube.
-- Photos are the 500 px files of Wikimedia. The details view takes the 960 px file on large or sharp screens, if there is one.
-- Nothing is loaded from the video player before somebody presses play.
+- Photos are the 500 px files of Wikimedia. The details view takes the 960 px file, if there is one, only on a wide screen with a high resolution.
+- Nothing is loaded from the video player before somebody presses play. Escape closes the details view while a video plays. After a click into the player itself, the keys belong to the player, and Escape works again after a click beside it.
 - Text from the library becomes HTML in one place only (`html()` in `tools/build.mjs`), and there everything is escaped. In the browser it is only ever set as text.
 - Every file has its own version (`?v=`), made from its content. The version of the website is not touched.
 
