@@ -48,7 +48,7 @@ Add an entry to `data/semiconductors.json` or `data/humanoids.json`. The order i
 
 - `id`: letters, numbers and `-`. It is part of the address (`semiconductors.html#e=ID`), so do not change it later.
 - `facts`: `[name, value, number of the reference]`. The first reference is 1, and 0 means no reference.
-- `photos`: only from Wikimedia Commons, with author (`by`), licence (`lic`, `licUrl`) and photo page (`page`).
+- `photos`: only from Wikimedia Commons (the tool leaves out all others), with author (`by`), licence (`lic`, `licUrl`) and photo page (`page`).
 - `videos`: YouTube ids that are also in `data/videos.json`. There, `entries` names the project again.
 
 Addresses can be shared: `#e=` project, `#v=` video, `#t=` topic, `#g=` group, `#c=` country, `#k=` kind, `#q=` search, for example `semiconductors.html#t=litho&q=euv`.

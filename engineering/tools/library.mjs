@@ -11,13 +11,14 @@ const list = (value, each = text) => (Array.isArray(value) ? value.map(each) : [
 const lines = items => items.map(item => JSON.stringify(item)).join(',\n'); // one line for each item: small, and changes stay easy to read in git
 
 /* ---------- the same shape for every entry, so that the page code never has to ask whether something is there ---------- */
+const fromWikimedia = ({ src }) => /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(src); // no other photos: their licence could not be checked
 const photo = p => ({ src: text(p.src), w: p.w, h: p.h, fullW: p.fullW, alt: text(p.alt), by: text(p.by), lic: text(p.lic), licUrl: text(p.licUrl), page: text(p.page) });
 const video = v => ({ id: text(v.id), title: text(v.title), by: text(v.by), kind: text(v.kind), about: text(v.about), ...(v.tall && { tall: true }) });
 const source = r => ({ kind: text(r.kind), title: text(r.title), url: text(r.url) });
 const project = e => ({
   id: text(e.id), name: text(e.name), kind: text(e.kind), maker: text(e.maker), country: list(e.country), place: text(e.place), year: text(e.year), topics: list(e.topics),
   line: text(e.line), explain: list(e.explain), how: list(e.how), parts: list(e.parts, part => list(part)), process: list(e.process), processNote: text(e.processNote), uses: list(e.uses),
-  facts: list(e.facts, ([label, value, number]) => [text(label), text(value), Number(number) || 0]), photos: list(e.photos, photo), refs: list(e.refs, source), learn: list(e.learn, source),
+  facts: list(e.facts, ([label, value, number]) => [text(label), text(value), Number(number) || 0]), photos: list(e.photos, photo).filter(fromWikimedia), refs: list(e.refs, source), learn: list(e.learn, source),
 });
 
 /* ---------- small files that the pages load ---------- */

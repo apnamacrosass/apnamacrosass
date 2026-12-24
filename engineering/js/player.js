@@ -1,7 +1,7 @@
 // Videos: first only a button with the cover. The YouTube player loads after a click, and only one video plays at a time.
-import { h, outside } from './dom.js?v=e263a9a224';
-import { coverImage } from './photo.js?v=e263a9a224';
-import { videoKind } from './labels.js?v=e263a9a224';
+import { h, outside } from './dom.js?v=79b266de82';
+import { coverImage } from './photo.js?v=79b266de82';
+import { videoKind } from './labels.js?v=79b266de82';
 
 let playing = null; // { button, player }
 

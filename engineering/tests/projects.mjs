@@ -1,6 +1,6 @@
 // How semiconductors.html and humanoids.html behave. All numbers and ids come from the data.
 import assert from 'node:assert/strict';
-import { SECTIONS, visit, ready, by, visibleCards, searchLikeThePage, searchWords } from './setup.mjs';
+import { SECTIONS, visit, ready, by, visibleCards, slowFiles, searchLikeThePage, searchWords } from './setup.mjs';
 
 const flat = text => text.replace(/\s+/g, ' ').trim();
 const contains = (text, parts, where) => { for (const part of parts) assert.ok(text.includes(flat(part)), `${where}: “${part}” is missing`); };
@@ -146,6 +146,61 @@ const behaviour = {
     await page.goto(page.url().split('#')[0] + `#e=${id}`); await open(page, id);
     await page.click(`[data-detail] a[href="#t=${first}"]`); await closed(page);
     assert.deepEqual(await visibleCards(page), t.entries.filter(e => e.topics.includes(first)).map(e => e.id));
+  },
+
+  'quick clicks on a slow connection: one step in the history, and Close closes': async t => {
+    const [first] = t.entries;
+    for (const second of t.entries.slice(0, 2)) { // a double click, then two different cards
+      const page = await ready(await visit(t, t.page));
+      await slowFiles(page, 400);
+      const steps = await page.evaluate(ids => { const before = history.length; for (const id of ids) document.querySelector(`[data-entry=${JSON.stringify(id)}] h2 a`).click(); return before; }, [first.id, second.id]);
+      await open(page, second.id);
+      assert.equal(await page.evaluate(() => history.length), steps + 1);
+      await page.click('[data-close]'); await closed(page); await page.waitForTimeout(600);
+      assert.equal(await page.locator('[data-detail]').count(), 0, 'the window came back');
+      assert.equal(hash(page).get('e'), null);
+    }
+  },
+
+  'a double click opens a project and touches nothing in the window': async t => {
+    const page = await ready(await visit(t, t.page)), { id } = t.entries[0], card = page.locator(by('entry', id));
+    await page.click(`${by('entry', id)} h2 a`); await open(page, id); // now the file is there, and the window opens with the first click
+    await page.keyboard.press('Escape'); await closed(page);
+    const { width, height } = await card.boundingBox();
+    for (const [x, y] of [[0.03, 0.5], [0.5, 0.05], [0.5, 0.3], [0.5, 0.6], [0.97, 0.5]]) {
+      await card.dblclick({ position: { x: width * x, y: height * y } });
+      await page.waitForTimeout(150);
+      assert.deepEqual([await page.locator(`[data-detail]${by('id', id)}`).count(), await page.locator('[data-detail] iframe').count(), page.context().pages().length], [1, 0, 1], `double click at ${x}, ${y}`);
+      await page.keyboard.press('Escape'); await closed(page);
+    }
+  },
+
+  'Back before the project is there: nothing opens afterwards': async t => {
+    const page = await ready(await visit(t, t.page)), { id } = t.entries[0];
+    await slowFiles(page, 600);
+    await page.evaluate(selector => document.querySelector(selector).click(), `${by('entry', id)} h2 a`);
+    await page.waitForFunction(() => location.hash.includes('e='));
+    await page.goBack(); await page.waitForTimeout(1000);
+    assert.equal(await page.locator('[data-detail]').count(), 0, 'the window opened after Back');
+    assert.equal(hash(page).get('e'), null);
+    await page.click(`${by('entry', id)} h2 a`); await open(page, id);
+    assert.deepEqual(page.errors, []);
+  },
+
+  'a shared address: the focus is on the screen after closing, and the title names the project': async t => {
+    const { id, name } = t.entries.at(-1), page = await ready(await visit(t, `${t.page}#e=${id}`)), focus = () => page.evaluate(() => { const { bottom, top } = document.activeElement.getBoundingClientRect(); return { card: document.activeElement.closest('[data-entry]')?.dataset.entry, seen: bottom > 0 && top < innerHeight }; });
+    await open(page, id);
+    assert.ok(flat(await page.title()).startsWith(flat(name)), await page.title());
+    await page.keyboard.press('Escape'); await closed(page);
+    assert.deepEqual(await focus(), { card: id, seen: true });
+    const title = await page.title();
+    assert.ok(!title.includes(name) && /\|/.test(title), title);
+
+    const middle = t.entries.length >> 1, other = await ready(await visit(t, `${t.page}#e=${t.entries[middle].id}`)); // and after a few steps to the side
+    await open(other, t.entries[middle].id);
+    for (let i = 1; i <= 8; i++) { await other.click('[data-previous]'); await open(other, t.entries.at(middle - i).id); }
+    await other.keyboard.press('Escape'); await closed(other);
+    assert.equal(await other.evaluate(() => { const { bottom, top } = document.activeElement.getBoundingClientRect(); return document.activeElement.matches('.en-open') && bottom > 0 && top < innerHeight; }), true, 'the focus is outside the screen');
   },
 
   'photos load only the size they need and never move the page': async t => {

@@ -1,8 +1,8 @@
 // The window with everything about one project. It exists only while it is open.
-import { h, outside, webAddress } from './dom.js?v=e263a9a224';
-import { photoImage, photoCredit } from './photo.js?v=e263a9a224';
-import { videoCard, stopVideo } from './player.js?v=e263a9a224';
-import { projectKind, sourceKind } from './labels.js?v=e263a9a224';
+import { h, outside, webAddress } from './dom.js?v=79b266de82';
+import { photoImage, photoCredit } from './photo.js?v=79b266de82';
+import { videoCard, stopVideo } from './player.js?v=79b266de82';
+import { projectKind, sourceKind } from './labels.js?v=79b266de82';
 
 const website = url => new URL(url).hostname.replace(/^www\./, '');
 const list = (tag, attributes, items) => h(tag, attributes, items.map(item => h('li', {}, item)));
@@ -78,6 +78,10 @@ export function createDetails({ onStep, onClose, onRetry }) {
     const close = h('button', { type: 'button', 'data-close': true, click: onClose }, 'Close', arrow('✕'));
     body = h('div', {});
     dialog = h('dialog', { class: 'en-window', 'data-detail': true, 'aria-labelledby': 'en-title' }, h('div', { class: 'en-bar' }, previous, next, place, close), body);
+
+    // the second click of a double click on a card belongs to the card, not to what lies under the mouse now
+    const opened = performance.now();
+    dialog.addEventListener('click', event => { if (event.detail > 1 && event.timeStamp - opened < 500) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
 
     // a click beside the window closes it, but not when somebody marks text and lets go outside
     const beside = event => { const r = dialog.getBoundingClientRect(); return event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom); };

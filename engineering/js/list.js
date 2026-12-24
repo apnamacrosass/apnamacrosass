@@ -1,5 +1,5 @@
 // Search, buttons and menus above a list of cards. They are in the page already: engineering/tools/build.mjs writes them from the data.
-import { words, matches } from './text.js?v=e263a9a224';
+import { words, matches } from './text.js?v=79b266de82';
 
 const find = selector => document.querySelector(selector);
 
@@ -42,8 +42,8 @@ export function createList({ items, controls, noun, complete = true, onChange })
     const visible = new Set(shown);
     for (const item of items) if (item.card.hidden === visible.has(item)) item.card.hidden = !visible.has(item);
     for (const { key, show } of fields) show(values[key]);
-    const none = shown.length === 0;
-    count.textContent = none && !complete ? 'Searching…' : `${shown.length} of ${items.length} ${noun}`;
+    const none = shown.length === 0, waiting = !complete && values.q && !shown.some(({ card }) => card.isConnected);
+    count.textContent = waiting ? 'Searching…' : `${shown.length} of ${items.length} ${noun}`;
     empty.hidden = !none || !complete;
     clear.hidden = !Object.values(values).some(Boolean);
   }

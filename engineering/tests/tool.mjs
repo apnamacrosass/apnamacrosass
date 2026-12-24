@@ -23,6 +23,7 @@ function evilData(data) {
       for (const key of ['name', 'maker', 'country', 'place', 'year', 'line', 'explain', 'how', 'parts', 'process', 'processNote', 'uses']) e[key] = spoil(e[key]);
       e.facts = e.facts.map(([label, value, number]) => [spoil(label), spoil(value), number]);
       e.photos = e.photos.map(photo => ({ ...photo, alt: spoil(photo.alt), by: spoil(photo.by), lic: spoil(photo.lic), licUrl: SCRIPT, page: SCRIPT }));
+      if (e.photos.length) e.photos.unshift({ ...e.photos[0], src: 'https://example.com/photo.jpg' }); // not from Wikimedia: must not be used
       e.refs = e.refs.map(ref => ({ ...ref, title: spoil(ref.title), url: SCRIPT }));
       e.learn = e.learn.map(item => ({ title: spoil(item.title), url: SCRIPT }));
     }

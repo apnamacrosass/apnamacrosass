@@ -69,6 +69,9 @@ export async function ready(page) {
   return page;
 }
 
+/** From now on every file of the list and of the projects takes a while, like on a slow connection. */
+export const slowFiles = (page, ms) => page.route('**/generated/**', async route => { await new Promise(done => setTimeout(done, ms)); await route.continue().catch(() => { /* the page was closed */ }); });
+
 /** The ids of the cards that can be seen now, in their order on the page. */
 export const visibleCards = page => page.evaluate(() => [...document.querySelectorAll('[data-list] > li')].filter(card => card.offsetParent).map(card => card.dataset.entry ?? card.querySelector('[data-video]').dataset.video));
 
