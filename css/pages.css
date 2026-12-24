@@ -376,7 +376,7 @@ main :is(h2, h3)[id] { scroll-margin-top: 84px; }
 
 /* ---------- Copyright line at the end of every page ---------- */
 footer.pfoot .fcopy { display: block; grid-column: 1 / -1; flex: 1 0 100%; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; }
-footer.pfoot .fcopy a { padding: 0; color: inherit; text-decoration: underline; }
+footer.pfoot .fcopy a { padding: 12px 0; color: inherit; text-decoration: underline; }
 
 /* ---------- Nothing moves while a page loads ----------
    Scripts fill these boxes. While a box is still empty it already takes the place that its content will need

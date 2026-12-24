@@ -7,6 +7,8 @@ import { build } from '../tools/build.mjs';
 import { load, read, ROOT, SECTIONS, serve, visit } from './site.mjs';
 
 const TOOL = 'engineering/tools/build.mjs',
+  DATA = /<script type="application\/ld\+json">(.*?)<\/script>/gs, // what search engines read (tools/seo.py): data, not code
+  scripts = html => (html.replace(DATA, '').match(/<script/g) ?? []).length,
   text = html =>
     html
       .replace(/<(style|script)[\s\S]*?<\/\1>/g, ' ')
@@ -47,7 +49,9 @@ export default function (test) {
           ...e.learn.map(r => r.title),
         ].filter(x => !has.includes(x.replace(/\s+/g, ' ').trim()));
         t(!gone.length, `${e.id}: missing ${JSON.stringify(gone).slice(0, 200)}`);
-        t((s.match(/<script/g) ?? []).length === 1 && s.includes("default-src 'none'"), `${e.id}: strict rules, one script`);
+        t(scripts(s) === 1 && s.includes("default-src 'none'"), `${e.id}: strict rules, one script`);
+        const data = [...s.matchAll(DATA)].map(m => JSON.parse(m[1])['@graph'].map(x => x['@type']));
+        t(data.length === 1 && ['TechArticle', 'BreadcrumbList'].every(x => data[0].includes(x)), `${e.id}: its data for search engines`);
         t(/<a class="brand"[^>]* aria-label="/.test(s), `${e.id}: the logo has a name on a phone too`);
         for (const [, a] of s.matchAll(/(?:href|src)="(\.\.?\/[^"#?]*)/g))
           t(fs.existsSync(path.join(ROOT, 'engineering', sec, a)), `${e.id}: ${a} does not exist`);
@@ -56,7 +60,7 @@ export default function (test) {
       const s = read(f);
       for (const [, a] of s.matchAll(/(?:href|src|data-src|data-films-src)="(?!https?:|#|mailto:|data:)([^"#?]+)/g))
         t(fs.existsSync(path.join(ROOT, a)), `${f}: ${a} does not exist`);
-      t(!/<script(?![^>]*\ssrc=)/.test(s) && s.includes('Content-Security-Policy'), `${f}: rules, and no script inside the page`);
+      t(!/<script(?![^>]*\ssrc=)/.test(s.replace(DATA, '')) && s.includes('Content-Security-Policy'), `${f}: rules, and no script inside the page`);
     }
   });
 
@@ -104,7 +108,7 @@ export default function (test) {
     try {
       // a copy of what the tools write; the rest is only linked, because the menu leaves out links to files that are not there
       for (const f of fs.readdirSync(ROOT).filter(x => !x.startsWith('.')))
-        if (/\.html$|^(css|js|tools|engineering)$/.test(f)) fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+        if (/\.(html|xml|txt)$|^(css|js|tools|engineering)$/.test(f)) fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
         else fs.symlinkSync(path.join(ROOT, f), path.join(dir, f));
       const all = () =>
         Object.fromEntries(
@@ -122,6 +126,7 @@ export default function (test) {
           for (const r of [
             await tool(),
             await start('python3', [path.join(dir, 'tools/nav.py')], dir),
+            await start('python3', [path.join(dir, 'tools/seo.py')], dir),
             await start('python3', [path.join(dir, 'tools/security.py')], dir),
           ])
             t(r.status === 0, `a tool stopped: ${r.err}`);
@@ -135,8 +140,10 @@ export default function (test) {
       for (const s of SECTIONS) fs.rmSync(path.join(dir, 'engineering', s), { recursive: true });
       t((await tool('--check')).status === 1, '--check notices missing pages');
       await run();
-      const two = all();
-      t(!diff(one, two).length, `from nothing to the same pages: ${diff(one, two)}`);
+      const two = all(),
+        dateless = files => Object.fromEntries(Object.entries(files).map(([f, s]) => [f, s.replace(/,"datePublished":"[\d-]+","dateModified":"[\d-]+"/, '')]));
+      // the days come from git, and there is none here
+      t(!diff(dateless(one), dateless(two)).length, `from nothing to the same pages: ${diff(dateless(one), dateless(two))}`);
       t((await tool('--check')).status === 0, '--check is content, and the site’s tools do not disturb it');
       await run();
       t(!diff(two, all()).length, 'a second run changes nothing');
@@ -230,9 +237,7 @@ export default function (test) {
         if (!f.endsWith('.json')) {
           t(!/<[a-z][^>]*(\son\w+\s*=|window\.bad)/i.test(x.replace(/="[^"]*"/g, '=""')) && !/href="(javascript|data):/i.test(x), `${f}: escaped`);
           t(
-            !f.endsWith('.html') ||
-              (x.match(/<script/g) ?? []).length ===
-                ((own.get(f) ?? own.get('engineering/semiconductors/' + base.id + '.html')).match(/<script/g) ?? []).length,
+            !f.endsWith('.html') || scripts(x) === scripts(own.get(f) ?? own.get('engineering/semiconductors/' + base.id + '.html')),
             `${f}: no script was added`,
           );
         }
