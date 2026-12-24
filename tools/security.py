@@ -61,6 +61,9 @@ FEED = 'https://zsnltxufxeqgdlpdgrsk.supabase.co'
 PAGES['feed.html'] = {k: [FEED] for k in ('connect-src', 'img-src', 'media-src')}
 # Photos and clips of the self-defence lessons, straight from Wikimedia Commons.
 PAGES['safety.html'] = {k: ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org'] for k in ('img-src', 'media-src')}
+# Engineering pages: photos from Wikimedia Commons, covers and player of official YouTube videos (the player only after a click).
+for _p in ('semiconductors.html', 'humanoids.html', 'engineering-videos.html'):
+    PAGES[_p] = {'img-src': ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org', 'https://i.ytimg.com'], 'frame-src': ['https://www.youtube-nocookie.com']}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
 
 INLINE = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)

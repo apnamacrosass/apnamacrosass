@@ -1,0 +1,370 @@
+{
+ "section": "humanoids",
+ "updated": "2026-12-24",
+ "topics": [
+  {
+   "id": "arch",
+   "name": "Robot architecture"
+  },
+  {
+   "id": "mech",
+   "name": "Mechanical engineering"
+  },
+  {
+   "id": "motor",
+   "name": "Actuators and motors"
+  },
+  {
+   "id": "sensor",
+   "name": "Sensors"
+  },
+  {
+   "id": "hand",
+   "name": "Robotic hands"
+  },
+  {
+   "id": "balance",
+   "name": "Walking and balance"
+  },
+  {
+   "id": "move",
+   "name": "Locomotion"
+  },
+  {
+   "id": "control",
+   "name": "Control systems"
+  },
+  {
+   "id": "vision",
+   "name": "Computer vision"
+  },
+  {
+   "id": "ai",
+   "name": "AI and machine learning"
+  },
+  {
+   "id": "nn",
+   "name": "Neural networks"
+  },
+  {
+   "id": "ros",
+   "name": "ROS and software"
+  },
+  {
+   "id": "battery",
+   "name": "Batteries and power"
+  },
+  {
+   "id": "build",
+   "name": "Manufacturing and assembly"
+  }
+ ],
+ "entries": [
+  {
+   "id": "asimo",
+   "name": "ASIMO",
+   "kind": "robot",
+   "maker": "Honda",
+   "country": [
+    "Japan"
+   ],
+   "place": "Wako, Saitama",
+   "year": "2000 to 2022",
+   "topics": [
+    "arch",
+    "balance",
+    "move",
+    "sensor"
+   ],
+   "line": "The robot that made walking machines famous: it climbed stairs, ran and shook hands with visitors for more than 20 years.",
+   "explain": [
+    "Honda began to study walking in 1986 and built one test robot after another. ASIMO, shown in 2000, was the result: small and light, so that it could look a seated person in the eye and reach light switches and door handles.",
+    "Its walking method predicts where the body weight will move next. When ASIMO turns a corner it leans into the curve first, like a person does. The 2011 version could run at 9 kilometres an hour and pour a drink."
+   ],
+   "how": [
+    "Sensors in the feet measure the force from the ground, and gyros measure how the body leans.",
+    "The computer plans the next steps and moves the hips before a turn, not after it.",
+    "If the robot tilts too far, it places the next foot in a different spot to catch itself.",
+    "Cameras in the head follow people and recognise gestures.",
+    "Touch and force sensors in the hands let it hold a cup or shake a hand."
+   ],
+   "parts": [
+    [
+     "Magnesium alloy frame",
+     "light body structure"
+    ],
+    [
+     "Electric motors with strain wave gears",
+     "move the joints without play"
+    ],
+    [
+     "Six-axis force sensors",
+     "in ankles and wrists"
+    ],
+    [
+     "Gyroscope and acceleration sensor",
+     "feel the lean of the body"
+    ],
+    [
+     "Battery backpack",
+     "lithium-ion battery with the computer behind the back"
+    ]
+   ],
+   "process": null,
+   "processNote": "Honda did not publish how ASIMO was manufactured in detail; it was built in small numbers by its research centre.",
+   "uses": [
+    "Research on walking and on life with robots",
+    "Shows in museums and at Honda events",
+    "Its walking technology lives on in assist devices for people"
+   ],
+   "facts": [
+    [
+     "Height and weight of the 2011 version",
+     "130 cm and 48 kg",
+     2
+    ],
+    [
+     "Running speed of the 2011 version",
+     "9 km/h",
+     2
+    ],
+    [
+     "First shown",
+     "2000",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg/500px-Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg",
+     "w": 500,
+     "h": 784,
+     "fullW": 1633,
+     "fullH": 2560,
+     "alt": "ASIMO of 2011 at the Tokyo Motor Show",
+     "by": "Morio",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Honda_ASIMO_(ver._2011)_2011_Tokyo_Motor_Show.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Honda: ASIMO and its history",
+     "url": "https://global.honda/en/robotics/asimo.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: ASIMO",
+     "url": "https://en.wikipedia.org/wiki/ASIMO"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT: Underactuated Robotics, walking robots",
+     "url": "https://underactuated.csail.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "atlas-hydraulic",
+   "name": "Atlas, the hydraulic robot",
+   "kind": "robot",
+   "maker": "Boston Dynamics",
+   "country": [
+    "United States"
+   ],
+   "place": "Waltham, Massachusetts",
+   "year": "2013 to 2024",
+   "topics": [
+    "arch",
+    "motor",
+    "move",
+    "balance",
+    "control"
+   ],
+   "line": "A robot moved by oil pressure that learned to run, jump and do backflips.",
+   "explain": [
+    "Atlas was built with money from the US research agency DARPA, so that teams could teach a robot to help after disasters. The first version of 2013 hung on a cable for power. The later one carried its own battery and pump.",
+    "Hydraulics means that a pump pushes oil into cylinders. This gives a small joint enormous force for a short moment, which a jump needs. Boston Dynamics ended the hydraulic Atlas in April 2024 and went on with an electric one."
+   ],
+   "how": [
+    "A battery drives a small pump that puts oil under high pressure.",
+    "Fast valves let the oil into the cylinders of the joints.",
+    "Depth cameras look at the ground and the boxes ahead.",
+    "The computer looks a short time into the future and chooses the movement that keeps the balance.",
+    "Many times each second it corrects the forces in the feet."
+   ],
+   "parts": [
+    [
+     "Hydraulic power unit",
+     "battery, motor and pump in the body"
+    ],
+    [
+     "Servo valves",
+     "control the oil for each joint"
+    ],
+    [
+     "3D-printed parts",
+     "oil channels inside the legs save weight"
+    ],
+    [
+     "Depth cameras",
+     "see ground and obstacles"
+    ],
+    [
+     "Joint and inertial sensors",
+     "feel position and movement"
+    ]
+   ],
+   "process": null,
+   "processNote": "Boston Dynamics has shown that legs and valve blocks were 3D-printed in titanium and aluminium, but has not published the full production.",
+   "uses": [
+    "Research on movement of the whole body",
+    "DARPA Robotics Challenge 2013 to 2015",
+    "Know-how for the electric Atlas"
+   ],
+   "facts": [
+    [
+     "First shown",
+     "July 2013, DARPA Robotics Challenge",
+     2
+    ],
+    [
+     "End of the hydraulic version",
+     "April 2024",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Atlas_during_testing.jpg/500px-Atlas_during_testing.jpg",
+     "w": 500,
+     "h": 750,
+     "fullW": 3456,
+     "fullH": 5184,
+     "alt": "The first Atlas robot in 2013",
+     "by": "DARPA",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:Atlas_during_testing.jpg"
+    }
+   ],
+   "videos": [
+    "rVlhMGQgDkY",
+    "tF4DML7FIWk",
+    "-e1_QhJ1EhQ"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Boston Dynamics: Atlas",
+     "url": "https://bostondynamics.com/atlas/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Atlas (robot)",
+     "url": "https://en.wikipedia.org/wiki/Atlas_(robot)"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT: Underactuated Robotics, walking robots",
+     "url": "https://underactuated.csail.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "shadow-hand",
+   "name": "Shadow Dexterous Hand",
+   "kind": "component",
+   "maker": "Shadow Robot Company",
+   "country": [
+    "United Kingdom"
+   ],
+   "place": "London",
+   "year": "sold since the 2000s",
+   "topics": [
+    "hand",
+    "motor",
+    "sensor",
+    "ros"
+   ],
+   "line": "A robot hand with the size and nearly all the joints of a human hand, used in laboratories all over the world.",
+   "explain": [
+    "A human hand can hold an egg and swing a hammer. To copy that, a robot hand needs many joints that can move by themselves, and it must feel what it touches. The Shadow hand has five fingers and a movable wrist in the size of an adult hand.",
+    "The motors would not fit into the fingers. They sit in the forearm and pull on thin tendons, as our own muscles do. Research teams use the hand to test touch sensors, remote control and learning programs."
+   ],
+   "how": [
+    "Motors in the forearm pull tendons that run through the wrist to the fingers.",
+    "Each joint has a pair of tendons, one for each direction.",
+    "Sensors measure the angle of every joint and the pull on the tendons.",
+    "Touch sensors in the fingertips feel contact.",
+    "A computer sends new commands many times a second through ROS, the robot operating system."
+   ],
+   "parts": [
+    [
+     "Forearm with electric motors",
+     "the muscles of the hand"
+    ],
+    [
+     "Tendons",
+     "pass the force to the finger joints"
+    ],
+    [
+     "Joint sensors",
+     "measure the angles"
+    ],
+    [
+     "Fingertip sensors",
+     "feel pressure"
+    ],
+    [
+     "Aluminium, steel and plastic",
+     "bones and covers"
+    ]
+   ],
+   "process": null,
+   "processNote": "The company builds the hands in small numbers in London; it has not published a detailed production process.",
+   "uses": [
+    "Research on gripping and on machine learning",
+    "Remote-controlled hands for dangerous places",
+    "Tests of touch sensors"
+   ],
+   "facts": [
+    [
+     "Joints",
+     "24, of which 20 can be moved by themselves",
+     2
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "W0p3Ry6TDtI",
+    "2ggpvigfEZE",
+    "9ubXFMklEe8",
+    "pdmsVqjYsHI"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Shadow Robot: Dexterous Hand",
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Shadow Hand",
+     "url": "https://en.wikipedia.org/wiki/Shadow_Hand"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT: Robotic Manipulation",
+     "url": "https://manipulation.csail.mit.edu/"
+    }
+   ]
+  }
+ ]
+}

@@ -14,11 +14,11 @@ LI = 'https://www.linkedin.com/in/shankar-kumar-a927b3409/'
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
-        ('Videos', [('▶ 6,454 videos in 150 topics', 'videos/'), ('Video categories', 'videos/categories/'), ('Search all videos', 'videos/browse/'), ('My video playlists', 'videos/playlists/')]),
+        ('Videos', [('▶ 6,454 videos in 150 topics', 'videos/'), ('Video categories', 'videos/categories/'), ('Search all videos', 'videos/browse/'), ('My video playlists', 'videos/playlists/'), ('Real engineering videos: factories and labs', 'engineering-videos.html')]),
         ('Safety', [('🆘 In danger: what to do first', 'safety.html'), ('Women\'s safety and rights', 'safety.html#women'), ('Self-defence: 13 lessons', 'safety.html#learn'), ('🥋 12 martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
-        ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting')])]),
+        ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting'), ('Semiconductor engineering: real projects', 'semiconductors.html')])]),
     ('robotics', '🤖', 'Robotics', '#fb923c', 'robots.html', 'See 50 robots from the inside, take the course and design your own.', [
-        ('Robotics', [('Robotics lab: 50 robots', 'robots.html'), ('Robotics course', 'robots.html#course'), ('Robot design studio', 'robots.html#design'), ('How people learn robotics', 'robots.html#start')]),
+        ('Robotics', [('Robotics lab: 50 robots', 'robots.html'), ('Robotics course', 'robots.html#course'), ('Robot design studio', 'robots.html#design'), ('How people learn robotics', 'robots.html#start'), ('Humanoid robotics: real robots', 'humanoids.html')]),
         ('Make', [('Design and innovation studio', 'create.html'), ('My projects', 'create.html#projects'), ('1000 3D models', 'models.html')])]),
     ('gpu', '🧠', 'GPU and AI', '#38bdf8', 'index.html#gpus', 'Choose a GPU, build a server and see how AI runs.', [
         ('GPU cloud', [('Choose a GPU', 'index.html#gpus'), ('GPU and CPU cloud', 'index.html#cloud'), ('Buy tokens', 'index.html#wallet')]),

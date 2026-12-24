@@ -1,0 +1,2534 @@
+{
+ "updated": "2026-12-24",
+ "groups": [
+  {
+   "id": "chips",
+   "name": "How semiconductor chips are made",
+   "line": "From sand to a finished chip, filmed by the companies that do it."
+  },
+  {
+   "id": "robots",
+   "name": "How humanoid robots are designed",
+   "line": "Robots walking, working and learning, shown by the teams that built them."
+  },
+  {
+   "id": "parts",
+   "name": "How robot parts are built and assembled",
+   "line": "Hands, motors, gears and whole robots being put together."
+  },
+  {
+   "id": "factory",
+   "name": "How factories run",
+   "line": "Inside real chip factories and robot production lines."
+  },
+  {
+   "id": "labs",
+   "name": "How engineering laboratories work",
+   "line": "Clean rooms and robot labs of universities and research institutes."
+  },
+  {
+   "id": "machines",
+   "name": "How real machines work",
+   "line": "Lithography machines, etchers, test systems and other hardware, explained by their makers."
+  }
+ ],
+ "videos": [
+  {
+   "id": "Q5paWn7bFg4",
+   "title": "From Sand To Silicon: The Making of a Chip | Intel",
+   "by": "Intel",
+   "channel": "https://www.youtube.com/@Intel",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Intel shows the whole way from sand to a finished chip.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "d9SWNLZvA8g",
+   "title": "Intel: The Making of a Chip with 22nm/3D Transistors | Intel",
+   "by": "Intel",
+   "channel": "https://www.youtube.com/@Intel",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "How Intel makes a 22 nm chip with 3D (FinFET) transistors, step by step.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "bor0qLifjz4",
+   "title": "Chip Manufacturing - How are Microchips made? | Infineon",
+   "by": "Infineon Technologies",
+   "channel": "https://www.youtube.com/@InfineonTechnologiesAG",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Infineon explains how a microchip is made.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "UvluuAIiA50",
+   "title": "GLOBALFOUNDRIES Sand to Silicon",
+   "by": "GlobalFoundries",
+   "channel": "https://www.youtube.com/@globalfoundries",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "factory"
+   ],
+   "about": "GlobalFoundries: from sand to silicon.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "xsQZlHcT91w",
+   "title": "[ENG SUB] Inside Samsung Semiconductor Factory",
+   "by": "Samsung Semiconductor Newsroom",
+   "channel": "https://www.youtube.com/@SamsungSemiconductorGlobal",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "factory"
+   ],
+   "about": "A walk inside a Samsung semiconductor factory, with English subtitles.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "4gt5jM6afj8",
+   "title": "How To Make A Chip",
+   "by": "Applied Materials",
+   "channel": "https://www.youtube.com/@appliedschannel",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "machines"
+   ],
+   "about": "Applied Materials, a maker of chip-making machines, explains how a chip is made.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "TZxD2ePrphY",
+   "title": "Siltronic Animated Wafer Production Process",
+   "by": "Siltronic AG",
+   "channel": "https://www.youtube.com/@SiltronicAg",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Siltronic's animation of how silicon wafers are produced.",
+   "tall": false,
+   "entries": [
+    "czochralski"
+   ]
+  },
+  {
+   "id": "lOm5lTPuMnw",
+   "title": "Siltronic Wafer: Das Herz der Elektronik",
+   "by": "Siltronic AG",
+   "channel": "https://www.youtube.com/@SiltronicAg",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Siltronic about its silicon wafers (in German).",
+   "tall": false,
+   "entries": [
+    "czochralski"
+   ]
+  },
+  {
+   "id": "ApRW5fWgb_8",
+   "title": "Discover:  SMART CUT™, French Tech in your smartphone | CEA-Leti",
+   "by": "CEA",
+   "channel": "https://www.youtube.com/@CEA",
+   "kind": "research",
+   "groups": [
+    "chips"
+   ],
+   "about": "CEA-Leti explains the Smart Cut method for making SOI wafers.",
+   "tall": false,
+   "entries": [
+    "smart-cut"
+   ]
+  },
+  {
+   "id": "xh2rxBuwwW4",
+   "title": "Better together: 30 years of successful partnership with Soitec | CEA Leti",
+   "by": "CEA",
+   "channel": "https://www.youtube.com/@CEA",
+   "kind": "research",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "CEA-Leti and Soitec on 30 years of work together on SOI wafers.",
+   "tall": false,
+   "entries": [
+    "smart-cut"
+   ]
+  },
+  {
+   "id": "MhGT1RKC2fQ",
+   "title": "Wolfspeed Mohawk Valley Fab: First, Largest, and Only 200mm Silicon Carbide Manufacturing Facility",
+   "by": "Wolfspeed, Inc.",
+   "channel": "https://www.youtube.com/@WolfspeedInc",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "factory"
+   ],
+   "about": "Wolfspeed's 200 mm silicon carbide wafer factory in New York State.",
+   "tall": false,
+   "entries": [
+    "sic-wolfspeed"
+   ]
+  },
+  {
+   "id": "GdKbPEVJUyI",
+   "title": "Wolfspeed Mohawk Valley Fab: State-of-the-art Manufacturing Facility",
+   "by": "Wolfspeed, Inc.",
+   "channel": "https://www.youtube.com/@WolfspeedInc",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "A look at the equipment of Wolfspeed's Mohawk Valley factory.",
+   "tall": false,
+   "entries": [
+    "sic-wolfspeed"
+   ]
+  },
+  {
+   "id": "QzDa3f3v1ec",
+   "title": "Wolfspeed silicon carbide materials: Quality at scale",
+   "by": "Wolfspeed, Inc.",
+   "channel": "https://www.youtube.com/@WolfspeedInc",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "How Wolfspeed makes silicon carbide material.",
+   "tall": false,
+   "entries": [
+    "sic-wolfspeed"
+   ]
+  },
+  {
+   "id": "nOufm5sP-4U",
+   "title": "onsemi's Complete Silicon Carbide (SiC) End-to-End Supply Chain",
+   "by": "onsemi",
+   "channel": "https://www.youtube.com/@onsemi",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "factory"
+   ],
+   "about": "onsemi shows its silicon carbide production from crystal to finished part.",
+   "tall": false,
+   "entries": [
+    "sic-wolfspeed"
+   ]
+  },
+  {
+   "id": "cMDBol_ifTA",
+   "title": "Infineon's Groundbreaking 300 mm Power GaN Technology Revolutionizes Industry | Infineon",
+   "by": "Infineon Technologies",
+   "channel": "https://www.youtube.com/@InfineonTechnologiesAG",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Infineon on gallium nitride power chips made on 300 mm wafers.",
+   "tall": false,
+   "entries": [
+    "gan-300"
+   ]
+  },
+  {
+   "id": "Lxh7stAYnac",
+   "title": "Inside the 300mm Fab for Thin Silicon Wafers | Infineon",
+   "by": "Infineon Technologies",
+   "channel": "https://www.youtube.com/@InfineonTechnologiesAG",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "factory"
+   ],
+   "about": "Inside Infineon's 300 mm factory for thin wafers.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "SgWOk46eQTQ",
+   "title": "Infineon's Villach Fab: A Closer Look at Next-Generation Semiconductor Manufacturing | Infineon",
+   "by": "Infineon Technologies",
+   "channel": "https://www.youtube.com/@InfineonTechnologiesAG",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "A closer look at Infineon's factory in Villach, Austria.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "eJTtBV2_7jc",
+   "title": "Virtual Factory Tour: Explore Infineon's Villach Fab in 360° | Infineon",
+   "by": "Infineon Technologies",
+   "channel": "https://www.youtube.com/@InfineonTechnologiesAG",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "Infineon's Villach factory as a 360° tour: turn the view yourself.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "lW5bXNLt5XE",
+   "title": "KUKA Cobots at Infineon: The new way of producing semiconductors in cleanroom environments",
+   "by": "KUKA Group",
+   "channel": "https://www.youtube.com/@KUKARobotGroup",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "machines"
+   ],
+   "about": "KUKA robots handle wafers in an Infineon clean room.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "uTb06c6LP7Y",
+   "title": "EN | 300mm Semiconductor Wafer fab in Dresden",
+   "by": "Bosch Global",
+   "channel": "https://www.youtube.com/@boschglobal",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "Bosch presents its 300 mm wafer factory in Dresden.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "DwkyqNS3cDE",
+   "title": "Welcome to the factory of the future: 360° tour through our wafer fab in Dresden, Germany",
+   "by": "Bosch Global",
+   "channel": "https://www.youtube.com/@boschglobal",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "A 360° tour through the Bosch wafer factory in Dresden.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Fo8TWPomHiQ",
+   "title": "Nicole Scott visits the new Bosch 300mm semiconductor fab in Dresden, Germany",
+   "by": "Bosch Global",
+   "channel": "https://www.youtube.com/@boschglobal",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "A visit to the Bosch wafer factory in Dresden.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "divOKxuYklM",
+   "title": "TSMC Fab Tour",
+   "by": "台積創新館 TSMC Museum of Innovation",
+   "channel": "https://www.youtube.com/@tsmcmuseumofinnovation1205",
+   "kind": "museum",
+   "groups": [
+    "factory",
+    "chips"
+   ],
+   "about": "The TSMC Museum of Innovation takes you through a TSMC factory.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ycyip5q-AF8",
+   "title": "Making progress at TI's 300mm wafer fab in Sherman, Texas",
+   "by": "Texas Instruments",
+   "channel": "https://www.youtube.com/@TexasInstruments",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "Texas Instruments on building its 300 mm wafer factory in Sherman, Texas.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "l6o7VH8lJk4",
+   "title": "ID1 behind the scenes: What it takes to build a semiconductor cleanroom | Micron Technology",
+   "by": "Micron Technology",
+   "channel": "https://www.youtube.com/@MicronTechnology",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "Micron shows what it takes to build a semiconductor clean room.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "drpMOrkvEC0",
+   "title": "Completing the backbone of Micron’s first Idaho fab | Micron Technology",
+   "by": "Micron Technology",
+   "channel": "https://www.youtube.com/@MicronTechnology",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "Building work on Micron's first Idaho factory.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Jv40Viz-KTc",
+   "title": "Behind this Door: Learn about EUV, Intel’s Most Precise, Complex Machine",
+   "by": "Intel Newsroom",
+   "channel": "https://www.youtube.com/@IntelNewsroom",
+   "kind": "maker",
+   "groups": [
+    "machines",
+    "factory"
+   ],
+   "about": "Intel opens the door to its EUV lithography machine.",
+   "tall": false,
+   "entries": [
+    "euv-nxe"
+   ]
+  },
+  {
+   "id": "8jpRADL3BGM",
+   "title": "Take A Sneak Peek Inside an Intel Sub Fab",
+   "by": "Intel Newsroom",
+   "channel": "https://www.youtube.com/@IntelNewsroom",
+   "kind": "maker",
+   "groups": [
+    "factory"
+   ],
+   "about": "The level below the clean room of an Intel factory, full of pumps and pipes.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ONkv4dM6SVM",
+   "title": "Behind this Door: Take a Tour of Two Intel Assembly Test Technology Development Factories",
+   "by": "Intel Newsroom",
+   "channel": "https://www.youtube.com/@IntelNewsroom",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "chips"
+   ],
+   "about": "A tour of two Intel factories where chips are assembled and tested.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "jL7HvnBgrJ4",
+   "title": "Inside Intel’s Technology Research Labs: The Wild Physics of EUV & Photoresists | Intel",
+   "by": "Intel",
+   "channel": "https://www.youtube.com/@Intel",
+   "kind": "maker",
+   "groups": [
+    "labs"
+   ],
+   "about": "Inside Intel's research labs for EUV light and photoresist.",
+   "tall": false,
+   "entries": [
+    "euv-nxe"
+   ]
+  },
+  {
+   "id": "3DMOA3JTrMk",
+   "title": "A sneak peek inside Intel’s supercomputing lab",
+   "by": "Intel Newsroom",
+   "channel": "https://www.youtube.com/@IntelNewsroom",
+   "kind": "maker",
+   "groups": [
+    "labs",
+    "machines"
+   ],
+   "about": "A look inside Intel's supercomputing lab.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "EhCbfJcALtQ",
+   "title": "Inside ASML San Diego: Powering the future with EUV light | ASML US",
+   "by": "ASML",
+   "channel": "https://www.youtube.com/@ASMLcompany",
+   "kind": "maker",
+   "groups": [
+    "machines",
+    "factory"
+   ],
+   "about": "ASML San Diego, where EUV light sources are developed and built.",
+   "tall": false,
+   "entries": [
+    "euv-nxe"
+   ]
+  },
+  {
+   "id": "h_zgURwr6nA",
+   "title": "Unveiling High NA EUV | ASML",
+   "by": "ASML",
+   "channel": "https://www.youtube.com/@ASMLcompany",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "ASML presents its High NA EUV machine.",
+   "tall": false,
+   "entries": [
+    "high-na-euv"
+   ]
+  },
+  {
+   "id": "MfFGRl00LKY",
+   "title": "Inside the machine: How a High NA system generates EUV light | ASML",
+   "by": "ASML",
+   "channel": "https://www.youtube.com/@ASMLcompany",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "How a High NA machine makes EUV light.",
+   "tall": false,
+   "entries": [
+    "high-na-euv"
+   ]
+  },
+  {
+   "id": "v9Pg92cdJa4",
+   "title": "Why is the wafer stage important in High NA EUV lithography? | ASML",
+   "by": "ASML",
+   "channel": "https://www.youtube.com/@ASMLcompany",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "Why the wafer stage matters in High NA EUV lithography.",
+   "tall": false,
+   "entries": [
+    "high-na-euv"
+   ]
+  },
+  {
+   "id": "85hyRm2bJMY",
+   "title": "What does the reticle stage do in a High NA EUV lithography machine? | ASML",
+   "by": "ASML",
+   "channel": "https://www.youtube.com/@ASMLcompany",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "What the reticle stage does in a High NA EUV machine.",
+   "tall": false,
+   "entries": [
+    "high-na-euv"
+   ]
+  },
+  {
+   "id": "U2FLd5FyHuM",
+   "title": "Deutscher Zukunftspreis 2020 für EUV-Lithographie",
+   "by": "Deutscher Zukunftspreis",
+   "channel": "https://www.youtube.com/@DZPdesBundespraesid",
+   "kind": "research",
+   "groups": [
+    "machines"
+   ],
+   "about": "German Future Prize 2020 for the team behind EUV lithography (in German).",
+   "tall": false,
+   "entries": [
+    "zeiss-euv-mirrors"
+   ]
+  },
+  {
+   "id": "XI5Ypy77fVE",
+   "title": "Multi-Patterning Techniques: Enabling Dimensions Beyond Lithography Resolution Limits",
+   "by": "Lam Research",
+   "channel": "https://www.youtube.com/@LamResearchCorp",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "machines"
+   ],
+   "about": "Lam Research explains multi-patterning, a way to print lines finer than the light allows.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "TWibpFrn45U",
+   "title": "Lam Research's Akara Features Breakthrough Innovation in Plasma Etch for the 3D Chipmaking Era",
+   "by": "Lam Research",
+   "channel": "https://www.youtube.com/@LamResearchCorp",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "Lam Research on its Akara plasma etch system.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "1tW_ebhUeIA",
+   "title": "Lam revolutionizes chipmaking with Sense.i™, a groundbreaking etch system",
+   "by": "Lam Research",
+   "channel": "https://www.youtube.com/@LamResearchCorp",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "Lam Research on its Sense.i etch system.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "hglK1cf3meM",
+   "title": "Making High Volume Production of 3D NAND Devices a Reality",
+   "by": "Lam Research",
+   "channel": "https://www.youtube.com/@LamResearchCorp",
+   "kind": "maker",
+   "groups": [
+    "machines",
+    "chips"
+   ],
+   "about": "Lam Research on making 3D NAND memory in large numbers.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "4BZpT_uI7N4",
+   "title": "Advanced 3D NAND Scaling Techniques Explained",
+   "by": "Lam Research",
+   "channel": "https://www.youtube.com/@LamResearchCorp",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Lam Research explains how 3D NAND memory grows taller.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "VSX-tFSwCtE",
+   "title": "Inside the Chip: How Lam Research Solves Advanced Packaging Challenges for the AI Era",
+   "by": "Lam Research",
+   "channel": "https://www.youtube.com/@LamResearchCorp",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "machines"
+   ],
+   "about": "Lam Research on advanced packaging of chips.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "RuSAEUWT6Es",
+   "title": "Catch Japan: Tokyo Electron Introduction Video (English)",
+   "by": "TEL - Tokyo Electron Limited (東京エレクトロン) ",
+   "channel": "https://www.youtube.com/@TELChannel",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "Tokyo Electron, a Japanese maker of chip-making machines, introduces itself.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "5TJvPKOqxSU",
+   "title": "What You Didn't Know About Chip Manufacturing: Inside Global Foundries' Mind-Blowing Process!",
+   "by": "Advantest",
+   "channel": "https://www.youtube.com/@AdvantestInc",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "machines"
+   ],
+   "about": "Advantest, a maker of chip test machines, visits GlobalFoundries.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "1RYfxVdE8PU",
+   "title": "3D X-ray investigation of hybrid bonds",
+   "by": "Excillum",
+   "channel": "https://www.youtube.com/@excillum",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "X-ray pictures in 3D of the joints between two stacked chips.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "pM--zW-beA4",
+   "title": "Discover: wafer-to-wafer hybrid bonding | CEA-Leti",
+   "by": "CEA",
+   "channel": "https://www.youtube.com/@CEA",
+   "kind": "research",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "CEA-Leti shows how two whole wafers are joined copper to copper.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ky0-JlfuuM8",
+   "title": "Discover: die-to-wafer hybrid bonding | CEA-Leti",
+   "by": "CEA",
+   "channel": "https://www.youtube.com/@CEA",
+   "kind": "research",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "CEA-Leti shows how single chips are joined to a wafer.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "x2X9yzNFUnY",
+   "title": "Dive into world-class semiconductor cleanroom | CEA-Leti",
+   "by": "CEA",
+   "channel": "https://www.youtube.com/@CEA",
+   "kind": "research",
+   "groups": [
+    "labs"
+   ],
+   "about": "Inside the clean room of CEA-Leti in Grenoble, France.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "TRNPu1XgUNM",
+   "title": "Amkor and the Semiconductor Industry Overview",
+   "by": "AmkorTechnology",
+   "channel": "https://www.youtube.com/@AmkorTechnology",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "factory"
+   ],
+   "about": "Amkor explains packaging and testing, the last steps of chip making.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "bhQSy2wFjuI",
+   "title": "One-Team Spirit: SK hynix's Journey to HBM Leadership",
+   "by": "SK하이닉스 [SK hynix]",
+   "channel": "https://www.youtube.com/@SKhynix",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "SK hynix on the road to its HBM memory.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "-RHTfdrX_ME",
+   "title": "KIOXIA Memory Technology - BiCS FLASH™ 3D Flash Memory Concept",
+   "by": "KIOXIA-JP",
+   "channel": "https://www.youtube.com/@KIOXIA-JP",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "KIOXIA explains its BiCS FLASH 3D memory.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "pKJh4U4tlPA",
+   "title": "From research initiative to global chip lab | The history of imec",
+   "by": "imec",
+   "channel": "https://www.youtube.com/@imec_int",
+   "kind": "research",
+   "groups": [
+    "labs"
+   ],
+   "about": "How the research centre imec in Belgium grew.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "SiW8ZsalYIQ",
+   "title": "Behind the science in Stanford’s Nanopatterning Cleanroom",
+   "by": "Stanford",
+   "channel": "https://www.youtube.com/@stanford",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "Stanford's clean room for patterns a few nanometres wide.",
+   "tall": false,
+   "entries": [
+    "ebeam"
+   ]
+  },
+  {
+   "id": "zUUxTWSwDY4",
+   "title": "Flexible Cleanroom Lab Tour, General Lab Safety Tour",
+   "by": "nano@stanford",
+   "channel": "https://www.youtube.com/@nanostanford",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "A safety tour of a Stanford clean room lab: what every new user must know.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "TVuXT7b4JgM",
+   "title": "Nanopatterning Cleanroom Safety Tour - SNSF",
+   "by": "nano@stanford",
+   "channel": "https://www.youtube.com/@nanostanford",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "Safety tour of Stanford's nanopatterning clean room.",
+   "tall": false,
+   "entries": [
+    "ebeam"
+   ]
+  },
+  {
+   "id": "op746os6eRI",
+   "title": "The UC Santa Barbara Nanofab: An Innovation Center",
+   "by": "The UCSB Robert Mehrabian College of Engineering ",
+   "channel": "https://www.youtube.com/@UCSBCollegeofEngineering",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "The nanofabrication facility of UC Santa Barbara.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ZCEIiFUHQSE",
+   "title": "Oski visits Marvell Nanofabrication Lab",
+   "by": "Berkeley Engineering",
+   "channel": "https://www.youtube.com/@BerkeleyEngineering",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "A visit to the Marvell Nanofabrication Laboratory at UC Berkeley.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "tRQdQWzzUbw",
+   "title": "MIT.nano: Innovation",
+   "by": "Massachusetts Institute of Technology (MIT)",
+   "channel": "https://www.youtube.com/@mit",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "MIT.nano, the nanotechnology building of MIT.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "qCX2iEi5X1o",
+   "title": "Virtual Tech Reunions: MIT Virtual Campus Tour: MIT.nano",
+   "by": "MIT Alumni Association",
+   "channel": "https://www.youtube.com/@mitalumni",
+   "kind": "university",
+   "groups": [
+    "labs"
+   ],
+   "about": "A virtual campus tour of MIT.nano.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Atub7bHvF0Q",
+   "title": "Virtual Lab Tour: Nano-fabrication Hub, Clean Room Facility at TIFR Hyderabad",
+   "by": "TIFR Hyderabad",
+   "channel": "https://www.youtube.com/@TIFRH_buzz",
+   "kind": "research",
+   "groups": [
+    "labs"
+   ],
+   "about": "The clean room and nanofabrication hub of TIFR Hyderabad, India.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "NrLQhaZ0IsE",
+   "title": "Fabrication Process of Single crystalline Silicon",
+   "by": "IIT Roorkee July 2018",
+   "channel": "https://www.youtube.com/@IITRoorkeeJuly",
+   "kind": "university",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "A lecture of IIT Roorkee, India, on growing single-crystal silicon.",
+   "tall": false,
+   "entries": [
+    "czochralski"
+   ]
+  },
+  {
+   "id": "O7iwkKFAKzs",
+   "title": "Into The Clean Room",
+   "by": "NASA's Kennedy Space Center",
+   "channel": "https://www.youtube.com/@NASAKennedy",
+   "kind": "agency",
+   "groups": [
+    "labs"
+   ],
+   "about": "NASA's Kennedy Space Center explains a clean room.",
+   "tall": false,
+   "entries": [
+    "cleanroom-sandia"
+   ]
+  },
+  {
+   "id": "ynYREYmjA1U",
+   "title": "Building a Clean Dream Machine for Space",
+   "by": "NASA Jet Propulsion Laboratory",
+   "channel": "https://www.youtube.com/@NASAJPL",
+   "kind": "agency",
+   "groups": [
+    "labs"
+   ],
+   "about": "NASA JPL on building spacecraft in a clean room.",
+   "tall": false,
+   "entries": [
+    "cleanroom-sandia"
+   ]
+  },
+  {
+   "id": "LRJZtuqCoMw",
+   "title": "The Genesis of the Transistor, with Bonus Introduction - AT&T Archives",
+   "by": "AT&T Tech Channel",
+   "channel": "https://www.youtube.com/@ATTTechChannel",
+   "kind": "museum",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "AT&T Archives film about the invention of the transistor.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "JnSS5qI3Cwo",
+   "title": "AT&T Archives: A Microprocessor for the Information Age",
+   "by": "AT&T Tech Channel",
+   "channel": "https://www.youtube.com/@ATTTechChannel",
+   "kind": "museum",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "AT&T Archives film about the design of an early microprocessor.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "rF3FWHQa-wM",
+   "title": "Jack Kilby and the chip that changed the world",
+   "by": "Texas Instruments",
+   "channel": "https://www.youtube.com/@TexasInstruments",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Texas Instruments on Jack Kilby and the first integrated circuit.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "aaSmQVjJprg",
+   "title": "Building the Future: The Planar Integrated Circuit",
+   "by": "Computer History Museum",
+   "channel": "https://www.youtube.com/@ComputerHistory",
+   "kind": "museum",
+   "groups": [
+    "chips"
+   ],
+   "about": "The Computer History Museum on the planar integrated circuit.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "j00AULJLCNo",
+   "title": "Intel 4004 Microprocessor 35th Anniversary",
+   "by": "Computer History Museum",
+   "channel": "https://www.youtube.com/@ComputerHistory",
+   "kind": "museum",
+   "groups": [
+    "chips"
+   ],
+   "about": "The people behind the Intel 4004 microprocessor, recorded at its 35th anniversary.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "4XxYtJnMeVw",
+   "title": "Intel 4004 / MCS-4 50th Anniversary Celebration",
+   "by": "Computer History Museum",
+   "channel": "https://www.youtube.com/@ComputerHistory",
+   "kind": "museum",
+   "groups": [
+    "chips"
+   ],
+   "about": "50 years of the Intel 4004 at the Computer History Museum.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "WnixQGx4aIY",
+   "title": "How Nanosheet Technology is Innovating Semiconductors | Huiming Bu",
+   "by": "Falling Walls Foundation",
+   "channel": "https://www.youtube.com/@FallingWallsFoundation",
+   "kind": "research",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "Huiming Bu of IBM Research explains nanosheet transistors.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "FsxthdQ_sL4",
+   "title": "Inside a Google Cloud TPU Data Center",
+   "by": "Google Cloud",
+   "channel": "https://www.youtube.com/@googlecloud",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "Inside a Google data centre full of TPU chips.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "zDAYZU4A3w0",
+   "title": "Google Data Center 360° Tour",
+   "by": "Google Cloud Tech",
+   "channel": "https://www.youtube.com/@googlecloudtech",
+   "kind": "maker",
+   "groups": [
+    "machines"
+   ],
+   "about": "A 360° tour of a Google data centre.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ViBWRctuDV4",
+   "title": "Behind the scenes of the Cerebras engineering team that built the CS-4",
+   "by": "Cerebras ",
+   "channel": "https://www.youtube.com/@Cerebras",
+   "kind": "maker",
+   "groups": [
+    "labs",
+    "machines"
+   ],
+   "about": "The Cerebras engineers who built the CS-4 computer.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "27VRdI2BGWg",
+   "title": "IBM's POWER10 Processor - William Starke & Brian W. Thompto, IBM",
+   "by": "OpenPOWER Foundation",
+   "channel": "https://www.youtube.com/@openpowerfoundation3896",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Two IBM engineers present the POWER10 processor.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "3TYVqodc8w4",
+   "title": "Supercomputer Fugaku and its Processor A64FX, AHUG SC'20",
+   "by": "ARM HPC User Group",
+   "channel": "https://www.youtube.com/@armhpcusergroup",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "machines"
+   ],
+   "about": "Fujitsu presents the Fugaku supercomputer and its A64FX processor.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "IASlQ9kjRRA",
+   "title": "Arm Education in Conversation with Sophie Wilson",
+   "by": "Arm®",
+   "channel": "https://www.youtube.com/@arm",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Arm talks with Sophie Wilson, who designed the first ARM instruction set.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "zvQ-2onciJM",
+   "title": "Introducing Raspberry Pi Pico 2, our new $5 microcontroller board, on sale now",
+   "by": "Raspberry Pi",
+   "channel": "https://www.youtube.com/@raspberrypi",
+   "kind": "maker",
+   "groups": [
+    "chips",
+    "machines"
+   ],
+   "about": "Raspberry Pi introduces the Pico 2 board with the RP2350 chip.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "EczW2IWdnOM",
+   "title": "[FOSSi Dial-Up] Tim Ansell - Skywater PDK: Fully open source manufacturable PDK for a 130nm process",
+   "by": "FOSSi Foundation",
+   "channel": "https://www.youtube.com/@FOSSiFoundation",
+   "kind": "community",
+   "groups": [
+    "chips"
+   ],
+   "about": "Tim Ansell presents the open design kit for SkyWater's 130 nm process.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "mD-njD2QKN0",
+   "title": "Archive: Instruction Sets Want To Be Free: A Case for RISC-V",
+   "by": "UW Video",
+   "channel": "https://www.youtube.com/@UWVideo",
+   "kind": "university",
+   "groups": [
+    "chips"
+   ],
+   "about": "Why instruction sets should be free: the case for RISC-V, a talk at the University of Washington.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "VWJrb3MP38A",
+   "title": "RISC-V is Inevitable (Krste Asanović - University of California, Berkeley)",
+   "by": "Instituto de Computação - UNICAMP",
+   "channel": "https://www.youtube.com/@UnicampIC",
+   "kind": "university",
+   "groups": [
+    "chips"
+   ],
+   "about": "Krste Asanović of UC Berkeley about RISC-V, a talk at UNICAMP, Brazil.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "CmGIJMYwWNw",
+   "title": "SiFive's mission, journey, and the origins of RISC-V, as told by co-inventor Dr. Krste Asanovic",
+   "by": "SiFive",
+   "channel": "https://www.youtube.com/@SiFiveInc",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Krste Asanović, co-inventor of RISC-V, on how it began.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "72N7YeRoVHk",
+   "title": "MOUSHIK IS BORN - An Indigenous RISC-V Microprocessor of the SHAKTI family, IIT Madras",
+   "by": "Shakti Processor",
+   "channel": "https://www.youtube.com/@shaktiprocessor816",
+   "kind": "university",
+   "groups": [
+    "chips"
+   ],
+   "about": "MOUSHIK, a RISC-V processor of the SHAKTI family designed at IIT Madras, India.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "HjYdUx9LPTA",
+   "title": "IIT Madras & ISRO Achieve a Major Milestone: India’s First Aerospace-Grade SHAKTI Semiconductor Chip",
+   "by": "IIT Madras",
+   "channel": "https://www.youtube.com/@IITMadrasOfficial",
+   "kind": "university",
+   "groups": [
+    "chips",
+    "labs"
+   ],
+   "about": "A SHAKTI chip made by IIT Madras together with ISRO.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "AuO-pQbbZCE",
+   "title": "Introducing ESP32-C3 and ESP32-S3",
+   "by": "Espressif Systems",
+   "channel": "https://www.youtube.com/@EspressifSystems",
+   "kind": "maker",
+   "groups": [
+    "chips"
+   ],
+   "about": "Espressif introduces the ESP32-C3 and ESP32-S3 chips.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Evgo6pquTNA",
+   "title": "RISC-V Days Tokyo 2021Spring ”Introducing the ESP32-C3, a RISC-V-based WiFi/BTLE SoC” Jeroen Domburg",
+   "by": "RISC-V Alliance Japan",
+   "channel": "https://www.youtube.com/@risc-valliancejapan2988",
+   "kind": "community",
+   "groups": [
+    "chips"
+   ],
+   "about": "An Espressif engineer presents the RISC-V chip ESP32-C3.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "DeACKzFL_Bk",
+   "title": "2009 WABIAN-2R: Walking with Heel-Contact and Toe-Off Motion with Human-like Foot Mechanism",
+   "by": "Atsuo Takanishi",
+   "channel": "https://www.youtube.com/@TakanishiLab",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "WABIAN-2R of Waseda University walks with heel contact and toe-off, like a person.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "o78bOwRlOck",
+   "title": "2010 WABIAN-2R: Walking Experiment Walking on Slope",
+   "by": "Atsuo Takanishi",
+   "channel": "https://www.youtube.com/@TakanishiLab",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "WABIAN-2R walks on a slope.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "lFbZ4N_0tV8",
+   "title": "2009 WABIAN-2R: Walking Experiment Walking Outdoors",
+   "by": "Atsuo Takanishi",
+   "channel": "https://www.youtube.com/@TakanishiLab",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "WABIAN-2R walks outdoors.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ARpd5J5gDMk",
+   "title": "【HRP-5P】Humanoid Robot【産総研公式】",
+   "by": "産総研チャンネル",
+   "channel": "https://www.youtube.com/@aistchannel",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "AIST's HRP-5P puts up a plasterboard wall by itself.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "YvbAqw0sk6M",
+   "title": "HRP-4C Miim's Human-like Walking",
+   "by": "産総研チャンネル",
+   "channel": "https://www.youtube.com/@aistchannel",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "HRP-4C walks with a human-like step.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "qBqmKnOmJSY",
+   "title": "T-HR3説明映像",
+   "by": "トヨタ自動車コーポレート",
+   "channel": "https://www.youtube.com/@ToyotaGlobalNewsJP",
+   "kind": "maker",
+   "groups": [
+    "robots",
+    "machines"
+   ],
+   "about": "Toyota explains T-HR3, a humanoid moved by a person in a control chair.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "QWEFLGoaobk",
+   "title": "T-HR3説明映像 B-roll",
+   "by": "トヨタ自動車コーポレート",
+   "channel": "https://www.youtube.com/@ToyotaGlobalNewsJP",
+   "kind": "maker",
+   "groups": [
+    "robots",
+    "machines"
+   ],
+   "about": "More pictures of Toyota's T-HR3 at work.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "PomkJ4l9CMU",
+   "title": "[DRC 2015] Team KAIST Full Video",
+   "by": "HuboLab KAIST",
+   "channel": "https://www.youtube.com/@HuboLabKAIST",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "Team KAIST's full run at the DARPA Robotics Challenge 2015.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Dd3pMeAnl8c",
+   "title": "DARPA Robotics Challenge - Team KAIST 8tasks preparation video",
+   "by": "HuboLab KAIST",
+   "channel": "https://www.youtube.com/@HuboLabKAIST",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "Team KAIST practises the eight tasks of the DARPA Robotics Challenge.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "6qZxYnsa2k8",
+   "title": "DRC-Hubo takes its first steps and spins at the UMass Lowell NERVE Center",
+   "by": "UMass Lowell Robotics Lab",
+   "channel": "https://www.youtube.com/@UMLrobotics",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "A DRC-Hubo takes its first steps in a robot test hall in the USA.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "rVlhMGQgDkY",
+   "title": "Atlas, The Next Generation",
+   "by": "Boston Dynamics",
+   "channel": "https://www.youtube.com/@BostonDynamics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Boston Dynamics' Atlas of 2016 walks in snow and gets up after a fall.",
+   "tall": false,
+   "entries": [
+    "atlas-hydraulic"
+   ]
+  },
+  {
+   "id": "tF4DML7FIWk",
+   "title": "Atlas | Partners in Parkour",
+   "by": "Boston Dynamics",
+   "channel": "https://www.youtube.com/@BostonDynamics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Two hydraulic Atlas robots run a parkour course.",
+   "tall": false,
+   "entries": [
+    "atlas-hydraulic"
+   ]
+  },
+  {
+   "id": "-e1_QhJ1EhQ",
+   "title": "Atlas Gets a Grip | Boston Dynamics",
+   "by": "Boston Dynamics",
+   "channel": "https://www.youtube.com/@BostonDynamics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Atlas picks up, carries and throws objects.",
+   "tall": false,
+   "entries": [
+    "atlas-hydraulic"
+   ]
+  },
+  {
+   "id": "29ECwExc-_M",
+   "title": "All New Atlas | Boston Dynamics",
+   "by": "Boston Dynamics",
+   "channel": "https://www.youtube.com/@BostonDynamics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "The first look at the all-electric Atlas.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "F_7IPm7f1vI",
+   "title": "Atlas Goes Hands On",
+   "by": "Boston Dynamics",
+   "channel": "https://www.youtube.com/@BostonDynamics",
+   "kind": "maker",
+   "groups": [
+    "robots",
+    "factory"
+   ],
+   "about": "The electric Atlas moves engine covers by itself.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "vfDXzkFHnz0",
+   "title": "Space Station Live: Robonaut, the Humanoid Robot",
+   "by": "NASA Johnson",
+   "channel": "https://www.youtube.com/@ReelNASA",
+   "kind": "agency",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "NASA on Robonaut, the humanoid on the space station.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "V2MEFDalpZw",
+   "title": "Assembling NASA's Valkyrie robot",
+   "by": "MIT CSAIL",
+   "channel": "https://www.youtube.com/@MITCSAIL",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "parts",
+    "labs"
+   ],
+   "about": "MIT CSAIL puts NASA's Valkyrie robot together.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "MkZWjgzhCrs",
+   "title": "NASA Valkyrie Mechatronic Development - UT Austin Contributions on Design",
+   "by": "UT Human Centered Robotics Lab",
+   "channel": "https://www.youtube.com/@HCRLaboratory",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "parts",
+    "labs"
+   ],
+   "about": "How the arms and actuators of NASA's Valkyrie were developed, by UT Austin.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "AjSP8iZyhTE",
+   "title": "Initial Progress with Edinburgh's Valkyrie robot",
+   "by": "Edinburgh Valkyrie",
+   "channel": "https://www.youtube.com/@edinburghvalkyrie1186",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "First steps of the Valkyrie robot at the University of Edinburgh.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "HfUHrl8-59c",
+   "title": "iCub - First Steps of the IIT Compliant Humanoid Robot: Preliminary Dynamic Walking Experiments",
+   "by": "Istituto Italiano di Tecnologia",
+   "channel": "https://www.youtube.com/@IITVideos",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "First steps of an iCub with springs in its legs.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Fb_R6IDDU4A",
+   "title": "iCub Reactive Walking",
+   "by": "Istituto Italiano di Tecnologia",
+   "channel": "https://www.youtube.com/@IITVideos",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "iCub keeps walking when it is pushed.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "VrPBSSQEr3A",
+   "title": "iCub balancing on one foot while interacting with humans",
+   "by": "iCub HumanoidRobot",
+   "channel": "https://www.youtube.com/@robotcub",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "iCub balances on one foot while a person touches it.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "QQG_kwMi3o0",
+   "title": "Online Non-linear Centroidal MPC for Humanoid Robots Payload Carrying with Force Parametrization",
+   "by": "Artificial and Mechanical Intelligence",
+   "channel": "https://www.youtube.com/@IIT-AMI",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "A robot walks while carrying a load, by the lab behind ergoCub.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "7UectbjusCI",
+   "title": "WALK-MAN operating in a damaged building",
+   "by": "Istituto Italiano di Tecnologia",
+   "channel": "https://www.youtube.com/@IITVideos",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "WALK-MAN works in a damaged building.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "kZzwVwzAWME",
+   "title": "IIT robot WALKMAN ready for the DARPA Robotics Challenge 2015",
+   "by": "Istituto Italiano di Tecnologia",
+   "channel": "https://www.youtube.com/@IITVideos",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "WALK-MAN before the DARPA Robotics Challenge 2015.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "kmv6I5r1Rik",
+   "title": "Virtual Lab Tour with the DLR Humanoid Robot TORO – Humanoids2020",
+   "by": "DLR RM",
+   "channel": "https://www.youtube.com/@DLRRMC",
+   "kind": "research",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "A tour of the DLR laboratory with the humanoid TORO.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "LBeml9AmTT4",
+   "title": "Control Applications of TORO - a Torque Controlled Humanoid Robot",
+   "by": "DLR RM",
+   "channel": "https://www.youtube.com/@DLRRMC",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "What torque control lets TORO do.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "TqvW_6PmBIA",
+   "title": "DLR crawler robot meets Justin and Hand-Arm-System",
+   "by": "DLR",
+   "channel": "https://www.youtube.com/@DLRde",
+   "kind": "research",
+   "groups": [
+    "robots",
+    "parts"
+   ],
+   "about": "DLR's robot Justin and the Hand Arm System.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "cNkQT2SUegE",
+   "title": "The Humanoid Robot Lola walks Outside",
+   "by": "TUM Chair of Applied Mechanics",
+   "channel": "https://www.youtube.com/@AppliedMechanicsTUM",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "LOLA of TU Munich walks outside.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "VceqNJucPiw",
+   "title": "Vision System of Humanoid Robot LOLA: Platforms and Dynamic Obstacles",
+   "by": "TUM Chair of Applied Mechanics",
+   "channel": "https://www.youtube.com/@AppliedMechanicsTUM",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "How LOLA sees platforms and moving obstacles.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "pmtKv8VEItY",
+   "title": "The humanoid robot LOLA walks over uneven terrain without using visual information",
+   "by": "TUM Chair of Applied Mechanics",
+   "channel": "https://www.youtube.com/@AppliedMechanicsTUM",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "LOLA walks over uneven ground without using its cameras.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "5BEVluiEqcI",
+   "title": "ARMAR-6: A Collaborative Humanoid Robot for Industrial Environments",
+   "by": "HumanoidRobots",
+   "channel": "https://www.youtube.com/@HumanoidRobots",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "factory"
+   ],
+   "about": "KIT's ARMAR-6, made to help technicians in a warehouse.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "6cDgVrwchSg",
+   "title": "ARMAR-6: Collaborative Humanoid Robot that Recognizes the Need of Help and Provides Assistance",
+   "by": "HumanoidRobots",
+   "channel": "https://www.youtube.com/@HumanoidRobots",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "ARMAR-6 notices that a person needs help and gives it.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "SxdNvP2jKcc",
+   "title": "TALOS: High Performance humanoid robot",
+   "by": "PALRobotics",
+   "channel": "https://www.youtube.com/@PALRobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "PAL Robotics presents TALOS.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "lX6Q0zgFut0",
+   "title": "TALOS  - Torque Controlled Balancing",
+   "by": "PALRobotics",
+   "channel": "https://www.youtube.com/@PALRobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "TALOS keeps its balance with torque control.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "oRplPT4IIWc",
+   "title": "PAL Robotics | In a nutshell",
+   "by": "PALRobotics",
+   "channel": "https://www.youtube.com/@PALRobotics",
+   "kind": "maker",
+   "groups": [
+    "robots",
+    "parts"
+   ],
+   "about": "PAL Robotics, a robot maker in Barcelona, in short.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "nNbj2G3GmAo",
+   "title": "NAO Next Gen : the new robot of Aldebaran Robotics",
+   "by": "NAO by Maxtronics",
+   "channel": "https://www.youtube.com/@MaxtronicsRobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "The NAO robot of Aldebaran.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "lqlyxg1-gE0",
+   "title": "Meet Pepper, the Friendly Humanoid Robot",
+   "by": "IEEE Spectrum",
+   "channel": "https://www.youtube.com/@ieeespectrum",
+   "kind": "press",
+   "groups": [
+    "robots"
+   ],
+   "about": "IEEE Spectrum meets Pepper.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "52Lqz3xDBvc",
+   "title": "Time lapse of Poppy humanoid's assembly",
+   "by": "Poppy Project",
+   "channel": "https://www.youtube.com/@PoppyprojectOrgVideos",
+   "kind": "research",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "The 3D-printed Poppy humanoid is put together, as a time lapse.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "H4Z09edx52E",
+   "title": "InMoov Amazing First 3D printed robot Open Source",
+   "by": "gael langevin",
+   "channel": "https://www.youtube.com/@hairygael",
+   "kind": "community",
+   "groups": [
+    "robots",
+    "parts"
+   ],
+   "about": "InMoov, the open-source robot that anyone can print.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "b3O45Gr71bk",
+   "title": "InMoov shows his back. 3D print robotic",
+   "by": "gael langevin",
+   "channel": "https://www.youtube.com/@hairygael",
+   "kind": "community",
+   "groups": [
+    "parts"
+   ],
+   "about": "The inside of InMoov's back.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "zsFpiawg-sA",
+   "title": "Reachy is back...and it's mobile!",
+   "by": "Pollen Robotics",
+   "channel": "https://www.youtube.com/@PollenRobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Reachy of Pollen Robotics on a mobile base.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "tn1uSz6YseI",
+   "title": "NimbRo-OP Humanoid TeenSize Open Platform Robot",
+   "by": "nimbro",
+   "channel": "https://www.youtube.com/@nimbro",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "NimbRo-OP, an open robot platform of the University of Bonn.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "gtJXGo8WEMY",
+   "title": "RoboCup 2024 Humanoid AdultSize Semifinal: NimbRo vs. Tsinghua Hephaestus",
+   "by": "nimbro",
+   "channel": "https://www.youtube.com/@nimbro",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "Two adult-size humanoid teams play football at RoboCup 2024.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "isMC56j8we4",
+   "title": "RoboCup Soccer 2023 Humanoid AdultSize Semifinal: NimbRo vs. RoMeLa (ARTEMIS)",
+   "by": "nimbro",
+   "channel": "https://www.youtube.com/@nimbro",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "NimbRo plays against ARTEMIS at RoboCup 2023.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "HqZa0LVjk2Y",
+   "title": "[ROBOTIS OP3] 두발로 걷는 로봇(ROBOT) 휴머노이드",
+   "by": "ROBOTIS",
+   "channel": "https://www.youtube.com/@ROBOTISCHANNEL",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "ROBOTIS shows its walking robot OP3 (in Korean).",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "f5L7phEXBws",
+   "title": "AI Sapiens #3: Your Humanoid in 7 days",
+   "by": "ROBOTIS OpenSourceTeam",
+   "channel": "https://www.youtube.com/@ROBOTISOpenSourceTeam",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "ROBOTIS: a humanoid built in seven days.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "eFRftVHCwUs",
+   "title": "ROBOTIS HUMANOID AI Sapiens",
+   "by": "ROBOTIS",
+   "channel": "https://www.youtube.com/@ROBOTISCHANNEL",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "ROBOTIS presents its humanoid AI Sapiens.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "oE1fM2MrsxQ",
+   "title": "DYNAMIXEL-P - Official Teaser",
+   "by": "ROBOTIS",
+   "channel": "https://www.youtube.com/@ROBOTISCHANNEL",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "machines"
+   ],
+   "about": "DYNAMIXEL-P, a motor, gearbox and controller in one housing.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "CBF75M3Q2Zw",
+   "title": "[ROBOTIS] DYNAMIXEL-Y Video",
+   "by": "ROBOTIS",
+   "channel": "https://www.youtube.com/@ROBOTISCHANNEL",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "machines"
+   ],
+   "about": "DYNAMIXEL-Y, a drive for robot joints.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "479Xay-Ulrs",
+   "title": "Harmonic Drive® Strain Wave Gear: Functional Principle | The Original",
+   "by": "Harmonic Drive SE",
+   "channel": "https://www.youtube.com/@HarmonicDriveSE",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "machines"
+   ],
+   "about": "How a strain wave gear works, explained by its maker.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "3mWemlMEzFk",
+   "title": "Harmonic Drive® strain wave gear - zero backlash",
+   "by": "Harmonic Drive LLC",
+   "channel": "https://www.youtube.com/@HarmonicDriveLLC",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "machines"
+   ],
+   "about": "Why a strain wave gear has no play between its teeth.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "C6Qc_z_oJ80",
+   "title": "Inside Harmonic Drive’s Strain Wave Gearing & New Actuator Line | Automate 2025 Demo",
+   "by": "Harmonic Drive LLC",
+   "channel": "https://www.youtube.com/@HarmonicDriveLLC",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "machines"
+   ],
+   "about": "Inside strain wave gears and new robot drives.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "OyoYNqJUxCE",
+   "title": "Schaeffler | Force Feedback Actuator",
+   "by": "Schaeffler Group",
+   "channel": "https://www.youtube.com/@schaeffler",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "machines"
+   ],
+   "about": "Schaeffler shows a drive that feels force.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "CrcCa4g-xQc",
+   "title": "ARTEMIS, the next generation humanoid robot from RoMeLa",
+   "by": "RoMeLa",
+   "channel": "https://www.youtube.com/@DennisHongRobot",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "ARTEMIS, a humanoid of the RoMeLa lab at UCLA.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ZmtE0E42KQ8",
+   "title": "ARTEMIS humanoid robot taking a walk indoors",
+   "by": "RoMeLa",
+   "channel": "https://www.youtube.com/@DennisHongRobot",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "ARTEMIS takes a walk indoors.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "_mQJw8VhZ7w",
+   "title": "Nadia - A Next Generation Humanoid Robot",
+   "by": "IHMC Robotics",
+   "channel": "https://www.youtube.com/@IHMCRobotics",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "IHMC presents its humanoid Nadia.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "aM-qb1yd5mU",
+   "title": "Nadia Push Recovery with Cross-Over Steps",
+   "by": "IHMC Robotics",
+   "channel": "https://www.youtube.com/@IHMCRobotics",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "Nadia keeps its balance with a cross-over step.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "-3jMROamWpk",
+   "title": "The MIT Humanoid Robot: Design, Motion Planning, and Control ForAcrobatic Behaviors",
+   "by": "Matthew Chignoli",
+   "channel": "https://www.youtube.com/@matthewchignoli1818",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "The MIT Humanoid: design and motion planning, by one of its authors.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "FKSQG4IC1qE",
+   "title": "Humanoid Robots at MIT CSAIL’s Living Lab: Real-World Skills & Deployment",
+   "by": "MIT CSAIL Alliances",
+   "channel": "https://www.youtube.com/@CSAIL_Alliances",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "Humanoid robots in a lab of MIT CSAIL.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "z4POaLPRRhE",
+   "title": "Human-Like Walking and Whole-Body Control of Torobo Humanoid",
+   "by": "Tokyo Robotics",
+   "channel": "https://www.youtube.com/@tokyorobotics9622",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Torobo of Tokyo Robotics walks and moves its whole body.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "P03Hi4ytxuQ",
+   "title": "Surena IV Robot Demonstration",
+   "by": "IEEE Spectrum",
+   "channel": "https://www.youtube.com/@ieeespectrum",
+   "kind": "press",
+   "groups": [
+    "robots"
+   ],
+   "about": "IEEE Spectrum shows Surena IV of the University of Tehran.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "514IZJENQ3s",
+   "title": "Announcing RoboFab, World's First Factory for Humanoid Robots",
+   "by": "Agility",
+   "channel": "https://www.youtube.com/@AgilityRobotics",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "robots"
+   ],
+   "about": "Agility announces RoboFab, its factory for humanoid robots.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "DdojWYOK0Nc",
+   "title": "Cassie Sets World Record for 100M Run",
+   "by": "Agility",
+   "channel": "https://www.youtube.com/@AgilityRobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Cassie runs 100 metres.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "cpraXaw7dyc",
+   "title": "Optimus - Gen 2 | Tesla",
+   "by": "Tesla",
+   "channel": "https://www.youtube.com/@tesla",
+   "kind": "maker",
+   "groups": [
+    "robots",
+    "parts"
+   ],
+   "about": "Tesla's Optimus Gen 2, with its new hands and feet.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "bCkl9hIEb6k",
+   "title": "Advancing with Humanoid Robots in Productions 🦾🤖",
+   "by": "BMW Group",
+   "channel": "https://www.youtube.com/@BMWGroup",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "robots"
+   ],
+   "about": "A humanoid robot at work in BMW's Spartanburg factory.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "2QAcz8IUh2A",
+   "title": "GXO & Apptronik",
+   "by": "GXO",
+   "channel": "https://www.youtube.com/@GXOLogistics",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "robots"
+   ],
+   "about": "Apptronik's robot Apollo in a GXO warehouse project.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "bUrLuUxv9gE",
+   "title": "Introducing NEO Beta | A Humanoid Robot for the Home",
+   "by": "1X",
+   "channel": "https://www.youtube.com/@1X-tech",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "1X shows NEO Beta, a humanoid for the home.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "GtPs_ygfaEA",
+   "title": "Introducing Unitree H1: Its First General-purpose Humanoid Robot| Embodied AI Price below $90k",
+   "by": "Unitree Robotics",
+   "channel": "https://www.youtube.com/@unitreerobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Unitree introduces the H1.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "83ShvgtyFAg",
+   "title": "Unitree H1 Breaking humanoid robot speed world record [full-size humanoid] Evolution V3.0",
+   "by": "Unitree Robotics",
+   "channel": "https://www.youtube.com/@unitreerobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Unitree's H1 runs at its speed record.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "GzX1qOIO1bE",
+   "title": "Unitree Introducing | Unitree G1 Humanoid Agent | AI Avatar | Price from $16K",
+   "by": "Unitree Robotics",
+   "channel": "https://www.youtube.com/@unitreerobotics",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Unitree introduces the smaller G1.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "UCt7qPpTt-g",
+   "title": "UBTECH Humanoid Robot Walker S: Workstation Assistant in EV Production Line",
+   "by": "UBTECH Robotics",
+   "channel": "https://www.youtube.com/@ubtechrobotics",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "robots"
+   ],
+   "about": "UBTECH's Walker S helps on a car assembly line.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "MCbGeC-kuBM",
+   "title": "UBTECH Humanoid Robot Walker S Lite: Working in Zeekr Intelligent Factory",
+   "by": "UBTECH Robotics",
+   "channel": "https://www.youtube.com/@ubtechrobotics",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "robots"
+   ],
+   "about": "UBTECH's Walker S Lite in a Zeekr car factory.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "nzflxCHT4vw",
+   "title": "UBTECH Walker S2 - World’s First Mass Delivery of Humanoid Robots",
+   "by": "UBTECH Robotics",
+   "channel": "https://www.youtube.com/@ubtechrobotics",
+   "kind": "maker",
+   "groups": [
+    "factory",
+    "robots"
+   ],
+   "about": "UBTECH on its first large delivery of Walker S2 robots.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "IPukuYb9xWw",
+   "title": "Ameca Humanoid Robot AI Platform",
+   "by": "Engineered Arts",
+   "channel": "https://www.youtube.com/@EngineeredArtsLtd",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Engineered Arts presents Ameca.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "yBmrS5gyAdg",
+   "title": "Meet Sophia the Robot",
+   "by": "Hanson Robotics Limited",
+   "channel": "https://www.youtube.com/@HansonRoboticsLimited",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "Hanson Robotics introduces Sophia.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "nFMRb1SCs1Q",
+   "title": "Antagonist Inhibition Control Based on Human Reciprocal Innervation (RA-L 2017)",
+   "by": "JSK / EVARL / Kento Kawaharazuka",
+   "channel": "https://www.youtube.com/@kkawaharazuka",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "Muscles that pull against each other: control work for a musculoskeletal humanoid in Tokyo.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "UF4TKJ6GXOA",
+   "title": "Flexibility is the Key to a Good “Workout,” for Human-Resembling Robots",
+   "by": "AAAS_org",
+   "channel": "https://www.youtube.com/@AAAS_org",
+   "kind": "research",
+   "groups": [
+    "robots",
+    "parts"
+   ],
+   "about": "The science society AAAS on robots with a human-like skeleton and muscles.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "w3TGMjJLOl8",
+   "title": "Advanced Musculoskeletal Humanoid Robot Kojiro",
+   "by": "IEEE Spectrum",
+   "channel": "https://www.youtube.com/@ieeespectrum",
+   "kind": "press",
+   "groups": [
+    "robots"
+   ],
+   "about": "IEEE Spectrum shows Kojiro, a robot with a spine and muscles.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "FfKQSUhYjlY",
+   "title": "Passive Dynamic Walking",
+   "by": "Ruina Lab",
+   "channel": "https://www.youtube.com/@ruinalab9047",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "machines"
+   ],
+   "about": "A walker without any motor goes down a slope.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "CrSe4rVu-oM",
+   "title": "Passive Dynamic Walking",
+   "by": "Ruina Lab",
+   "channel": "https://www.youtube.com/@ruinalab9047",
+   "kind": "university",
+   "groups": [
+    "robots",
+    "machines"
+   ],
+   "about": "Passive dynamic walking at the Ruina Lab.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "-XrvIPGH-DE",
+   "title": "Cornell Ranger robot sets record for distance walking",
+   "by": "Cornell University",
+   "channel": "https://www.youtube.com/@Cornell",
+   "kind": "university",
+   "groups": [
+    "robots"
+   ],
+   "about": "Cornell Ranger walks a record distance on one battery charge.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "2ggpvigfEZE",
+   "title": "Latest from Shadow Robot: Shadow Glove for dexterous manipulation",
+   "by": "Shadow Robot",
+   "channel": "https://www.youtube.com/@ShadowRobot",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "Shadow Robot shows a glove that steers its robot hand.",
+   "tall": false,
+   "entries": [
+    "shadow-hand"
+   ]
+  },
+  {
+   "id": "W0p3Ry6TDtI",
+   "title": "Shadow Dexterous Hand with a wrench",
+   "by": "Shadow Robot",
+   "channel": "https://www.youtube.com/@ShadowRobot",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "The Shadow Dexterous Hand holds a wrench.",
+   "tall": false,
+   "entries": [
+    "shadow-hand"
+   ]
+  },
+  {
+   "id": "pdmsVqjYsHI",
+   "title": "DEX-EE - A New Shadow Robot Hand",
+   "by": "Shadow Robot",
+   "channel": "https://www.youtube.com/@ShadowRobot",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "Shadow Robot's newer hand DEX-EE.",
+   "tall": false,
+   "entries": [
+    "shadow-hand"
+   ]
+  },
+  {
+   "id": "9ubXFMklEe8",
+   "title": "Shadow Bimanual System with BioTacs",
+   "by": "Shadow Robot",
+   "channel": "https://www.youtube.com/@ShadowRobot",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "Two Shadow hands with touch sensors in the fingertips.",
+   "tall": false,
+   "entries": [
+    "shadow-hand"
+   ]
+  },
+  {
+   "id": "N3XpAIR8JdQ",
+   "title": "Picking fruit with SynTouch BioTac tactile sensors",
+   "by": "SynTouch Inc.",
+   "channel": "https://www.youtube.com/@SynTouchUSA",
+   "kind": "maker",
+   "groups": [
+    "parts",
+    "robots"
+   ],
+   "about": "A robot picks fruit with BioTac touch sensors.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "UyLq4lfBsI0",
+   "title": "PR2 Beta Program",
+   "by": "WillowGaragevideo",
+   "channel": "https://www.youtube.com/@WillowGaragevideo",
+   "kind": "maker",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "Willow Garage on its PR2 research robot.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "HMx1xW2E4Gg",
+   "title": "PR2 Robot Plays Pool",
+   "by": "WillowGaragevideo",
+   "channel": "https://www.youtube.com/@WillowGaragevideo",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "A PR2 plays pool.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "Oyon1QDpU6g",
+   "title": "An Introduction to Building Humanoid Robots | NVIDIA GTC 2025",
+   "by": "NVIDIA Developer",
+   "channel": "https://www.youtube.com/@NVIDIADeveloper",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "NVIDIA talk: an introduction to building humanoid robots.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "x4O8pojMF0w",
+   "title": "Solving Rubik’s Cube with a Robot Hand",
+   "by": "OpenAI",
+   "channel": "https://www.youtube.com/@OpenAI",
+   "kind": "research",
+   "groups": [
+    "robots",
+    "parts"
+   ],
+   "about": "A robot hand solves a Rubik's cube, by OpenAI.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "4MvGnmmP3c0",
+   "title": "Gemini Robotics: Bringing AI to the physical world",
+   "by": "Google DeepMind",
+   "channel": "https://www.youtube.com/@googledeepmind",
+   "kind": "research",
+   "groups": [
+    "robots"
+   ],
+   "about": "Google DeepMind presents its robot model Gemini Robotics.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "w-CGSQAO5-Q",
+   "title": "Teaching Robots New Behaviors",
+   "by": "Toyota Research Institute",
+   "channel": "https://www.youtube.com/@toyotaresearchinstitute",
+   "kind": "research",
+   "groups": [
+    "robots",
+    "labs"
+   ],
+   "about": "Toyota Research Institute teaches robots new skills by showing them.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "6DL5M9b2j6I",
+   "title": "Deep Reinforcement Learning for Walking Robots",
+   "by": "MATLAB",
+   "channel": "https://www.youtube.com/@MATLAB",
+   "kind": "maker",
+   "groups": [
+    "robots"
+   ],
+   "about": "MATLAB explains how a walking robot learns by trying.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "ByOEOfv7HpA",
+   "title": "ISRO Robot | Meet 'Vyommitra': ISRO’s First Humanoid Set for Gaganyaan Mission",
+   "by": "NDTV",
+   "channel": "https://www.youtube.com/@NDTV",
+   "kind": "press",
+   "groups": [
+    "robots"
+   ],
+   "about": "NDTV meets Vyommitra, ISRO's half-humanoid for the Gaganyaan mission.",
+   "tall": false,
+   "entries": []
+  },
+  {
+   "id": "g0TaYhjpOfo",
+   "title": "A Compilation of Robots Falling Down at the DARPA Robotics Challenge",
+   "by": "IEEE Spectrum",
+   "channel": "https://www.youtube.com/@ieeespectrum",
+   "kind": "press",
+   "groups": [
+    "robots"
+   ],
+   "about": "Robots fall at the DARPA Robotics Challenge, collected by IEEE Spectrum.",
+   "tall": false,
+   "entries": []
+  }
+ ]
+}

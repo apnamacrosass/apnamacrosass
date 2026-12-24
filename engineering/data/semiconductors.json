@@ -1,0 +1,1680 @@
+{
+ "section": "semiconductors",
+ "updated": "2026-12-24",
+ "topics": [
+  {
+   "id": "manufacturing",
+   "name": "Chip manufacturing"
+  },
+  {
+   "id": "wafer",
+   "name": "Silicon wafers"
+  },
+  {
+   "id": "litho",
+   "name": "Photolithography and EUV"
+  },
+  {
+   "id": "cpu",
+   "name": "CPU and GPU architecture"
+  },
+  {
+   "id": "ic",
+   "name": "Integrated circuits"
+  },
+  {
+   "id": "transistor",
+   "name": "Transistors"
+  },
+  {
+   "id": "fab",
+   "name": "Chip factories"
+  },
+  {
+   "id": "material",
+   "name": "Semiconductor materials"
+  },
+  {
+   "id": "cleanroom",
+   "name": "Cleanroom engineering"
+  },
+  {
+   "id": "package",
+   "name": "Chip packaging"
+  },
+  {
+   "id": "memory",
+   "name": "Memory technologies"
+  },
+  {
+   "id": "riscv",
+   "name": "RISC-V architecture"
+  }
+ ],
+ "entries": [
+  {
+   "id": "polysilicon",
+   "name": "Hyperpure polysilicon by WACKER",
+   "kind": "technology",
+   "maker": "Wacker Chemie AG",
+   "country": [
+    "Germany",
+    "United States"
+   ],
+   "place": "Burghausen and Nünchritz (Germany), Charleston (Tennessee, USA)",
+   "year": "1950s to today",
+   "topics": [
+    "material",
+    "wafer",
+    "manufacturing"
+   ],
+   "line": "The raw material of every silicon chip: silicon so clean that less than one atom in a billion is a foreign one.",
+   "explain": [
+    "Sand is silicon and oxygen. A furnace turns it into metallurgical silicon that is 98 to 99 percent pure. That is good for aluminium parts, but useless for chips, because a few foreign atoms change how silicon conducts electricity.",
+    "WACKER turns this silicon into a liquid called trichlorosilane, because a liquid can be cleaned by distilling it again and again. Then the silicon is taken back out of it as solid, hyperpure polysilicon."
+   ],
+   "how": [
+    "Ground silicon reacts with hydrogen chloride gas at 300 to 350 °C and becomes trichlorosilane.",
+    "Distillation columns remove boron, phosphorus and metals from the liquid.",
+    "The clean vapour and hydrogen flow over thin silicon rods that glow at about 1,100 °C.",
+    "Silicon settles on the rods and they grow thick. This is the Siemens process.",
+    "The rods are broken into chunks, etched clean with acid and packed in a clean room."
+   ],
+   "parts": [
+    [
+     "Metallurgical silicon",
+     "starting material, 98 to 99 percent silicon"
+    ],
+    [
+     "Trichlorosilane (SiHCl3)",
+     "liquid that carries the silicon through the cleaning"
+    ],
+    [
+     "Hydrogen",
+     "takes the chlorine away while silicon settles"
+    ],
+    [
+     "Slim rods",
+     "thin silicon rods on which the new silicon grows"
+    ],
+    [
+     "Bell-shaped reactor",
+     "closed steel vessel around the hot rods"
+    ]
+   ],
+   "process": [
+    "Reduce quartz with carbon in an electric arc furnace",
+    "Make trichlorosilane in a fluidised-bed reactor",
+    "Distil it many times",
+    "Deposit silicon on the hot rods for several days",
+    "Break, etch, rinse, dry and pack the chunks"
+   ],
+   "processNote": "",
+   "uses": [
+    "Melted into single crystals for chip wafers",
+    "Solar cells, which allow slightly less pure silicon",
+    "Power electronics made from float-zone crystals"
+   ],
+   "facts": [
+    [
+     "Purity of semiconductor polysilicon",
+     "more than 99.9999999999 percent",
+     2
+    ],
+    [
+     "Starting silicon",
+     "98 to 99 percent pure",
+     1
+    ],
+    [
+     "New cleaning line in Burghausen",
+     "opened in 2025, more than 300 million euros",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/Polysilicon_compilation.jpg",
+     "w": 461,
+     "h": 348,
+     "fullW": 461,
+     "fullH": 348,
+     "alt": "Polysilicon in three forms: solar cell, rod and chunks",
+     "by": "Georg Slickers, Warut Roonguthai and NITOL (compilation)",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Polysilicon_compilation.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "WACKER: Pure, purer, WACKER Poly",
+     "url": "https://www.wacker.com/cms/en-us/products/insights/pure-purer-wacker-poly.html"
+    },
+    {
+     "kind": "official",
+     "title": "WACKER: New production line for semiconductor-grade polysilicon (2025)",
+     "url": "https://www.wacker.com/cms/en-us/press-and-media/press/press-releases/2025/press-releases-detail-2025-257922.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Polycrystalline silicon",
+     "url": "https://en.wikipedia.org/wiki/Polycrystalline_silicon"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "czochralski",
+   "name": "Silicon crystals and wafers by Siltronic",
+   "kind": "technology",
+   "maker": "Siltronic AG",
+   "country": [
+    "Germany",
+    "Singapore",
+    "United States"
+   ],
+   "place": "Burghausen and Freiberg (Germany), Singapore, Portland (Oregon, USA)",
+   "year": "method found in 1916",
+   "topics": [
+    "wafer",
+    "manufacturing",
+    "material"
+   ],
+   "line": "One perfect crystal is pulled out of molten silicon, then cut into the shiny discs on which chips are built.",
+   "explain": [
+    "A chip needs silicon in which all atoms stand in the same order, from one side of the wafer to the other. Polysilicon is made of many small crystals, so it is melted and grown again as one single crystal.",
+    "The method is named after Jan Czochralski, who found it in 1916. Siltronic uses it to grow crystals for wafers up to 300 mm wide, and polishes them until the surface is flat to a few nanometres."
+   ],
+   "how": [
+    "Polysilicon and a tiny, exact amount of dopant melt in a quartz crucible at about 1,420 °C.",
+    "A small seed crystal touches the melt. The atoms of the melt copy its order.",
+    "The seed is pulled up slowly while crystal and crucible turn in opposite directions.",
+    "Pulling speed and temperature set the width of the crystal.",
+    "The finished ingot is ground round, sawn with thin wires, etched and polished."
+   ],
+   "parts": [
+    [
+     "Quartz crucible",
+     "holds the molten silicon"
+    ],
+    [
+     "Graphite heater",
+     "keeps the melt just above the melting point"
+    ],
+    [
+     "Seed crystal",
+     "gives the order and direction of the atoms"
+    ],
+    [
+     "Argon gas",
+     "keeps oxygen and dust away"
+    ],
+    [
+     "Wire saw",
+     "cuts the ingot into slices"
+    ],
+    [
+     "Polishing pad and slurry",
+     "make the surface mirror-flat"
+    ]
+   ],
+   "process": [
+    "Melt polysilicon with the dopant",
+    "Dip the seed and pull a thin neck to remove crystal errors",
+    "Grow the full-width body",
+    "Grind, saw, lap and etch",
+    "Polish, clean and inspect every wafer",
+    "Add a thin extra crystal layer (epitaxy) for some products"
+   ],
+   "processNote": "",
+   "uses": [
+    "Starting disc for processors, memory and sensors",
+    "300 mm wafers for modern logic and memory factories",
+    "200 mm and smaller wafers for power and car electronics"
+   ],
+   "facts": [
+    [
+     "Shape",
+     "slice of single-crystal silicon, about 1 mm thick",
+     1
+    ],
+    [
+     "Two ways to grow the crystal",
+     "Czochralski (CZ) and float zone (FZ)",
+     1
+    ],
+    [
+     "Discovery of the method",
+     "Jan Czochralski, 1916",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg/500px-5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg",
+     "w": 500,
+     "h": 333,
+     "fullW": 6720,
+     "fullH": 4480,
+     "alt": "A silicon wafer with finished chips, shining in many colours",
+     "by": "Rob Bulmahn",
+     "lic": "CC BY 2.0",
+     "licUrl": "https://creativecommons.org/licenses/by/2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/ICC_2008_Poland_Silicon_Wafer_1_edit.png/500px-ICC_2008_Poland_Silicon_Wafer_1_edit.png",
+     "w": 500,
+     "h": 445,
+     "fullW": 703,
+     "fullH": 626,
+     "alt": "A silicon wafer held up at a conference",
+     "by": "FxJ",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:ICC_2008_Poland_Silicon_Wafer_1_edit.png"
+    }
+   ],
+   "videos": [
+    "TZxD2ePrphY",
+    "lOm5lTPuMnw",
+    "NrLQhaZ0IsE"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Siltronic: Products and how a wafer is made",
+     "url": "https://www.siltronic.com/en/products.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Czochralski method",
+     "url": "https://en.wikipedia.org/wiki/Czochralski_method"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Wafer (electronics)",
+     "url": "https://en.wikipedia.org/wiki/Wafer_(electronics)"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "float-zone",
+   "name": "Float-zone silicon",
+   "kind": "technology",
+   "maker": "Bell Labs (method); made today by Siltronic, Topsil and others",
+   "country": [
+    "United States",
+    "Germany",
+    "Denmark"
+   ],
+   "place": "",
+   "year": "1950s",
+   "topics": [
+    "wafer",
+    "material"
+   ],
+   "line": "Very pure single crystals grown without a crucible: only a narrow ring of silicon is molten at any time.",
+   "explain": [
+    "In the usual Czochralski method the melt touches a quartz crucible, and oxygen from the quartz ends up in the crystal. For high-voltage parts that is too dirty.",
+    "In the float-zone method a radio-frequency coil melts only a thin zone of a standing polysilicon rod. The zone floats, held by its own surface tension, and touches nothing. Foreign atoms prefer to stay in the melt, so they travel with the zone to the end of the rod."
+   ],
+   "how": [
+    "A polysilicon rod hangs above a seed crystal in a vacuum or argon chamber.",
+    "A coil around the rod heats a narrow zone until it melts.",
+    "The coil and the rod move past each other, so the zone travels along the rod.",
+    "Behind the zone the silicon freezes as one crystal that copies the seed.",
+    "Impurities move with the melt and are cut off with the end piece."
+   ],
+   "parts": [
+    [
+     "Polysilicon rod",
+     "raw material, already very pure"
+    ],
+    [
+     "Induction coil",
+     "heats without touching"
+    ],
+    [
+     "Seed crystal",
+     "sets the crystal direction"
+    ],
+    [
+     "Vacuum or argon chamber",
+     "keeps air away"
+    ],
+    [
+     "Doping gas",
+     "adds the wanted atoms evenly"
+    ]
+   ],
+   "process": [
+    "Clean and mount the polysilicon rod",
+    "Melt the tip and join it with the seed",
+    "Pull a thin neck without crystal errors",
+    "Move the molten zone through the whole rod",
+    "Grind, slice and polish as with other wafers"
+   ],
+   "processNote": "",
+   "uses": [
+    "High-voltage power switches such as IGBTs and thyristors",
+    "Radiation and particle detectors",
+    "Special solar cells and radio parts"
+   ],
+   "facts": [
+    [
+     "Where it is used",
+     "wafers up to 200 mm, above all for power electronics",
+     1
+    ],
+    [
+     "Contact with a crucible",
+     "none",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Si-crystal_floatingzone.jpg/500px-Si-crystal_floatingzone.jpg",
+     "w": 500,
+     "h": 600,
+     "fullW": 1500,
+     "fullH": 1800,
+     "alt": "The glowing molten zone at the start of the float-zone process",
+     "by": "Matthias Renner",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Si-crystal_floatingzone.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Siltronic Fact Book: CZ and FZ wafers",
+     "url": "https://www.siltronic.com/fileadmin/investorrelations/Siltronic_Fact_Book_2018.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Float-zone silicon",
+     "url": "https://en.wikipedia.org/wiki/Float-zone_silicon"
+    },
+    {
+     "kind": "official",
+     "title": "Siltronic: Products",
+     "url": "https://www.siltronic.com/en/products.html"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Computer History Museum: The Silicon Engine",
+     "url": "https://www.computerhistory.org/siliconengine/"
+    }
+   ]
+  },
+  {
+   "id": "smart-cut",
+   "name": "Smart Cut: silicon-on-insulator wafers",
+   "kind": "technology",
+   "maker": "CEA-Leti and Soitec",
+   "country": [
+    "France"
+   ],
+   "place": "Grenoble and Bernin",
+   "year": "1990s",
+   "topics": [
+    "wafer",
+    "material",
+    "manufacturing"
+   ],
+   "line": "A way to slice an extremely thin silicon film off one wafer and glue it onto another with atoms as the knife.",
+   "explain": [
+    "Some chips work better when the transistors sit on a thin silicon film with glass (silicon dioxide) under it. The glass stops leaking currents. Such a wafer is called silicon on insulator, or SOI.",
+    "The hard part is to make a film that is only a few nanometres to micrometres thick and the same everywhere. Smart Cut, designed at CEA by Michel Bruel, does it with hydrogen ions: they mark the depth at which the wafer will split."
+   ],
+   "how": [
+    "A donor wafer gets a layer of silicon dioxide.",
+    "Hydrogen ions are shot in and stop at one exact depth.",
+    "The donor is flipped and bonded to a second wafer; the clean surfaces stick by themselves.",
+    "Heat makes the hydrogen form tiny flat bubbles, and the donor splits along that plane.",
+    "The thin film stays on the second wafer. The donor is polished and used again."
+   ],
+   "parts": [
+    [
+     "Donor wafer",
+     "gives the thin silicon film"
+    ],
+    [
+     "Handle wafer",
+     "carries the film"
+    ],
+    [
+     "Buried oxide",
+     "thin glass layer between the two"
+    ],
+    [
+     "Hydrogen ions",
+     "mark the splitting depth"
+    ]
+   ],
+   "process": [
+    "Oxidise the donor wafer",
+    "Implant hydrogen",
+    "Clean and bond the two wafers",
+    "Split by heating",
+    "Anneal and polish the new surface",
+    "Recycle the donor wafer"
+   ],
+   "processNote": "",
+   "uses": [
+    "Radio chips in smartphones",
+    "Low-power processors (FD-SOI)",
+    "Silicon photonics and image sensors"
+   ],
+   "facts": [
+    [
+     "Inventor",
+     "Michel Bruel at CEA",
+     1
+    ],
+    [
+     "Two basic steps",
+     "ion implantation and direct wafer bonding",
+     1
+    ],
+    [
+     "Donor wafer",
+     "can be used again",
+     1
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "ApRW5fWgb_8",
+    "xh2rxBuwwW4"
+   ],
+   "refs": [
+    {
+     "kind": "paper",
+     "title": "CEA Clefs no. 52: From nanoscience to nanotechnology, Smart Cut",
+     "url": "https://www.cea.fr/multimedia/Documents/publications/clefs-cea/archives/en/044_46p_gb52.pdf"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Silicon on insulator",
+     "url": "https://en.wikipedia.org/wiki/Silicon_on_insulator"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Soitec",
+     "url": "https://en.wikipedia.org/wiki/Soitec"
+    }
+   ],
+   "learn": [
+    {
+     "title": "MIT OpenCourseWare: Micro/Nano Processing Technology",
+     "url": "https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/"
+    }
+   ]
+  },
+  {
+   "id": "sic-wolfspeed",
+   "name": "Silicon carbide wafers and the Mohawk Valley fab",
+   "kind": "factory",
+   "maker": "Wolfspeed",
+   "country": [
+    "United States"
+   ],
+   "place": "Marcy, New York",
+   "year": "opened in 2022",
+   "topics": [
+    "material",
+    "wafer",
+    "fab",
+    "transistor"
+   ],
+   "line": "A factory for chips made of silicon carbide, a crystal that handles high voltage and heat better than silicon.",
+   "explain": [
+    "Silicon carbide (SiC) holds a much stronger electric field than silicon. A switch made of it can be thinner, so it wastes less energy as heat. That gives electric cars more range and makes chargers smaller.",
+    "The crystal is hard to make. It does not melt at normal pressure, so it is grown from vapour at more than 2,000 °C, and it is nearly as hard as diamond when it has to be cut. Wolfspeed makes the material and, in Mohawk Valley, the 200 mm wafers with finished switches."
+   ],
+   "how": [
+    "Silicon carbide powder is heated until it turns directly into vapour.",
+    "The vapour settles on a cooler seed and grows as a single crystal.",
+    "The crystal is cut into wafers and polished with diamond.",
+    "A cleaner crystal layer is grown on top; this layer carries the voltage.",
+    "Transistors are built in that layer with ion implantation, oxide and metal."
+   ],
+   "parts": [
+    [
+     "SiC wafer",
+     "strong base crystal, conducts heat well"
+    ],
+    [
+     "Epitaxial layer",
+     "blocks the high voltage"
+    ],
+    [
+     "Gate oxide",
+     "thin glass that controls the switch"
+    ],
+    [
+     "Metal contacts",
+     "carry the large current"
+    ]
+   ],
+   "process": [
+    "Grow the crystal from vapour",
+    "Slice and polish the wafer",
+    "Grow the epitaxial layer",
+    "Implant dopants and heal them at very high temperature",
+    "Add gate, metal and protection, then test"
+   ],
+   "processNote": "",
+   "uses": [
+    "Inverters in electric cars and trains",
+    "Fast chargers",
+    "Solar and wind power converters"
+   ],
+   "facts": [
+    [
+     "Wafer size in Mohawk Valley",
+     "200 mm",
+     1
+    ],
+    [
+     "Opening",
+     "April 2022, Marcy, New York",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/SiC_p1390066.jpg/500px-SiC_p1390066.jpg",
+     "w": 500,
+     "h": 425,
+     "fullW": 1419,
+     "fullH": 1206,
+     "alt": "A single crystal of silicon carbide from a laboratory in Grenoble",
+     "by": "David Monniaux",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:SiC_p1390066.jpg"
+    }
+   ],
+   "videos": [
+    "MhGT1RKC2fQ",
+    "GdKbPEVJUyI",
+    "QzDa3f3v1ec",
+    "nOufm5sP-4U"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Wolfspeed: Opening of the 200 mm silicon carbide fab",
+     "url": "https://investor.wolfspeed.com/news/news-details/2022/Wolfspeed-Opens-the-Worlds-Largest-200mm-Silicon-Carbide-Fab-Enabling-Highly-Anticipated-Device-Production/default.aspx"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Silicon carbide",
+     "url": "https://en.wikipedia.org/wiki/Silicon_carbide"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Wolfspeed",
+     "url": "https://en.wikipedia.org/wiki/Wolfspeed"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wolfspeed: Knowledge center",
+     "url": "https://www.wolfspeed.com/knowledge-center/"
+    }
+   ]
+  },
+  {
+   "id": "blue-led",
+   "name": "The blue LED and gallium nitride",
+   "kind": "component",
+   "maker": "Nagoya University and Nichia (Akasaki, Amano, Nakamura)",
+   "country": [
+    "Japan"
+   ],
+   "place": "",
+   "year": "early 1990s",
+   "topics": [
+    "material",
+    "transistor"
+   ],
+   "line": "The missing colour that made white LED lamps possible, and won the Nobel Prize in Physics in 2014.",
+   "explain": [
+    "Red and green light diodes had existed since the 1960s, but nobody could make a bright blue one. Without blue there is no white LED light. The crystal needed, gallium nitride (GaN), was very hard to grow and to dope.",
+    "Isamu Akasaki, Hiroshi Amano and Shuji Nakamura solved it step by step: a thin buffer layer to grow good crystals, a way to make p-type gallium nitride, and very thin layers that trap electrons so that they give light. The same material is used today in small chargers."
+   ],
+   "how": [
+    "One side of the crystal has extra electrons (n-type), the other has missing electrons, called holes (p-type).",
+    "A voltage pushes both into a very thin layer in the middle.",
+    "There an electron falls into a hole and gives its energy as light.",
+    "The size of the energy step decides the colour. Gallium nitride with some indium gives blue.",
+    "A yellow phosphor on top turns part of the blue into other colours, and the eye sees white."
+   ],
+   "parts": [
+    [
+     "Sapphire or silicon base",
+     "carries the crystal layers"
+    ],
+    [
+     "Buffer layer",
+     "lets a good crystal grow on a different base"
+    ],
+    [
+     "n-type and p-type GaN",
+     "bring electrons and holes"
+    ],
+    [
+     "InGaN quantum wells",
+     "thin layers where the light is made"
+    ],
+    [
+     "Phosphor",
+     "turns blue light into white"
+    ]
+   ],
+   "process": [
+    "Grow the layers from gas (MOCVD) at about 1,000 °C",
+    "Heat the p-type layer to make its magnesium active",
+    "Etch down to the n-type layer and add metal contacts",
+    "Cut the wafer into chips, mount them and add the phosphor"
+   ],
+   "processNote": "",
+   "uses": [
+    "LED lamps and street lights",
+    "Phone and TV screens",
+    "Blue lasers for optical discs"
+   ],
+   "facts": [
+    [
+     "Nobel Prize in Physics",
+     "2014, Akasaki, Amano and Nakamura",
+     1
+    ],
+    [
+     "Material",
+     "gallium nitride (GaN)",
+     2
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/RGB-%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%D1%85%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9_f002.jpg/500px-RGB-%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%D1%85%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9_f002.jpg",
+     "w": 500,
+     "h": 666,
+     "fullW": 772,
+     "fullH": 1029,
+     "alt": "An RGB light diode: red, green and blue chips in one lens",
+     "by": "Ural-66",
+     "lic": "CC BY-SA 4.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:RGB-%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%D1%85%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9_f002.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Nobel Prize in Physics 2014: press release",
+     "url": "https://www.nobelprize.org/prizes/physics/2014/press-release/"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Light-emitting diode",
+     "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Gallium nitride",
+     "url": "https://en.wikipedia.org/wiki/Gallium_nitride"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Nobel Prize: Popular background to the 2014 prize",
+     "url": "https://www.nobelprize.org/prizes/physics/2014/popular-information/"
+    }
+   ]
+  },
+  {
+   "id": "gan-300",
+   "name": "Gallium nitride power chips on 300 mm wafers",
+   "kind": "technology",
+   "maker": "Infineon Technologies",
+   "country": [
+    "Austria",
+    "Germany"
+   ],
+   "place": "Villach",
+   "year": "2024",
+   "topics": [
+    "material",
+    "wafer",
+    "transistor"
+   ],
+   "line": "Infineon moved gallium nitride power switches onto the same large wafers that silicon chips use.",
+   "explain": [
+    "Gallium nitride switches turn on and off much faster than silicon ones and lose little energy. That is why modern phone chargers are so small. The crystal is expensive, so it is grown as a thin layer on a cheap silicon wafer.",
+    "Silicon and gallium nitride shrink differently when they cool, so a large wafer bends or cracks. Infineon reported in September 2024 that it had solved this for 300 mm wafers, on machines that already make silicon chips in Villach."
+   ],
+   "how": [
+    "Thin layers of gallium nitride and aluminium gallium nitride are grown on silicon.",
+    "At the border between the two, electrons collect in a very thin sheet and move very fast.",
+    "A gate above the sheet lets the current pass or stops it.",
+    "Buffer layers between silicon and gallium nitride take up the stress."
+   ],
+   "parts": [
+    [
+     "300 mm silicon wafer",
+     "cheap, large base"
+    ],
+    [
+     "Buffer layers",
+     "balance the stress"
+    ],
+    [
+     "GaN and AlGaN layers",
+     "form the fast electron sheet"
+    ],
+    [
+     "Gate, source and drain",
+     "the three contacts of the switch"
+    ]
+   ],
+   "process": [
+    "Grow the buffer and the active layers from gas",
+    "Etch and insulate the single switches",
+    "Add the gate and the metal layers",
+    "Thin, test and cut the wafer"
+   ],
+   "processNote": "",
+   "uses": [
+    "Small chargers for phones and laptops",
+    "Power supplies in data centres",
+    "Solar inverters and motor drives"
+   ],
+   "facts": [
+    [
+     "Chips per wafer compared with 200 mm",
+     "2.3 times as many",
+     1
+    ],
+    [
+     "Announced",
+     "11 September 2024",
+     1
+    ],
+    [
+     "Place of the pilot line",
+     "power fab in Villach, Austria",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Campeon_Luftbild.JPG/500px-Campeon_Luftbild.JPG",
+     "w": 500,
+     "h": 281,
+     "fullW": 4032,
+     "fullH": 2268,
+     "alt": "Infineon's head office Campeon near Munich from the air",
+     "by": "HardDisk",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Campeon_Luftbild.JPG"
+    }
+   ],
+   "videos": [
+    "cMDBol_ifTA"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Infineon: World's first 300 mm power gallium nitride technology",
+     "url": "https://www.infineon.com/press-release/2024/infxx202409-142"
+    },
+    {
+     "kind": "official",
+     "title": "Infineon: Progress on 300 mm GaN manufacturing (2025)",
+     "url": "https://www.infineon.com/press-release/2025/INFXX202507-122"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Gallium nitride",
+     "url": "https://en.wikipedia.org/wiki/Gallium_nitride"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Nobel Prize: Popular background to the 2014 prize",
+     "url": "https://www.nobelprize.org/prizes/physics/2014/popular-information/"
+    }
+   ]
+  },
+  {
+   "id": "euv-nxe",
+   "name": "EUV lithography machine TWINSCAN NXE",
+   "kind": "machine",
+   "maker": "ASML",
+   "country": [
+    "Netherlands",
+    "Germany",
+    "United States"
+   ],
+   "place": "Veldhoven",
+   "year": "first series systems in the 2010s",
+   "topics": [
+    "litho",
+    "manufacturing"
+   ],
+   "line": "A machine that prints the finest chip patterns with extreme ultraviolet light made from drops of molten tin.",
+   "explain": [
+    "Chip patterns are printed with light. Finer lines need a shorter wavelength. EUV light has only 13.5 nanometres, more than ten times shorter than the deep ultraviolet light used before.",
+    "This light is swallowed by air and by every lens. So the whole path of the light is in a vacuum and uses mirrors instead of lenses. To make the light, a strong laser hits tiny drops of tin and turns them into a glowing plasma."
+   ],
+   "how": [
+    "Drops of molten tin fly through a vacuum chamber, and a laser hits each one twice.",
+    "The hot tin plasma gives off EUV light, which a large curved mirror collects.",
+    "Mirrors guide the light to the mask, which carries the pattern and is itself a mirror.",
+    "More mirrors shrink the picture four times and send it onto the wafer.",
+    "The wafer stage moves in exact steps until every chip field is printed."
+   ],
+   "parts": [
+    [
+     "Tin droplet source",
+     "makes the EUV light"
+    ],
+    [
+     "High-power CO2 laser",
+     "heats the tin"
+    ],
+    [
+     "Collector mirror",
+     "gathers the light"
+    ],
+    [
+     "Reflective mask",
+     "holds the pattern"
+    ],
+    [
+     "Projection mirrors by ZEISS",
+     "shrink and focus the picture"
+    ],
+    [
+     "Wafer stage",
+     "moves the wafer with nanometre accuracy"
+    ]
+   ],
+   "process": [
+    "Modules are built and tested by ASML and its suppliers",
+    "The full system is assembled in Veldhoven in a clean room",
+    "It is taken apart, shipped and built up again in the chip factory"
+   ],
+   "processNote": "",
+   "uses": [
+    "Processors for phones and computers in the finest processes",
+    "Modern DRAM memory",
+    "Chips for training neural networks"
+   ],
+   "facts": [
+    [
+     "Wavelength",
+     "13.5 nm",
+     1
+    ],
+    [
+     "Numerical aperture of NXE systems",
+     "0.33",
+     1
+    ],
+    [
+     "Resolution of NXE systems",
+     "13 nm",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Extreme_ultraviolet_lithography_tool.jpg/500px-Extreme_ultraviolet_lithography_tool.jpg",
+     "w": 500,
+     "h": 424,
+     "fullW": 713,
+     "fullH": 605,
+     "alt": "An early EUV research tool of Lawrence Livermore National Laboratory",
+     "by": "Lawrence Livermore National Laboratory",
+     "lic": "Public domain",
+     "licUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+     "page": "https://commons.wikimedia.org/wiki/File:Extreme_ultraviolet_lithography_tool.jpg"
+    },
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/ASML_8_Tower.jpg/500px-ASML_8_Tower.jpg",
+     "w": 500,
+     "h": 751,
+     "fullW": 1331,
+     "fullH": 2000,
+     "alt": "ASML's office tower in Veldhoven, Netherlands",
+     "by": "Johfrael",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_8_Tower.jpg"
+    }
+   ],
+   "videos": [
+    "Jv40Viz-KTc",
+    "EhCbfJcALtQ",
+    "jL7HvnBgrJ4"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "ASML: EUV lithography systems",
+     "url": "https://www.asml.com/en/products/euv-lithography-systems"
+    },
+    {
+     "kind": "official",
+     "title": "ZEISS: EUV lithography",
+     "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: EUV lithography",
+     "url": "https://en.wikipedia.org/wiki/EUV_lithography"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: How microchips are made",
+     "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+    }
+   ]
+  },
+  {
+   "id": "high-na-euv",
+   "name": "High-NA EUV machine TWINSCAN EXE",
+   "kind": "machine",
+   "maker": "ASML with ZEISS SMT",
+   "country": [
+    "Netherlands",
+    "Germany"
+   ],
+   "place": "Veldhoven",
+   "year": "first system shipped at the end of 2023",
+   "topics": [
+    "litho",
+    "manufacturing"
+   ],
+   "line": "The next EUV machine: bigger mirrors catch more light and print features of 8 nanometres in one step.",
+   "explain": [
+    "How fine a picture can be depends on two things: the wavelength of the light and how wide the lens or mirror collects it. That width is called the numerical aperture, or NA. The EXE machines raise it from 0.33 to 0.55 with the same 13.5 nm light.",
+    "Bigger mirrors bring a new problem: the light would hit the mask at too flat an angle. So the optics shrink the picture four times in one direction and eight times in the other."
+   ],
+   "how": [
+    "The same tin plasma source makes 13.5 nm light.",
+    "Larger mirrors collect light from a wider angle.",
+    "The picture is shrunk 4 times in one direction and 8 times in the other.",
+    "Because each picture covers half a field, two of them are joined to a full one.",
+    "Faster stages for mask and wafer make up for the extra steps."
+   ],
+   "parts": [
+    [
+     "EUV source",
+     "tin plasma light"
+    ],
+    [
+     "Anamorphic mirrors",
+     "shrink differently in the two directions"
+    ],
+    [
+     "Reticle stage",
+     "moves the mask very fast"
+    ],
+    [
+     "Wafer stage",
+     "keeps the wafer in focus and position"
+    ]
+   ],
+   "process": [
+    "ZEISS polishes and measures the mirrors in Oberkochen",
+    "ASML joins source, optics and stages",
+    "The system is tested, shipped in parts and rebuilt at the customer"
+   ],
+   "processNote": "",
+   "uses": [
+    "Research and first production of the finest logic chips",
+    "Future DRAM memory"
+   ],
+   "facts": [
+    [
+     "Numerical aperture",
+     "0.55 instead of 0.33",
+     1
+    ],
+    [
+     "Resolution",
+     "8 nm",
+     2
+    ],
+    [
+     "Size of the mirrors",
+     "about twice as large as in earlier EUV systems",
+     3
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/ASML_8_Tower.jpg/500px-ASML_8_Tower.jpg",
+     "w": 500,
+     "h": 751,
+     "fullW": 1331,
+     "fullH": 2000,
+     "alt": "ASML's office tower in Veldhoven, Netherlands",
+     "by": "Johfrael",
+     "lic": "CC BY 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:ASML_8_Tower.jpg"
+    }
+   ],
+   "videos": [
+    "h_zgURwr6nA",
+    "MfFGRl00LKY",
+    "v9Pg92cdJa4",
+    "85hyRm2bJMY"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "ASML: 5 things you should know about High NA EUV",
+     "url": "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv"
+    },
+    {
+     "kind": "official",
+     "title": "ASML: EUV lithography systems",
+     "url": "https://www.asml.com/en/products/euv-lithography-systems"
+    },
+    {
+     "kind": "official",
+     "title": "ZEISS: High-NA EUV lithography",
+     "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/high-na-euv-lithography.html"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: How microchips are made",
+     "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+    }
+   ]
+  },
+  {
+   "id": "zeiss-euv-mirrors",
+   "name": "ZEISS mirrors for EUV light",
+   "kind": "component",
+   "maker": "ZEISS SMT with TRUMPF and Fraunhofer IOF",
+   "country": [
+    "Germany"
+   ],
+   "place": "Oberkochen",
+   "year": "German Future Prize 2020",
+   "topics": [
+    "litho",
+    "material"
+   ],
+   "line": "Some of the smoothest surfaces ever made: mirrors that reflect light which glass would swallow.",
+   "explain": [
+    "No lens lets EUV light through, so it has to be guided by mirrors. A normal mirror does not reflect it either. ZEISS builds mirrors from many pairs of very thin layers, mostly molybdenum and silicon. Each pair reflects a little, and together they reflect most of the light.",
+    "The surface must be almost perfect, because every bump scatters light and blurs the chip pattern. ZEISS, TRUMPF and Fraunhofer won the German Future Prize 2020 for their part in EUV technology."
+   ],
+   "how": [
+    "A mirror body is ground and polished to the exact curved shape.",
+    "Its surface is measured with light and corrected with ion beams, a few atoms at a time.",
+    "Dozens of layer pairs are coated on top, each only a few nanometres thick.",
+    "Light waves reflected by all layers add up in step.",
+    "In the machine, small actuators keep each mirror in its exact place."
+   ],
+   "parts": [
+    [
+     "Mirror body",
+     "material that hardly expands with heat"
+    ],
+    [
+     "Molybdenum and silicon layers",
+     "reflect the 13.5 nm light together"
+    ],
+    [
+     "Vacuum housing",
+     "no air in the light path"
+    ],
+    [
+     "Position sensors and actuators",
+     "hold the mirror still"
+    ]
+   ],
+   "process": [
+    "Grind and polish the mirror body",
+    "Measure and correct the surface again and again",
+    "Coat the layer stack in a vacuum chamber",
+    "Mount and adjust all mirrors in the optics"
+   ],
+   "processNote": "",
+   "uses": [
+    "Projection optics in ASML's EUV machines",
+    "Light collection next to the tin plasma source"
+   ],
+   "facts": [
+    [
+     "Prize",
+     "Deutscher Zukunftspreis 2020 for EUV lithography",
+     2
+    ],
+    [
+     "Why mirrors",
+     "EUV is absorbed by air and by glass",
+     1
+    ]
+   ],
+   "photos": [],
+   "videos": [
+    "U2FLd5FyHuM"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "ZEISS: EUV lithography",
+     "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html"
+    },
+    {
+     "kind": "official",
+     "title": "Deutscher Zukunftspreis 2020: EUV lithography",
+     "url": "https://www.deutscher-zukunftspreis.de/en/team-1-2020"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: EUV lithography",
+     "url": "https://en.wikipedia.org/wiki/EUV_lithography"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: Lenses and mirrors",
+     "url": "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors"
+    }
+   ]
+  },
+  {
+   "id": "stepper",
+   "name": "GCA AutoStep i-line wafer stepper",
+   "kind": "machine",
+   "maker": "GCA; used at the Cornell NanoScale Facility",
+   "country": [
+    "United States"
+   ],
+   "place": "Ithaca, New York",
+   "year": "1980s design, still in use",
+   "topics": [
+    "litho",
+    "manufacturing"
+   ],
+   "line": "A projector for chip patterns: it prints one field, steps to the next and prints again until the wafer is full.",
+   "explain": [
+    "Early chip makers pressed the mask onto the wafer, which damaged both. A stepper keeps them apart. It works like a slide projector turned around: a lens makes the picture smaller, not bigger.",
+    "The mask, also called a reticle, is five times larger than the pattern on the chip, so small errors on it shrink as well. This machine uses the i-line of a mercury lamp, violet light with a wavelength of 365 nanometres."
+   ],
+   "how": [
+    "The wafer is covered with photoresist, a layer that changes under light.",
+    "Light from a mercury lamp passes through the reticle.",
+    "A lens shrinks the picture five times and focuses it on the wafer.",
+    "The table steps to the next field and the exposure is repeated.",
+    "Marks on the wafer help to place each new layer exactly on the last one."
+   ],
+   "parts": [
+    [
+     "Mercury lamp",
+     "gives the 365 nm light"
+    ],
+    [
+     "Reticle",
+     "glass plate with the pattern, 5 times enlarged"
+    ],
+    [
+     "Reduction lens",
+     "shrinks the picture"
+    ],
+    [
+     "Precision table",
+     "steps the wafer"
+    ],
+    [
+     "Alignment system",
+     "finds the marks of earlier layers"
+    ]
+   ],
+   "process": [
+    "Coat the wafer with photoresist and bake it",
+    "Load wafer and reticle",
+    "Align, focus, expose, step and repeat",
+    "Develop the resist and check the pattern"
+   ],
+   "processNote": "",
+   "uses": [
+    "Research chips at universities",
+    "Sensors, photonics and power parts that do not need the finest lines"
+   ],
+   "facts": [
+    [
+     "Reduction",
+     "5 times",
+     1
+    ],
+    [
+     "Wafer size",
+     "up to 200 mm",
+     1
+    ],
+    [
+     "Resolution",
+     "better than 0.65 micrometres",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Autostep_i-line_stepper.jpg/500px-Autostep_i-line_stepper.jpg",
+     "w": 500,
+     "h": 375,
+     "fullW": 3264,
+     "fullH": 2448,
+     "alt": "An AutoStep i-line stepper in a clean room",
+     "by": "a13ean",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Autostep_i-line_stepper.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Cornell NanoScale Facility: Equipment",
+     "url": "https://www.cnf.cornell.edu/equipment"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Stepper",
+     "url": "https://en.wikipedia.org/wiki/Stepper"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Photolithography",
+     "url": "https://en.wikipedia.org/wiki/Photolithography"
+    }
+   ],
+   "learn": [
+    {
+     "title": "ASML: How microchips are made",
+     "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+    }
+   ]
+  },
+  {
+   "id": "photomask",
+   "name": "Photomasks",
+   "kind": "component",
+   "maker": "Photronics, Tekscend, DNP and the mask shops of chip makers",
+   "country": [
+    "Japan",
+    "United States",
+    "Taiwan"
+   ],
+   "place": "",
+   "year": "1960s to today",
+   "topics": [
+    "litho",
+    "manufacturing"
+   ],
+   "line": "The master plate of a chip layer: one mistake here would be printed on every single chip.",
+   "explain": [
+    "A photomask is a very flat plate of quartz glass with a thin metal pattern. Where the metal is, light is blocked. Where it is missing, light passes and exposes the wafer. A modern chip needs dozens of masks, one or more for each layer.",
+    "The pattern is drawn with an electron beam, line by line, and this can take many hours. Then the plate is inspected, and small errors are repaired. A thin clear film, the pellicle, keeps dust away from the pattern."
+   ],
+   "how": [
+    "Design software turns the chip layer into shapes and adds small corrections for the light.",
+    "An electron beam writes the shapes into a resist on the plate.",
+    "The resist is developed and the open metal is etched away.",
+    "Inspection machines compare the plate with the design.",
+    "In the stepper, light carries the picture to the wafer."
+   ],
+   "parts": [
+    [
+     "Quartz glass plate",
+     "lets ultraviolet light through and hardly expands"
+    ],
+    [
+     "Chromium or molybdenum silicide",
+     "blocks or shifts the light"
+    ],
+    [
+     "Pellicle",
+     "thin film that keeps dust out of focus"
+    ],
+    [
+     "Alignment marks",
+     "help to place the picture"
+    ]
+   ],
+   "process": [
+    "Coat the glass plate with metal and resist",
+    "Write the pattern with an electron beam",
+    "Develop, etch and clean",
+    "Inspect and repair",
+    "Mount the pellicle and pack the mask in a clean box"
+   ],
+   "processNote": "",
+   "uses": [
+    "Printing every layer of a chip",
+    "Flat screens and circuit boards, with much larger masks"
+   ],
+   "facts": [
+    [
+     "EUV masks",
+     "work as mirrors, not as windows",
+     2
+    ],
+    [
+     "Usual enlargement",
+     "4 or 5 times the size on the chip",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Semiconductor_photomask.jpg/500px-Semiconductor_photomask.jpg",
+     "w": 500,
+     "h": 500,
+     "fullW": 2000,
+     "fullH": 2000,
+     "alt": "A photomask: a glass plate with a fine metal pattern",
+     "by": "Peellden",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_photomask.jpg"
+    }
+   ],
+   "videos": [],
+   "refs": [
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Photomask",
+     "url": "https://en.wikipedia.org/wiki/Photomask"
+    },
+    {
+     "kind": "official",
+     "title": "ZEISS: EUV lithography",
+     "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html"
+    },
+    {
+     "kind": "official",
+     "title": "KLA: Reticle manufacturing",
+     "url": "https://www.kla.com/products/reticle-manufacturing"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Semiconductor Engineering: Reticle",
+     "url": "https://semiengineering.com/knowledge_centers/manufacturing/lithography/reticle/"
+    }
+   ]
+  },
+  {
+   "id": "ebeam",
+   "name": "Electron-beam lithography",
+   "kind": "technology",
+   "maker": "Stanford Nano Shared Facilities, JEOL, Raith and others",
+   "country": [
+    "United States",
+    "Japan",
+    "Germany"
+   ],
+   "place": "Stanford, California",
+   "year": "1960s to today",
+   "topics": [
+    "litho",
+    "manufacturing",
+    "cleanroom"
+   ],
+   "line": "Drawing patterns directly with a beam of electrons: slow, but fine enough for lines of a few nanometres.",
+   "explain": [
+    "Electrons can be focused to a much smaller spot than light. An electron-beam writer moves such a spot over the wafer like a pen. No mask is needed, so a researcher can change the design every day.",
+    "The price is time. A stepper prints a whole field in one flash, but the electron beam draws every line one after the other. So factories use it mainly to make photomasks, and universities use it for research."
+   ],
+   "how": [
+    "The sample is coated with a resist that reacts to electrons.",
+    "An electron gun sends out electrons, and magnetic lenses focus them to a fine spot.",
+    "Coils steer the spot, and a fast shutter turns the beam on and off.",
+    "The table moves to the next field, measured with a laser.",
+    "After developing, the drawn pattern is etched or filled with metal."
+   ],
+   "parts": [
+    [
+     "Electron gun",
+     "source of the electrons"
+    ],
+    [
+     "Magnetic lenses",
+     "focus the beam"
+    ],
+    [
+     "Deflection coils",
+     "move the beam"
+    ],
+    [
+     "Laser-measured table",
+     "moves the sample"
+    ],
+    [
+     "Vacuum column",
+     "keeps the electrons free from air"
+    ]
+   ],
+   "process": [
+    "Coat and bake the resist",
+    "Load the sample into the vacuum",
+    "Write the pattern",
+    "Develop the resist",
+    "Etch the pattern or lift off a metal layer"
+   ],
+   "processNote": "",
+   "uses": [
+    "Making photomasks",
+    "Research on quantum chips and tiny transistors",
+    "Optical parts with nanometre structures"
+   ],
+   "facts": [
+    [
+     "Mask",
+     "none needed",
+     2
+    ],
+    [
+     "Where to see it",
+     "Nanopatterning Cleanroom at Stanford",
+     1
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/EB_litograph.jpg/500px-EB_litograph.jpg",
+     "w": 500,
+     "h": 400,
+     "fullW": 1280,
+     "fullH": 1024,
+     "alt": "An electron beam lithography machine in a laboratory",
+     "by": "LZ",
+     "lic": "CC0",
+     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "page": "https://commons.wikimedia.org/wiki/File:EB_litograph.jpg"
+    }
+   ],
+   "videos": [
+    "SiW8ZsalYIQ",
+    "TVuXT7b4JgM"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Stanford Nano Shared Facilities: Nanofabrication",
+     "url": "https://snsf.stanford.edu/facilities/fab"
+    },
+    {
+     "kind": "encyclopedia",
+     "title": "Wikipedia: Electron-beam lithography",
+     "url": "https://en.wikipedia.org/wiki/Electron-beam_lithography"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Stanford Nanofabrication Facility",
+     "url": "https://snf.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cleanroom-sandia",
+   "name": "The laminar-flow clean room",
+   "kind": "technology",
+   "maker": "Sandia National Laboratories (Willis Whitfield)",
+   "country": [
+    "United States"
+   ],
+   "place": "Albuquerque, New Mexico",
+   "year": "1962",
+   "topics": [
+    "cleanroom",
+    "fab"
+   ],
+   "line": "Air that always flows one way through filters: the simple idea that made modern chip factories possible.",
+   "explain": [
+    "Around 1960 small parts for defence systems failed because of dust. Rooms were scrubbed and people wore special clothes, but dust still flew about. Willis Whitfield, a physicist at Sandia, found the reason: the air was mixed again and again.",
+    "His idea was to let filtered air enter through a whole surface and leave on the opposite side, like a slow piston. Every particle is pushed out at once. Chip factories use the same idea today, with filters in the ceiling and holes in the floor."
+   ],
+   "how": [
+    "Fans push air through very fine filters in the ceiling.",
+    "The air moves straight down in smooth, even layers.",
+    "It takes particles from people and machines with it.",
+    "It leaves through holes in the floor and goes back to the filters.",
+    "Higher pressure inside keeps dirty air out when a door opens."
+   ],
+   "parts": [
+    [
+     "HEPA or ULPA filters",
+     "catch almost all fine dust"
+    ],
+    [
+     "Fans",
+     "move the air in a circle"
+    ],
+    [
+     "Perforated floor",
+     "lets the air out below"
+    ],
+    [
+     "Air shower and airlock",
+     "clean people before they enter"
+    ],
+    [
+     "Overalls, gloves and masks",
+     "hold back skin and hair"
+    ]
+   ],
+   "process": [
+    "Build an airtight shell with raised floor and filter ceiling",
+    "Balance the air flow and the pressure",
+    "Count the particles and certify the class of the room",
+    "Keep measuring during work"
+   ],
+   "processNote": "",
+   "uses": [
+    "Chip and hard-disk factories",
+    "Hospitals and medicine production",
+    "Building spacecraft"
+   ],
+   "facts": [
+    [
+     "Inventor",
+     "Willis Whitfield, a physicist at Sandia",
+     1
+    ],
+    [
+     "First public description",
+     "1962",
+     2
+    ],
+    [
+     "US patent",
+     "3,158,457, issued in November 1964",
+     3
+    ]
+   ],
+   "photos": [
+    {
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Cleanroom_entrance.jpg/500px-Cleanroom_entrance.jpg",
+     "w": 500,
+     "h": 609,
+     "fullW": 1536,
+     "fullH": 1870,
+     "alt": "Entrance to a clean room, with lockers for special clothes",
+     "by": "Stan Zurek",
+     "lic": "CC BY-SA 3.0",
+     "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "page": "https://commons.wikimedia.org/wiki/File:Cleanroom_entrance.jpg"
+    }
+   ],
+   "videos": [
+    "O7iwkKFAKzs",
+    "ynYREYmjA1U"
+   ],
+   "refs": [
+    {
+     "kind": "official",
+     "title": "Sandia: Laminar-flow clean room inventor honoured",
+     "url": "https://newsreleases.sandia.gov/whitfield_award/"
+    },
+    {
+     "kind": "official",
+     "title": "Sandia Lab News: Willis Whitfield",
+     "url": "https://www.sandia.gov/labnews/2012/11/16/12-16-11-2/"
+    },
+    {
+     "kind": "museum",
+     "title": "National Inventors Hall of Fame: Willis Whitfield",
+     "url": "https://www.invent.org/inductees/willis-whitfield"
+    }
+   ],
+   "learn": [
+    {
+     "title": "Wikipedia: Cleanroom",
+     "url": "https://en.wikipedia.org/wiki/Cleanroom"
+    }
+   ]
+  }
+ ]
+}
