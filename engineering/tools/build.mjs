@@ -34,8 +34,8 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const day = d => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d); return m && MONTHS[m[2] - 1] ? `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : String(d ?? ''); };
 
 /* ---------- tree → HTML: the only place where text becomes HTML, so everything is escaped here ---------- */
-const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }, VOID = ['img', 'input', 'link', 'meta'];
-const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }, VOID = ['img', 'input', 'link', 'meta'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ESC[c]); // every attribute below stands in double quotes
 export const html = x => {
   if (Array.isArray(x)) return x.map(html).join('\n');
   if (!(x instanceof El)) return esc(x);

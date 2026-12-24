@@ -31,7 +31,7 @@ export default function (test) {
     await t.calm(p);
   });
   for (const bg of ['dark', 'white', 'blue']) test(`contrast on ${bg}`, async (t, b, url) => {
-    const p = await visit(b, null, { bg, w: 390, h: 844 }); for (const [page, where] of places) { await p.goto(`${url}${page.replace(/(#|$)/, '?c$1')}`, { waitUntil: 'load' }); if (where === '.en-dialog') await p.waitForSelector('[data-detail]'); t(await p.evaluate(() => document.documentElement.dataset.bg) === bg, 'background'); const r = await p.evaluate(inspect, where); t(!r.pale.length, `${page}: hard to read: ${r.pale}`); }
+    const p = await visit(b, null, { bg, w: 390, h: 844, less: true }); for (const [page, where] of places) { await p.goto(`${url}${page.replace(/(#|$)/, '?c$1')}`, { waitUntil: 'load' }); if (where === '.en-dialog') await p.waitForSelector('[data-detail]'); t(await p.evaluate(() => document.documentElement.dataset.bg) === bg, 'background'); const r = await p.evaluate(inspect, where); t(!r.pale.length, `${page}: hard to read: ${r.pale}`); }
     await p.goto(`${url}semiconductors.html?d#t=${load('semiconductors').entries[0].topics[0]}`); const r = await p.evaluate(inspect, 'main'); t(!r.pale.length, `chosen topic: ${r.pale}`);
   });
   test('focus and calm motion', async (t, b, url) => {
