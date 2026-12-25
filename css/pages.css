@@ -117,7 +117,7 @@ h1 { letter-spacing: -.02em; }
   .morelist { position: static; min-width: 0; background: rgba(255,255,255,.05); box-shadow: none; margin: 2px 0 6px 10px; }
   .morelist a { padding: 12px; font-size: 16px; color: #dbe7ff; }
 }
-@media (max-width: 560px) { .ptop .brand span.bname { display: none; } .ptop .themesw .tsw { padding: 0 7px; } .ptop .pig { padding: 0 8px; } .navtog b { display: none; } }
+@media (max-width: 560px) { .ptop .brand span.bname { display: none; } .ptop .themesw .tsw { padding: 0 7px; } .ptop .pig { padding: 0 8px; } .navtog b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* Glass surfaces and 3D cards */
 .card, .gcard { background: linear-gradient(160deg, var(--glass), var(--glass2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); }

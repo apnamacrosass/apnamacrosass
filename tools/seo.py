@@ -34,6 +34,7 @@ PAGES = {
     'ambulance.html': ('VideoGame', 'games'), 'battle.html': ('VideoGame', 'games'),
     'community.html': ('WebPage', 'community'), 'feed.html': ('CollectionPage', 'community'),
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
+    'live.html': ('WebApplication', 'market'), 'market.html': ('WebApplication', 'market'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}
@@ -41,7 +42,8 @@ NO_INDEX = {'offline.html'}
 LIBRARY = {'semiconductors': ('semiconductors.html', 'gpu'), 'humanoids': ('humanoids.html', 'robotics')}
 APP = {'sheets.html': 'BusinessApplication', 'docs.html': 'BusinessApplication', 'mail.html': 'BusinessApplication', 'files.html': 'UtilitiesApplication',
        'code.html': 'DeveloperApplication', 'tools.html': 'UtilitiesApplication', 'shop.html': 'ShoppingApplication', 'assistant.html': 'EducationalApplication',
-       'drive.html': 'TravelApplication', 'listen.html': 'EntertainmentApplication', 'ambulance.html': 'GameApplication', 'battle.html': 'GameApplication'}
+       'drive.html': 'TravelApplication', 'listen.html': 'EntertainmentApplication', 'ambulance.html': 'GameApplication', 'battle.html': 'GameApplication',
+       'live.html': 'FinanceApplication', 'market.html': 'FinanceApplication'}
 
 PERSON = {'@type': 'Person', 'name': OWNER}
 MINE = {'creator': PERSON, 'author': PERSON, 'copyrightHolder': PERSON, 'copyrightYear': YEAR, 'copyrightNotice': NOTICE}

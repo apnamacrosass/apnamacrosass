@@ -13,5 +13,6 @@
   "jobs": {"name": "Briefcase", "alt": "A brown briefcase in front of blue office towers", "size": [720, 480], "share": [1200, 630], "widths": [320, 640, 960, 1440], "from": "5479790bba77"},
   "earn": {"name": "Growing coins", "alt": "Stacks of gold coins, with a green plant growing out of the highest one", "size": [720, 480], "share": [1200, 630], "widths": [320, 640, 960, 1440], "from": "ec2022968772"},
   "community": {"name": "People and the Earth", "alt": "Seven people in bright colours stand side by side under the Earth", "also": "Earth map based on NASA imagery", "size": [720, 480], "share": [1200, 630], "widths": [320, 640, 960, 1440], "from": "5c5e54e47a79"},
-  "safety": {"name": "Safety shield", "alt": "A red shield with a white cross between two people", "size": [720, 480], "share": [1200, 630], "widths": [320, 640, 960, 1440], "from": "33a7a031b3f0"}
+  "safety": {"name": "Safety shield", "alt": "A red shield with a white cross between two people", "size": [720, 480], "share": [1200, 630], "widths": [320, 640, 960, 1440], "from": "33a7a031b3f0"},
+  "market": {"name": "Prices sink into the sea", "alt": "Red and green price candles in 3D stand above the sea at sunset; from left to right they fall until the last ones touch the water", "from": "145f7c531be5", "size": [720, 480], "share": [1200, 630], "widths": [320, 640, 960, 1440]}
 }

@@ -1,0 +1,4 @@
+/* Small shared pieces of the labs: quiet text, text only for screen readers, floating buttons that never cover a stage. */
+.dim { color: var(--mute); font-size: 14.5px; }
+.kit-live, .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body > .fbfab { position: static; margin: 0 0 16px 16px; }

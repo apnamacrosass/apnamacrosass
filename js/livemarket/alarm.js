@@ -1,0 +1,16 @@
+// Alarms that this page watches itself, as long as it is open: also in the background, because then the connection stays on.
+import { el, store, tell } from '../kit.js';
+import { price, label } from './words.js';
+const KEY = 'apnama-live-alarms';
+export const KINDS = { below: ['falls below', 'price'], above: ['rises above', 'price'], fall: ['falls in 5 minutes by', '%'], risk: ['has a chance to fall of', '%'] };
+let sound; export function wakeSound() { try { sound ??= new AudioContext(); if (sound.state === 'suspended') sound.resume(); } catch { sound = null; } }
+export function ring(low = false) { if (!sound) return; const t = sound.currentTime; for (const [i, f] of (low ? [523, 392] : [784, 988, 784]).entries()) { const o = sound.createOscillator(), g = sound.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0.0001, t + i * 0.2); g.gain.exponentialRampToValueAtTime(0.22, t + i * 0.2 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.2 + 0.19); o.connect(g).connect(sound.destination); o.start(t + i * 0.2); o.stop(t + i * 0.2 + 0.2); } }
+export function alarms(list, book, { changed, fired }) {
+  let all = store.get(KEY, []).filter(a => a && KINDS[a.kind] && book.by.has(a.id) && Number.isFinite(a.value)).slice(0, 20);
+  const text = a => { const x = book.by.get(a.id); return `${label(x)} ${KINDS[a.kind][0]} ${KINDS[a.kind][1] === '%' ? `${a.value}%` : price(a.value)}`; };
+  const keep = () => { store.set(KEY, all); show(); changed(all.some(a => a.on)); };
+  function show() { list.replaceChildren(...all.map(a => el('li', { 'data-on': a.on ? '1' : '0' }, el('span', {}, text(a), a.on ? '' : ` (rang at ${new Date(a.rang).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })})`), el('button', { type: 'button', onclick: () => { all = all.filter(b => b !== a); keep(); tell('Alarm deleted'); } }, 'Delete')))); if (!all.length) list.replaceChildren(el('li.dim', {}, 'No alarm set.')); }
+  function check() { let hit = false; for (const a of all) { if (!a.on) continue; const x = book.by.get(a.id); if (!(x.price > 0)) continue; const v = a.kind === 'fall' ? -book.change(x, 5) * 100 : a.kind === 'risk' ? x.down * 100 : x.price; if (!Number.isFinite(v)) continue; if (a.kind === 'below' ? v <= a.value : v >= a.value) { a.on = false; a.rang = Date.now(); hit = true; const line = `Alarm: ${text(a)}. Now ${price(x.price)}`; ring(); tell(line); fired(x, line); if ('Notification' in window && Notification.permission === 'granted' && document.hidden) try { new Notification('Live market', { body: line, icon: 'assets/icon-192.png' }); } catch { /* phones allow this only inside installed apps */ } } } if (hit) keep(); }
+  show(); setTimeout(() => changed(all.some(a => a.on)), 0);
+  return { check, add(a) { if (all.length >= 20) return 'Twenty alarms are the limit. Delete one first.'; const x = book.by.get(a.id); if (!x) return 'Choose a name from the list.'; if (!(a.value > 0)) return 'Write a number above 0.'; if (a.kind === 'below' && x.price <= a.value) return `${label(x)} is already below that price.`; if (a.kind === 'above' && x.price >= a.value) return `${label(x)} is already above that price.`; if (a.kind === 'risk' && a.value > 95) return 'Choose at most 95%.'; all.push({ ...a, on: true }); keep(); return ''; } };
+}

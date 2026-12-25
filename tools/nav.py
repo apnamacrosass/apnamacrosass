@@ -18,11 +18,18 @@ RIGHTS = f'{NOTICE} <a href="policy.html#copyright">Photos, videos, music and ma
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
+        ('Languages', [('English: 100 lessons in Hinglish', 'english.html'), ('Japanese: 100 lessons in English', 'japanese.html')]),
+        ('Work skills', [('20 skills for work, 10 lessons each', 'skills.html'), ('Cybersecurity course', 'cybersecurity.html')]),
         ('Videos', [('▶ 6,454 videos in 150 topics', 'videos/'), ('Video categories', 'videos/categories/'), ('Search all videos', 'videos/browse/'), ('My video playlists', 'videos/playlists/'), ('Real engineering videos: factories and labs', 'engineering-videos.html')]),
         ('Safety', [('🆘 In danger: what to do first', 'safety.html'), ('Women\'s safety and rights', 'safety.html#women'), ('Self-defence: 13 lessons', 'safety.html#learn'), ('🥋 12 martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
         ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting'), ('Semiconductor engineering: real projects', 'semiconductors.html')])]),
+    ('market', '📈', 'Markets', '#2dd4bf', 'live.html', 'Every second: what falls, what rises and what could fall next.', [
+        ('Live', [('🔴 Live market: every second', 'live.html'), ('Shares of India, USA and the world', 'live.html#shares'), ('Which exchange is open now', 'live.html#open'), ('Price alarm', 'live.html#alarm'), ('60-second game: up or down?', 'live.html#guess')]),
+        ('Learn', [('Market lab: 240 shares on the chart', 'market.html'), ('26 strategies tested', 'market.html#strategies'), ('Practice without money', 'market.html#practice'), ('How many shares can I buy?', 'market.html#risk')])]),
     ('robotics', '🤖', 'Robotics', '#fb923c', 'robots.html', 'See 50 robots from the inside, take the course and design your own.', [
         ('Robotics', [('Robotics lab: 50 robots', 'robots.html'), ('Robotics course', 'robots.html#course'), ('Robot design studio', 'robots.html#design'), ('How people learn robotics', 'robots.html#start'), ('Humanoid robotics: real robots', 'humanoids.html')]),
+        ('Electronics', [('Boards in 3D: explore, build, wire', 'boards.html'), ('20 ESP32 projects', 'esp32.html'), ('Circuit simulator with Arduino code', 'circuit.html')]),
+        ('Machines', [('Truck suspension in 3D', 'suspension.html')]),
         ('Make', [('Design and innovation studio', 'create.html'), ('My projects', 'create.html#projects'), ('1000 3D models', 'models.html')])]),
     ('gpu', '🧠', 'GPU and AI', '#38bdf8', 'index.html#gpus', 'Choose a GPU, build a server and see how AI runs.', [
         ('GPU cloud', [('Choose a GPU', 'index.html#gpus'), ('GPU and CPU cloud', 'index.html#cloud'), ('Buy tokens', 'index.html#wallet')]),
@@ -34,12 +41,12 @@ GROUPS = [
     ('games', '🎮', 'Games', '#fb7185', 'battle.html', 'Full 3D games: a battle royale in India and an ambulance in city traffic.', [
         ('Games', [('🎯 Battle royale: Last Zone India', 'battle.html'), ('🚑 Ambulance Run: 20 cities', 'ambulance.html')])]),
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
-        ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html')]),
+        ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html'), ('Typewriter journal', 'journal.html')]),
         ('Developer', [('Code playground', 'code.html'), ('Developer tools', 'code.html#dev'), ('Live tech news', 'tools.html#news')]),
         ('Shopping', [('🛒 Find a product in any country', 'shop.html'), ('Compare prices', 'shop.html#compare'), ('Grocery list', 'shop.html#list'), ('My price list', 'shop.html#prices')]),
         ('Media and money', [('Video editor', 'tools.html#video'), ('Design canvas', 'tools.html#canvas'), ('SIP calculator', 'tools.html#sip')])]),
     ('jobs', '💼', 'Jobs', '#39e58c', 'jobs.html', 'Career pages of more than 600 companies, with search.', [
-        ('Jobs', [('Job portal: 600+ companies', 'jobs.html')])]),
+        ('Jobs', [('Job portal: 600+ companies', 'jobs.html'), ('Jobs abroad: skills and demand to 2040', 'abroad.html')])]),
     ('earn', '💰', 'Earn', '#facc15', 'earn.html', '50 kinds of part-time work with colleges, schools, companies and cafes.', [
         ('Earn', [('50 kinds of part-time work', 'earn.html#work'), ('Hourly pay and work log', 'earn.html#hours'), ('Student earning offers', 'earn.html#offers')])]),
     ('community', '👥', 'Community', '#f87171', 'feed.html', 'HumindHub: free account, photos, videos, stories and songs.', [

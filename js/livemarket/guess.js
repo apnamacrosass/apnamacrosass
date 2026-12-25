@@ -1,0 +1,17 @@
+// Rise or fall within the next 60 seconds? You against the formula against a coin. Points only, never money.
+import { $, el, store, tell } from '../kit.js';
+import { price, pct, label } from './words.js';
+const KEY = 'apnama-live-guess';
+export function guess(root, book, current) {
+  const q = s => $(s, root), say = q('#lvgsay'), up = q('#lvgup'), down = q('#lvgdown'), fresh = { n: 0, you: 0, rule: 0, coin: 0, row: [] }; let s = { ...fresh, ...store.get(KEY, fresh) }, round = null;
+  const luck = (n, k) => { let p = 0, c = 1; const all = 2 ** n; for (let i = 0; i <= n; i++) { if (i > 0) c = c * (n - i + 1) / i; if (i >= k) p += c / all; } return p; };          // chance that pure luck is this good or better
+  function show() { for (const k of ['you', 'rule', 'coin']) { q(`#lvg${k}`).textContent = s.n ? `${s[k]} of ${s.n}` : '–'; q(`#lvg${k}bar`).style.width = `${s.n ? s[k] / s.n * 100 : 0}%`; }
+    q('#lvgrow').replaceChildren(...s.row.slice(-30).map(r => el(`i.${r ? 'u' : 'd'}`, { title: r ? 'right' : 'wrong' }, r ? '✓' : '✕'))); const p = s.n >= 10 ? luck(Math.min(s.n, 500), s.you) : 1;
+    q('#lvgtell').textContent = s.n < 10 ? `After ${10 - s.n} more ${10 - s.n === 1 ? 'round' : 'rounds'} you can compare.` : p < 0.02 ? `Strong: pure luck gets this many right only ${Math.max(1, Math.round(p * 100))} times out of 100. Keep going to be sure.` : p < 0.2 ? `Good so far, but luck alone would do this in ${Math.round(p * 100)} of 100 tries.` : `So far this looks like luck: tossing a coin does as well in ${Math.round(p * 100)} of 100 tries.`; }
+  function go(side) { const x = current(); if (round || !x || !(x.price > 0)) { say.textContent = 'Wait until prices arrive.'; return; } round = { x, side, from: x.price, end: book.now() + 60000, rule: x.side > 0.5 ? -1 : 1, coin: Math.random() < 0.5 ? -1 : 1 }; up.disabled = down.disabled = true; tick(); tell(`Your guess: ${label(x)} ${side > 0 ? 'rises' : 'falls'}. 60 seconds.`); }
+  function tick() { const x = round?.x ?? current(); q('#lvgname').textContent = x ? `${label(x)} ${price(x.price)}` : ''; if (!round) return; const left = Math.ceil((round.end - book.now()) / 1000), v = x.price / round.from - 1; q('#lvgtime').style.setProperty('--p', `${Math.max(0, left) / 60 * 100}%`);
+    if (left > 0) { say.textContent = `You said ${round.side > 0 ? 'up' : 'down'} at ${price(round.from)}. Now ${pct(v, 3)}, ${left} seconds left.`; return; }
+    if (Date.now() - x.at > 20000) { say.textContent = 'The connection broke during this round, so it does not count.'; round = null; up.disabled = down.disabled = false; return; }
+    const real = Math.sign(v); if (!real) say.textContent = 'Exactly the same price after 60 seconds. This round does not count.'; else { s.n++; const ok = real === round.side; if (ok) s.you++; if (real === round.rule) s.rule++; if (real === round.coin) s.coin++; s.row = [...s.row, ok ? 1 : 0].slice(-60); store.set(KEY, s); say.textContent = `${ok ? 'Right' : 'Wrong'}: ${label(x)} ${real > 0 ? 'rose' : 'fell'} ${pct(v, 3)}. Guess again.`; tell(say.textContent); show(); } round = null; up.disabled = down.disabled = false; q('#lvgtime').style.setProperty('--p', '0%'); }
+  up.addEventListener('click', () => go(1)); down.addEventListener('click', () => go(-1)); q('#lvgreset').addEventListener('click', () => { s = { ...fresh, row: [] }; store.del(KEY); show(); say.textContent = 'Your score is empty again.'; }); show(); return { tick };
+}

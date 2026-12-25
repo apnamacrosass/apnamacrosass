@@ -64,6 +64,8 @@ PAGES['safety.html'] = {k: ['https://upload.wikimedia.org', 'https://thumb.wikim
 # Engineering pages: photos from Wikimedia Commons, covers and player of official YouTube videos (the player only after a click).
 for _p in ('semiconductors.html', 'humanoids.html', 'engineering-videos.html'):
     PAGES[_p] = {'img-src': ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org', 'https://i.ytimg.com'], 'frame-src': ['https://www.youtube-nocookie.com']}
+# Live market: prices straight from the public data service of Binance, from Coinbase when that is out of reach; shares in the official windows of TradingView.
+PAGES['live.html'] = {'connect-src': ['https://data-api.binance.vision', 'wss://data-stream.binance.vision', 'https://api.exchange.coinbase.com', 'wss://ws-feed.exchange.coinbase.com'], 'frame-src': ['https://www.tradingview-widget.com']}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
 
 # the page's own scripts; blocks of data (application/ld+json) are not scripts and need no permission
