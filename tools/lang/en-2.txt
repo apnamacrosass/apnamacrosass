@@ -1,0 +1,365 @@
+# Yesterday and tomorrow | बीता कल और आने वाला कल
+
+## Was and were | था, थी, थे
+! हिंदी में "था" और "थी" अलग हैं, English में दोनों के लिए was है: He was late, she was late. you, we, they के साथ हमेशा were आता है: You were late.
+I *was* at home yesterday evening.|कल शाम मैं घर पर था।
+The train *was* very late today.|आज ट्रेन बहुत लेट थी।
+We *were* very tired after the journey.|सफ़र के बाद हम बहुत थके हुए थे।
+Where *were* you last night?|कल रात तुम कहाँ थे?
+My mother *was* ill last week.|पिछले हफ़्ते मेरी माँ बीमार थीं।
+The shops *were* closed on Sunday.|रविवार को दुकानें बंद थीं।
+I *was not* nervous in the interview.|इंटरव्यू में मैं नर्वस नहीं थी।
+*Was* the doctor at the clinic this morning?|क्या डॉक्टर आज सुबह क्लिनिक में थे?
+x You was very quiet yesterday.|You were very quiet yesterday.
+
+## Past with -ed | काम किया, मदद की
+! Past में verb के पीछे -ed लगता है और रूप सबके लिए एक ही रहता है: I worked, she worked. सिर्फ़ yesterday बोल देना काफ़ी नहीं, -ed भी चाहिए।
+I *called* you three times yesterday.|मैंने कल तुम्हें 3 बार फ़ोन किया।
+My father *worked* in Surat for ten years.|मेरे पिताजी ने 10 साल सूरत में काम किया।
+Imran *repaired* my phone in half an hour.|इमरान ने आधे घंटे में मेरा फ़ोन ठीक कर दिया।
+We *waited* for two hours at the hospital.|हमने अस्पताल में 2 घंटे इंतज़ार किया।
+She *cooked* dinner for twelve guests.|उसने 12 मेहमानों के लिए रात का खाना बनाया।
+A neighbour *helped* us with the luggage.|एक पड़ोसी ने सामान उठाने में हमारी मदद की।
+The car *stopped* in the middle of the road.|गाड़ी सड़क के बीच में रुक गई।
+They *asked* me about my experience.|उन्होंने मुझसे मेरे अनुभव के बारे में पूछा।
+x Yesterday I work till ten at night.|Yesterday I worked till ten at night.
+
+## Went, saw, bought | गया, देखा, खरीदा
+! कुछ verb -ed नहीं लेते, पूरे बदल जाते हैं: go से went, see से saw, buy से bought. "गया था" भी सिर्फ़ went है, साथ में was नहीं लगता।
+We *went* to Varanasi by train.|हम ट्रेन से वाराणसी गए।
+I *bought* this jacket for 500 rupees.|मैंने यह जैकेट 500 रुपये में खरीदी।
+I *saw* your uncle at the market.|मैंने बाज़ार में तुम्हारे चाचा को देखा।
+My sister *got* a job in Pune.|मेरी बहन को पुणे में नौकरी मिल गई।
+He *gave* me the wrong address.|उसने मुझे गलत पता दे दिया।
+Salma *came* home very late.|सलमा बहुत देर से घर आई।
+We *ate* at a small restaurant near the temple.|हमने मंदिर के पास एक छोटे रेस्टोरेंट में खाना खाया।
+I *left* my umbrella on the bus.|मैं अपना छाता बस में भूल गई।
+x I was went to my village last month.|I went to my village last month.
+
+## Did and didn't | क्या किया, नहीं किया
+! Past में सवाल did से बनता है और "नहीं" didn't से। did खुद past है, इसलिए उसके बाद verb सीधा रहता है: Did you go? I didn't go.
+*Did* you eat anything this morning?|क्या तुमने आज सुबह कुछ खाया?
+I *didn't* sleep well last night.|कल रात मैं ठीक से नहीं सोया।
+*Did* the electrician come today?|क्या आज बिजली वाला आया था?
+Where *did* you learn English?|आपने अंग्रेज़ी कहाँ सीखी?
+She *didn't* answer my message.|उसने मेरे मैसेज का जवाब नहीं दिया।
+What *did* the doctor say?|डॉक्टर ने क्या कहा?
+We *didn't* have money for a taxi.|हमारे पास टैक्सी के पैसे नहीं थे।
+Why *did* he leave his job?|उसने अपनी नौकरी क्यों छोड़ी?
+x I didn't went to work yesterday.|I didn't go to work yesterday.
+
+## I am doing it now | मैं अभी कर रही हूँ
+! "कर रही हूँ" = am + verb में -ing: I am cooking. लेकिन know, want, like और understand में -ing नहीं लगता: I know him, न कि I am knowing him।
+I *am waiting* outside your house.|मैं तुम्हारे घर के बाहर इंतज़ार कर रही हूँ।
+My brother *is sleeping* right now.|मेरा भाई अभी सो रहा है।
+They *are building* a new road here.|वे लोग यहाँ नई सड़क बना रहे हैं।
+What *are you doing* now?|तुम अभी क्या कर रहे हो?
+It *is raining* very hard today.|आज बहुत तेज़ बारिश हो रही है।
+I *am not using* this charger.|मैं यह चार्जर इस्तेमाल नहीं कर रहा हूँ।
+*Are you looking* for a job?|क्या आप नौकरी ढूँढ रही हैं?
+The children *are studying* for the exam.|बच्चे एग्ज़ाम के लिए पढ़ रहे हैं।
+x I am knowing this man very well.|I know this man very well.
+
+## Going to | करने वाला हूँ
+! यहाँ going to का मतलब "जाना" नहीं, "करने वाला हूँ" है: I am going to cook = मैं खाना बनाने वाला हूँ। am, is या are छूटना नहीं चाहिए।
+I *am going to* learn to drive this year.|मैं इस साल गाड़ी चलाना सीखने वाली हूँ।
+We *are going to* paint the house before Diwali.|हम दिवाली से पहले घर पेंट करने वाले हैं।
+She *is going to* open a small shop.|वह एक छोटी सी दुकान खोलने वाली है।
+*Are you going to* sell your old bike?|क्या तुम अपनी पुरानी बाइक बेचने वाले हो?
+My best friend *is going to* get married.|मेरे सबसे अच्छे दोस्त की शादी होने वाली है।
+He *is not going to* lend me money again.|वह मुझे दोबारा पैसे उधार नहीं देने वाला।
+I *am going to* speak to my manager tomorrow.|मैं कल अपने मैनेजर से बात करने वाला हूँ।
+What *are you going to* do after this course?|इस कोर्स के बाद तुम क्या करने वाली हो?
+x I going to buy a scooter.|I am going to buy a scooter.
+
+## Will | करूँगा, करूँगी
+! "करूँगा, करेगी, करेंगे", सबके लिए एक ही शब्द है: will. इसके बाद verb में s या ing नहीं लगता: She will come. "नहीं करूँगा" के लिए won't।
+I *will* call you in ten minutes.|मैं तुम्हें 10 मिनट में फ़ोन करूँगा।
+Don't worry, everything *will* be fine.|चिंता मत करो, सब ठीक हो जाएगा।
+Kavita *will* be here at five.|कविता 5 बजे यहाँ होगी।
+We *will* pay you on the first of the month.|हम आपको महीने की पहली तारीख को पैसे देंगे।
+I *won't* tell anyone.|मैं किसी को नहीं बताऊँगी।
+*Will* you help me with this form?|क्या आप इस फ़ॉर्म में मेरी मदद करेंगे?
+How much *will* it cost?|इसमें कितना खर्च आएगा?
+He *will* never forget this day.|वह यह दिन कभी नहीं भूलेगा।
+x My sister will comes on Monday.|My sister will come on Monday.
+
+## Time words | समय के शब्द
+! "आज सुबह" = this morning, today morning नहीं। "कल रात" = last night, yesterday night नहीं। और "कल" के दो शब्द हैं: बीता हुआ yesterday, आने वाला tomorrow।
+I paid the school fees *this morning*.|मैंने आज सुबह स्कूल की फ़ीस भरी।
+There was no electricity *last night*.|कल रात बिजली नहीं थी।
+*Yesterday* was my birthday.|कल मेरा जन्मदिन था।
+The bank is closed *tomorrow*.|कल बैंक बंद रहेगा।
+We moved to this house *last month*.|हम पिछले महीने इस घर में शिफ़्ट हुए।
+My training starts *next week*.|मेरी ट्रेनिंग अगले हफ़्ते शुरू होगी।
+I came back from Nepal *two days ago*.|मैं 2 दिन पहले नेपाल से वापस आया।
+We are leaving *the day after tomorrow*.|हम परसों निकल रहे हैं।
+x I met him today morning.|I met him this morning.
+
+## What happened last week | पिछले हफ़्ते क्या हुआ
+! कहानी शुरू से आखिर तक past में रहती है। हिंदी में "देखा कि गेट बंद है" चलता है, English में वहाँ भी was आता है: I saw that the gate was closed.
+Last Tuesday I *had* an interview in Lucknow.|पिछले मंगलवार को लखनऊ में मेरा इंटरव्यू था।
+I *left* home at five in the morning.|मैं सुबह 5 बजे घर से निकला।
+Halfway there, the bus *broke down*.|आधे रास्ते में बस खराब हो गई।
+A farmer *took* me to the city on his tractor.|एक किसान मुझे अपने ट्रैक्टर पर शहर ले गया।
+My white shirt *was* full of dust.|मेरी सफ़ेद शर्ट धूल से भर गई थी।
+I *reached* the office twenty minutes late.|मैं ऑफ़िस 20 मिनट लेट पहुँचा।
+I *told* the manager the whole story.|मैंने मैनेजर को पूरी बात बताई।
+He *laughed* and gave me the job.|वे हँसे और उन्होंने मुझे नौकरी दे दी।
+x I went to the shop, but it is closed.|I went to the shop, but it was closed.
+
+## Plans with friends | दोस्तों के साथ प्लान
+! हिंदी में "तुम आओगे?" पूछ लेते हैं, लेकिन English में सिर्फ़ लहजा बदलने से सवाल नहीं बनता। will, are या shall को आगे लाएँ: Will you come?
+*Are you free* on Saturday evening?|क्या तुम शनिवार शाम को फ़्री हो?
+*Shall we* watch a film together?|क्या हम साथ में कोई फ़िल्म देखें?
+*Let's* meet at the tea stall.|चलो, चाय की दुकान पर मिलते हैं।
+*I'll* bring samosas for everyone.|मैं सबके लिए समोसे लाऊँगी।
+*Will* Deepak come too?|क्या दीपक भी आएगा?
+Sorry, *I'm working* that day.|सॉरी, उस दिन मेरी ड्यूटी है।
+What time *shall we* leave?|हम कितने बजे निकलें?
+*See you* tomorrow at seven!|कल 7 बजे मिलते हैं।
+x You will come with us on Sunday?|Will you come with us on Sunday?
+
+# Better sentences | और अच्छे वाक्य
+
+## Words that describe | कैसा है, कैसी है
+! "बड़ा, बड़ी, बड़े", तीनों के लिए big ही है, यह शब्द नहीं बदलता। एक चीज़ की बात हो तो उससे पहले a या an लगाएँ: a big house, an old car.
+Be careful, this bag is *heavy*.|ध्यान से, यह बैग भारी है।
+She lives in a *quiet* street.|वह एक शांत गली में रहती है।
+The tea is too *sweet* for me.|चाय मेरे लिए ज़्यादा मीठी है।
+I need a *warm* blanket.|मुझे एक गर्म कंबल चाहिए।
+Our milkman is an *honest* man.|हमारा दूधवाला ईमानदार आदमी है।
+The lanes in my town are *narrow*.|मेरे शहर की गलियाँ तंग हैं।
+My teacher is *strict* but kind.|मेरी टीचर सख्त हैं, लेकिन दिल की अच्छी हैं।
+Is this seat *free*?|क्या यह सीट खाली है?
+x He has very old car.|He has a very old car.
+
+## Bigger, cheaper, better | उससे बड़ा, सस्ता, अच्छा
+! छोटे शब्द में -er, लंबे शब्द के आगे more: cheaper, more expensive. दोनों साथ में नहीं लगते। "इससे" के लिए than बोलें, from नहीं: cheaper than this.
+The train is *cheaper* than the bus.|ट्रेन बस से सस्ती है।
+Your room is *bigger* than mine.|तुम्हारा कमरा मेरे कमरे से बड़ा है।
+My sister is *taller* than me.|मेरी बहन मुझसे लंबी है।
+I feel *better* than yesterday.|मेरी तबीयत कल से बेहतर है।
+Is Canada *colder* than Kashmir?|क्या कनाडा कश्मीर से ज़्यादा ठंडा है?
+Flight tickets are *more expensive* in December.|दिसंबर में फ़्लाइट के टिकट ज़्यादा महँगे होते हैं।
+The main road is *safer* at night.|रात में मेन रोड ज़्यादा सेफ़ है।
+Can you speak *more slowly*, please?|क्या आप थोड़ा और धीरे बोल सकते हैं?
+x My new job is more better than the old one.|My new job is better than the old one.
+
+## The biggest, the best | सबसे बड़ा, सबसे अच्छा
+! "सबसे" वाली बात में the ज़रूरी है: the best, the cheapest, the most difficult. हिंदी में इसका कोई शब्द नहीं, इसलिए यह अक्सर छूट जाता है।
+This is *the cheapest* shop in the market.|यह बाज़ार की सबसे सस्ती दुकान है।
+My grandmother is *the oldest* person in our village.|मेरी दादी हमारे गाँव में सबसे बुज़ुर्ग हैं।
+May is *the hottest* month here.|यहाँ मई सबसे गर्म महीना होता है।
+Who is *the best* player in your team?|तुम्हारी टीम में सबसे अच्छा खिलाड़ी कौन है?
+That was *the happiest* day of my life.|वह मेरी ज़िंदगी का सबसे खुशी का दिन था।
+Safety is *the most important* thing at work.|काम पर सबसे ज़रूरी चीज़ सेफ़्टी है।
+What is *the fastest* way to the airport?|एयरपोर्ट जाने का सबसे तेज़ रास्ता कौन सा है?
+Maths was *the most difficult* subject for me.|मेरे लिए मैथ्स सबसे मुश्किल सब्जेक्ट था।
+x This is best hospital in our district.|This is the best hospital in our district.
+
+## Much, many, a lot of | बहुत, कितना, कितने
+! जिसे गिन सकें, उसके साथ many, जिसे न गिन सकें, उसके साथ much: many rooms, much water. English में money गिना नहीं जाता, इसलिए much money। a lot of दोनों के साथ चलता है।
+How *many* people live in your house?|आपके घर में कितने लोग रहते हैं?
+How *much* money do you need?|तुम्हें कितने पैसे चाहिए?
+There is *a lot of* traffic today.|आज बहुत ट्रैफ़िक है।
+I don't have *much* time.|मेरे पास ज़्यादा टाइम नहीं है।
+There are not *many* jobs in my town.|मेरे शहर में ज़्यादा नौकरियाँ नहीं हैं।
+You put too *much* salt in the dal.|तुमने दाल में नमक ज़्यादा डाल दिया।
+She has *a lot of* friends at work.|काम पर उसके बहुत सारे दोस्त हैं।
+How *many* days off do we get?|हमें कितने दिन की छुट्टी मिलती है?
+x How much people are coming?|How many people are coming?
+
+## Some and any | कुछ, थोड़ा, कोई
+! सीधी बात में some, सवाल में और not के साथ any: I have some rice, I don't have any rice. no और any साथ में नहीं आते।
+There is *some* dal in the pot.|पतीले में थोड़ी दाल है।
+Do you have *any* questions?|क्या आपका कोई सवाल है?
+I don't have *any* change.|मेरे पास खुले पैसे नहीं हैं।
+*Some* students come by bicycle.|कुछ स्टूडेंट साइकिल से आते हैं।
+I bought *some* vegetables on the way.|मैंने रास्ते में थोड़ी सब्ज़ी खरीदी।
+Is there *any* work for me here?|क्या यहाँ मेरे लिए कोई काम है?
+She doesn't want *any* help.|उसे कोई मदद नहीं चाहिए।
+I have *some* good news for you.|मेरे पास तुम्हारे लिए एक अच्छी खबर है।
+x There are no any shops near my house.|There aren't any shops near my house.
+
+## In, on, at for places | कहाँ: में, पर
+! in = अंदर, on = ऊपर, at = किसी जगह पर। लेकिन ध्यान दें: "बस में" और "ट्रेन में" के लिए on the bus, on the train, और "कार में" के लिए in the car।
+The keys are *on* the table.|चाबियाँ टेबल पर हैं।
+There is no milk *in* the fridge.|फ़्रिज में दूध नहीं है।
+I work *at* a petrol station.|मैं पेट्रोल पंप पर काम करता हूँ।
+My cousin lives *in* Dubai.|मेरा कज़न दुबई में रहता है।
+Your name is not *on* the list.|आपका नाम लिस्ट में नहीं है।
+Someone is *at* the door.|दरवाज़े पर कोई है।
+The dentist is *on* the second floor.|दाँतों के डॉक्टर दूसरी मंज़िल पर हैं।
+We met *on* the train to Nagpur.|हम नागपुर वाली ट्रेन में मिले थे।
+x I am in the bus now.|I am on the bus now.
+
+## In, on, at for time | कब: बजे, को, में
+! "बजे" के लिए at, "को" के लिए on, "में" के लिए in: at 7, on Monday, in June. एक बात अलग है: "रात में" in night नहीं, at night है।
+My shift starts *at* six.|मेरी शिफ़्ट 6 बजे शुरू होती है।
+The barber shop is closed *on* Tuesdays.|नाई की दुकान मंगलवार को बंद रहती है।
+I was born *in* 1998.|मेरा जन्म 1998 में हुआ था।
+The wheat is ready *in* April.|गेहूँ अप्रैल में तैयार हो जाता है।
+My visa interview is *on* 12 March.|मेरा वीज़ा इंटरव्यू 12 मार्च को है।
+I usually study *at* night.|मैं ज़्यादातर रात में पढ़ाई करती हूँ।
+I go for a walk *in* the morning.|मैं सुबह टहलने जाती हूँ।
+Can you come *at* half past four?|क्या आप साढ़े चार बजे आ सकते हैं?
+x It gets very cold in night.|It gets very cold at night.
+
+## And, but, because, so | और, लेकिन, क्योंकि, इसलिए
+! "क्योंकि" = because, "इसलिए" = so. एक वाक्य में दोनों साथ नहीं लगते: I was tired, so I slept. या फिर: I slept because I was tired.
+I know him, *but* I don't trust him.|मैं उसे जानती हूँ, लेकिन उस पर भरोसा नहीं करती।
+The bus didn't come, *so* we walked.|बस नहीं आई, इसलिए हम पैदल गए।
+Bring your Aadhaar card *and* two photos.|अपना आधार कार्ड और 2 फ़ोटो लेकर आइए।
+My phone was off *because* the battery was dead.|मेरा फ़ोन बंद था, क्योंकि बैटरी खत्म हो गई थी।
+The room is small *but* very clean.|कमरा छोटा है, लेकिन बहुत साफ़ है।
+She is learning Japanese *because* she wants to work in Osaka.|वह जापानी सीख रही है, क्योंकि वह ओसाका में काम करना चाहती है।
+It was late, *so* I took a taxi.|देर हो गई थी, इसलिए मैंने टैक्सी ली।
+He washed the car *and* cleaned the seats.|उसने गाड़ी धोई और सीटें साफ़ कीं।
+x Because I was ill, so I didn't come.|Because I was ill, I didn't come.
+
+## Must, have to, should | ज़रूरी है, करना पड़ता है, करना चाहिए
+! must और should के बाद to नहीं लगता: You must go. You should rest. to सिर्फ़ have के साथ आता है: I have to go.
+You *must* wear a helmet here.|यहाँ हेलमेट पहनना ज़रूरी है।
+I *have to* get up at five every day.|मुझे रोज़ 5 बजे उठना पड़ता है।
+You *should* drink more water.|तुम्हें ज़्यादा पानी पीना चाहिए।
+She *has to* work on Sundays.|उसे रविवार को काम करना पड़ता है।
+You *must not* touch this machine.|इस मशीन को बिल्कुल मत छूना।
+We *should* leave before it gets dark.|हमें अँधेरा होने से पहले निकल जाना चाहिए।
+You *don't have to* pay today.|आपको आज पैसे देने की ज़रूरत नहीं है।
+Which documents *should* I bring?|मुझे कौन से कागज़ लाने चाहिए?
+x You should to see a doctor.|You should see a doctor.
+
+## Could you, would you like | तमीज़ से पूछना
+! किसी से काम कहना हो तो Could you, किसी को कुछ देना हो तो Would you like, इनमें आदर है। Could you tell me के बाद is आखिर में जाता है: Could you tell me where the station is?
+*Could you* say that again, please?|क्या आप यह फिर से बोल सकते हैं?
+*Would you like* some tea?|आप चाय लेंगे?
+*Could I* have the bill, please?|क्या मुझे बिल मिल सकता है?
+*Would you like* to sit by the window?|क्या आप खिड़की के पास बैठना चाहेंगे?
+*I would like* to speak to the manager.|मैं मैनेजर से बात करना चाहूँगी।
+*Could you tell me* where the toilet is?|क्या आप बता सकते हैं कि टॉयलेट कहाँ है?
+*Could I* leave my bag here?|क्या मैं अपना बैग यहाँ रख सकता हूँ?
+What *would you like* to eat?|आप क्या खाना चाहेंगे?
+x Could you tell me where is the bank?|Could you tell me where the bank is?
+
+# The harder tenses | थोड़े मुश्किल टेंस
+
+## I have done it | मैंने कर लिया है
+! काम हो गया और असर अभी है, तो have या has: I have lost my key. लेकिन yesterday या last week बोलें तो have नहीं लगता: I lost it yesterday.
+I *have changed* my phone number.|मैंने अपना फ़ोन नंबर बदल लिया है।
+She *has finished* her training.|उसने अपनी ट्रेनिंग पूरी कर ली है।
+We *have paid* the rent.|हमने किराया दे दिया है।
+*Have you ever worked* in a factory?|क्या तुमने कभी फ़ैक्ट्री में काम किया है?
+I *have never travelled* by plane.|मैंने कभी प्लेन से सफ़र नहीं किया है।
+My father *has gone* to the bank.|मेरे पिताजी बैंक गए हैं।
+Petrol *has become* very expensive.|पेट्रोल बहुत महँगा हो गया है।
+*Have they called* you for an interview?|क्या उन्होंने तुम्हें इंटरव्यू के लिए बुलाया है?
+x I have seen him yesterday.|I saw him yesterday.
+
+## Since and for | कब से, कितने समय से
+! हिंदी का एक "से" English में दो शब्द है। शुरुआत बतानी हो तो since: since Monday. कुल समय बताना हो तो for: for two years.
+I have lived in Kanpur *since* 2015.|मैं 2015 से कानपुर में रहता हूँ।
+She has worked here *for* six months.|वह 6 महीने से यहाँ काम कर रही है।
+We have been friends *since* childhood.|हम बचपन से दोस्त हैं।
+I have had a headache *since* this morning.|मुझे आज सुबह से सिरदर्द है।
+They have been married *for* twenty years.|उनकी शादी को 20 साल हो गए हैं।
+We haven't seen him *for* a month.|हमने उसे एक महीने से नहीं देखा है।
+It hasn't rained *since* July.|जुलाई से बारिश नहीं हुई है।
+The lift has been broken *for* a week.|लिफ़्ट एक हफ़्ते से खराब है।
+x I have known him since ten years.|I have known him for ten years.
+
+## Already, yet, just | पहले ही, अभी तक, अभी-अभी
+! "अभी तक नहीं" के लिए till now नहीं कहते, आखिर में yet लगाएँ: He hasn't come yet. already और just बीच में आते हैं: I have just eaten.
+I have *already* sent the documents.|मैं कागज़ पहले ही भेज चुकी हूँ।
+Has the parcel arrived *yet*?|क्या पार्सल आ गया?
+We have *just* landed in Mumbai.|हम अभी-अभी मुंबई में उतरे हैं।
+I haven't had lunch *yet*.|मैंने अभी तक लंच नहीं किया है।
+The film has *already* started.|फ़िल्म शुरू भी हो चुकी है।
+Sunita has *just* gone out.|सुनीता अभी-अभी बाहर गई है।
+They haven't decided *yet*.|उन्होंने अभी तक फ़ैसला नहीं किया है।
+You have *already* told me this story.|तुम मुझे यह कहानी पहले ही सुना चुके हो।
+x My salary has not come till now.|My salary has not come yet.
+
+## I was doing | मैं कर रहा था
+! "रहा था" में दो चीज़ें चाहिए: was या were, और verb में -ing। बीच में जो अचानक हुआ, वह सीधा past है: I was reading when he came.
+I *was taking* a bath when the water stopped.|मैं नहा रही थी, तभी पानी चला गया।
+We *were waiting* for you at the gate.|हम गेट पर तुम्हारा इंतज़ार कर रहे थे।
+He *was driving* too fast.|वह बहुत तेज़ गाड़ी चला रहा था।
+What *were you doing* at midnight?|आधी रात को तुम क्या कर रहे थे?
+People *were shouting* in the street.|लोग गली में चिल्ला रहे थे।
+The children *were playing* cricket on the roof.|बच्चे छत पर क्रिकेट खेल रहे थे।
+Sorry, I *was not listening*.|सॉरी, मैं सुन नहीं रहा था।
+She *was talking* on the phone all evening.|वह पूरी शाम फ़ोन पर बात कर रही थी।
+x I was sleep when you called.|I was sleeping when you called.
+
+## Used to | पहले करता था
+! used to सिर्फ़ उस बात के लिए है जो पहले थी और अब नहीं है: I used to smoke = मैं पहले सिगरेट पीता था। आज की आदत के लिए सीधा present बोलें: I walk every day.
+I *used to* live in a small village.|मैं पहले एक छोटे गाँव में रहता था।
+My father *used to* drive a truck.|मेरे पिताजी पहले ट्रक चलाते थे।
+We *used to* walk five kilometres to school.|हम पहले 5 किलोमीटर पैदल चलकर स्कूल जाते थे।
+She *used to* be very shy.|वह पहले बहुत शर्मीली थी।
+There *used to* be a cinema here.|यहाँ पहले एक सिनेमा हॉल हुआ करता था।
+I *used to* play kabaddi for my school.|मैं पहले अपने स्कूल के लिए कबड्डी खेलती थी।
+He *used to* sell vegetables on this road.|वह पहले इसी सड़क पर सब्ज़ी बेचता था।
+Milk *used to* cost twenty rupees a litre.|दूध पहले 20 रुपये लीटर मिलता था।
+x Nowadays I used to get up at six.|Nowadays I get up at six.
+
+## Had done | कर चुका था
+! had तभी लगता है जब दो पुरानी बातें हों और एक पहले हो चुकी हो: The film had started when I came. अकेली बात हो तो "गया था" भी सिर्फ़ went है।
+The train *had left* before we reached the station.|हमारे स्टेशन पहुँचने से पहले ट्रेन निकल चुकी थी।
+I was hungry because I *had not eaten* all day.|मुझे भूख लगी थी, क्योंकि मैंने पूरे दिन कुछ नहीं खाया था।
+When I got home, everyone *had gone* to bed.|जब मैं घर पहुँचा, तब तक सब सो चुके थे।
+She *had never seen* the sea before that trip.|उस ट्रिप से पहले उसने कभी समुद्र नहीं देखा था।
+He came back because he *had forgotten* his ticket.|वह वापस आया, क्योंकि वह अपना टिकट भूल गया था।
+The shop *had closed* when I got there.|जब मैं वहाँ पहुँची, तब तक दुकान बंद हो चुकी थी।
+I couldn't call you because I *had lost* my phone.|मैं तुम्हें फ़ोन नहीं कर पाया, क्योंकि मेरा फ़ोन खो गया था।
+We *had already cooked* when the guests arrived.|जब मेहमान आए, तब तक हम खाना बना चुके थे।
+x I had gone to Delhi yesterday.|I went to Delhi yesterday.
+
+## Have been doing | कब से कर रहा हूँ
+! "2 साल से कर रहा हूँ" में am या is नहीं लगता। have been या has been और verb में -ing लगाएँ: I have been working here for two years.
+I *have been learning* English for a year.|मैं एक साल से अंग्रेज़ी सीख रहा हूँ।
+He *has been driving* since six o'clock.|वह 6 बजे से गाड़ी चला रहा है।
+We *have been waiting* here for an hour.|हम यहाँ एक घंटे से इंतज़ार कर रहे हैं।
+How long *have you been working* here?|आप यहाँ कब से काम कर रही हैं?
+It *has been raining* for three days.|3 दिन से बारिश हो रही है।
+She *has been looking* for a flat since June.|वह जून से फ़्लैट ढूँढ रही है।
+My back *has been hurting* all week.|पूरे हफ़्ते से मेरी कमर में दर्द हो रहा है।
+That dog *has been barking* all night.|वह कुत्ता पूरी रात से भौंक रहा है।
+x I am living here since 2019.|I have been living here since 2019.
+
+## It is made | बनाया जाता है
+! कौन करता है, यह बताना ज़रूरी न हो तो is या are और verb का तीसरा रूप: Cars are made in Pune. is और are छूटने नहीं चाहिए।
+This cloth *is made* in Surat.|यह कपड़ा सूरत में बनाया जाता है।
+Tea *is grown* in Assam.|चाय असम में उगाई जाती है।
+English *is spoken* in many countries.|अंग्रेज़ी बहुत सारे देशों में बोली जाती है।
+The workers *are paid* every Friday.|मज़दूरों को हर शुक्रवार को पैसे दिए जाते हैं।
+How *is paneer made*?|पनीर कैसे बनाया जाता है?
+The rooms *are cleaned* every morning.|कमरे रोज़ सुबह साफ़ किए जाते हैं।
+Phones *are not allowed* in the exam hall.|एग्ज़ाम हॉल में फ़ोन की इजाज़त नहीं है।
+The gate *is locked* at ten every night.|गेट पर रोज़ रात 10 बजे ताला लगा दिया जाता है।
+x These shoes made in Agra.|These shoes are made in Agra.
+
+## It was made | बनाया गया था
+! बीती बात में is और are की जगह was और were आते हैं। उनके बाद verb का तीसरा रूप बोलें, दूसरा नहीं: was stolen, न कि was stole।
+My bike *was stolen* last night.|कल रात मेरी बाइक चोरी हो गई।
+This school *was built* in 1965.|यह स्कूल 1965 में बनाया गया था।
+Our bags *were checked* at the airport.|एयरपोर्ट पर हमारे बैग चेक किए गए।
+I *was not told* about the new rule.|मुझे नए नियम के बारे में नहीं बताया गया।
+My visa *was approved* on Friday.|मेरा वीज़ा शुक्रवार को मंज़ूर हो गया।
+Two people *were hurt* in the accident.|एक्सीडेंट में 2 लोगों को चोट लगी।
+When *was this photo taken*?|यह फ़ोटो कब खींची गई थी?
+The flight *was cancelled* because of fog.|कोहरे की वजह से फ़्लाइट कैंसिल कर दी गई।
+x This letter was wrote in English.|This letter was written in English.
+
+## He said that | उसने कहा कि
+! हिंदी में "उसने कहा कि मैं बीमार हूँ" ठीक है, English में नहीं। वहाँ "मैं" की जगह he और "हूँ" की जगह was आता है: He said that he was ill.
+He *said that he was* tired.|उसने कहा कि वह थका हुआ है।
+She *told me that the job was* still open.|उसने मुझे बताया कि नौकरी अभी भी खाली है।
+The doctor *said that I needed* rest.|डॉक्टर ने कहा कि मुझे आराम की ज़रूरत है।
+They *said that they would* call me on Monday.|उन्होंने कहा कि वे मुझे सोमवार को फ़ोन करेंगे।
+My landlord *said that the rent would* go up.|मेरे मकान मालिक ने कहा कि किराया बढ़ेगा।
+Meena *said that she had* lost her keys.|मीना ने कहा कि उसकी चाबियाँ खो गई हैं।
+The driver *said that the road was* closed.|ड्राइवर ने कहा कि रास्ता बंद है।
+I *told him that I couldn't* come.|मैंने उससे कहा कि मैं नहीं आ सकती।
+x Arjun said that I am busy.|Arjun said that he was busy.

@@ -1,0 +1,487 @@
+# Longer sentences | 長[なが]い 文[ぶん]
+
+## The person who … (a sentence before a noun) | あそこ に いる 人[ひと]
+! In English the describing part comes after the noun: the person who is over there. In Japanese it comes before the noun, in the short form: あそこ に いる ひと. There is no word for who, which or that.
+あそこ に *いる 人[ひと]* は 店長[てんちょう] です。|The person who is over there is the store manager.
+眼鏡[めがね] を *かけて いる 人[ひと]* は だれ です か。|Who is the person wearing glasses?
+これ は 私[わたし] が *作[つく]った カレー* です。|This is the curry that I made.
+昨日[きのう] *買[か]った 靴[くつ]* は 少[すこ]し 大[おお]きい です。|The shoes I bought yesterday are a little big.
+英語[えいご] が *わかる 人[ひと]* は います か。|Is there anyone who understands English?
+*知[し]らない 言葉[ことば]* は ノート に 書[か]きます。|I write the words I don't know in my notebook.
+ここ は 弟[おとうと] が *働[はたら]いて いる 工場[こうじょう]* です。|This is the factory where my younger brother works.
+今日[きょう] *来[こ]ない 人[ひと]* の 名前[なまえ] を 教[おし]えて ください。|Please tell me the names of the people who aren't coming today.
+x 私[わたし] が 住[す]んで います 町[まち] は 静[しず]か です。|私[わたし] が 住[す]んで いる 町[まち] は 静[しず]か です。
+
+## When (とき) | … とき
+! とき means when, and the short form stands before it. いく とき is before you arrive, いった とき is after you have arrived. With a noun say の: こども の とき.
+*困[こま]った とき* は、 私[わたし] に 聞[き]いて ください。|When you have a problem, please ask me.
+部屋[へや] に *入[はい]る とき*、 ドア を ノックします。|When I enter a room, I knock on the door.
+*子供[こども] の とき*、 インド の 村[むら] に 住[す]んで いました。|When I was a child, I lived in a village in India.
+*眠[ねむ]い とき*、 冷[つめ]たい 水[みず] で 顔[かお] を 洗[あら]います。|When I'm sleepy, I wash my face with cold water.
+*暇[ひま]な とき*、 日本[にほん] の 映画[えいが] を 見[み]ます。|When I have free time, I watch Japanese films.
+道[みち] が *わからない とき*、 スマホ で 調[しら]べます。|When I don't know the way, I check on my phone.
+日本[にほん] へ *来[き]た とき*、 日本語[にほんご] が 全然[ぜんぜん] わかりませんでした。|When I came to Japan, I didn't understand any Japanese.
+国[くに] へ *帰[かえ]る とき*、 空港[くうこう] で お土産[みやげ] を 買[か]います。|When I go home to my country, I buy presents at the airport.
+x うち へ 帰[かえ]る とき、 「ただいま」 と 言[い]います。|うち へ 帰[かえ]った とき、 「ただいま」 と 言[い]います。
+
+## If and whenever (と) | … と
+! Dictionary form or ない form + と: every time this happens, that follows by itself. Use it for machines, directions and nature. After と you cannot say please, let's or I want.
+この ボタン を *押[お]す と*、 水[みず] が 出[で]ます。|If you press this button, water comes out.
+右[みぎ] に *曲[ま]がる と*、 駅[えき] が あります。|Turn right and you will find the station.
+春[はる] に *なる と*、 桜[さくら] が 咲[さ]きます。|When spring comes, the cherry trees bloom.
+ドア が *開[あ]く と*、 電気[でんき] が つきます。|When the door opens, the light comes on.
+この 薬[くすり] を *飲[の]む と*、 眠[ねむ]く なります。|If you take this medicine, you get sleepy.
+*疲[つか]れる と*、 ミス が 多[おお]く なります。|When people are tired, they make more mistakes.
+ふた を *閉[し]めない と*、 機械[きかい] が 動[うご]きません。|If you don't close the cover, the machine won't run.
+よく *寝[ね]ない と*、 病気[びょうき] に なります よ。|If you don't sleep well, you'll get ill.
+x 時間[じかん] が ある と、 手伝[てつだ]って ください。|時間[じかん] が あったら、 手伝[てつだ]って ください。
+
+## If and after (たら) | … たら
+! Take the た form and add ら: ふったら, やすかったら, ひま だったら. It means if, and also when something is finished. After たら you may say please, let's or I want.
+雨[あめ] が *降[ふ]ったら*、 バス で 行[い]きます。|If it rains, I'll go by bus.
+仕事[しごと] が *終[お]わったら*、 電話[でんわ]して ください。|When the work is finished, please call me.
+駅[えき] に *着[つ]いたら*、 メッセージ を 送[おく]ります。|When I arrive at the station, I'll send you a message.
+*安[やす]かったら*、 この 自転車[じてんしゃ] を 買[か]いたい です。|If it's cheap, I want to buy this bicycle.
+時間[じかん] が *なかったら*、 明日[あした] で いい です よ。|If you have no time, tomorrow is fine.
+*暇[ひま] だったら*、 一緒[いっしょ] に ごはん を 食[た]べましょう。|If you're free, let's eat together.
+日本[にほん] へ *行[い]ったら*、 富士山[ふじさん] を 見[み]たい です。|When I go to Japan, I want to see Mount Fuji.
+*わからなかったら*、 もう 一度[いちど] 聞[き]いて ください。|If you don't understand, please ask again.
+x 高[たか]い だったら、 買[か]いません。|高[たか]かったら、 買[か]いません。
+
+## Even if (て も) | … て も
+! Take the て form and add も: ふって も, やすくて も. With nouns and な-adjectives say でも: にちようび でも. The second part is the opposite of what you expect.
+雨[あめ] が *降[ふ]って も*、 仕事[しごと] は 休[やす]みません。|Even if it rains, I don't miss work.
+薬[くすり] を *飲[の]んで も*、 熱[ねつ] が 下[さ]がりません。|Even with medicine, the fever doesn't go down.
+*難[むずか]しくて も*、 最後[さいご] まで やります。|Even if it's difficult, I'll do it to the end.
+いくら *考[かんが]えて も*、 答[こた]え が わかりません。|However much I think, I can't find the answer.
+*日曜日[にちようび] でも*、 この 店[みせ] は 開[あ]いて います。|Even on Sundays this shop is open.
+*安[やす]くて も*、 古[ふる]い 車[くるま] は 買[か]いません。|Even if it's cheap, I won't buy an old car.
+時間[じかん] が *なくて も*、 朝[あさ]ごはん は 食[た]べます。|Even when I have no time, I eat breakfast.
+*大変[たいへん] でも*、 夢[ゆめ] の ために 頑張[がんば]ります。|Even if it's hard, I'll do my best for my dream.
+x 忙[いそが]しい でも、 毎日[まいにち] 勉強[べんきょう]します。|忙[いそが]しくて も、 毎日[まいにち] 勉強[べんきょう]します。
+
+## Do something for someone | … て あげます、 … て くれます、 … て もらいます
+! て くれます: someone does it for me. て もらいます: I get someone to do it, and that person takes に. て あげます: I do it for someone, but don't say this to your boss or a guest.
+先輩[せんぱい] が 仕事[しごと] を *教[おし]えて くれました*。|My senior colleague taught me the work.
+先輩[せんぱい] に 機械[きかい] の 使[つか]い方[かた] を *教[おし]えて もらいました*。|I had my senior colleague show me how to use the machine.
+隣[となり] の 人[ひと] が 傘[かさ] を *貸[か]して くれました*。|The person next door lent me an umbrella.
+友達[ともだち] に 写真[しゃしん] を *撮[と]って もらいました*。|I had a friend take my photo.
+母[はは] は 毎日[まいにち] お弁当[べんとう] を *作[つく]って くれました*。|My mother made me a lunch box every day.
+弟[おとうと] の 宿題[しゅくだい] を *見[み]て あげました*。|I helped my younger brother with his homework.
+おばあさん の 荷物[にもつ] を *持[も]って あげました*。|I carried an old woman's bags for her.
+*手伝[てつだ]って くれて*、 ありがとう ございます。|Thank you for helping me.
+x 先生[せんせい] が 私[わたし] に 日本語[にほんご] を 教[おし]えて あげました。|先生[せんせい] が 私[わたし] に 日本語[にほんご] を 教[おし]えて くれました。
+
+## I can read, I can eat | 読[よ]めます、 食[た]べられます
+! A small change gives you "can": よみます becomes よめます, たべます becomes たべられます, します becomes できます. The thing you can do usually takes が, not を.
+私[わたし] は 漢字[かんじ] が 少[すこ]し *読[よ]めます*。|I can read a few kanji.
+プリヤさん は 英語[えいご] も 日本語[にほんご] も *話[はな]せます*。|Priya can speak both English and Japanese.
+辛[から]い 物[もの] が *食[た]べられます* か。|Can you eat spicy food?
+トラック の 運転[うんてん] が *できます* か。|Can you drive a truck?
+明日[あした] の 朝[あさ] 六時[ろくじ] に *来[こ]られます* か。|Can you come at six tomorrow morning?
+この 水[みず] は *飲[の]めます* か。|Is this water safe to drink?
+隣[となり] が うるさくて、 *寝[ね]られませんでした*。|The neighbours were noisy, so I couldn't sleep.
+まだ 敬語[けいご] が 上手[じょうず] に *使[つか]えません*。|I can't use polite language well yet.
+x 私[わたし] は 料理[りょうり] を できます。|私[わたし] は 料理[りょうり] が できます。
+
+## While (ながら) | … ながら
+! Take away ます and add ながら: ききます becomes ききながら. One person does two things at the same time. The main action comes last.
+音楽[おんがく] を *聞[き]きながら*、 掃除[そうじ]します。|I clean while listening to music.
+図[ず] を *見[み]ながら*、 棚[たな] を 組[く]み立[た]てます。|I put the shelf together while looking at the drawing.
+*歩[ある]きながら*、 スマホ を 見[み]ないで ください。|Please don't look at your phone while walking.
+*働[はたら]きながら*、 日本語[にほんご] を 勉強[べんきょう]して います。|I'm studying Japanese while working.
+メモ を *取[と]りながら*、 説明[せつめい] を 聞[き]きます。|I listen to the explanation while taking notes.
+*運転[うんてん]しながら*、 電話[でんわ] を して は いけません。|You must not use the phone while driving.
+お茶[ちゃ] を *飲[の]みながら*、 ゆっくり 話[はな]しましょう。|Let's have a relaxed talk over tea.
+アルバイト を *しながら*、 大学[だいがく] に 通[かよ]いました。|I went to college while working part-time.
+x 歌[うた] を 歌[うた]うながら、 歩[ある]きます。|歌[うた] を 歌[うた]いながら、 歩[ある]きます。
+
+## And what is more (し) | … し、 … し
+! し adds one point to another: this, and also that. The short form stands before it; with a noun or a な-adjective say だし. In the second part you often find も.
+この アパート は *安[やす]いし*、 駅[えき] に も 近[ちか]い です。|This flat is cheap, and what's more, it's near the station.
+店長[てんちょう] は *親切[しんせつ] だし*、 話[はなし] も 面白[おもしろ]い です。|The manager is kind, and he's fun to talk to as well.
+今日[きょう] は *寒[さむ]いし*、 風[かぜ] も 強[つよ]い です。|It's cold today, and the wind is strong too.
+*疲[つか]れたし*、 もう 遅[おそ]いし、 帰[かえ]りましょう。|We're tired and it's late, so let's go home.
+アニルさん は 日本語[にほんご] も *話[はな]せるし*、 仕事[しごと] も 速[はや]い です。|Anil speaks Japanese, and he works fast too.
+お金[かね] も *ないし*、 時間[じかん] も ありません。|I have no money, and no time either.
+この 仕事[しごと] は 給料[きゅうりょう] も *いいし*、 寮[りょう] も あります。|This job pays well, and there's also a dormitory.
+明日[あした] は *休[やす]み だし*、 ゆっくり 寝[ね]ます。|Tomorrow is my day off, so I'll sleep late.
+x この 部屋[へや] は きれいし、 広[ひろ]い です。|この 部屋[へや] は きれい だし、 広[ひろ]い です。
+
+## In advance and by mistake (て おきます, て しまいます) | … て おきます、 … て しまいます
+! て おきます: you do it now so that things are ready later, or you leave it like that. て しまいます: it is completely finished, or it went wrong and you are sorry.
+会議[かいぎ] の 前[まえ] に、 資料[しりょう] を *コピーして おきます*。|I copy the papers before the meeting.
+冷蔵庫[れいぞうこ] に 飲[の]み物[もの] を *入[い]れて おきました*。|I've put drinks in the fridge for later.
+使[つか]った 道具[どうぐ] は *洗[あら]って おいて* ください。|Please wash the tools you used, so they're ready for next time.
+暑[あつ]い ので、 窓[まど] を *開[あ]けて おきます*。|It's hot, so I'll leave the window open.
+電車[でんしゃ] に 傘[かさ] を *忘[わす]れて しまいました*。|I left my umbrella on the train.
+すみません、 お皿[さら] を *割[わ]って しまいました*。|I'm sorry, I broke a plate.
+宿題[しゅくだい] は もう 全部[ぜんぶ] *やって しまいました*。|I've already finished all my homework.
+寝坊[ねぼう]して、 仕事[しごと] に *遅[おく]れて しまいました*。|I overslept and was late for work.
+x 財布[さいふ] を なくして おきました。|財布[さいふ] を なくして しまいました。
+
+# Say it more exactly | もっと 正確[せいかく] に 話[はな]す
+
+## Probably and maybe (でしょう, かもしれません) | … でしょう、 … かもしれません
+! でしょう means probably: you are quite sure. かもしれません means maybe: it can be yes or no. The short form stands before both, but a noun stands there without だ.
+明日[あした] は 雨[あめ] が *降[ふ]る でしょう*。|It will probably rain tomorrow.
+田中[たなか]さん は もう *帰[かえ]った でしょう*。|Mr Tanaka has probably gone home already.
+北海道[ほっかいどう] の 冬[ふゆ] は とても *寒[さむ]い でしょう*。|Winter in Hokkaido is probably very cold.
+仕事[しごと] は 五時[ごじ] に *終[お]わる でしょう*。|The work will probably finish at five.
+電車[でんしゃ] が *遅[おく]れる かもしれません*。|The train may be late.
+この 機械[きかい] は *壊[こわ]れて いる かもしれません*。|This machine may be broken.
+鍵[かぎ] は 車[くるま] の 中[なか] に *ある かもしれません*。|The key may be in the car.
+あの 人[ひと] は 新[あたら]しい *社長[しゃちょう] かもしれません*。|That person may be the new company president.
+x アニルさん は 病気[びょうき] だ かもしれません。|アニルさん は 病気[びょうき] かもしれません。
+
+## You had better (た ほう が いい) | … た ほう が いい です
+! た form + ほう が いい means do it, ない form + ほう が いい means don't do it. Never say なかった here. To your boss or a guest this advice sounds too strong.
+早[はや]く 病院[びょういん] へ *行[い]った ほう が いい* です。|You had better go to the hospital soon.
+今日[きょう] は お酒[さけ] を *飲[の]まない ほう が いい* です。|You had better not drink alcohol today.
+疲[つか]れた とき は、 *休[やす]んだ ほう が いい* です。|When you're tired, you should take a rest.
+野菜[やさい] も *食[た]べた ほう が いい* です よ。|You should eat vegetables too.
+大切[たいせつ]な こと は *メモした ほう が いい* です。|You had better write down important things.
+夜[よる] 一人[ひとり] で *歩[ある]かない ほう が いい* です。|You had better not walk alone at night.
+先[さき] に リーダー に *聞[き]いた ほう が いい* です。|You had better ask the team leader first.
+重[おも]い 荷物[にもつ] は *持[も]たない ほう が いい* です。|You had better not lift heavy things.
+x 無理[むり] を しなかった ほう が いい です。|無理[むり] を しない ほう が いい です。
+
+## Let me, let's, I plan to | 行[い]こう と 思[おも]って います
+! This is the short form of ましょう: いきましょう becomes いこう, たべましょう becomes たべよう, しましょう becomes しよう. Alone it means let's or let me, among friends. With と おもって います it tells your plan politely.
+ちょっと *休[やす]もう* か。|Shall we take a little break? (to a friend)
+もう 遅[おそ]い から、 *帰[かえ]ろう*。|It's late, let's go home. (to a friend)
+その 荷物[にもつ]、 *持[も]とう* か。|Shall I carry that bag for you? (to a friend)
+来年[らいねん] 日本[にほん] へ *行[い]こう と 思[おも]って います*。|I'm planning to go to Japan next year.
+七月[しちがつ] に 試験[しけん] を *受[う]けよう と 思[おも]って います*。|I'm planning to take the exam in July.
+毎日[まいにち] 漢字[かんじ] を 五[いつ]つ *覚[おぼ]えよう と 思[おも]って います*。|I plan to learn five kanji every day.
+週末[しゅうまつ] は 部屋[へや] を *掃除[そうじ]しよう と 思[おも]って います*。|I'm thinking of cleaning my room at the weekend.
+将来[しょうらい]、 自分[じぶん] の 店[みせ] を *開[ひら]こう と 思[おも]って います*。|I plan to open my own shop in the future.
+x 来月[らいげつ] 国[くに] へ 帰[かえ]りましょう と 思[おも]って います。|来月[らいげつ] 国[くに] へ 帰[かえ]ろう と 思[おも]って います。
+
+## I intend to (つもり です) | … つもり です
+! Dictionary form + つもり です: I have decided to do it. ない form + つもり です: I have decided not to do it. Don't ask your boss つもり です か, it sounds rude.
+来年[らいねん] 運転免許[うんてんめんきょ] を *取[と]る つもり* です。|I intend to get a driving licence next year.
+この 会社[かいしゃ] で 長[なが]く *働[はたら]く つもり* です。|I intend to work at this company for a long time.
+毎月[まいつき] 家族[かぞく] に お金[かね] を *送[おく]る つもり* です。|I intend to send money to my family every month.
+今月[こんげつ] は 何[なに] も *買[か]わない つもり* です。|I don't intend to buy anything this month.
+たばこ は もう *吸[す]わない つもり* です。|I don't intend to smoke any more.
+夏休[なつやす]み は 国[くに] に *帰[かえ]らない つもり* です。|I don't intend to go home in the summer holidays.
+子供[こども] に 日本語[にほんご] を *教[おし]える つもり* です。|I intend to teach my children Japanese.
+三年後[さんねんご] に *結婚[けっこん]する つもり* です。|I intend to get married in three years.
+x 私[わたし] は 日本[にほん] に 五年[ごねん] 住[す]みます つもり です。|私[わたし] は 日本[にほん] に 五年[ごねん] 住[す]む つもり です。
+
+## Read signs and orders (とまれ, はいるな) | 止[と]まれ、 入[はい]るな
+! Signs and shouts use the order form: とまる becomes とまれ, にげる becomes にげろ. Dictionary form + な means don't: はいるな. Learn to understand these words, but don't say them to people.
+この 標識[ひょうしき] は *止[と]まれ* と いう 意味[いみ] です。|This road sign means "stop".
+スピード *落[お]とせ*。|Slow down. (painted on the road)
+危険[きけん]、 *入[はい]るな*。|Danger, do not enter. (sign)
+ここ に 車[くるま] を *止[と]めるな*。|Do not park here. (sign)
+機械[きかい] に *触[さわ]るな*。|Do not touch the machine. (sign)
+危[あぶ]ない、 早[はや]く *逃[に]げろ*。|Danger, get away, quick! (a shout)
+火事[かじ] だ、 水[みず] を *持[も]って 来[こ]い*。|Fire! Bring water! (a shout)
+みんな、 最後[さいご] まで *頑張[がんば]れ*。|Come on, everyone, keep going to the end! (cheering)
+x すみません、 ちょっと 待[ま]て。|すみません、 ちょっと 待[ま]って ください。
+
+## Do it as shown (とおりに) | … とおりに
+! とおりに means in exactly the same way. Before it comes a verb in the short form, or a noun with の. You will hear it when someone teaches you a job.
+私[わたし] が *やる とおりに* やって ください。|Please do it the way I do it.
+先生[せんせい] が *言[い]った とおりに* 書[か]きました。|I wrote it just as the teacher said.
+*説明書[せつめいしょ] の とおりに* 組[く]み立[た]てました。|I put it together as the manual says.
+*図[ず] の とおりに* 部品[ぶひん] を 並[なら]べます。|I line up the parts as in the drawing.
+母[はは] に *習[なら]った とおりに* チャイ を 入[い]れました。|I made chai just as my mother taught me.
+*地図[ちず] の とおりに* 行[い]ったら、 すぐ わかりました。|I followed the map and found it at once.
+*見[み]た とおりに* 警察[けいさつ] に 話[はな]して ください。|Please tell the police exactly what you saw.
+*ルール の とおりに* ごみ を 分[わ]けて ください。|Please sort the garbage according to the rules.
+x 説明[せつめい] とおりに して ください。|説明[せつめい] の とおりに して ください。
+
+## If you do this, it works (ば) | … ば
+! Change the last う sound to えば: のむ becomes のめば, する becomes すれば. い-adjectives take ければ: やすければ, and いい becomes よければ. The first part says what you need for the result.
+薬[くすり] を *飲[の]めば*、 治[なお]ります。|If you take the medicine, you'll get well.
+毎日[まいにち] *練習[れんしゅう]すれば*、 上手[じょうず] に なります。|If you practise every day, you'll get good at it.
+*安[やす]ければ*、 三[みっ]つ 買[か]います。|If it's cheap, I'll buy three.
+時間[じかん] が *なければ*、 タクシー で 行[い]きましょう。|If there's no time, let's go by taxi.
+この 道[みち] を まっすぐ *行[い]けば*、 駅[えき] に 着[つ]きます。|If you go straight along this road, you'll get to the station.
+説明書[せつめいしょ] を *読[よ]めば*、 使[つか]い方[かた] が わかります。|If you read the manual, you'll know how to use it.
+次[つぎ] は 何[なに] を *すれば* いい です か。|What should I do next?
+今[いま] *出[で]れば*、 会議[かいぎ] に 間[ま]に合[あ]います。|If we leave now, we'll be in time for the meeting.
+x 天気[てんき] が いければ、 外[そと] で 食[た]べましょう。|天気[てんき] が よければ、 外[そと] で 食[た]べましょう。
+
+## If it is … (なら) | … なら
+! なら takes up what the other person just said or wants, and then you give advice or say what is possible. A noun stands directly before it, without だ.
+*すし なら*、 あの 店[みせ] が おいしい です。|If you want sushi, that place is good.
+京都[きょうと] へ *行[い]く なら*、 新幹線[しんかんせん] が 便利[べんり] です。|If you're going to Kyoto, the Shinkansen is convenient.
+*日曜日[にちようび] なら*、 手伝[てつだ]えます。|If it's Sunday, I can help.
+*英語[えいご] なら*、 少[すこ]し 話[はな]せます。|If it's English, I can speak a little.
+*田中[たなか]さん なら*、 会議室[かいぎしつ] に います よ。|If you're looking for Mr Tanaka, he's in the meeting room.
+日本[にほん] で *働[はたら]く なら*、 敬語[けいご] が 必要[ひつよう] です。|If you're going to work in Japan, you need polite language.
+頭[あたま] が *痛[いた]い なら*、 帰[かえ]って も いい です よ。|If your head hurts, you may go home.
+この *値段[ねだん] なら*、 買[か]います。|At this price, I'll buy it.
+x 明日[あした] 暇[ひま] だ なら、 来[き]て ください。|明日[あした] 暇[ひま] なら、 来[き]て ください。
+
+## So that (ように) | … ように
+! Before ように comes a ない form, a can-verb, or something you cannot control: わすれない ように, so that I don't forget. ように して ください means please make sure, and there any verb is fine.
+*忘[わす]れない ように*、 メモ を します。|I take notes so that I don't forget.
+日本語[にほんご] が *話[はな]せる ように*、 毎日[まいにち] 練習[れんしゅう]して います。|I practise every day so that I can speak Japanese.
+みんな に *聞[き]こえる ように*、 大[おお]きい 声[こえ] で 話[はな]します。|I speak loudly so that everyone can hear.
+*遅[おく]れない ように*、 早[はや]く 家[いえ] を 出[で]ます。|I leave home early so that I'm not late.
+*滑[すべ]らない ように*、 床[ゆか] を よく 拭[ふ]きます。|I wipe the floor well so that nobody slips.
+風邪[かぜ] を *引[ひ]かない ように*、 手[て] を 洗[あら]いましょう。|Let's wash our hands so that we don't catch a cold.
+使[つか]った 後[あと] は、 電気[でんき] を *消[け]す ように* して ください。|Please make sure to turn off the light after use.
+明日[あした] は 七時[しちじ] に *来[く]る ように* して ください。|Please make sure to come at seven tomorrow.
+x 漢字[かんじ] が 読[よ]める ために、 毎晩[まいばん] 勉強[べんきょう]します。|漢字[かんじ] が 読[よ]める ように、 毎晩[まいばん] 勉強[べんきょう]します。
+
+## It is done, it was done (passive) | 使[つか]われて います
+! The passive says what is done to a thing or a person: つかう becomes つかわれる, つくる becomes つくられる, する becomes される. The one who does it takes に. It is often used when something bad happens to you.
+この 言葉[ことば] は よく *使[つか]われて います*。|This word is often used.
+この 車[くるま] は インド で *作[つく]られました*。|This car was made in India.
+会議[かいぎ] は 三時[さんじ] から *行[おこな]われます*。|The meeting will be held from three o'clock.
+この お寺[てら] は 千年前[せんねんまえ] に *建[た]てられました*。|This temple was built a thousand years ago.
+部長[ぶちょう] に 仕事[しごと] を *褒[ほ]められました*。|I was praised for my work by the department head.
+遅刻[ちこく]して、 店長[てんちょう] に *叱[しか]られました*。|I was late and was told off by the manager.
+電車[でんしゃ] で 財布[さいふ] を *盗[ぬす]まれました*。|My wallet was stolen on the train.
+名前[なまえ] を *呼[よ]ばれたら*、 中[なか] に 入[はい]って ください。|When your name is called, please come in.
+x 私[わたし] は 犬[いぬ] に 手[て] を かみました。|私[わたし] は 犬[いぬ] に 手[て] を かまれました。
+
+# Work in Japan | 日本[にほん] で 働[はたら]く
+
+## The first day at work | 仕事[しごと] の 最初[さいしょ] の 日[ひ]
+! Say who you are and that you want to learn. After work say おつかれさまでした to everyone; ごくろうさま is only for people below you. If you leave before the others, say おさき に しつれいします.
+今日[きょう] から *お世話[せわ] に なります*。|I'm starting here today. Thank you for having me.
+インド から *来[き]ました*、 アニル です。|I'm Anil, from India.
+一日[いちにち] も 早[はや]く 仕事[しごと] を *覚[おぼ]えたい* です。|I want to learn the work as soon as I can.
+どこ で 制服[せいふく] に *着替[きが]えれば* いい です か。|Where should I change into my uniform?
+朝[あさ] 来[き]たら、 *タイムカード* を 押[お]して ください。|When you arrive in the morning, please punch your time card.
+*休憩[きゅうけい]* は 十二時[じゅうにじ] から 一時[いちじ] まで です。|The break is from twelve to one.
+わからない こと は *何[なん]でも* 聞[き]いて ください。|Please ask me about anything you don't understand.
+*お先[さき] に* 失礼[しつれい]します。|I'm leaving now. (to people who are still working)
+x 部長[ぶちょう]、 ご苦労[くろう]さまでした。|部長[ぶちょう]、 お疲[つか]れさまでした。
+
+## Report, tell, ask | 報告[ほうこく]、 連絡[れんらく]、 相談[そうだん]
+! Japanese companies call it ほうれんそう: ほうこく is to report what you did, れんらく is to pass on news, そうだん is to ask before you decide. Do it early, above all when something went wrong.
+課長[かちょう]、 *ご報告[ほうこく]* が あります。|Excuse me, I have something to report.
+今日[きょう] の 仕事[しごと] は 全部[ぜんぶ] *終[お]わりました*。|Today's work is all finished.
+すみません、 *ミス を して しまいました*。|I'm sorry, I've made a mistake.
+電車[でんしゃ] が 止[と]まって いる ので、 二十分[にじゅっぷん] *遅[おく]れます*。|The train has stopped, so I'll be twenty minutes late.
+明日[あした] の 会議[かいぎ] は 二時[にじ] に *変[か]わりました*。|Tomorrow's meeting has been moved to two o'clock.
+お客様[きゃくさま] から *お電話[でんわ]* が ありました。|There was a phone call from a customer.
+今[いま]、 お時間[じかん] *よろしい です か*。|Do you have a moment?
+少[すこ]し *ご相談[そうだん]したい こと* が あります。|There's something I'd like to ask your advice about.
+x 困[こま]ったら、 店長[てんちょう] を 相談[そうだん]します。|困[こま]ったら、 店長[てんちょう] に 相談[そうだん]します。
+
+## Safety in the factory | 工場[こうじょう] の 安全[あんぜん]
+! If something is wrong: とめる, よぶ, まつ. Stop the machine, call someone, wait. とめる is what you do to the machine, とまる is what the machine does by itself.
+工場[こうじょう] で は *安全靴[あんぜんぐつ]* を 履[は]かなければ なりません。|You must wear safety shoes in the factory.
+作業[さぎょう] の 前[まえ] に、 機械[きかい] を *点検[てんけん]します*。|We check the machine before work.
+動[うご]いて いる 機械[きかい] に *触[さわ]らないで* ください。|Please don't touch a machine that is running.
+危[あぶ]ない とき は、 *非常停止[ひじょうていし]ボタン* を 押[お]します。|When there is danger, you press the emergency stop button.
+機械[きかい] から *変[へん]な 音[おと]* が します。|There's a strange noise coming from the machine.
+機械[きかい] を *止[と]めて*、 リーダー を 呼[よ]んで ください。|Stop the machine and call the team leader.
+通路[つうろ] に 物[もの] を *置[お]かないで* ください。|Please don't leave things in the passage.
+小[ちい]さい けが でも、 すぐ に *報告[ほうこく]して* ください。|Please report even a small injury at once.
+x 機械[きかい] を 止[と]まって ください。|機械[きかい] を 止[と]めて ください。
+
+## Care: how is the body today | 介護[かいご]、 今日[きょう] の 体調[たいちょう]
+! Every morning you ask how the person feels. いかが is the polite word for どう. Call an old person by the family name + さん, never おばあさん or おじいさん.
+今日[きょう] の *ご気分[きぶん]* は いかが です か。|How are you feeling today?
+ゆうべ は よく *眠[ねむ]れました* か。|Did you sleep well last night?
+どこか *痛[いた]い ところ* は あります か。|Does it hurt anywhere?
+お熱[ねつ] を *測[はか]ります* ね。|I'm going to take your temperature now.
+*血圧[けつあつ]* が 少[すこ]し 高[たか]い です ね。|Your blood pressure is a little high.
+*食欲[しょくよく]* は あります か。|Do you have an appetite?
+今日[きょう] は *顔色[かおいろ]* が いい です ね。|You look well today.
+気分[きぶん] が 悪[わる]く なったら、 すぐ に *呼[よ]んで* ください。|If you feel unwell, please call me at once.
+x おばあさん、 朝[あさ]ごはん です よ。|山田[やまだ]さん、 朝[あさ]ごはん です よ。
+
+## Care: help with eating and bathing | 介護[かいご]、 食事[しょくじ] と お風呂[ふろ]
+! Say what you will do before you touch the person; this is called こえかけ. ます ね sounds soft and kind. Don't say て あげます, it sounds like a favour.
+お食事[しょくじ] の *お手伝[てつだ]い* を しましょう か。|Shall I help you with your meal?
+よく *かんで* 食[た]べて ください ね。|Please chew your food well.
+お茶[ちゃ] を *一口[ひとくち]* 飲[の]みましょう か。|Shall we have a sip of tea?
+全部[ぜんぶ] *召[め]し上[あ]がりました* ね。|You've finished everything.
+お風呂[ふろ] まで *車椅子[くるまいす]* で 行[い]きましょう。|Let's go to the bath in the wheelchair.
+お湯[ゆ] は *熱[あつ]くない* です か。|The water isn't too hot, is it?
+*背中[せなか]* を 洗[あら]います ね。|I'm going to wash your back now.
+滑[すべ]る ので、 *手[て]すり* を 持[も]って ください。|It's slippery, so please hold the handrail.
+x 山田[やまだ]さん、 お茶[ちゃ] を 持[も]って 来[き]て あげます。|山田[やまだ]さん、 お茶[ちゃ] を お持[も]ちします。
+
+## Restaurant: take an order | レストラン で 注文[ちゅうもん] を 聞[き]く
+! The steps are always the same: how many people, the table, the food, and then you repeat the order. なさいます か is the polite form of します か. Never ask a guest たべたい です か.
+いらっしゃいませ、 *何名様[なんめいさま]* です か。|Welcome. How many people, please?
+こちら の *お席[せき]* へ どうぞ。|This table, please.
+*ご注文[ちゅうもん]* は お決[き]まり です か。|Are you ready to order?
+*お飲[の]み物[もの]* は 何[なに] に なさいます か。|What would you like to drink?
+こちら は 少[すこ]し *辛[から]い* です が、 よろしい です か。|This one is a little spicy. Is that all right?
+ご注文[ちゅうもん] を *繰[く]り返[かえ]します*。|Let me repeat your order.
+*以上[いじょう]* で よろしい です か。|Will that be all?
+*お会計[かいけい]* は あちら で お願[ねが]いします。|Please pay over there.
+x お客[きゃく]さん、 何[なに] を 食[た]べたい です か。|お客様[きゃくさま]、 何[なに] に なさいます か。
+
+## Hotel: at the front desk | ホテル の フロント で
+! まで means until, までに means by, not later than. Hindi tak covers both, so be careful: じゅうじ まで is until ten, じゅうじ までに is by ten.
+*ご予約[よやく]* の お客様[きゃくさま] でしょう か。|Do you have a reservation?
+*お名前[なまえ]* を お願[ねが]いします。|May I have your name, please?
+*パスポート* を 見[み]せて いただけます か。|Could you show me your passport, please?
+こちら が お部屋[へや] の *鍵[かぎ]* です。|Here is your room key.
+*朝食[ちょうしょく]* は 七時[しちじ] から 九時[くじ] まで です。|Breakfast is from seven to nine.
+*チェックアウト* は 十時[じゅうじ] までに お願[ねが]いします。|Please check out by ten.
+お荷物[にもつ] を *お預[あず]かりします*。|We'll look after your luggage.
+何[なに]か ありましたら、 *フロント* に お電話[でんわ] ください。|If you need anything, please call the front desk.
+x 鍵[かぎ] は 十一時[じゅういちじ] まで お返[かえ]し ください。|鍵[かぎ] は 十一時[じゅういちじ] までに お返[かえ]し ください。
+
+## Construction site: tools and warnings | 工事現場[こうじげんば] の 道具[どうぐ] と 注意[ちゅうい]
+! On the signs きけん is danger, ちゅうい is be careful, たちいりきんし is no entry. To give the reason say あぶない から, not あぶない だ から.
+*足元[あしもと]* に 気[き] を つけて ください。|Watch your step.
+*ヘルメット* を かぶらない と、 現場[げんば] に 入[はい]れません。|Without a helmet you can't enter the site.
+高[たか]い 所[ところ] で は *ハーネス* を つけます。|When we work high up, we wear a harness.
+*ハンマー* と ドライバー を 持[も]って 来[き]て ください。|Please bring a hammer and a screwdriver.
+*スパナ* で この ボルト を 締[し]めます。|I tighten this bolt with a spanner.
+*メジャー* で 長[なが]さ を 測[はか]って おきました。|I've already measured the length with the tape measure.
+クレーン の 下[した] に *入[はい]らないで* ください。|Please don't go under the crane.
+この 先[さき] は *立入禁止[たちいりきんし]* です。|No entry beyond this point.
+x 危[あぶ]ない だ から、 来[こ]ないで ください。|危[あぶ]ない から、 来[こ]ないで ください。
+
+## Call in sick, ask for a day off | 電話[でんわ] で 休[やす]み を 伝[つた]える
+! やすませて いただけます か means: may I have the day off? Learn it as one piece. Call before work begins: your name, the reason, then this question.
+アニル です が、 店長[てんちょう] は *いらっしゃいます* か。|This is Anil. Is the manager there, please?
+朝[あさ] から *熱[ねつ]* が あります。|I've had a fever since this morning.
+すみません が、 今日[きょう] *休[やす]ませて いただけます* か。|I'm sorry, but may I have today off?
+これから *病院[びょういん]* へ 行[い]きます。|I'm going to the doctor now.
+明日[あした] は *行[い]ける* と 思[おも]います。|I think I can come tomorrow.
+*ご迷惑[めいわく]* を おかけして、 すみません。|I'm sorry for the trouble.
+来週[らいしゅう] の 金曜日[きんようび] に *お休[やす]み* を いただけます か。|Could I have Friday next week off?
+用事[ようじ] が ある ので、 *早[はや]く 帰[かえ]りたいんです* が。|I have something to do, so I'd like to leave early, if that's all right.
+x 風邪[かぜ] に なって しまいました。|風邪[かぜ] を 引[ひ]いて しまいました。
+
+## Polite words for guests | お客様[きゃくさま] へ の 言葉[ことば]
+! With guests the words change: です becomes でございます, あります becomes ございます, わかりました becomes かしこまりました. A guest does not answer いらっしゃいませ, it only means welcome.
+*いらっしゃいませ*、 どうぞ お入[はい]り ください。|Welcome, please come in.
+お手洗[てあら]い は あちら に *ございます*。|The restroom is over there.
+*かしこまりました*、 すぐ に お持[も]ちします。|Certainly, I'll bring it right away.
+*少々[しょうしょう]* お待[ま]ち ください。|One moment, please.
+大変[たいへん] *お待[ま]たせいたしました*。|I'm sorry to have kept you waiting.
+*申[もう]し訳[わけ] ございません*、 本日[ほんじつ] は 満席[まんせき] です。|I'm very sorry, we are full today.
+お会計[かいけい] は 三千円[さんぜんえん] *でございます*。|That will be three thousand yen.
+また の お越[こ]し を *お待[ま]ちして おります*。|We look forward to seeing you again.
+x はい、 了解[りょうかい] です。|はい、 かしこまりました。
+
+# Life in Japan | 日本[にほん] の 生活[せいかつ]
+
+## At the city office | 市役所[しやくしょ] で
+! When you move to a new town, go to the しやくしょ (city office) and hand in a てんにゅうとどけ (moving-in form). Take your ざいりゅうカード (residence card) with you.
+*転入届[てんにゅうとどけ]* を 出[だ]したいんです が。|I'd like to hand in a moving-in form.
+引[ひ]っ越[こ]した ので、 *住所[じゅうしょ]* を 変[か]えたい です。|I've moved, so I want to change my address.
+*番号札[ばんごうふだ]* を 取[と]って、 お待[ま]ち ください。|Please take a number and wait.
+*在留[ざいりゅう]カード* を 見[み]せて ください。|Please show me your residence card.
+この *用紙[ようし]* に 名前[なまえ] と 住所[じゅうしょ] を 書[か]いて ください。|Please write your name and address on this form.
+この 漢字[かんじ] の *読[よ]み方[かた]* を 教[おし]えて ください。|Please tell me how to read this kanji.
+健康保険[けんこうほけん] の *窓口[まどぐち]* は どこ です か。|Where is the counter for health insurance?
+*住民票[じゅうみんひょう]* を 一通[いっつう] お願[ねが]いします。|One copy of my residence certificate, please.
+x 新[あたら]しい アパート で 引[ひ]っ越[こ]しました。|新[あたら]しい アパート に 引[ひ]っ越[こ]しました。
+
+## Rent a flat | 部屋[へや] を 借[か]りる
+! かりる is to rent from someone, かす is to let to someone. やちん is the monthly rent and しききん is the deposit. れいきん is money for the owner, and it does not come back.
+駅[えき] に 近[ちか]い 部屋[へや] を *探[さが]して います*。|I'm looking for a flat near the station.
+*家賃[やちん]* は 一[いっ]か月[げつ] いくら です か。|How much is the rent per month?
+*水道代[すいどうだい]* は 家賃[やちん] に 入[はい]って います か。|Is water included in the rent?
+*敷金[しききん]* と 礼金[れいきん] は 必要[ひつよう] です か。|Do I have to pay a deposit and key money?
+*部屋[へや] の 中[なか]* を 見[み]て も いい です か。|May I see inside the flat?
+*保証人[ほしょうにん]* が いなくて も、 借[か]りられます か。|Can I rent it without a guarantor?
+いつ から *住[す]めます* か。|When can I move in?
+*契約書[けいやくしょ]* に サイン を お願[ねが]いします。|Please sign the contract.
+x 私[わたし] は アパート を 貸[か]したい です。|私[わたし] は アパート を 借[か]りたい です。
+
+## By train | 電車[でんしゃ] で
+! Use に for the train you get on and で for the station where you get off: でんしゃ に のります, えき で おります. ふつう stops at every station, かいそく and きゅうこう leave some out.
+この 急行[きゅうこう] は 横浜[よこはま] に *止[と]まります* か。|Does this express stop at Yokohama?
+新宿行[しんじゅくゆ]き は *何番線[なんばんせん]* です か。|Which platform is for Shinjuku?
+次[つぎ] の 駅[えき] で *乗[の]り換[か]えて* ください。|Please change trains at the next station.
+カード に 千円[せんえん] *チャージしたい* です。|I'd like to put 1,000 yen on my card.
+*終電[しゅうでん]* は 何時[なんじ] です か。|What time is the last train?
+*切符[きっぷ]* を なくして しまいました。|I've lost my ticket.
+*黄色[きいろ]い 線[せん]* の 内側[うちがわ] で お待[ま]ち ください。|Please wait behind the yellow line.
+この 席[せき] は *空[あ]いて います* か。|Is this seat free?
+x 私[わたし] は 次[つぎ] の 駅[えき] に 降[お]ります。|私[わたし] は 次[つぎ] の 駅[えき] で 降[お]ります。
+
+## At the hospital | 病院[びょういん] で
+! Say since when and where it hurts: きのう から, あたま が いたい です. The part of the body takes が, not を. At the desk you show your My Number card or the certificate from your health insurance.
+この 病院[びょういん] は *初[はじ]めて* です。|This is my first time at this hospital.
+*マイナンバーカード* は お持[も]ち です か。|Do you have your My Number card with you?
+今日[きょう] は *どう されました* か。|What brings you here today?
+三日前[みっかまえ] から *せき* が 出[で]ます。|I've had a cough for three days.
+*吐[は]き気[け]* が して、 何[なに] も 食[た]べられません。|I feel sick and can't eat anything.
+薬[くすり] の *アレルギー* は あります か。|Are you allergic to any medicine?
+一日[いちにち] 三回[さんかい]、 *食後[しょくご]* に 飲[の]んで ください。|Take it three times a day, after meals.
+どうぞ *お大事[だいじ] に*。|Take care and get well soon.
+x 私[わたし] は おなか を 痛[いた]い です。|私[わたし] は おなか が 痛[いた]い です。
+
+## Bank and telephone | 銀行[ぎんこう] と 電話[でんわ]
+! The person you call takes に: ともだち に でんわします. Say your name first with と もうします, and say しつれいします before you hang up.
+*口座[こうざ]* を 作[つく]りたいんです が。|I'd like to open an account.
+ATM で お金[かね] を *下[お]ろします*。|I take out money at the cash machine.
+*手数料[てすうりょう]* は いくら です か。|How much is the fee?
+*暗証番号[あんしょうばんごう]* は だれ に も 言[い]わないで ください。|Never tell anyone your PIN.
+もしもし、 アニル と *申[もう]します*。|Hello, my name is Anil.
+田中[たなか]さん に *代[か]わって* いただけます か。|Could I speak to Mr Tanaka, please?
+すみません、 声[こえ] が よく *聞[き]こえません*。|Sorry, I can't hear you well.
+また 後[あと] で *かけ直[なお]します*。|I'll call back later.
+x 友達[ともだち] を 電話[でんわ]しました。|友達[ともだち] に 電話[でんわ]しました。
+
+## Garbage and rules of the house | ごみ と アパート の ルール
+! もえる ごみ is garbage that burns, しげんごみ is used again, and each has its own day. ごみ を だす means put the garbage out. Ask your town or your landlord for the calendar.
+*燃[も]える ごみ* は 月曜日[げつようび] と 木曜日[もくようび] です。|Burnable garbage is on Mondays and Thursdays.
+ごみ は 朝[あさ] 八時[はちじ] *までに* 出[だ]して ください。|Please put the garbage out by eight in the morning.
+*瓶[びん]* と 缶[かん] は 別[べつ] の 袋[ふくろ] に 入[い]れます。|Bottles and cans go into separate bags.
+ペットボトル は *洗[あら]って から* 出[だ]します。|Rinse plastic bottles before you put them out.
+*粗大[そだい]ごみ* は 電話[でんわ] で 予約[よやく]して ください。|For large items, please make a booking by phone.
+夜[よる] 十時[じゅうじ] を 過[す]ぎたら、 *静[しず]か に* して ください。|Please be quiet after ten at night.
+玄関[げんかん] で 靴[くつ] を *脱[ぬ]いで* ください。|Please take off your shoes at the entrance.
+この アパート で は *ペット* は 飼[か]えません。|You can't keep pets in this building.
+x 今朝[けさ] ごみ を 出[で]ました。|今朝[けさ] ごみ を 出[だ]しました。
+
+## Earthquake and emergency | 地震[じしん] と 緊急[きんきゅう] の とき
+! Call 119 (ひゃくじゅうきゅう ばん) for fire or an ambulance and 110 (ひゃくとお ばん) for the police. In danger shout たすけて, not てつだって. てつだう is only help with work.
+*地震[じしん]* です、 机[つくえ] の 下[した] に 入[はい]って ください。|Earthquake! Get under the desk.
+揺[ゆ]れ が *止[と]まったら*、 火[ひ] を 消[け]して ください。|When the shaking stops, turn off the stove.
+*津波[つなみ]* が 来[く]る ので、 高[たか]い 所[ところ] へ 逃[に]げて ください。|A tsunami is coming, so run to high ground.
+*避難所[ひなんじょ]* は 近[ちか]く の 小学校[しょうがっこう] です。|The shelter is the primary school nearby.
+エレベーター を 使[つか]わないで、 *階段[かいだん]* で 下[お]りて ください。|Don't use the lift, go down by the stairs.
+すぐ に *救急車[きゅうきゅうしゃ]* を 呼[よ]んで ください。|Please call an ambulance at once.
+駅[えき] の 前[まえ] で 人[ひと] が *倒[たお]れて います*。|Someone has collapsed in front of the station.
+*火事[かじ]* です、 消防車[しょうぼうしゃ] を お願[ねが]いします。|There's a fire, please send a fire engine.
+x 火事[かじ] です、 手伝[てつだ]って ください。|火事[かじ] です、 助[たす]けて ください。
+
+## Job interview 1: who I am | 面接[めんせつ] 1、 自己紹介[じこしょうかい]
+! In an interview use the modest words: と もうします for your name, まいりました for where you come from, ちち and はは for your parents. Short and clear is better than long and difficult.
+本日[ほんじつ] は よろしく *お願[ねが]いいたします*。|Thank you for seeing me today.
+アニル・シャルマ と *申[もう]します*。|My name is Anil Sharma.
+インド の プネー から *参[まい]りました*。|I come from Pune in India.
+専門学校[せんもんがっこう] で 電気[でんき] を *勉強[べんきょう]しました*。|I studied electrical work at a technical school.
+工場[こうじょう] で 四年間[よねんかん] *働[はたら]きました*。|I worked in a factory for four years.
+日本語能力試験[にほんごのうりょくしけん] の N4 に *合格[ごうかく]しました*。|I passed level N4 of the JLPT.
+私[わたし] の *長所[ちょうしょ]* は まじめな ところ です。|My strong point is that I'm serious about my work.
+体力[たいりょく] に は *自信[じしん]* が あります。|I'm confident that I'm physically fit.
+x 私[わたし] の お父[とう]さん は 農業[のうぎょう] を して います。|父[ちち] は 農業[のうぎょう] を して います。
+
+## Job interview 2: why Japan, why this work | 面接[めんせつ] 2、 志望動機[しぼうどうき]
+! The main question is しぼうどうき: why this company, why this work. Give one true reason, and say what you can do for them. Call the company おんしゃ, never あなた の かいしゃ.
+*どうして* 日本[にほん] で 働[はたら]きたいんです か。|Why do you want to work in Japan?
+子供[こども] の とき から、 日本[にほん] に *興味[きょうみ]* が ありました。|I've been interested in Japan since I was a child.
+日本[にほん] の *技術[ぎじゅつ]* を 学[まな]びたい と 思[おも]って います。|I would like to learn Japanese technology.
+祖母[そぼ] の 世話[せわ] を した *経験[けいけん]* が あります。|I have experience of looking after my grandmother.
+人[ひと] の *役[やく] に 立[た]つ* 仕事[しごと] が したい です。|I want to do work that helps people.
+*御社[おんしゃ]* の 製品[せいひん] は インド で も 有名[ゆうめい] です。|Your company's products are well known in India too.
+*夜勤[やきん]* も 土曜日[どようび] の 仕事[しごと] も 大丈夫[だいじょうぶ] です。|Night shifts and Saturday work are both fine with me.
+早[はや]く *一人前[いちにんまえ]* に なって、 長[なが]く 働[はたら]きたい です。|I want to become fully skilled soon and stay for a long time.
+x あなた の 会社[かいしゃ] で 働[はたら]きたい です。|御社[おんしゃ] で 働[はたら]きたい です。
+
+## My introduction in one minute | 一分[いっぷん] の 自己紹介[じこしょうかい]
+! These eight sentences are one speech. Put in your own name, town, work and dream, and say it aloud every day until you need no paper. Speak slowly, look at the people, and bow at the end.
+はじめまして、 プリヤ と *申[もう]します*。|How do you do? My name is Priya.
+インド の ケララ から *来[き]ました*。|I come from Kerala in India.
+私[わたし] は *四人家族[よにんかぞく]* です。|There are four people in my family.
+インド で は 病院[びょういん] で *働[はたら]いて いました*。|In India I worked at a hospital.
+日本語[にほんご] を 一年半[いちねんはん] *勉強[べんきょう]して います*。|I've been studying Japanese for a year and a half.
+*趣味[しゅみ]* は 料理[りょうり] と クリケット です。|My hobbies are cooking and cricket.
+将来[しょうらい] は *介護福祉士[かいごふくしし]* に なりたい です。|In the future I want to become a certified care worker.
+一生懸命[いっしょうけんめい] 頑張[がんば]ります ので、 *よろしく お願[ねが]いいたします*。|I will do my very best. Thank you for your support.
+x 二年前[にねんまえ] から 日本語[にほんご] を 勉強[べんきょう]します。|二年前[にねんまえ] から 日本語[にほんご] を 勉強[べんきょう]して います。

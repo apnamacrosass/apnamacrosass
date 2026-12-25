@@ -1,0 +1,365 @@
+# Read and write | 読[よ]み書[か]き
+
+## Hiragana: the あ and か rows | ひらがな、 あ行[ぎょう] と か行[ぎょう]
+! One letter is one syllable, as in Hindi: か is ka, き is ki. Learn the five vowels あ い う え お (a i u e o) first: all the other rows repeat them.
+@ あ い う え お / か き く け こ
+*あお*|blue
+*あか*|red
+*いえ*|house
+*えき*|train station
+*うえ*|on top, above
+*いく*|to go
+*ここ*|here
+*おおきい いけ*|a big pond
+
+## Hiragana: the さ and た rows | ひらがな、 さ行[ぎょう] と た行[ぎょう]
+! The rows repeat the five vowels, but three letters break the pattern: し is shi, ち is chi and つ is tsu.
+@ さ し す せ そ / た ち つ て と
+*あさ*|morning
+*すし*|sushi
+*あした*|tomorrow
+*そと*|outside
+*せいと*|pupil, school student
+*とけい*|clock, watch
+*ちかてつ*|metro, underground train
+*たかい くつ*|expensive shoes
+
+## Hiragana: the な and は rows | ひらがな、 な行[ぎょう] と は行[ぎょう]
+! ふ is a soft sound between hu and fu: blow gently through both lips. は is ha inside a word, but as a small word on its own you read it wa.
+@ な に ぬ ね の / は ひ ふ へ ほ
+*ねこ*|cat
+*いぬ*|dog
+*さかな*|fish
+*くに*|country
+*ふく*|clothes
+*へた*|bad at something
+*あの ひと*|that person
+*ほそい はし*|thin chopsticks
+
+## Hiragana: the ま and や rows | ひらがな、 ま行[ぎょう] と や行[ぎょう]
+! The や row has only three letters: や ya, ゆ yu and よ yo. Give every letter the same time: のみもの has four equal beats.
+@ ま み む め も / や ゆ よ
+*やま*|mountain
+*うみ*|sea
+*なまえ*|name
+*へや*|room
+*ゆき*|snow
+*よむ*|to read
+*やすい みせ*|a cheap shop
+*つめたい のみもの*|a cold drink
+
+## Hiragana: the ら row, わ, を and ん | ひらがな、 ら行[ぎょう] と わ、 を、 ん
+! Say ら with one light tap of the tongue, like the r in Hindi raat. ん is n and has its own beat. を is read o and stands after the thing you read, eat or buy.
+@ ら り る れ ろ / わ を ん
+*わたし*|I, me
+*これ*|this, this one
+*くるま*|car
+*くすり*|medicine
+*からい*|spicy, hot
+*せんせい*|teacher
+*くろい ねこ*|a black cat
+*ほん を よむ*|to read a book
+
+## Dots and circles | てんてん と まる
+! Two dots change k to g, s to z, t to d and h to b. A small circle changes h to p. ぢ and づ are rare and sound like じ (ji) and ず (zu).
+@ が ぎ ぐ げ ご / ざ じ ず ぜ ぞ / だ ぢ づ で ど / ば び ぶ べ ぼ / ぱ ぴ ぷ ぺ ぽ
+*みず*|water
+*かぎ*|key
+*かぞく*|family
+*ともだち*|friend
+*たべもの*|food
+*えんぴつ*|pencil
+*でぐち*|exit, way out
+*あたらしい しごと*|a new job
+
+## Small letters and long vowels | 小[ちい]さい ゃ、 ゅ、 ょ、 っ
+! A small ゃ, ゅ or ょ joins the letter before it: きゃ is kya, one beat. A small っ is a short stop before the next sound, like the double t in Hindi patta. A long vowel lasts two beats: きょう is kyo-o.
+@ きゃ きゅ きょ / しゃ しゅ しょ / ちゃ ちゅ ちょ / にゃ にゅ にょ / ひゃ ひゅ ひょ / みゃ みゅ みょ / りゃ りゅ りょ / ぎゃ ぎゅ ぎょ / じゃ じゅ じょ / びゃ びゅ びょ / ぴゃ ぴゅ ぴょ / っ
+*おちゃ*|tea
+*でんしゃ*|train
+*きょう*|today
+*ぎゅうにゅう*|milk
+*きって*|postage stamp
+*がっこう*|school
+*おかあさん*|mother
+*いい かいしゃ*|a good company
+
+## Katakana: ア to ト | カタカナ、 ア から ト まで
+! Katakana has the same sounds as hiragana, but other shapes. It is used for words and names from other countries, so your own name is written in katakana. Look closely at シ (shi) and ツ (tsu).
+@ ア イ ウ エ オ / カ キ ク ケ コ / サ シ ス セ ソ / タ チ ツ テ ト
+*アイス*|ice cream
+*テスト*|test, exam
+*タイ*|Thailand
+*キウイ*|kiwi fruit
+*カツ*|fried meat cutlet
+*サイト*|website
+*アクセス*|access, how to get there
+*あたたかい ココア*|hot cocoa
+
+## Katakana: ナ to ン | カタカナ、 ナ から ン まで
+! Two pairs look almost the same: シ and ツ, ン and ソ. In シ (shi) and ン (n) the long stroke goes up, in ツ (tsu) and ソ (so) it comes down.
+@ ナ ニ ヌ ネ ノ / ハ ヒ フ ヘ ホ / マ ミ ム メ モ / ヤ ユ ヨ / ラ リ ル レ ロ / ワ ヲ ン
+*トイレ*|toilet
+*カメラ*|camera
+*ナイフ*|knife
+*スマホ*|smartphone
+*ハンカチ*|handkerchief
+*ネクタイ*|tie, necktie
+*アメリカ*|America, the USA
+*つめたい ミルク*|cold milk
+
+## Katakana with dots, small letters and ー | カタカナ の ことば
+! The line ー makes a vowel long: コーヒー is ko-o-hi-i. Small ッ is a short stop; every other small letter joins the one before it: ティ is ti. Say the words aloud: many come from English.
+@ ガ ギ グ ゲ ゴ / ザ ジ ズ ゼ ゾ / ダ ヂ ヅ デ ド / バ ビ ブ ベ ボ / パ ピ プ ペ ポ / シャ シュ ショ / チャ チュ チョ / ジャ ジュ ジョ / ファ フィ フェ フォ / ティ ディ / ッ ー
+*バス*|bus
+*インド*|India
+*ビザ*|visa
+*コーヒー*|coffee
+*シャツ*|shirt
+*ベッド*|bed
+*パーティー*|party
+*ホテル の ロビー*|the hotel lobby
+
+# First sentences | 最初[さいしょ] の 文[ぶん]
+
+## Greetings | あいさつ
+! Choose the greeting by the time of day: morning, daytime or evening. The last は in こんにちは and こんばんは is read wa. さん after a name is polite, like ji in Hindi.
+*おはよう ございます*。|Good morning.
+*こんにちは*、 田中[たなか]さん。|Hello, Mr Tanaka.
+*こんばんは*、 みなさん。|Good evening, everyone.
+*はじめまして*。 アニタ です。|Nice to meet you. I am Anita.
+*よろしく お願[ねが]いします*。|I look forward to working with you.
+*ありがとう ございます*。|Thank you very much.
+あ、 *すみません*。|Oh, I am sorry.
+*さようなら*。 また 明日[あした]。|Goodbye. See you tomorrow.
+x 先生[せんせい]、 おはよう。|先生[せんせい]、 おはよう ございます。
+
+## I am … | 私[わたし] は … です
+! A は B です means "A is B"; は is read wa here. です comes last, like hai in Hindi. For "is not", say で は ありません.
+私[わたし] *は* 学生[がくせい] です。|I am a student.
+私[わたし] *は* インド人[じん] です。|I am Indian.
+山田[やまだ]さん *は* 先生[せんせい] です。|Ms Yamada is a teacher.
+父[ちち] *は* 会社員[かいしゃいん] です。|My father is an office worker.
+母[はは] *は* 医者[いしゃ] です。|My mother is a doctor.
+今日[きょう] は 休[やす]み *です*。|Today is a holiday.
+ここ は 東京駅[とうきょうえき] *です*。|This is Tokyo Station.
+田中[たなか]さん は 医者[いしゃ] *で は ありません*。|Mr Tanaka is not a doctor.
+x 私[わたし] は ラビさん です。|私[わたし] は ラビ です。
+
+## Questions with か | … です か
+! か at the end makes a question; it does the work of kya in Hindi. The words for what, who and where stay in their place, as in Hindi.
+ラビさん は 学生[がくせい] です *か*。|Are you a student, Ravi?
+お名前[なまえ] は *何[なん] です か*。|What is your name?
+トイレ は *どこ です か*。|Where is the toilet?
+次[つぎ] は *だれ です か*。|Who is next?
+お国[くに] は どちら です *か*。|Which country are you from?
+日本[にほん] は 初[はじ]めて です *か*。|Is this your first time in Japan?
+明日[あした] 会社[かいしゃ] は 休[やす]み です *か*。|Is the office closed tomorrow?
+大丈夫[だいじょうぶ] です *か*。|Are you all right?
+x どこ は 駅[えき] です か。|駅[えき] は どこ です か。
+
+## This, that, that over there | これ、 それ、 あれ
+! Hindi has yah and vah, Japanese has three words: これ is near me, それ is near you, あれ is far from both of us. Before a noun they become この, その and あの.
+*これ* は 水[みず] です。|This is water.
+*それ* は 何[なん] です か。|What is that in your hand?
+*あれ* は 富士山[ふじさん] です。|That over there is Mount Fuji.
+*この* 本[ほん] は 新[あたら]しい です。|This book is new.
+*その* かばん は 重[おも]い です か。|Is that bag of yours heavy?
+*あの* 人[ひと] は だれ です か。|Who is that person over there?
+*これ* は お茶[ちゃ] です か。|Is this tea?
+*あの* 建物[たてもの] は 病院[びょういん] です。|That building over there is a hospital.
+x これ 本[ほん] は 高[たか]い です。|この 本[ほん] は 高[たか]い です。
+
+## Whose is it? (の) | だれ の です か
+! の links two nouns like ka, ke and ki in Hindi, but it never changes. The owner comes first: わたし の ほん is my book.
+これ は *私[わたし] の* 傘[かさ] です。|This is my umbrella.
+それ は *だれ の* スマホ です か。|Whose phone is that?
+この 靴[くつ] は *父[ちち] の* です。|These shoes are my father's.
+*山田[やまだ]さん の* 車[くるま] は 白[しろ]い です。|Ms Yamada's car is white.
+*会社[かいしゃ] の* 名前[なまえ] は 何[なん] です か。|What is the name of the company?
+田中[たなか]さん は *日本語[にほんご] の* 先生[せんせい] です。|Mr Tanaka is a Japanese language teacher.
+鍵[かぎ] は *かばん の* 中[なか] です。|The key is in the bag.
+銀行[ぎんこう] は *駅[えき] の* 前[まえ] です。|The bank is in front of the station.
+x これ は 本[ほん] の 友達[ともだち] です。|これ は 友達[ともだち] の 本[ほん] です。
+
+## Numbers to 100 | 一[いち] から 百[ひゃく] まで
+! In Hindi each number up to 100 has its own word; in Japanese eleven words are enough. 23 is に じゅう さん: two, ten, three. People are counted with にん, but one person is ひとり and two people are ふたり.
+一[いち]、 二[に]、 三[さん]、 *四[よん]*、 五[ご]。|One, two, three, four, five.
+六[ろく]、 *七[なな]*、 八[はち]、 九[きゅう]、 十[じゅう]。|Six, seven, eight, nine, ten.
+私[わたし] の 番号[ばんごう] は *二十三[にじゅうさん]* です。|My number is twenty-three.
+バス は *十八番[じゅうはちばん]* です。|The bus is number eighteen.
+クラス は *三十人[さんじゅうにん]* です。|There are thirty people in the class.
+家族[かぞく] は *四人[よにん]* です。|There are four people in my family.
+この 本[ほん] は *九十[きゅうじゅう]ページ* です。|This book has ninety pages.
+駅[えき] は *百[ひゃく]メートル* 先[さき] です。|The station is a hundred metres ahead.
+x 兄弟[きょうだい] は 二[に] です。|兄弟[きょうだい] は 二人[ふたり] です。
+
+## How old? What time? | 何歳[なんさい]、 何時[なんじ]
+! After the number comes さい (years old) or じ (o'clock). Three hours are special: よじ (4), しちじ (7) and くじ (9). Half, はん, comes after the hour, not before it like saadhe in Hindi.
+今[いま] *何時[なんじ]* です か。|What time is it now?
+今[いま] *四時[よじ]* です。|It is four o'clock now.
+もう *七時半[しちじはん]* です。|It is already half past seven.
+会議[かいぎ] は *九時[くじ]* です。|The meeting is at nine.
+飛行機[ひこうき] は *十時[じゅうじ] 十五分[じゅうごふん]* です。|The flight is at ten fifteen.
+お子[こ]さん は *何歳[なんさい]* です か。|How old is your child?
+弟[おとうと] は *八歳[はっさい]* です。|My younger brother is eight years old.
+私[わたし] は *二十歳[はたち]* です。|I am twenty years old.
+x 今[いま] 半[はん] 六時[ろくじ] です。|今[いま] 六時半[ろくじはん] です。
+
+## How much is it? | いくら です か
+! いくら です か asks for the price. Say the number first and then えん (yen). 10,000 has its own word, まん, so one lakh is じゅうまん, ten まん.
+この 傘[かさ] は *いくら* です か。|How much is this umbrella?
+この 水[みず] は *百円[ひゃくえん]* です。|This water is 100 yen.
+お弁当[べんとう] は *六百円[ろっぴゃくえん]* です。|The lunch box is 600 yen.
+シャツ は *三千円[さんぜんえん]* です。|The shirt is 3,000 yen.
+家賃[やちん] は *五万円[ごまんえん]* です。|The rent is 50,000 yen.
+全部[ぜんぶ] で *いくら* です か。|How much is it altogether?
+全部[ぜんぶ] で *八千円[はっせんえん]* です。|It is 8,000 yen altogether.
+じゃあ、 これ を *ください*。|Then I will take this one, please.
+x この 時計[とけい] は 円[えん] 五千[ごせん] です。|この 時計[とけい] は 五千円[ごせんえん] です。
+
+## Days and dates | 曜日[ようび] と 日付[ひづけ]
+! The days of the week follow the sun, moon and planets, as in Hindi: Monday is the moon day, like somvaar. In a date the month comes before the day. Some days have special names: the 1st is ついたち, the 20th is はつか.
+今日[きょう] は *月曜日[げつようび]* です。|Today is Monday.
+明日[あした] は *何曜日[なんようび]* です か。|What day is it tomorrow?
+店[みせ] の 休[やす]み は *水曜日[すいようび]* です。|The shop is closed on Wednesdays.
+テスト は *金曜日[きんようび]* です。|The test is on Friday.
+お誕生日[たんじょうび] は *いつ* です か。|When is your birthday?
+誕生日[たんじょうび] は *四月[しがつ] 二十日[はつか]* です。|My birthday is on the 20th of April.
+今日[きょう] は *一月[いちがつ] 一日[ついたち]* です。|Today is the 1st of January.
+給料日[きゅうりょうび] は *二十五日[にじゅうごにち]* です。|Payday is the 25th.
+x 今日[きょう] は 十五日[じゅうごにち] 八月[はちがつ] です。|今日[きょう] は 八月[はちがつ] 十五日[じゅうごにち] です。
+
+## Also and and (も, と) | 「も」 と 「と」
+! も means "also": it takes the place of は and stands where bhi stands in Hindi. と means "and", but only between nouns, not between two sentences.
+私[わたし] *も* インド人[じん] です。|I am Indian too.
+妹[いもうと] *も* 学生[がくせい] です。|My younger sister is a student too.
+これ *も* 百円[ひゃくえん] です か。|Is this 100 yen too?
+明日[あした] *も* 休[やす]み です。|Tomorrow is a holiday too.
+休[やす]み は 土曜日[どようび] *と* 日曜日[にちようび] です。|My days off are Saturday and Sunday.
+パン *と* 牛乳[ぎゅうにゅう] を ください。|Bread and milk, please.
+兄[あに] *と* 姉[あね] は 会社員[かいしゃいん] です。|My older brother and older sister are office workers.
+スマホ *と* 財布[さいふ] は かばん の 中[なか] です。|The phone and the wallet are in the bag.
+x 私[わたし] は も 先生[せんせい] です。|私[わたし] も 先生[せんせい] です。
+
+# Doing things | 何[なに] を します か
+
+## Go, come, return (に, へ) | 行[い]きます、 来[き]ます、 帰[かえ]ります
+! The verb comes last, as in Hindi. After the place say に or へ (read e), even where Hindi needs nothing: main school jaata hoon. The ます form is for every day and also for the future.
+毎日[まいにち] 会社[かいしゃ] *に 行[い]きます*。|I go to the office every day.
+明日[あした] 日本[にほん] *に 行[い]きます*。|I am going to Japan tomorrow.
+どこ *に 行[い]きます* か。|Where are you going?
+山田[やまだ]さん は 明日[あした] ここ *に 来[き]ます*。|Ms Yamada is coming here tomorrow.
+いつ 日本[にほん] *に 来[き]ます* か。|When are you coming to Japan?
+今日[きょう] は 早[はや]く うち *へ 帰[かえ]ります*。|I am going home early today.
+いつ 国[くに] *へ 帰[かえ]ります* か。|When are you going back to your country?
+父[ちち] は 来月[らいげつ] インド *へ 帰[かえ]ります*。|My father is going back to India next month.
+x 私[わたし] は 学校[がっこう] 行[い]きます。|私[わたし] は 学校[がっこう] に 行[い]きます。
+
+## Eat, drink, read (を) | 食[た]べます、 飲[の]みます、 読[よ]みます
+! を (read o) follows the thing you eat, drink, read or buy. The order is the Hindi order, not the English one: I, bread, eat.
+朝[あさ] は パン *を 食[た]べます*。|In the morning I eat bread.
+毎日[まいにち] お茶[ちゃ] *を 飲[の]みます*。|I drink tea every day.
+父[ちち] は 新聞[しんぶん] *を 読[よ]みます*。|My father reads the newspaper.
+夜[よる] は 音楽[おんがく] *を 聞[き]きます*。|At night I listen to music.
+明日[あした] 新[あたら]しい 靴[くつ] *を 買[か]います*。|I am going to buy new shoes tomorrow.
+何[なに] *を 飲[の]みます* か。|What would you like to drink?
+毎晩[まいばん] 日本語[にほんご] *を 勉強[べんきょう]します*。|I study Japanese every night.
+今晩[こんばん] 映画[えいが] *を 見[み]ます*。|I am going to watch a film tonight.
+x 私[わたし] は 食[た]べます ごはん を。|私[わたし] は ごはん を 食[た]べます。
+
+## I do not (ません) | 行[い]きません
+! Change ます to ません and you say that you do not do it. Then は often takes the place of を: おさけ は のみません. With あまり it means "not much".
+私[わたし] は 肉[にく] を *食[た]べません*。|I do not eat meat.
+お酒[さけ] は *飲[の]みません*。|I do not drink alcohol.
+たばこ は *吸[す]いません*。|I do not smoke.
+日曜日[にちようび] は 会社[かいしゃ] に *行[い]きません*。|I do not go to the office on Sundays.
+テレビ は あまり *見[み]ません*。|I do not watch TV much.
+明日[あした] は *働[はたら]きません*。|I am not working tomorrow.
+コーヒー に 砂糖[さとう] を *入[い]れません*。|I do not put sugar in my coffee.
+漢字[かんじ] は まだ *わかりません*。|I do not know kanji yet.
+x 私[わたし] は 魚[さかな] を 食[た]べます で は ありません。|私[わたし] は 魚[さかな] を 食[た]べません。
+
+## I did (ました) | 行[い]きました
+! Change ます to ました for the past. Hindi has gaya, gayi and gaye; in Japanese いきました fits a man, a woman and a group.
+先週[せんしゅう] 大阪[おおさか] に *行[い]きました*。|I went to Osaka last week.
+去年[きょねん] 日本[にほん] に *来[き]ました*。|I came to Japan last year.
+昨日[きのう] 友達[ともだち] に *会[あ]いました*。|I met a friend yesterday.
+朝[あさ]ごはん を *食[た]べました* か。|Did you have breakfast?
+もう 宿題[しゅくだい] を *しました* か。|Have you already done your homework?
+昨日[きのう] は 早[はや]く *寝[ね]ました*。|I went to bed early yesterday.
+切符[きっぷ] を 二枚[にまい] *買[か]いました*。|I bought two tickets.
+母[はは] に 電話[でんわ] を *かけました*。|I phoned my mother.
+x 昨日[きのう] 映画[えいが] を 見[み]ます。|昨日[きのう] 映画[えいが] を 見[み]ました。
+
+## I did not (ませんでした) | 行[い]きませんでした
+! For "did not", keep ません and add でした: たべません becomes たべませんでした. なに も with this form means "nothing at all".
+昨日[きのう] は *働[はたら]きませんでした*。|I did not work yesterday.
+今朝[けさ] は 何[なに] も *食[た]べませんでした*。|I did not eat anything this morning.
+バス は *来[き]ませんでした*。|The bus did not come.
+先週[せんしゅう] は テニス を *しませんでした*。|I did not play tennis last week.
+私[わたし] は パーティー に *行[い]きませんでした*。|I did not go to the party.
+高[たか]い カメラ は *買[か]いませんでした*。|I did not buy the expensive camera.
+その 言葉[ことば] の 意味[いみ] は *わかりませんでした*。|I did not understand the meaning of that word.
+先月[せんげつ] は 一日[いちにち] も *休[やす]みませんでした*。|I did not take a single day off last month.
+x 昨日[きのう] は テレビ を 見[み]ませんました。|昨日[きのう] は テレビ を 見[み]ませんでした。
+
+## Let's (ましょう, ません か) | 行[い]きましょう
+! ましょう means "let's". ません か looks negative, but it is a friendly invitation: would you like to …? いっしょ に means "together".
+一緒[いっしょ] に 昼[ひる]ごはん を *食[た]べません か*。|Would you like to have lunch with me?
+少[すこ]し *休[やす]みましょう*。|Let's rest a little.
+明日[あした] 映画[えいが] を *見[み]ません か*。|Would you like to see a film tomorrow?
+もう 八時[はちじ] です。 *帰[かえ]りましょう*。|It is already eight. Let's go home.
+コーヒー を *飲[の]みません か*。|Would you like to have a coffee?
+今度[こんど] うち に *来[き]ません か*。|Would you like to come to my place some time?
+さあ、 仕事[しごと] を *始[はじ]めましょう*。|All right, let's start work.
+一緒[いっしょ] に 写真[しゃしん] を *撮[と]りましょう*。|Let's take a photo together.
+x 一緒[いっしょ] 行[い]きましょう。|一緒[いっしょ] に 行[い]きましょう。
+
+## Where and with what (で) | どこ で、 何[なに] で
+! で marks the place where you do something and also the thing you do it with. Hindi needs mein, par or se here, Japanese only で. For the place you go to, keep に or へ.
+いつも *図書館[としょかん] で* 勉強[べんきょう]します。|I always study in the library.
+*駅[えき] で* 友達[ともだち] に 会[あ]いました。|I met a friend at the station.
+*スーパー で* 野菜[やさい] を 買[か]いました。|I bought vegetables at the supermarket.
+*部屋[へや] で* 本[ほん] を 読[よ]みます。|I read books in my room.
+*バス で* 会社[かいしゃ] に 行[い]きます。|I go to the office by bus.
+*はし で* すし を 食[た]べます。|I eat sushi with chopsticks.
+*日本語[にほんご] で* 話[はな]しましょう。|Let's speak in Japanese.
+*カード で* 払[はら]います。|I will pay by card.
+x 食堂[しょくどう] に 昼[ひる]ごはん を 食[た]べます。|食堂[しょくどう] で 昼[ひる]ごはん を 食[た]べます。
+
+## At what time (に) | 何時[なんじ] に
+! Put に after a clock time, a weekday or a date, like ko in somvaar ko. きょう (today), あした (tomorrow) and まいにち (every day) take no に.
+毎朝[まいあさ] *六時[ろくじ] に* 起[お]きます。|I get up at six every morning.
+*何時[なんじ] に* 寝[ね]ます か。|What time do you go to bed?
+会議[かいぎ] は *二時[にじ] に* 始[はじ]まります。|The meeting starts at two.
+電車[でんしゃ] は *八時[はちじ] 十分[じゅっぷん] に* 来[き]ます。|The train comes at ten past eight.
+母[はは] は *七時[しちじ] に* うち へ 帰[かえ]ります。|My mother comes home at seven.
+*日曜日[にちようび] に* 洗濯[せんたく]します。|I do the laundry on Sundays.
+*十日[とおか] に* 国[くに] へ 帰[かえ]ります。|I am going back to my country on the tenth.
+*三月[さんがつ] に* 日本[にほん] へ 来[き]ました。|I came to Japan in March.
+x 明日[あした] に 病院[びょういん] へ 行[い]きます。|明日[あした] 病院[びょういん] へ 行[い]きます。
+
+## From and to (から, まで) | … から … まで
+! から means "from", まで means "until" or "as far as". They come after the word, just like se and tak in Hindi.
+仕事[しごと] は 九時[くじ] *から* です。|Work starts at nine.
+昼休[ひるやす]み は 一時[いちじ] *まで* です。|The lunch break is until one.
+毎日[まいにち] *九時[くじ] から 五時[ごじ] まで* 働[はたら]きます。|I work from nine to five every day.
+私[わたし] は インド *から* 来[き]ました。|I am from India.
+駅[えき] *まで* 歩[ある]きます。|I walk to the station.
+*ここ から 空港[くうこう] まで* 一時間[いちじかん] です。|It is one hour from here to the airport.
+*月曜日[げつようび] から 金曜日[きんようび] まで* 学校[がっこう] に 行[い]きます。|I go to school from Monday to Friday.
+銀行[ぎんこう] は 何時[なんじ] *まで* です か。|Until what time is the bank open?
+x まで 六時[ろくじ] 待[ま]ちます。|六時[ろくじ] まで 待[ま]ちます。
+
+## Give and receive | あげます、 もらいます
+! あげます is "to give", もらいます is "to get". The other person takes に in both. When the present comes to you, never say あげます, say もらいます.
+友達[ともだち] に 本[ほん] を *あげました*。|I gave my friend a book.
+母[はは] に 花[はな] を *あげます*。|I am going to give my mother flowers.
+だれ に チョコレート を *あげます* か。|Who are you going to give chocolate to?
+妹[いもうと] に お菓子[かし] を *あげました*。|I gave my younger sister some sweets.
+父[ちち] に 時計[とけい] を *もらいました*。|I got a watch from my father.
+山田[やまだ]さん に お土産[みやげ] を *もらいました*。|I got a souvenir from Ms Yamada.
+誕生日[たんじょうび] に 何[なに] を *もらいました* か。|What did you get for your birthday?
+会社[かいしゃ] から 制服[せいふく] を *もらいます*。|I will get a uniform from the company.
+x 友達[ともだち] は 私[わたし] に ペン を あげました。|私[わたし] は 友達[ともだち] に ペン を もらいました。

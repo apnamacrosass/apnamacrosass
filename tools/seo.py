@@ -35,6 +35,7 @@ PAGES = {
     'community.html': ('WebPage', 'community'), 'feed.html': ('CollectionPage', 'community'),
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
     'live.html': ('WebApplication', 'market'), 'market.html': ('WebApplication', 'market'),
+    'english.html': ('TechArticle', 'learn'), 'japanese.html': ('TechArticle', 'learn'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}

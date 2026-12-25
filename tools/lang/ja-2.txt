@@ -1,0 +1,365 @@
+# Things and people | もの と 人[ひと]
+
+## い-adjectives | い形容詞[けいようし]
+! An い-adjective stands right before a noun, or before です. To say not, its own ending changes from い to くない: あつい です, あつくない です. Only いい is special: よくない です.
+この 部屋[へや] は *広[ひろ]い* です。|This room is spacious.
+*新[あたら]しい* 制服[せいふく] を もらいました。|I got a new uniform.
+店[みせ] は 朝[あさ] から *忙[いそが]しい* です。|The shop is busy from the morning on.
+日本[にほん] の 夏[なつ] は とても *暑[あつ]い* です。|Summer in Japan is very hot.
+この 箱[はこ] は *重[おも]くない* です。|This box is not heavy.
+*安[やす]い* 自転車[じてんしゃ] を 買[か]いました。|I bought a cheap bicycle.
+その 機械[きかい] は *危[あぶ]ない* です。|That machine is dangerous.
+今日[きょう] は 天気[てんき] が *よくない* です。|The weather is not good today.
+x この かばん は 高[たか]い で は ありません。|この かばん は 高[たか]くない です。
+
+## な-adjectives | な形容詞[けいようし]
+! These words need な before a noun, but no な before です: しずかな へや, しずか です. To say not, use で は ありません, as with a noun. きれい ends in い but belongs to this group: きれいな へや.
+ここ は *静[しず]かな* 町[まち] です。|This is a quiet town.
+会社[かいしゃ] の 寮[りょう] は とても *きれい* です。|The company dormitory is very clean.
+店長[てんちょう] は *親切[しんせつ]な* 人[ひと] です。|The shop manager is a kind person.
+この アプリ は *便利[べんり]* です。|This app is handy.
+これ は *大切[たいせつ]な* 書類[しょるい] です。|This is an important document.
+両親[りょうしん] は *元気[げんき]* です。|My parents are well.
+この 仕事[しごと] は *簡単[かんたん] で は ありません*。|This work is not easy.
+富士山[ふじさん] は *有名[ゆうめい]な* 山[やま] です。|Mount Fuji is a famous mountain.
+x きれい 部屋[へや] です ね。|きれいな 部屋[へや] です ね。
+
+## Adjectives in the past | 形容詞[けいようし] の 過去形[かこけい]
+! An い-adjective goes into the past itself: さむい, さむかった です; さむくない, さむくなかった です. A な-adjective changes like a noun: しずか でした, しずか で は ありませんでした. いい becomes よかった です.
+今朝[けさ] は 頭[あたま] が *痛[いた]かった* です。|I had a headache this morning.
+週末[しゅうまつ] は 天気[てんき] が *よかった* です。|The weather was good at the weekend.
+先週[せんしゅう] は 仕事[しごと] が *忙[いそが]しかった* です。|Work was busy last week.
+ホテル の 部屋[へや] は *きれい でした*。|The hotel room was clean.
+日本語[にほんご] の 試験[しけん] は *難[むずか]しくなかった* です。|The Japanese exam was not difficult.
+昨日[きのう] の 面接[めんせつ] は *大変[たいへん] でした*。|Yesterday's job interview was tough.
+母[はは] の カレー は *おいしかった* です。|My mother's curry was delicious.
+工場[こうじょう] の 食堂[しょくどう] は *静[しず]か で は ありませんでした*。|The factory canteen was not quiet.
+x 昨日[きのう] は 寒[さむ]い でした。|昨日[きのう] は 寒[さむ]かった です。
+
+## There is (あります, います) | あります と います
+! Use あります for things and います for people and animals. The place takes に and what is there takes が: へや に いす が あります. Both can also mean have: しごと が あります, I have work.
+この 町[まち] に 大[おお]きい 病院[びょういん] が *あります*。|There is a big hospital in this town.
+受付[うけつけ] に お客[きゃく]さん が *います*。|There is a customer at the reception desk.
+冷蔵庫[れいぞうこ] に 牛乳[ぎゅうにゅう] が *ありません*。|There is no milk in the fridge.
+公園[こうえん] に 子[こ]ども が たくさん *います*。|There are many children in the park.
+この ビル に は エレベーター が *ありません*。|This building has no lift.
+明日[あした]、 大切[たいせつ]な 会議[かいぎ] が *あります*。|I have an important meeting tomorrow.
+私[わたし] は 妹[いもうと] が *います*。|I have a younger sister.
+この 工場[こうじょう] に インド人[じん] の 社員[しゃいん] が *います*。|There are Indian employees in this factory.
+x 庭[にわ] に 犬[いぬ] が あります。|庭[にわ] に 犬[いぬ] が います。
+
+## Position words | 位置[いち] の 言葉[ことば]
+! A position word comes after the thing, with の between them: つくえ の うえ, on the desk. Then に and あります or います follow. It is the same order as in Hindi, the opposite of English.
+鍵[かぎ] は 机[つくえ] の *上[うえ]* に あります。|The key is on the desk.
+猫[ねこ] は いす の *下[した]* に います。|The cat is under the chair.
+駅[えき] の *前[まえ]* に バス停[てい] が あります。|There is a bus stop in front of the station.
+倉庫[そうこ] は 工場[こうじょう] の *後[うし]ろ* に あります。|The warehouse is behind the factory.
+パスポート は かばん の *中[なか]* に あります。|My passport is in my bag.
+銀行[ぎんこう] は コンビニ の *隣[となり]* に あります。|The bank is next to the convenience store.
+道具[どうぐ] は 箱[はこ] の *中[なか]* に あります。|The tools are in the box.
+私[わたし] の *隣[となり]* に 新[あたら]しい 社員[しゃいん] が います。|There is a new employee next to me.
+x ゴミ箱[ばこ] は 下[した] の 机[つくえ] に あります。|ゴミ箱[ばこ] は 机[つくえ] の 下[した] に あります。
+
+## Counting things and people | もの と 人[ひと] の 数[かぞ]え方[かた]
+! Each kind of thing has its own counting word: つ for things in general, にん for people, まい for flat things, ほん for long things. The number comes after the particle, just before the verb: たまご を ふたつ たべます. Learn by heart: ひとり, one person, ふたり, two people, and いっぽん, one long thing.
+りんご を *三[みっ]つ* 買[か]いました。|I bought three apples.
+すみません、 コーヒー を *一[ひと]つ* お願[ねが]いします。|Excuse me, one coffee, please.
+事務所[じむしょ] に 社員[しゃいん] が *二人[ふたり]* います。|There are two employees in the office.
+お皿[さら] を *三枚[さんまい]* 洗[あら]いました。|I washed three plates.
+机[つくえ] の 上[うえ] に ペン が *四本[よんほん]* あります。|There are four pens on the desk.
+水[みず] を *一本[いっぽん]* ください。|One bottle of water, please.
+今日[きょう] は お客[きゃく]さん が *五人[ごにん]* 来[き]ました。|Five customers came today.
+会議室[かいぎしつ] に 窓[まど] が *二[ふた]つ* あります。|The meeting room has two windows.
+x 兄[あに] が 二[ふた]つ います。|兄[あに] が 二人[ふたり] います。
+
+## How often | いつも、 よく、 時々[ときどき]、 全然[ぜんぜん]
+! These words say how often and need no particle: いつも always, よく often, ときどき sometimes. With あまり, not often, and ぜんぜん, never, the verb must end in ません.
+私[わたし] は *いつも* 六時[ろくじ] に 起[お]きます。|I always get up at six.
+昼休[ひるやす]み に *よく* 友達[ともだち] と 話[はな]します。|I often talk with friends in the lunch break.
+週末[しゅうまつ] は *時々[ときどき]* 映画[えいが] を 見[み]ます。|At the weekend I sometimes watch a movie.
+お酒[さけ] は *全然[ぜんぜん]* 飲[の]みません。|I never drink alcohol.
+この 機械[きかい] は *よく* 止[と]まります。|This machine often stops.
+店長[てんちょう] は *いつも* 早[はや]く 来[き]ます。|The manager always comes early.
+仕事[しごと] で *時々[ときどき]* 英語[えいご] を 使[つか]います。|I sometimes use English at work.
+肉[にく] は *あまり* 食[た]べません。|I do not eat meat very often.
+x 朝[あさ]ごはん を 全然[ぜんぜん] 食[た]べます。|朝[あさ]ごはん を 全然[ぜんぜん] 食[た]べません。
+
+## Like, good at, understand | 好[す]き、 上手[じょうず]、 わかります
+! What you like, do well or understand takes が, not を. すき and じょうず are な-adjectives and need です; わかります is a verb. Say じょうず only about other people, because about yourself it sounds proud.
+私[わたし] は インド の 音楽[おんがく] *が 好[す]き* です。|I like Indian music.
+日本[にほん] の 食[た]べ物[もの] *が 好[す]き* です か。|Do you like Japanese food?
+弟[おとうと] は 料理[りょうり] *が 上手[じょうず]* です。|My younger brother is good at cooking.
+先輩[せんぱい] は 英語[えいご] *が 上手[じょうず]* です。|My senior colleague is good at English.
+日本語[にほんご] が 少[すこ]し *わかります*。|I understand a little Japanese.
+この 漢字[かんじ] *が わかります* か。|Do you understand this kanji?
+すみません、 機械[きかい] の 使[つか]い方[かた] *が わかりません*。|Sorry, I do not understand how to use the machine.
+どんな 仕事[しごと] *が 好[す]き* です か。|What kind of work do you like?
+x 私[わたし] は クリケット を 好[す]き です。|私[わたし] は クリケット が 好[す]き です。
+
+## Because (から) | 理由[りゆう] の から
+! Put から after the reason, as you do with so in English: さむい です から, it is cold, so. The reason comes first and the result second. To ask why, say どうして.
+寒[さむ]い です *から*、 窓[まど] を 閉[し]めます。|It is cold, so I will close the window.
+明日[あした] は 休[やす]み です *から*、 家[いえ] に います。|Tomorrow is my day off, so I will be at home.
+雨[あめ] です *から*、 タクシー で 行[い]きます。|It is raining, so I will go by taxi.
+頭[あたま] が 痛[いた]い です *から*、 薬[くすり] を 飲[の]みます。|I have a headache, so I will take medicine.
+仕事[しごと] が 多[おお]い です *から*、 毎日[まいにち] 忙[いそが]しい です。|There is a lot of work, so I am busy every day.
+昨日[きのう] は 仕事[しごと] が 大変[たいへん] でした *から*、 早[はや]く 寝[ね]ました。|Work was hard yesterday, so I went to bed early.
+明日[あした] 試験[しけん] が あります *から*、 今晩[こんばん] 勉強[べんきょう]します。|I have an exam tomorrow, so I will study tonight.
+危[あぶ]ない です *から*、 ヘルメット を かぶります。|It is dangerous, so we wear helmets.
+x から 暑[あつ]い です、 エアコン を つけます。|暑[あつ]い です から、 エアコン を つけます。
+
+## Want something, want to do (ほしい, たい) | ほしい と …たい
+! For a thing you want, say が ほしい です. For something you want to do, take ます away and add たい です: いきます, いきたい です. Both change like い-adjectives: ほしくない です, いきたくない です.
+新[あたら]しい スマホ が *ほしい* です。|I want a new phone.
+日本[にほん] で *働[はたら]きたい* です。|I want to work in Japan.
+もっと 休[やす]み が *ほしい* です。|I want more days off.
+のど が 渇[かわ]きました から、 水[みず] が *飲[の]みたい* です。|I am thirsty, so I want to drink water.
+今日[きょう] は *出[で]かけたくない* です。|I do not want to go out today.
+将来[しょうらい] 何[なに] を *したい* です か。|What do you want to do in the future?
+誕生日[たんじょうび] に 何[なに] が *ほしい* です か。|What do you want for your birthday?
+早[はや]く 家族[かぞく] に *会[あ]いたい* です。|I want to see my family soon.
+x 私[わたし] は 車[くるま] を ほしい です。|私[わたし] は 車[くるま] が ほしい です。
+
+# The て-form | て形[けい]
+
+## Make the て-form 1: group 1 | 一[いち]グループ の て形[けい]
+! The て-form joins a verb to the next one, like and. Group 1 verbs have an い sound before ます, and that sound decides: い, ち, り become って; み, び, に become んで; き becomes いて; ぎ becomes いで; し becomes して. Only いきます is special: いって.
+パン を *買[か]って*、 公園[こうえん] で 食[た]べます。|I buy some bread and eat it in the park.
+薬[くすり] を *飲[の]んで*、 早[はや]く 寝[ね]ます。|I take medicine and go to bed early.
+書類[しょるい] を *書[か]いて*、 受付[うけつけ] に 出[だ]します。|I fill in the form and hand it in at reception.
+靴[くつ] を *脱[ぬ]いで*、 部屋[へや] に 入[はい]ります。|I take off my shoes and go into the room.
+電気[でんき] を *消[け]して*、 事務所[じむしょ] を 出[で]ます。|I turn off the light and leave the office.
+バス に *乗[の]って*、 工場[こうじょう] へ 行[い]きます。|I get on the bus and go to the factory.
+先輩[せんぱい] を *呼[よ]んで*、 待[ま]ちます。|I call my senior colleague and wait.
+スーパー へ *行[い]って*、 野菜[やさい] を 買[か]います。|I go to the supermarket and buy vegetables.
+x 傘[かさ] を 持[も]ちて、 出[で]かけます。|傘[かさ] を 持[も]って、 出[で]かけます。
+
+## Make the て-form 2: groups 2 and 3 | 二[に]グループ と 三[さん]グループ の て形[けい]
+! Group 2 verbs have an え sound before ます, like たべます, and a few have い, like みます and おきます. Take ます away and add て: たべて, みて, おきて. Group 3 is only します, して and きます, きて.
+窓[まど] を *開[あ]けて*、 部屋[へや] を 掃除[そうじ]します。|I open the window and clean the room.
+ニュース を *見[み]て*、 会社[かいしゃ] へ 行[い]きます。|I watch the news and go to work.
+機械[きかい] を *止[と]めて*、 リーダー を 呼[よ]びます。|I stop the machine and call the team leader.
+シャワー を *浴[あ]びて*、 朝[あさ]ごはん を 食[た]べます。|I take a shower and eat breakfast.
+制服[せいふく] に *着替[きが]えて*、 仕事[しごと] を 始[はじ]めます。|I change into my uniform and start work.
+宿題[しゅくだい] を *して*、 ゲーム を します。|I do my homework and then play a game.
+友達[ともだち] が *来[き]て*、 一緒[いっしょ] に 食[た]べました。|A friend came and we ate together.
+資料[しりょう] を *コピーして*、 会議室[かいぎしつ] へ 行[い]きます。|I copy the documents and go to the meeting room.
+x 早[はや]く 起[お]きって、 散歩[さんぽ]します。|早[はや]く 起[お]きて、 散歩[さんぽ]します。
+
+## Please do (て ください) | …て ください
+! The て-form plus ください asks somebody to do something: みて ください, please look. You will hear it all day at work. When you ask for help, start with すみません.
+ちょっと *待[ま]って ください*。|Please wait a moment.
+ここ に 名前[なまえ] を *書[か]いて ください*。|Please write your name here.
+すみません、 もう 一度[いちど] *言[い]って ください*。|Sorry, please say that again.
+もう 少[すこ]し ゆっくり *話[はな]して ください*。|Please speak a little more slowly.
+明日[あした] は 八時[はちじ] に *来[き]て ください*。|Please come at eight tomorrow.
+この 箱[はこ] を 倉庫[そうこ] へ *運[はこ]んで ください*。|Please carry this box to the warehouse.
+駅[えき] まで の 道[みち] を *教[おし]えて ください*。|Please tell me the way to the station.
+この 薬[くすり] を 一日[いちにち] に 三回[さんかい] *飲[の]んで ください*。|Please take this medicine three times a day.
+x 窓[まど] を 開[あ]けます ください。|窓[まど] を 開[あ]けて ください。
+
+## Doing it now (て います) | 今[いま] して いる こと
+! The て-form plus います says that something is happening now: よんで います, I am reading. The English am or is becomes います here, not です. Only います changes: よんで いません, よんで いました.
+今[いま]、 昼[ひる]ごはん を *食[た]べて います*。|I am eating lunch now.
+子[こ]ども は 隣[となり] の 部屋[へや] で *寝[ね]て います*。|The child is sleeping in the next room.
+外[そと] は 雨[あめ] が *降[ふ]って います*。|It is raining outside.
+部長[ぶちょう] は 今[いま]、 電話[でんわ] で *話[はな]して います*。|The department manager is talking on the phone now.
+先輩[せんぱい] が 機械[きかい] を *直[なお]して います*。|My senior colleague is repairing the machine.
+何[なに] を *探[さが]して います* か。|What are you looking for?
+お客[きゃく]さん が 入口[いりぐち] で *待[ま]って います*。|A customer is waiting at the entrance.
+その 時[とき]、 私[わたし] は 料理[りょうり] を *して いました*。|At that time I was cooking.
+x 今[いま]、 バス を 待[ま]って です。|今[いま]、 バス を 待[ま]って います。
+
+## A state or a habit (て います) | 状態[じょうたい] と 習慣[しゅうかん]
+! て plus います also tells a state or a habit: where you live, your job, what you have or know. You live in a place with に, but you work in a place with で. For I do not know, say しりません.
+私[わたし] は 会社[かいしゃ] の 寮[りょう] に *住[す]んで います*。|I live in the company dormitory.
+姉[あね] は 病院[びょういん] で *働[はたら]いて います*。|My older sister works at a hospital.
+父[ちち] は 銀行[ぎんこう] に *勤[つと]めて います*。|My father works for a bank.
+毎朝[まいあさ] 公園[こうえん] を *走[はし]って います*。|I run in the park every morning.
+兄[あに] は *結婚[けっこん]して います*。|My older brother is married.
+店長[てんちょう] の 電話番号[でんわばんごう] を *知[し]って います* か。|Do you know the manager's phone number?
+私[わたし] は 介護[かいご] の 資格[しかく] を *持[も]って います*。|I have a qualification in care work.
+夜[よる] は 日本語[にほんご] の 学校[がっこう] に *通[かよ]って います*。|In the evening I go to a Japanese language school.
+x 私[わたし] は 大阪[おおさか] で 住[す]んで います。|私[わたし] は 大阪[おおさか] に 住[す]んで います。
+
+## May I (て も いい です か) | …て も いい です か
+! The て-form plus も いい です か asks for permission: はいって も いい です か, may I come in? Yes is はい、どうぞ. For a soft no, people only say すみません、ちょっと.
+窓[まど] を *開[あ]けて も いい です か*。|May I open the window?
+ここ に *座[すわ]って も いい です か*。|May I sit here?
+トイレ に *行[い]って も いい です か*。|May I go to the toilet?
+ここ で 写真[しゃしん] を *撮[と]って も いい です か*。|May I take a photo here?
+明日[あした]、 仕事[しごと] を *休[やす]んで も いい です か*。|May I take tomorrow off?
+この パソコン を *使[つか]って も いい です か*。|May I use this computer?
+一[ひと]つ *聞[き]いて も いい です か*。|May I ask you one thing?
+今日[きょう] は もう *帰[かえ]って も いい です* よ。|You may go home now for today.
+x ここ で 電話[でんわ] を かけます も いい です か。|ここ で 電話[でんわ] を かけて も いい です か。
+
+## Must not (て は いけません) | …て は いけません
+! The て-form plus は いけません says that something is not allowed. は is the particle here, so read it wa. It sounds strict: good for rules and signs, but never say it to a customer or your boss.
+ここ で たばこ を *吸[す]って は いけません*。|You must not smoke here.
+仕事中[しごとちゅう] に スマホ を *見[み]て は いけません*。|You must not look at your phone during work.
+この 水[みず] は *飲[の]んで は いけません*。|You must not drink this water.
+この 機械[きかい] に *触[さわ]って は いけません*。|You must not touch this machine.
+図書館[としょかん] で 大[おお]きい 声[こえ] で *話[はな]して は いけません*。|You must not talk loudly in the library.
+ここ に 車[くるま] を *止[と]めて は いけません*。|You must not park here.
+会社[かいしゃ] の 書類[しょるい] を *持[も]って 帰[かえ]って は いけません*。|You must not take company documents home.
+他[ほか] の 人[ひと] に パスワード を *教[おし]えて は いけません*。|You must not tell other people your password.
+x 授業中[じゅぎょうちゅう] に 寝[ね]て いけません。|授業中[じゅぎょうちゅう] に 寝[ね]て は いけません。
+
+## After doing (て から) | …て から
+! The て-form plus から means after doing: first this, then that. The order in the sentence is the order in real life. Careful: after です or ます, から means because.
+電話[でんわ] を *かけて から*、 病院[びょういん] へ 行[い]きます。|I will call the hospital first and then go there.
+仕事[しごと] が *終[お]わって から*、 買[か]い物[もの] に 行[い]きます。|After work I will go shopping.
+日本[にほん] に *来[き]て から* 二年[にねん] です。|It has been two years since I came to Japan.
+火[ひ] を *消[け]して から*、 台所[だいどころ] を 出[で]て ください。|Please turn off the stove first, then leave the kitchen.
+先輩[せんぱい] に *聞[き]いて から*、 機械[きかい] を 動[うご]かします。|I ask my senior colleague first and then start the machine.
+ご飯[はん] を *食[た]べて から*、 薬[くすり] を 飲[の]んで ください。|Please take the medicine after eating.
+家[いえ] に *帰[かえ]って から*、 すぐ シャワー を 浴[あ]びました。|After I got home, I took a shower right away.
+よく *考[かんが]えて から*、 返事[へんじ] を します。|I will think carefully and then answer.
+x 歯[は] を 磨[みが]きます から、 寝[ね]ます。|歯[は] を 磨[みが]いて から、 寝[ね]ます。
+
+## One thing after another (て, て) | …て、 …て
+! Put several actions in a row with the て-form, in the order in which they happen. Only the last verb shows the time: ます or ました. Do not join verbs with と, it joins only nouns.
+朝[あさ] 起[お]きて、 顔[かお] を *洗[あら]って*、 出[で]かけます。|I get up in the morning, wash my face and go out.
+市場[いちば] へ 行[い]って、 魚[さかな] を *買[か]って*、 料理[りょうり]しました。|I went to the market, bought fish and cooked it.
+会社[かいしゃ] に 着[つ]いて、 挨拶[あいさつ] を *して*、 仕事[しごと] を 始[はじ]めます。|I arrive at work, greet everyone and start working.
+電車[でんしゃ] に 乗[の]って、 新宿[しんじゅく] で *降[お]りて*、 十分[じゅっぷん] 歩[ある]きます。|I take the train, get off at Shinjuku and walk for ten minutes.
+野菜[やさい] を 洗[あら]って、 *切[き]って*、 鍋[なべ] に 入[い]れます。|I wash the vegetables, cut them and put them in the pot.
+注文[ちゅうもん] を 聞[き]いて、 料理[りょうり] を *運[はこ]んで*、 お皿[さら] を 下[さ]げます。|I take the orders, bring the food and clear the plates.
+昨日[きのう] は 友達[ともだち] に 会[あ]って、 お茶[ちゃ] を *飲[の]んで*、 帰[かえ]りました。|Yesterday I met a friend, had tea and went home.
+履歴書[りれきしょ] を 書[か]いて、 写真[しゃしん] を *貼[は]って*、 送[おく]りました。|I wrote my CV, added a photo and sent it.
+x 朝[あさ]ごはん を 食[た]べます と、 学校[がっこう] へ 行[い]きます。|朝[あさ]ごはん を 食[た]べて、 学校[がっこう] へ 行[い]きます。
+
+## Try it (て みます) | …て みます
+! The て-form plus みます means do it and see what it is like: のんで みます, I will drink it and see. みます changes as usual: みました, みて ください, みたい です.
+この 料理[りょうり] を *食[た]べて みます*。|I will try this dish.
+新[あたら]しい 店[みせ] に *行[い]って みました*。|I went to see what the new shop is like.
+この 靴[くつ] を *履[は]いて みて も いい です か*。|May I try on these shoes?
+先輩[せんぱい] に *聞[き]いて みます*。|I will ask my senior colleague and see.
+一度[いちど] *やって みて ください*。|Please try doing it once.
+日本語[にほんご] で メール を *書[か]いて みました*。|I tried writing an email in Japanese.
+いつか 富士山[ふじさん] に *登[のぼ]って みたい* です。|Someday I would like to try climbing Mount Fuji.
+もう 一度[いちど] *電話[でんわ]して みて ください*。|Please try calling again.
+x 日本[にほん] の お茶[ちゃ] を 飲[の]みて みます。|日本[にほん] の お茶[ちゃ] を 飲[の]んで みます。
+
+# Short forms | 普通形[ふつうけい]
+
+## The ない-form | ない形[けい]
+! This is the short form of ません, for friends and for many patterns. Group 1 changes the sound before ます to an あ sound: いかない, のまない, but い becomes わ: かわない. Group 2 just adds ない: たべない; learn しない, こない and ない from あります by heart.
+今日[きょう] は どこ に も *行[い]かない*。|I am not going anywhere today.
+日曜日[にちようび] は *働[はたら]かない*。|I do not work on Sundays.
+高[たか]い から、 この 服[ふく] は *買[か]わない*。|These clothes are expensive, so I will not buy them.
+兄[あに] は 野菜[やさい] を 全然[ぜんぜん] *食[た]べない*。|My older brother never eats vegetables.
+バス が なかなか *来[こ]ない*。|The bus is taking a long time to come.
+明日[あした] は *残業[ざんぎょう]しない*。|I will not work overtime tomorrow.
+この 仕事[しごと] は 一人[ひとり] で は *できない*。|I cannot do this job alone.
+今月[こんげつ] は お金[かね] が *ない*。|I have no money this month.
+x 明日[あした] は だれ に も 会[あ]あない。|明日[あした] は だれ に も 会[あ]わない。
+
+## Please do not (ないで ください) | …ないで ください
+! Add で ください to the ない-form: はいらない, はいらないで ください, please do not come in. It is a polite request and softer than て は いけません.
+ここ に 荷物[にもつ] を *置[お]かないで ください*。|Please do not put your bags here.
+大丈夫[だいじょうぶ] です から、 *心配[しんぱい]しないで ください*。|It is all right, so please do not worry.
+明日[あした] の 会議[かいぎ] を *忘[わす]れないで ください*。|Please do not forget tomorrow's meeting.
+工場[こうじょう] の 中[なか] で *走[はし]らないで ください*。|Please do not run inside the factory.
+手袋[てぶくろ] を *外[はず]さないで ください*。|Please do not take off your gloves.
+冷蔵庫[れいぞうこ] の 牛乳[ぎゅうにゅう] を *飲[の]まないで ください*。|Please do not drink the milk in the fridge.
+まだ *帰[かえ]らないで ください*。|Please do not go home yet.
+赤[あか]い ボタン を *押[お]さないで ください*。|Please do not press the red button.
+x 鍵[かぎ] を なくさなくて ください。|鍵[かぎ] を なくさないで ください。
+
+## Have to, need not | …なければ なりません、 …なくて も いい です
+! Take the ない-form without its last い. For have to, add ければ なりません: いかなければ なりません. For need not, add くて も いい です: いかなくて も いい です.
+明日[あした] は 五時[ごじ] に *起[お]きなければ なりません*。|I have to get up at five tomorrow.
+来週[らいしゅう] 市役所[しやくしょ] へ *行[い]かなければ なりません*。|I have to go to the city office next week.
+現場[げんば] で は ヘルメット を *かぶらなければ なりません*。|You have to wear a helmet on the building site.
+明日[あした] まで に レポート を *出[だ]さなければ なりません*。|I have to hand in the report by tomorrow.
+土曜日[どようび] は *来[こ]なくて も いい です*。|You do not have to come on Saturday.
+ここ で は 靴[くつ] を *脱[ぬ]がなくて も いい です*。|You do not have to take off your shoes here.
+今日[きょう] は *残業[ざんぎょう]しなくて も いい です*。|You do not have to work overtime today.
+全部[ぜんぶ] *食[た]べなくて も いい です* よ。|You do not have to eat everything.
+x 早[はや]く 帰[かえ]らないければ なりません。|早[はや]く 帰[かえ]らなければ なりません。
+
+## Dictionary form and can | 辞書形[じしょけい] と … こと が できます
+! The dictionary form is the basic verb: group 1 changes the sound before ます to an う sound, かきます, かく; group 2 adds る, たべる; group 3 is する and くる. Add こと が できます to say what somebody can do.
+ひらがな と カタカナ を *読[よ]む こと が できます*。|I can read hiragana and katakana.
+車[くるま] を *運転[うんてん]する こと が できます* か。|Can you drive a car?
+ヒンディー語[ご] と 英語[えいご] を *話[はな]す こと が できます*。|I can speak Hindi and English.
+スマホ で お金[かね] を *払[はら]う こと が できます*。|You can pay with your phone.
+この 川[かわ] で は *泳[およ]ぐ こと が できません*。|You cannot swim in this river.
+図書館[としょかん] で 本[ほん] を *借[か]りる こと が できます*。|You can borrow books at the library.
+この ロボット は 荷物[にもつ] を *運[はこ]ぶ こと が できます*。|This robot can carry loads.
+日曜日[にちようび] も *来[く]る こと が できます* か。|Can you come on Sunday too?
+x 私[わたし] は ピアノ を 弾[ひ]きます こと が できます。|私[わたし] は ピアノ を 弾[ひ]く こと が できます。
+
+## Before doing (まえ に) | … 前[まえ] に
+! Put the dictionary form before まえ に: いく まえ に, before I go. It stays the same even when you talk about the past. After a noun add の: しごと の まえ に, before work.
+*寝[ね]る 前[まえ] に*、 歯[は] を 磨[みが]きます。|I brush my teeth before I go to bed.
+ご飯[はん] を *食[た]べる 前[まえ] に*、 手[て] を 洗[あら]って ください。|Please wash your hands before you eat.
+日本[にほん] へ *来[く]る 前[まえ] に*、 日本語[にほんご] を 勉強[べんきょう]しました。|I studied Japanese before I came to Japan.
+部屋[へや] に *入[はい]る 前[まえ] に*、 ノックして ください。|Please knock before you enter the room.
+機械[きかい] を *動[うご]かす 前[まえ] に*、 周[まわ]り を 見[み]ます。|I look around before I start the machine.
+*会議[かいぎ] の 前[まえ] に*、 資料[しりょう] を 読[よ]みました。|I read the documents before the meeting.
+*出[で]かける 前[まえ] に*、 天気予報[てんきよほう] を 見[み]ます。|I check the weather forecast before I go out.
+店[みせ] を *閉[し]める 前[まえ] に*、 床[ゆか] を 掃除[そうじ]します。|We clean the floor before we close the shop.
+x 国[くに] へ 帰[かえ]った 前[まえ] に、 お土産[みやげ] を 買[か]いました。|国[くに] へ 帰[かえ]る 前[まえ] に、 お土産[みやげ] を 買[か]いました。
+
+## た-form and experience | た形[けい] と …た こと が あります
+! The た-form is the て-form with た for て and だ for で: いって, いった; のんで, のんだ. With こと が あります it says that you have done something at some time in your life. Do not use it with a time like きのう.
+日本[にほん] へ *行[い]った こと が あります*。|I have been to Japan.
+すし を *食[た]べた こと が あります* か。|Have you ever eaten sushi?
+工場[こうじょう] で *働[はたら]いた こと が あります*。|I have worked in a factory.
+まだ 雪[ゆき] を *見[み]た こと が ありません*。|I have never seen snow.
+この 機械[きかい] を *使[つか]った こと が あります* か。|Have you used this machine before?
+一度[いちど] 新幹線[しんかんせん] に *乗[の]った こと が あります*。|I have taken the bullet train once.
+着物[きもの] を *着[き]た こと が ありません*。|I have never worn a kimono.
+お年寄[としよ]り の 世話[せわ] を *した こと が あります*。|I have looked after elderly people.
+x 昨日[きのう] カレー を 食[た]べた こと が あります。|昨日[きのう] カレー を 食[た]べました。
+
+## Things like this and that (たり, たり) | …たり、 …たり します
+! Add り to the た-form to give a few examples of many things: よんだり, みたり. します comes at the end, and only します shows the time. The order of the actions is not important.
+日曜日[にちようび] は 本[ほん] を 読[よ]んだり、 *散歩[さんぽ]したり します*。|On Sundays I read, go for walks and so on.
+昨日[きのう] は 掃除[そうじ]したり、 *洗濯[せんたく]したり しました*。|Yesterday I did things like cleaning and laundry.
+会社[かいしゃ] で 電話[でんわ] に 出[で]たり、 メール を *書[か]いたり します*。|At the office I answer the phone, write emails and so on.
+電車[でんしゃ] の 中[なか] で 寝[ね]たり、 音楽[おんがく] を *聞[き]いたり します*。|On the train I sleep, listen to music and so on.
+夏休[なつやす]み は 海[うみ] で 泳[およ]いだり、 魚[さかな] を *食[た]べたり しました*。|In the summer holidays I swam in the sea, ate fish and so on.
+お風呂[ふろ] を 手伝[てつだ]ったり、 食事[しょくじ] を *作[つく]ったり します*。|I help people bathe, make meals and so on.
+荷物[にもつ] を 運[はこ]んだり、 箱[はこ] を *開[あ]けたり します*。|I carry goods, open boxes and so on.
+山[やま] に 登[のぼ]ったり、 温泉[おんせん] に *入[はい]ったり したい* です。|I want to climb mountains, go to hot springs and so on.
+x テレビ を 見[み]たり、 ゲーム を します。|テレビ を 見[み]たり、 ゲーム を したり します。
+
+## Plain talk with friends | 友達[ともだち] と の 会話[かいわ]
+! With friends and family, but not with your boss, use the short forms: いく, いかない, いった. After a noun or な-adjective say だ, after an い-adjective nothing. A question needs no か, your voice just goes up.
+明日[あした]、 何[なに] *する*？|What are you doing tomorrow?
+もう ご飯[はん] *食[た]べた*？|Have you eaten yet?
+うん、 今[いま] *行[い]く*。|Yes, I am coming now.
+昨日[きのう] は *楽[たの]しかった* ね。|Yesterday was fun, wasn't it?
+ごめん、 今日[きょう] は ちょっと *忙[いそが]しい*。|Sorry, I am a bit busy today.
+これ、 私[わたし] の 傘[かさ] *だ* よ。|Hey, this is my umbrella.
+この 問題[もんだい]、 *わからない*。|I do not get this question.
+今日[きょう] の 仕事[しごと]、 もう *終[お]わった*？|Have you finished work for today?
+x この ラーメン、 おいしい だ ね。|この ラーメン、 おいしい ね。
+
+## I think that (と おもいます) | … と 思[おも]います
+! Put the short form before と おもいます to give your opinion softly. Verbs and い-adjectives go in as they are: たかい と おもいます. A noun or な-adjective needs だ: しずか だ と おもいます.
+明日[あした] は 雨[あめ] が 降[ふ]る *と 思[おも]います*。|I think it will rain tomorrow.
+日本語[にほんご] は おもしろい *と 思[おも]います*。|I think Japanese is interesting.
+店長[てんちょう] は もう 帰[かえ]った *と 思[おも]います*。|I think the manager has already gone home.
+この 仕事[しごと] は 大変[たいへん] *だ と 思[おも]います*。|I think this job is hard.
+あの 人[ひと] は 新[あたら]しい 社員[しゃいん] *だ と 思[おも]います*。|I think that person is a new employee.
+部長[ぶちょう] は 今日[きょう] 来[こ]ない *と 思[おも]います*。|I do not think the department manager will come today.
+バス は もうすぐ 来[く]る *と 思[おも]います*。|I think the bus will come soon.
+日本[にほん] の 電車[でんしゃ] は とても 便利[べんり] *だ と 思[おも]います*。|I think trains in Japan are very convenient.
+x 明日[あした] は 休[やす]み です と 思[おも]います。|明日[あした] は 休[やす]み だ と 思[おも]います。
+
+## He said that (と いいました) | … と 言[い]いました
+! To report what somebody said, put the short form before と いいました. Keep the time of the original words: くる と いいました, he said he would come. To ask what somebody said, use なん と いいました か.
+店長[てんちょう] は 明日[あした] 休[やす]む *と 言[い]いました*。|The manager said he would be off tomorrow.
+先生[せんせい] は 来週[らいしゅう] 試験[しけん] が ある *と 言[い]いました*。|The teacher said there is an exam next week.
+友達[ともだち] は 面接[めんせつ] が 難[むずか]しかった *と 言[い]いました*。|My friend said the interview was difficult.
+母[はは] は 荷物[にもつ] を 送[おく]った *と 言[い]いました*。|My mother said she had sent a parcel.
+医者[いしゃ] は 薬[くすり] を 飲[の]まなくて も いい *と 言[い]いました*。|The doctor said I do not have to take medicine.
+お客[きゃく]さん は 十時[じゅうじ] に 来[く]る *と 言[い]いました*。|The customer said he would come at ten.
+弟[おとうと] は 仕事[しごと] が 大変[たいへん] *だ と 言[い]いました*。|My younger brother said his work is hard.
+すみません、 今[いま] 何[なん] *と 言[い]いました* か。|Sorry, what did you say just now?
+x 先輩[せんぱい] は 明日[あした] 来[き]た と 言[い]いました。|先輩[せんぱい] は 明日[あした] 来[く]る と 言[い]いました。
