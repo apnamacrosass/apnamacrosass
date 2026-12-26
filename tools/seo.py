@@ -35,7 +35,7 @@ PAGES = {
     'community.html': ('WebPage', 'community'), 'feed.html': ('CollectionPage', 'community'),
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
     'live.html': ('WebApplication', 'lab-live'), 'market.html': ('WebApplication', 'lab-market'),
-    'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'),
+    'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'), 'cybersecurity.html': ('TechArticle', 'lab-security'),
  'circuit.html': ('WebApplication', 'lab-circuit'), 'suspension.html': ('TechArticle', 'ride'),
     'abroad.html': ('Article', 'lab-abroad'), 'journal.html': ('WebApplication', 'lab-journal'),
     'offline.html': (None, 'hero'),

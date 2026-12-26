@@ -1,0 +1,181 @@
+# Secret codes | From Caesar's alphabet to the lock in your phone
+## Move every letter | The oldest trick falls as soon as somebody tries all possibilities. | 3 | Beginner
+@ alice person 0 2.4 Alice
+@ bob person 4.6 2.4 Bob
+@ eve attacker 2.3 3.8 Eve
+@ book book 2.3 0.6 Rule book
+~ alice-bob alice-book bob-book
+= safe | Is it still secret? | no
+* Alice and Bob agree on a rule: move every letter three places. A becomes D, B becomes E.
+  [ The rule: 3 places | HELLO | KHOOR
+  ^ alice bob
+  : safe –
+* Alice sends her word. It looks like nonsense.
+  > alice bob : code : KHOOR [copy eve]
+  ! eve = KHOOR? What is that?
+  : safe yes
+* Eve does not know the number. But there are only 25 of them, so she tries every one.
+  [ Eve tries | 1: JGNNQ | 2: IFMMP | 3: HELLO
+  ^ eve
+* At the third try she reads a real word. The whole code is open, also for all later letters.
+  ! eve = HELLO! That took a minute.
+  : safe no
+* The lesson: a code needs so many keys that nobody can try them all.
+  [ How many keys? | letter shift: 25 | 4-digit PIN: 10,000 | modern lock: a number with 39 digits
+  ^ book
+T The Roman general Julius Caesar is said to have written this way more than two thousand years ago. In his time it helped, because few people could read at all. Today a phone tries all 25 numbers before you have lifted your finger.
+T Trying everything is called brute force. It always works, if there is enough time. So the art of secret codes is to make the time longer than the age of the universe. You can break such a code yourself in the sandbox of this page.
+D Do not invent your own secret code for real secrets. Use apps that say "end-to-end encrypted".
+D Pick a phone PIN with six digits instead of four. That is a hundred times more to try.
+W Cipher | Akshar badalne ka niyam, gupt likhawat
+W Brute force | Ek-ek karke saari chaabiyan try karna
+Q Why is the letter shift weak? | There are only 25 possible keys | The letters are too short | Bob forgets the rule | Few keys can all be tried.
+Q How much harder is a 6-digit PIN than a 4-digit PIN? | 100 times | 2 times | 6 times | 1,000,000 numbers instead of 10,000.
+S Caesar cipher (Wikipedia) | https://en.wikipedia.org/wiki/Caesar_cipher
+S Brute-force attack (Wikipedia) | https://en.wikipedia.org/wiki/Brute-force_attack
+## The letter E gives it away | Even a code with billions of keys can fall by simple counting. | 4 | Beginner
+@ alice person 0 2.2 Alice
+@ bob person 4.8 2.2 Bob
+@ eve attacker 2.2 3.8 Eve
+@ book book 2.4 0.6 Swap table
+~ alice-bob alice-book bob-book
+= keys | Can she try all keys? | yes
+= safe | Is it still secret? | no
+* Better idea: every letter gets a random partner. E becomes Q, T becomes Z, and so on.
+  [ Swap table | E = Q | T = Z | A = M | ... 26 letters
+  : keys no
+  : safe yes
+* There are more tables than grains of sand on Earth. Nobody can try them all.
+  > alice bob : code : ZDQ KQQZOFU... [copy eve]
+  ! eve = Too many. I need another way.
+* So Eve does not try. She counts. In long English texts E is the most common letter.
+  [ Eve counts | Q: 13 of 100 | Z: 9 of 100 | M: 8 of 100
+  ^ eve
+* Q appears most, so Q must be E. Then Z is T. Then "ZDQ" is "THE", and D is H.
+  ! eve = Q is E, Z is T, D is H...
+  [ Letter by letter | ZDQ | T_E | THE
+* After an hour the whole table is open. The code hid the letters, but not their habits.
+  : safe no
+  ! bob = Our table is useless now.
+* A good lock must hide patterns too: the result has to look like pure chance.
+  ^ book
+  [ Rule for modern codes | one changed letter | must change everything
+T Arab scholars described this trick more than a thousand years ago. Al-Kindi wrote about counting letters in the ninth century. Many secret letters of kings were opened that way.
+T It teaches the most important sentence of this chapter: a large number of keys is necessary, but not enough. Everything that stays regular in the hidden text helps the attacker. Modern ciphers therefore mix every letter with all others, again and again, until no habit is left.
+D Never trust an app only because it has "billions of combinations".
+D For passwords: replacing A by @ and O by 0 is only a small swap table. Attackers know it.
+W Pattern | Baar-baar aane wala dhang, jo raaz khol deta hai
+W Frequency analysis | Kaun sa akshar kitni baar aata hai, yeh ginna
+Q How does Eve break the swap table? | She counts how often each sign appears | She tries all tables | She asks Bob | Letters keep their habits when they only change clothes.
+Q What must a good modern code hide? | Also every pattern | Only the vowels | Only the length | A result that looks like chance gives nothing to count.
+S Frequency analysis (Wikipedia) | https://en.wikipedia.org/wiki/Frequency_analysis
+S Letter frequency (Wikipedia) | https://en.wikipedia.org/wiki/Letter_frequency
+## One key for both sides | The lock in your phone, your Wi-Fi and your bank, explained with one number. | 4 | Beginner
+@ alice person 0 2.4 Alice
+@ bob person 5 2.4 Bob
+@ net cloud 2.5 1.2 Internet
+@ eve attacker 2.5 3.8 Eve
+~ alice-net net-bob net~eve
+= read | Can Eve read it? | yes
+= time | Time to try all keys | minutes
+* Alice and Bob have the same key: a number of 128 bits, that is 128 zeros and ones.
+  + alice key
+  + bob key
+  [ The key | 0110 1001 1100 ... | 128 zeros and ones
+* The words go in, are mixed with the key ten times, and come out like noise.
+  > alice net bob : locked : f3 9a 07 c1 [copy eve]
+  : read no
+* Eve has a billion computers, and each one tries a billion keys every second.
+  ^ eve
+  ! eve = Go! All of them!
+  [ All keys | 340 billion billion billion billion
+* Even so she would need about ten million million years. The universe is not even fourteen thousand million years old.
+  : time forever
+  ! eve = I will be old by then.
+* So Eve gives up on the lock and looks for the key: on a note, in a chat, in a weak password.
+  ^ alice bob
+  ! eve = Where do they keep the key?
+T This lock is called AES. It was chosen in an open competition: teams from many countries sent in their designs, everybody attacked everybody else's, and the one that survived became the standard in 2001. Its rules are public. Only the key is secret.
+T That is a golden rule: a good system stays safe even when the enemy knows everything about it except the key. Whoever says "our method is secret, so it is safe" has not understood it.
+T And it shows where real attacks happen. Almost nobody breaks the lock. They steal the key.
+D Switch on the screen lock. It is also the key to the encrypted memory of your phone.
+D For your home Wi-Fi choose WPA2 or WPA3 and a long password: that password makes the key.
+W Symmetric key | Ek hi chaabi, taala lagane aur kholne dono ke liye
+W Open standard | Tareeka sabko pata, sirf chaabi raaz
+Q What must stay secret? | Only the key | The method | The length of the message | A good method can be public.
+Q What does Eve do when the lock is too strong? | She looks for the key | She tries faster | She buys a lock | Keys lie on notes, in chats and in weak passwords.
+S AES standard, FIPS 197 (NIST) | https://csrc.nist.gov/pubs/fips/197/final
+S Kerckhoffs's principle (Wikipedia) | https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle
+## The picture that shines through | A strong lock used in the wrong way still shows the outline. | 4 | Intermediate
+@ alice person 0 2.2 Alice
+@ pic laptop 1.9 0.8 Photo
+@ cloud cloud 4.4 1.6 Online storage
+@ eve attacker 3 3.6 Eve
+~ alice-pic pic-cloud cloud~eve
+= read | Can Eve see it? | yes / the outline
+* Alice stores a photo online. It is cut into small blocks, and each block is locked with the same key.
+  + alice key
+  ^ pic
+  : read –
+* A lock works like a machine: the same block in gives the same block out.
+  [ Same in, same out | white block = 8F 21 | white block = 8F 21 | red block = C4 7A
+* The photo has thousands of equal white blocks. They all become the same noise.
+  > pic cloud : file : locked photo [copy eve]
+  ! eve = I see where it is all the same!
+  : read the outline
+* Eve cannot open one single block, but she sees the shape of the picture.
+  ^ eve
+* The repair: mix each block with the result of the one before, and start with a random number.
+  [ Now | white block = 8F 21 | white block = 5B E0 | white block = 19 C7
+  + pic shield
+* Now equal blocks look different every time. Nothing shines through.
+  > pic cloud : locked : pure noise [copy eve]
+  ! eve = Only snow on the screen.
+  : read no
+T Try it in the sandbox: "Picture in blocks" locks a small drawing with real AES in both ways, and you see the difference at once.
+T The careless way is called ECB, the electronic code book. It is the best example of a strong lock used wrongly. The parts are perfect, the plan is not. Programmers therefore do not build locks themselves. They take a ready mode, for example GCM, that brings the random start and the seal along.
+D If you write programs: use the ready "authenticated encryption" of a known library, never ECB.
+D If you store private files online, prefer services that encrypt on your device first.
+W Block | Data ka chhota tukda, jise ek saath taala lagta hai
+W Random start (IV) | Har baar nayi shuruaat, taaki do same cheezein alag dikhein
+Q Why does the outline stay visible? | Equal blocks give equal results | The key is too short | The photo is too large | The machine always gives the same answer to the same block.
+Q What repairs it? | A random start and mixing the blocks | A second password | A smaller photo | Then the same block looks different every time.
+S Block cipher mode of operation (Wikipedia) | https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation
+S Cryptographic Storage Cheat Sheet (OWASP) | https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+## Chance is hard to make | A key is only as good as the dice that made it. | 4 | Intermediate
+@ alice person 0 2.4 Alice
+@ app phone 2 1 Key maker
+@ eve attacker 2.6 3.6 Eve
+@ vault database 4.6 1.8 Locked files
+~ alice-app app-vault eve-vault
+= guess | Can Eve guess the key? | yes
+* A lazy app makes its keys from the clock: the time in seconds when you press the button.
+  [ The lazy way | 10:32:07 | key = 37927
+  > app vault : key : key 37927
+  : guess –
+* The key looks random. But a day has only 86,400 seconds.
+  ^ vault
+  ! alice = Looks secret to me!
+* Eve knows that the files were locked this morning. She tries every second of it.
+  > eve vault : key : 37925
+  > eve vault : key : 37927
+  ! eve = Open!
+  : guess yes
+* A good app collects real chance: tiny differences between key presses, noise in the chip, arrival times.
+  [ Real chance | time between two taps | noise of a sensor | jitter in the chip
+  + app shield
+* From this noise it makes 128 bits. No clock and no habit helps Eve now.
+  > app vault : key : 9c e1 07 ... 5d
+  > eve vault : key : 37927
+  ! eve = Nothing fits any more.
+  : guess no
+T Computers are built to do exactly the same thing every time. That is wonderful for bills and terrible for secrets. Real chance has to come from outside: from heat, from fingers, from the smallest delays.
+T People are even worse at it. When somebody is asked for a random number between 1 and 10, 7 comes up far too often. That is why a password made up in your head is never as random as one from a password manager.
+D Let a password manager make your passwords. Do not think them up.
+D Never use birthdays, years or patterns on the keyboard as a PIN.
+W Random | Bilkul andaaze se bahar, koi tareeka nahi
+W Entropy | Kitni asli anishchitta hai: jitni zyada, utna mushkil andaaza
+Q Why is the clock a bad source for a key? | There are only a few possible values | Clocks are often wrong | It is too fast | 86,400 seconds are tried in a moment.
+Q Who makes the best password? | A password manager | Your memory | Your birthday | It uses real chance, people use habits.
+S Random number generation (Wikipedia) | https://en.wikipedia.org/wiki/Random_number_generation
+S Randomness requirements for security (RFC 4086) | https://www.rfc-editor.org/rfc/rfc4086

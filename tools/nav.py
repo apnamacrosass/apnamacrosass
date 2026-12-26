@@ -177,6 +177,8 @@ def labs():
 def playlists():
     """Learn page: every list of lessons that plays one after the other, languages first, then the skills for work."""
     rows = [('english.html', 'English in Hinglish', 100, 'Hello, how are you?'), ('japanese.html', 'Japanese in simple English', 100, 'Hiragana: the first letters')]
+    course = ROOT / 'data/security/index.json'
+    if course.exists(): c = json.loads(course.read_text(encoding='utf-8')); rows.append(('cybersecurity.html', 'Cyber security in 3D', sum(len(x['lessons']) for x in c), c[0]['lessons'][0]['title']))
     rows = [r for r in rows if (ROOT / r[0]).exists()] + [(f'skills.html#{x["id"]}', x['short'], len(x['lessons']), x['lessons'][0]) for x in READY]
     return '  <ul class="lists">' + ''.join(f'<li><a href="{u}"><b>{html.escape(n)}</b><span>{k} lessons</span><small>Starts with: {html.escape(first)}</small></a></li>' for u, n, k, first in rows) + '</ul>'
 

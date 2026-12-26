@@ -1,0 +1,213 @@
+# Messages and spies | Who can read, change or fake a message, and what a lock really does
+## Open like a postcard | Anybody on the way can read a message that has no lock. | 3 | Beginner
+@ alice person 0 2.6 Alice
+@ net router 2 1.6 Wi-Fi box
+@ eve attacker 2.4 3.9 Eve, the spy
+@ bank bank 4.8 1.2 Bank
+~ alice-net net-bank net~eve
+= read | Can Eve read it? | yes
+= right | Reached the bank? | no
+* Alice asks her bank for her balance. She sends plain words, no lock.
+  : read – 
+  ^ alice
+* The message passes the Wi-Fi box. Eve sits near it and gets a copy.
+  > alice net bank : letter : Balance? PIN 4821 [copy eve]
+  ! eve = PIN 4821. Thank you!
+  ^ eve
+  : read yes
+  : right yes
+* The bank notices nothing. Alice notices nothing. That is what makes a spy dangerous.
+  ! alice = Everything works fine...
+  ^ alice bank
+* Now Alice locks the message before it leaves her phone.
+  + alice key
+  + bank key
+  : read –
+* Eve still gets a copy, but only a locked box. The words are gone for her.
+  > alice net bank : locked : x7#kQ!92 [copy eve]
+  ! eve = What does this mean?!
+  : read no
+  : right yes
+* The bank has the matching key and reads the words. A lock does not hide that you write, only what you write.
+  ! bank = Balance? PIN 4821. OK.
+  ^ bank
+T A message on the internet is not a phone line between two people. It is handed from machine to machine: your Wi-Fi box, your provider, more cables, the other side. Every one of them can look at it, just as a postman can read a postcard.
+T The answer is not to find a road without strangers, because there is none. The answer is to lock the message itself. Then it does not matter who carries it. This is called encryption, and it is why the start of a web address says https.
+D Before you type a PIN or a password, check that the address starts with https and that the name is really the one of your bank.
+D Never send a PIN, OTP or card number in an SMS or an e-mail, not even to a friend.
+D Remember what stays visible: that you talk to the bank, when, and how much.
+W Encryption | Message ko taala lagana, taaki sirf sahi chaabi wala padh sake
+W Plain text | Khula message, bina taale ke
+Q Why can Eve read the first message? | It has no lock and passes her | She knows Alice | The bank sends it to her | Everybody on the way can read an open message.
+Q What can Eve still see when the message is locked? | That Alice sends something to the bank | The PIN | The balance | A lock hides the words, not the fact that you talk.
+S Pervasive monitoring is an attack (RFC 7258) | https://www.rfc-editor.org/rfc/rfc7258
+S CIA triad and basics of information security (Wikipedia) | https://en.wikipedia.org/wiki/Information_security
+## The man who changes words | Some attackers do not only listen. They change the message. | 3 | Beginner
+@ alice person 0 1.2 Alice
+@ mal attacker 2.5 2.4 Mallory
+@ bank bank 5 1.2 Bank
+@ bob person 2.5 0 Bob
+~ alice-mal mal-bank bank-bob
+= change | Can he change it? | yes
+= notice | Does the bank notice? | no
+* Alice wants to pay Bob 500 rupees. Mallory controls a machine on the way.
+  ^ mal
+  : change –
+* Alice's order arrives at Mallory first.
+  > alice mal : letter : Pay Bob ₹500
+  ! mal = Let me correct that.
+  : change yes
+* He writes a new order and passes it on. The bank believes it comes from Alice.
+  > mal bank : fake : Pay Mallory ₹50,000
+  ! bank = OK, paid.
+  : notice no
+* Now Alice adds a seal. It is calculated from the words and from a secret that only she and the bank know.
+  + alice key
+  + bank key
+  : notice –
+  [ The seal | Pay Bob ₹500 + secret | = 7F3A 91C2 | one changed letter, another seal
+* Mallory changes the words again, but he cannot make the matching seal.
+  > alice mal : signature : Pay Bob ₹500
+  > mal bank : fake : Pay Mallory ₹50,000
+  ! bank = The seal is wrong. Refused.
+  : notice yes
+  : change yes
+* The order is thrown away and Alice is warned. Mallory gets nothing.
+  x mal
+  ! bank = Please send it again, Alice.
+  > bank bob : money : ₹500
+  : change no
+T Reading and changing are two different attacks, so they need two different answers. A lock stops reading. A seal, called a message authentication code, stops secret changes: the receiver calculates it again and compares.
+T Modern systems do both at once. If one single bit of a locked message is changed on the way, the receiver does not get slightly wrong words. It gets an error and refuses everything.
+D If an app or a website shows a security warning, stop. Do not press "continue anyway".
+D For large payments, check name and amount on the last screen, not on the first.
+D Update your apps: old versions sometimes lock without a seal.
+W Integrity | Message raaste mein badla nahi gaya, iska bharosa
+W Tampering | Chupke se kisi cheez ko badal dena
+Q What does the seal protect against? | Secret changes on the way | Reading on the way | Slow internet | The receiver calculates the seal again and compares it.
+Q One letter of the order is changed. What happens to the seal? | It no longer fits | It stays the same | It becomes shorter | The seal is calculated from every letter.
+S HMAC, keyed hashing for message authentication (RFC 2104) | https://www.rfc-editor.org/rfc/rfc2104
+S Message authentication code (Wikipedia) | https://en.wikipedia.org/wiki/Message_authentication_code
+## Who is there? | A name on the screen is not a proof. Ask for something only the real person has. | 3 | Beginner
+@ asha person 0 2 Asha
+@ mal attacker 2.6 3.6 "Bank officer"
+@ bank bank 5 1.8 Real bank
+@ tower tower 2.6 0.8 Phone network
+~ asha-tower tower-bank mal~tower
+= who | Who is calling? | a stranger
+= lost | Money lost? | yes
+* Asha's phone rings. The screen shows the name of her bank.
+  > mal tower asha : question : "Your bank" is calling
+  ! mal = Your card is blocked! Tell me the OTP.
+  : who the bank?
+* The name on the screen was only sent along with the call. The caller can write almost anything there.
+  [ On the screen | Name: YOUR BANK | written by the caller | checked by nobody
+  ^ mal
+  : who a stranger
+* If Asha reads out the OTP, the stranger uses it at once at the real bank.
+  > asha tower mal : code : OTP 640 118
+  > mal tower bank : code : OTP 640 118
+  ! bank = Correct code. Paid.
+  : lost yes
+* Better: she hangs up. No bank needs her OTP to help her.
+  ! asha = I will call you back.
+  : lost no
+  x mal
+* She calls the number printed on her card. Now she has chosen who is at the other end.
+  > asha tower bank : question : Is my card blocked?
+  > bank tower asha : answer : No. All fine.
+  : who the bank
+T In a street you recognise a friend by the face. On the phone and on the internet you only get signs that can be copied: a name, a logo, a number, a voice. The question is always the same: who wrote this sign, and could a stranger write it too?
+T A real proof is something that cannot be copied on the way, or a road that you choose yourself. Calling back on the number from your card is such a road. An OTP is a proof for the bank that you are there. Whoever hears it can be you.
+D Hang up and call the number printed on your card or in the bank's app.
+D Never read out an OTP, a PIN or a CVV. The bank already knows everything it needs.
+D If money is gone, call 1930 at once and report on cybercrime.gov.in.
+W Authentication | Yeh saabit karna ki saamne wala sach mein wahi hai
+W Caller ID spoofing | Phone par nakli naam ya number dikhana
+Q The screen says "Your bank". What does it prove? | Nothing | That the bank is calling | That the number is Indian | The caller sends the name along.
+Q What is the safest next step? | Hang up and call the number on the card | Ask the caller for his name | Read out only half of the OTP | You choose the road, not the caller.
+S National Cyber Crime Reporting Portal, helpline 1930 | https://cybercrime.gov.in/
+S Caller ID spoofing (Wikipedia) | https://en.wikipedia.org/wiki/Caller_ID_spoofing
+## The locked letter box | How can a stranger send you a secret when you never met? | 4 | Beginner
+@ alice person 0 2.2 Alice
+@ net cloud 2.5 1.2 Internet
+@ eve attacker 2.6 3.6 Eve
+@ bob person 5 2.2 Bob
+~ alice-net net-bob net~eve
+= read | Can Eve read it? | yes
+= met | Did they meet before? | 
+* Alice and Bob never met. If she sends him a key, Eve copies the key too.
+  > alice net bob : key : the only key [copy eve]
+  ! eve = Now I have it as well.
+  : met no
+  : read yes
+* So Bob makes a pair: a blue key that only locks, and a golden key that only opens.
+  + bob key
+  + bob publickey
+  : read –
+  [ Bob's pair | blue key: locks, everybody may have it | golden key: opens, never leaves his phone
+* He sends the blue key to everybody, even to Eve. It cannot open anything.
+  > bob net alice : publickey : blue key, public [copy eve]
+  + alice publickey
+  + eve publickey
+* Alice locks her letter with the blue key and sends the box.
+  > alice net bob : locked : 9f&2..m4 [copy eve]
+  ! eve = My blue key does not open it!
+  : read no
+* Only Bob's golden key opens the box. They made a secret in front of a listening spy.
+  ! bob = "Meet me at 6, Alice"
+  ^ bob
+T For thousands of years both sides needed the same key, and somebody had to carry it. Since the 1970s there is another way: a pair of keys. What one of them locks, only the other one opens. It is like a letter box: everybody can put something in, one person can take it out.
+T Every https page, every payment app and every modern messenger starts with such a pair. The hard part that remains: how does Alice know that the blue key is really Bob's? Chapter 3 answers it.
+D In your messenger, compare the security number with important contacts once, in person or by video.
+D Never give away a "private key" or a "recovery phrase". No support team needs it.
+W Public key | Woh chaabi jo sabko de sakte hain, sirf taala lagati hai
+W Private key | Woh chaabi jo sirf aapke paas rehti hai, taala kholti hai
+Q Which key may Eve have? | The blue key that locks | The golden key that opens | Neither of them | The public key only locks, so it opens nothing.
+Q What opens Bob's box? | Only Bob's golden key | The blue key | Any golden key | The two keys belong together.
+S Public-key cryptography (Wikipedia) | https://en.wikipedia.org/wiki/Public-key_cryptography
+S PKCS #1, RSA (RFC 8017) | https://www.rfc-editor.org/rfc/rfc8017
+## Think like a guard | Four questions that find the weak place in any system. | 4 | Beginner
+@ shop shop 0 2 Ravi's shop
+@ phone phone 2.2 3.4 Ravi's phone
+@ cloud cloud 2.4 0.6 Order list
+@ mal attacker 4.4 2 later Mallory
+@ usb usb 0.2 4 later Old USB stick
+~ shop-cloud phone-cloud shop-phone
+= doors | Open doors | 3/2/1
+* Ravi sells spices online. What does he want to protect? The money, and the addresses of his customers.
+  : doors 3
+  ^ cloud
+* Who could want it? Thieves, but also chance: a lost phone, a broken disk, an angry helper.
+  & mal
+  ! mal = I try every door once.
+  : doors 3
+* Where can they come in? A simple password, a phone without a lock, a USB stick from the street.
+  & usb
+  ^ phone usb cloud
+  > mal cloud : password : spice123
+  ! cloud = Correct.
+* First repair: a long password and a second step. The cheap attack stops here.
+  + cloud shield
+  > mal cloud : password : spice123
+  ! cloud = No.
+  : doors 2
+* Second repair: a screen lock on the phone, and the found stick goes into the bin.
+  + phone shield
+  x usb
+  : doors 1
+* Last question: what if it still happens? A copy of the order list at another place. Now a bad day is not the end.
+  + shop file
+  x mal
+  : doors 0
+T Nobody can protect everything against everybody. Guards ask four questions instead: What do I want to protect? From whom? Where can they come in? What do I do when it happens anyway? The answers show where one hour of work helps most.
+T Attackers are often lazy. They try the cheapest way at thousands of doors and go where one is open. That is good news: a few simple repairs make you a bad target.
+D Write down the three things that would hurt you most if they were gone or public.
+D Give each of them one lock and one copy at another place.
+D Repeat it once a year, and when you get a new phone.
+W Threat model | Kis cheez ko, kis se, kaise bachana hai: iska plan
+W Backup | Zaroori cheezon ki doosri copy, kisi aur jagah
+Q What is the first question? | What do I want to protect? | Which app is the best? | Who is the strongest attacker? | You can only protect what you have named.
+Q Why does a simple repair already help a lot? | Most attackers take the cheapest open door | Attackers cannot read | The police sees it | Mass attacks try the same simple trick everywhere.
+S Threat Modeling Cheat Sheet (OWASP) | https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+S Threat model (Wikipedia) | https://en.wikipedia.org/wiki/Threat_model
