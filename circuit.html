@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="style" href="css/fonts.css?v=1be5b5f96d">
+<link rel="preload" as="style" href="css/pages.css?v=1be5b5f96d">
+<link rel="preload" as="style" href="css/kit.css?v=1be5b5f96d">
+<link rel="preload" as="style" href="css/circuit.css?v=1be5b5f96d">
+<!-- security: end -->
+<title>Circuit Simulator with Arduino | ApNamaCroSasS</title>
+<meta name="description" content="Build electric circuits in your browser: batteries, LEDs, transistors, meters and a working Arduino with your own code. Free, no login, 26 examples.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="js/theme.js?v=1be5b5f96d"></script>
+<link rel="stylesheet" href="css/fonts.css?v=1be5b5f96d">
+<link rel="stylesheet" href="css/pages.css?v=1be5b5f96d">
+<link rel="stylesheet" href="css/kit.css?v=1be5b5f96d">
+<link rel="stylesheet" href="css/circuit.css?v=1be5b5f96d">
+<script src="js/site.js?v=1be5b5f96d" defer></script>
+<!-- seo: start (tools/seo.py) -->
+<meta name="author" content="Mahesh">
+<meta name="copyright" content="Mahesh">
+<link rel="canonical" href="https://apnamacrosass.github.io/apnamacrosass/circuit.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="ApNamaCroSasS">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Circuit Simulator with Arduino">
+<meta property="og:description" content="Build electric circuits in your browser: batteries, LEDs, transistors, meters and a working Arduino with your own code. Free, no login, 26 examples.">
+<meta property="og:url" content="https://apnamacrosass.github.io/apnamacrosass/circuit.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://apnamacrosass.github.io/apnamacrosass/assets/share/lab-circuit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green circuit board on the screen: an Arduino Uno switches a traffic light of three LEDs, each with its own resistor, and the red one shines">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://apnamacrosass.github.io/apnamacrosass/#website","url":"https://apnamacrosass.github.io/apnamacrosass/","name":"ApNamaCroSasS","inLanguage":"en","creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","publisher":{"@type":"Organization","name":"ApNamaCroSasS","url":"https://apnamacrosass.github.io/apnamacrosass/","logo":"https://apnamacrosass.github.io/apnamacrosass/assets/icon-512.png","sameAs":["https://www.instagram.com/apnamacrosass"]}},{"@type":"WebApplication","@id":"https://apnamacrosass.github.io/apnamacrosass/circuit.html#page","url":"https://apnamacrosass.github.io/apnamacrosass/circuit.html","name":"Circuit Simulator with Arduino","description":"Build electric circuits in your browser: batteries, LEDs, transistors, meters and a working Arduino with your own code. Free, no login, 26 examples.","inLanguage":"en","isPartOf":{"@id":"https://apnamacrosass.github.io/apnamacrosass/#website"},"image":{"@id":"https://apnamacrosass.github.io/apnamacrosass/#picture-lab-circuit"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","applicationCategory":"EducationalApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Needs JavaScript"},{"@type":"ImageObject","@id":"https://apnamacrosass.github.io/apnamacrosass/#picture-lab-circuit","contentUrl":"https://apnamacrosass.github.io/apnamacrosass/assets/share/lab-circuit.jpg","url":"https://apnamacrosass.github.io/apnamacrosass/assets/share/lab-circuit.jpg","name":"Circuit simulator","caption":"A green circuit board on the screen: an Arduino Uno switches a traffic light of three LEDs, each with its own resistor, and the red one shines","width":"1200 px","height":"630 px","encodingFormat":"image/jpeg","creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","creditText":"Mahesh","license":"https://apnamacrosass.github.io/apnamacrosass/policy.html#copyright","acquireLicensePage":"https://apnamacrosass.github.io/apnamacrosass/policy.html#copyright"},{"@type":"BreadcrumbList","@id":"https://apnamacrosass.github.io/apnamacrosass/circuit.html#path","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apnamacrosass.github.io/apnamacrosass/"},{"@type":"ListItem","position":2,"name":"Circuit Simulator with Arduino","item":"https://apnamacrosass.github.io/apnamacrosass/circuit.html"}]}]}</script>
+<!-- seo: end -->
+</head>
+<body class="noinv">
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ApNamaCroSasS, home page"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Languages</p><a href="english.html">English: 100 lessons in Hinglish</a><a href="japanese.html">Japanese: 100 lessons in English</a></div><div class="mg"><p class="mhd">Work skills</p><a href="skills.html">Work skills: 6 with 10 lessons each</a></div><div class="mg"><p class="mhd">Videos</p><a href="videos/">▶ 6,454 videos in 150 topics</a><a href="videos/categories/">Video categories</a><a href="videos/browse/">Search all videos</a><a href="videos/playlists/">My video playlists</a><a href="engineering-videos.html">Real engineering videos: factories and labs</a></div><div class="mg"><p class="mhd">Safety</p><a href="safety.html">🆘 In danger: what to do first</a><a href="safety.html#women">Women's safety and rights</a><a href="safety.html#learn">Self-defence: 13 lessons</a><a href="safety.html#arts">🥋 12 martial arts</a><a href="safety.html#help">Emergency numbers</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a><a href="semiconductors.html">Semiconductor engineering: real projects</a></div></div></div></details><details class="more" name="pnav" style="--gc:#2dd4bf"><summary>Markets</summary><div class="morelist"><a class="mmain" href="live.html"><b>📈 Markets</b><span>Every second: what falls, what rises and what could fall next.</span></a><div class="mcols"><div class="mg"><p class="mhd">Live</p><a href="live.html">🔴 Live market: every second</a><a href="live.html#shares">Shares of India, USA and the world</a><a href="live.html#open">Which exchange is open now</a><a href="live.html#alarm">Price alarm</a><a href="live.html#guess">60-second game: up or down?</a></div><div class="mg"><p class="mhd">Learn</p><a href="market.html">Market lab: 240 shares on the chart</a><a href="market.html#strategies">26 strategies tested</a><a href="market.html#practice">Practice without money</a><a href="market.html#risk">How many shares can I buy?</a></div></div></div></details><details class="more on" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a></div><div class="mg"><p class="mhd">Electronics</p><a href="circuit.html" aria-current="page">Circuit simulator with Arduino code</a></div><div class="mg"><p class="mhd">Machines</p><a href="suspension.html">Truck suspension in 3D</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a><a href="assistant.html">Offline assistant: ask anything</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and Earth</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and Earth</b><span>Fly to every planet and explore the real streets of any city.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Real world</p><a href="drive.html">World Explorer: any city</a><a href="listen.html">Drive and Listen: 3D drives and radio</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb7185"><summary>Games</summary><div class="morelist"><a class="mmain" href="battle.html"><b>🎮 Games</b><span>Full 3D games: a battle royale in India and an ambulance in city traffic.</span></a><div class="mcols"><div class="mg"><p class="mhd">Games</p><a href="battle.html">🎯 Battle royale: Last Zone India</a><a href="ambulance.html">🚑 Ambulance Run: 20 cities</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="sheets.html">Sheets: Excel files</a><a href="docs.html">Docs: Word files</a><a href="mail.html">Mail: send with Outlook</a><a href="mail.html#calendar">Calendar and tasks</a><a href="templates.html">1,038 work templates</a><a href="files.html">My drive</a><a href="journal.html">Typewriter journal</a></div><div class="mg"><p class="mhd">Developer</p><a href="code.html">Code playground</a><a href="code.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Shopping</p><a href="shop.html">🛒 Find a product in any country</a><a href="shop.html#compare">Compare prices</a><a href="shop.html#list">Grocery list</a><a href="shop.html#prices">My price list</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a><a href="abroad.html">Jobs abroad: skills and demand to 2040</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>50 kinds of part-time work with colleges, schools, companies and cafes.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html#work">50 kinds of part-time work</a><a href="earn.html#hours">Hourly pay and work log</a><a href="earn.html#offers">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="feed.html"><b>👥 Community</b><span>HumindHub: free account, photos, videos, stories and songs.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="feed.html">📸 HumindHub: photos, stories, songs</a><a href="community.html">Ideas and problem board</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">Contact</p><a href="mailto:humindhub@gmail.com">HumindHub: humindhub@gmail.com</a><a href="mailto:apnamacrosass@gmail.com">Website: apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/">@apnamacrosass on Instagram</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/">LinkedIn</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="install.html">⬇ Install the free app</a><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
+  <div class="pact">
+    <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="bench" id="bench" aria-label="Circuit simulator" data-open="">
+  <h1 class="title">Circuit simulator</h1>
+  <div class="run" role="group" aria-label="Run the circuit">
+    <button type="button" id="go" class="go" aria-pressed="false">Start</button>
+    <output id="clock" aria-label="Time since the start">0.00 s</output>
+    <select id="speed" aria-label="Speed of the time"></select>
+    <button type="button" id="mute" aria-pressed="false" hidden>Mute</button>
+  </div>
+  <div class="menu"><a class="btn" href="#examples">Examples</a><button type="button" id="file" aria-haspopup="dialog">File</button></div>
+  <div class="tray" id="p-parts" role="region" aria-label="Parts">
+    <div class="seek"><label class="sr" for="find">Search a part</label><input type="search" id="find" placeholder="Search a part" autocomplete="off"><button type="button" class="shut" aria-label="Close">×</button></div>
+    <p id="nopart" class="dim" hidden>No part has this name. Try “lamp”, “sensor” or “motor”.</p>
+    <div id="shelf"></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="board" class="noinv" tabindex="0" role="application" aria-label="Board. Arrow keys move, Enter chooses, Space starts and stops." aria-describedby="facts"></canvas>
+    <p id="facts" class="sr"></p>
+    <p id="pace" class="pace" hidden></p>
+    <div class="tools left"><button type="button" id="undo" aria-label="Undo" title="Undo (Ctrl Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4"/></svg></button><button type="button" id="redo" aria-label="Redo" title="Redo (Ctrl Y)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l5 5-5 5M21 9H10a6 6 0 0 0 0 12h4"/></svg></button></div>
+    <div id="legend" class="legend" hidden><span>0 V</span><i></i><b></b></div>
+    <div class="tools right"><button type="button" id="less" aria-label="Smaller" title="Smaller (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="fit" aria-label="Show the whole circuit" title="Show everything (0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="plus" aria-label="Larger" title="Larger (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    <div id="hold" class="hold" role="region" aria-label="Chosen part" hidden></div>
+  </div>
+  <div id="note" class="note" role="status" aria-live="polite" hidden></div>
+  <div class="dock" role="group" aria-label="Panels">
+    <button type="button" data-p="parts" aria-controls="p-parts" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 4 10 4-10 2 5h6"/></svg><span>Parts</span></button>
+    <button type="button" data-p="part" aria-controls="p-part" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg><span>Values</span></button>
+    <button type="button" data-p="code" aria-controls="p-code" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span>Code</span></button>
+    <button type="button" data-p="scope" aria-controls="p-scope" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-11 6.5-11 10 0s7 11 10 0"/></svg><span>Scope</span></button>
+    <button type="button" data-p="check" aria-controls="p-check" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5"/></svg><span>Check<b id="mcount"></b></span></button>
+  </div>
+  <div class="side">
+    <button type="button" class="shut" aria-label="Close">×</button>
+    <div class="pane" id="p-part" hidden></div>
+    <div class="pane" id="p-code" hidden>
+      <h2>Program of the Arduino</h2>
+      <p id="noboard" class="hint" hidden>There is no Arduino on the board. Put one there, then this program runs.</p>
+      <div class="acts"><select id="sketch" aria-label="Load an example program"><option value="">Examples</option></select><button type="button" id="ccheck">Find mistakes</button><button type="button" id="crun" class="pri">Run</button></div>
+      <div class="ed"><div class="gutbox" aria-hidden="true"><div class="gut"></div></div><div class="edbox"><div class="hl" aria-hidden="true"></div><textarea id="code" aria-label="Program" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="cerr"></textarea></div></div>
+      <p id="cerr" class="fault" role="alert" hidden></p>
+      <h3>Serial monitor</h3>
+      <pre id="serial" tabindex="0" aria-label="What the program writes"></pre>
+      <form id="send" class="send"><input id="stext" aria-label="Text for the program" placeholder="Text for Serial.read()" autocomplete="off"><button>Send</button><button type="button" id="sclear">Clear</button></form>
+    </div>
+    <div class="pane" id="p-scope" hidden></div>
+    <div class="pane" id="p-check" hidden>
+      <h2>Check my circuit</h2>
+      <p>This looks at your wires and tries the circuit out for a moment. It finds the usual mistakes.</p>
+      <button type="button" id="docheck" class="pri">Check again</button>
+      <ul id="found" class="found" aria-live="polite"></ul>
+      <div id="ran" hidden><h3>While it ran</h3><ul id="diary" class="found"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="examples"><div class="wrap">
+  <div class="head"><h2>26 circuits to open and change</h2><p>One press puts a circuit on the board. Press Start there, then change what you like. Undo brings back the circuit you had before.</p></div>
+  <h3>First steps</h3>
+  <div class="sheet">
+    <button type="button" class="mini" data-id="led"><canvas aria-hidden="true"></canvas><b>LED with resistor</b><span>The first circuit of all. The resistor keeps the current at about 15 mA, so the LED shines and lives.</span></button>
+    <button type="button" class="mini" data-id="bulb"><canvas aria-hidden="true"></canvas><b>Switch and bulb</b><span>Tap the switch while it runs. The bulb is made for 6 V and gets about half an ampere.</span></button>
+    <button type="button" class="mini" data-id="divider"><canvas aria-hidden="true"></canvas><b>Voltage divider</b><span>Two resistors share 9 V. The bigger one gets the bigger part: 6 V of 9 V.</span></button>
+    <button type="button" class="mini" data-id="rc"><canvas aria-hidden="true"></canvas><b>Fill and empty a capacitor</b><span>Close the switch: the voltage rises fast, then slower and slower. After one second it has 63 % of the way. Open the switch and hold the button to empty it.</span></button>
+  </div>
+  <h3>Electronics</h3>
+  <div class="sheet">
+    <button type="button" class="mini" data-id="transistor"><canvas aria-hidden="true"></canvas><b>Transistor as a switch</b><span>Hold the button: less than 1 mA into the base switches about 15 mA through the LED.</span></button>
+    <button type="button" class="mini" data-id="night"><canvas aria-hidden="true"></canvas><b>Night lamp</b><span>When it gets dark the light sensor has many ohms. The voltage at the base rises and the LED comes on.</span></button>
+    <button type="button" class="mini" data-id="motor"><canvas aria-hidden="true"></canvas><b>Motor with a MOSFET</b><span>The gate needs almost no current, yet the motor gets all it wants. The diode catches the kick of the motor coil when you let go.</span></button>
+    <button type="button" class="mini" data-id="relay"><canvas aria-hidden="true"></canvas><b>Relay</b><span>A small 5 V circuit pulls the contact. The bulb belongs to its own 12 V circuit: the two never touch.</span></button>
+    <button type="button" class="mini" data-id="rectifier"><canvas aria-hidden="true"></canvas><b>Rectifier</b><span>Four diodes turn a voltage that swings into one that always has the same direction. The capacitor fills the gaps.</span></button>
+    <button type="button" class="mini" data-id="regulator"><canvas aria-hidden="true"></canvas><b>5 V from a 9 V battery</b><span>The regulator gives exactly 5 V, even when the battery gets weaker. That is how many boards get their 5 V.</span></button>
+    <button type="button" class="mini" data-id="zener"><canvas aria-hidden="true"></canvas><b>Zener diode</b><span>Turn the voltage up and down: the Zener diode holds about 5.1 V. The resistor takes the rest.</span></button>
+    <button type="button" class="mini" data-id="opamp"><canvas aria-hidden="true"></canvas><b>Amplifier with an op-amp</b><span>A wave of 0.2 V comes out eleven times bigger. The two resistors alone decide how much: 1 + 10 kΩ / 1 kΩ.</span></button>
+    <button type="button" class="mini" data-id="timer"><canvas aria-hidden="true"></canvas><b>Blinker with a 555</b><span>No program needed: the capacitor fills and empties, and the 555 switches at one third and at two thirds of the voltage. It blinks about 1.4 times per second.</span></button>
+  </div>
+  <h3>Arduino</h3>
+  <div class="sheet">
+    <button type="button" class="mini" data-id="blink"><canvas aria-hidden="true"></canvas><b>Blink</b><span>The first program for every Arduino: the LED on pin 13 goes on and off once in two seconds.</span></button>
+    <button type="button" class="mini" data-id="traffic"><canvas aria-hidden="true"></canvas><b>Traffic light</b><span>Three LEDs, three pins and a small function of its own that switches all three at once.</span></button>
+    <button type="button" class="mini" data-id="button"><canvas aria-hidden="true"></canvas><b>Button</b><span>The LED shines while you hold the button. INPUT_PULLUP keeps the pin high until the button joins it with ground.</span></button>
+    <button type="button" class="mini" data-id="dimmer"><canvas aria-hidden="true"></canvas><b>Dimmer</b><span>Turn the knob: the program reads its voltage and makes the LED brighter or darker with quick on and off.</span></button>
+    <button type="button" class="mini" data-id="rgb"><canvas aria-hidden="true"></canvas><b>All colours with one LED</b><span>Red, green and blue in one LED. The program lets one colour go and the next one come.</span></button>
+    <button type="button" class="mini" data-id="serial"><canvas aria-hidden="true"></canvas><b>Thermometer in the serial monitor</b><span>The thermistor changes its ohms with the heat. The program calculates the temperature and writes it into the serial monitor.</span></button>
+    <button type="button" class="mini" data-id="melody"><canvas aria-hidden="true"></canvas><b>Melody</b><span>The program plays the notes of a scale, up and down again. Your sound must be on.</span></button>
+    <button type="button" class="mini" data-id="servo"><canvas aria-hidden="true"></canvas><b>Servo with a knob</b><span>The arm of the servo follows the knob from 0 to 180 degrees.</span></button>
+    <button type="button" class="mini" data-id="lcd"><canvas aria-hidden="true"></canvas><b>Hello on the LCD</b><span>Two lines of text with only four wires. The second line counts the seconds.</span></button>
+    <button type="button" class="mini" data-id="digit"><canvas aria-hidden="true"></canvas><b>Counter with seven segments</b><span>Seven LEDs form the digits 0 to 9. A small table in the program knows which strokes belong to which digit.</span></button>
+    <button type="button" class="mini" data-id="level"><canvas aria-hidden="true"></canvas><b>Level meter with ten LEDs</b><span>The more you turn the knob, the more LEDs shine. Ten resistors, one for each LED.</span></button>
+    <button type="button" class="mini" data-id="oled"><canvas aria-hidden="true"></canvas><b>Bouncing ball on the OLED</b><span>A screen of 128 by 64 dots. The program draws a frame and a ball, again and again.</span></button>
+    <button type="button" class="mini" data-id="heart"><canvas aria-hidden="true"></canvas><b>Heart on the LED matrix</b><span>Two pictures of 8 by 8 dots, one big and one small, and the heart beats.</span></button>
+  </div>
+</div></section>
+
+<section class="psec" id="how"><div class="wrap">
+  <div class="head"><h2>How to build a circuit</h2><p>Every circuit needs a way for the current: out of plus, through the parts, back to minus.</p></div>
+  <div class="two">
+    <ol class="steps">
+      <li><b>Take a part.</b> Tap it in the list, then tap the board. With a mouse you can also drag it there.</li>
+      <li><b>Join the gold rings.</b> Pull from one ring to another, or tap the first ring and then the second. A wire may also end on another wire. A tap on a free place makes a corner.</li>
+      <li><b>Press Start.</b> Dots run along the wires from plus to minus, faster when more current flows. The colour of a wire shows its voltage.</li>
+      <li><b>Change something.</b> Tap a part to see what it measures, to give it another value, or to turn, copy or delete it. Switches, buttons and knobs work while the circuit runs.</li>
+      <li><b>Nothing happens? Open Check.</b> It finds an LED the wrong way round, an open wire, a missing resistor or a short circuit.</li>
+    </ol>
+    <div><h3>Keys for the board</h3><table class="keys" id="keys"><tbody>
+      <tr><th scope="row">Arrow keys</th><td>move the chosen part, or a small cross when nothing is chosen (Shift: five steps)</td></tr>
+      <tr><th scope="row">Enter</th><td>do what a tap does at the cross: choose, start a wire, end a wire, press a button</td></tr>
+      <tr><th scope="row">R, M</th><td>turn, mirror</td></tr>
+      <tr><th scope="row">Delete</th><td>delete the chosen part or wire</td></tr>
+      <tr><th scope="row">Ctrl + Z, Ctrl + Y</th><td>undo, redo</td></tr>
+      <tr><th scope="row">Ctrl + C, Ctrl + V, Ctrl + D</th><td>copy, paste, copy at once</td></tr>
+      <tr><th scope="row">Ctrl + A</th><td>choose everything (Shift and drag chooses an area)</td></tr>
+      <tr><th scope="row">Space</th><td>start or stop</td></tr>
+      <tr><th scope="row">+, −, 0</th><td>larger, smaller, show everything</td></tr>
+      <tr><th scope="row">Esc</th><td>cancel</td></tr>
+    </tbody></table></div>
+  </div>
+</div></section>
+
+<section class="psec" id="parts"><div class="wrap">
+  <div class="head"><h2>What each part does</h2><p>One line in simple English, one in Hinglish.</p></div>
+  <details class="grp" open><summary>Power</summary>
+  <ul class="words">
+    <li class="word" data-t="bat"><canvas aria-hidden="true"></canvas><div><b>Battery</b><p>Pushes the current. It leaves at plus, runs through the circuit and comes back at minus.</p><p lang="hi-Latn">Current ko dhakka deti hai. Current plus se nikalkar minus par wapas aata hai.</p></div></li>
+    <li class="word" data-t="src"><canvas aria-hidden="true"></canvas><div><b>Voltage source</b><p>A power supply with a knob: you choose the voltage, also while it runs.</p><p lang="hi-Latn">Aisi supply jiska voltage aap ghuma kar badal sakte ho, chalte hue bhi.</p></div></li>
+    <li class="word" data-t="gen"><canvas aria-hidden="true"></canvas><div><b>Wave generator</b><p>Makes a voltage that swings up and down again and again, like the mains, only weaker.</p><p lang="hi-Latn">Voltage ko baar-baar upar-neeche karta hai, jaise ghar ki AC, par kam voltage par.</p></div></li>
+    <li class="word" data-t="gnd"><canvas aria-hidden="true"></canvas><div><b>Ground</b><p>The point that counts as 0 volts. All ground signs are joined, as if by a wire.</p><p lang="hi-Latn">Yeh 0 volt wala point hai. Saare ground sign aapas mein jude hote hain.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Basic parts</summary>
+  <ul class="words">
+    <li class="word" data-t="res"><canvas aria-hidden="true"></canvas><div><b>Resistor</b><p>Holds the current back. More ohms, less current.</p><p lang="hi-Latn">Current ko rokta hai. Jitna zyada ohm, utna kam current.</p></div></li>
+    <li class="word" data-t="pot"><canvas aria-hidden="true"></canvas><div><b>Potentiometer</b><p>A resistor with a knob. The middle pin taps the voltage somewhere between the two ends.</p><p lang="hi-Latn">Ghumane wala resistor. Beech ka pin dono siron ke beech ka voltage deta hai.</p></div></li>
+    <li class="word" data-t="cap"><canvas aria-hidden="true"></canvas><div><b>Capacitor</b><p>Stores charge like a very small battery. It fills up and empties through resistors.</p><p lang="hi-Latn">Chhoti battery ki tarah charge jama karta hai, phir khaali ho jaata hai.</p></div></li>
+    <li class="word" data-t="ind"><canvas aria-hidden="true"></canvas><div><b>Coil</b><p>Current through a coil cannot start or stop at once. It pushes back when the current changes.</p><p lang="hi-Latn">Coil mein current ek dam shuru ya band nahi ho sakta.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Switches</summary>
+  <ul class="words">
+    <li class="word" data-t="sw"><canvas aria-hidden="true"></canvas><div><b>Switch</b><p>Closes or opens the way for the current. Tap it to move it.</p><p lang="hi-Latn">Current ka raasta kholta ya band karta hai. Tap karke badlo.</p></div></li>
+    <li class="word" data-t="btn"><canvas aria-hidden="true"></canvas><div><b>Push button</b><p>Lets the current through only while you hold it down.</p><p lang="hi-Latn">Current sirf tab tak jaata hai jab tak aap daba kar rakho.</p></div></li>
+    <li class="word" data-t="rel"><canvas aria-hidden="true"></canvas><div><b>Relay</b><p>A small current through the coil pulls a contact. So a weak circuit can switch a strong one.</p><p lang="hi-Latn">Coil mein thoda current, aur contact khich jaata hai. Kamzor circuit se bada load chalao.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Diodes and lights</summary>
+  <ul class="words">
+    <li class="word" data-t="dio"><canvas aria-hidden="true"></canvas><div><b>Diode</b><p>Lets the current through in one direction only, the way the arrow points.</p><p lang="hi-Latn">Current ko sirf ek taraf jaane deta hai, teer ki disha mein.</p></div></li>
+    <li class="word" data-t="zen"><canvas aria-hidden="true"></canvas><div><b>Zener diode</b><p>Holds a fixed voltage when it is connected the other way round, with a resistor in front.</p><p lang="hi-Latn">Ulta lagane par ek fixed voltage par tika rehta hai. Aage resistor zaroori hai.</p></div></li>
+    <li class="word" data-t="led"><canvas aria-hidden="true"></canvas><div><b>LED</b><p>A light that needs little current, about 10 to 20 mA. Always with a resistor, plus on the long leg.</p><p lang="hi-Latn">Kam current wali light, 10 se 20 mA. Hamesha resistor ke saath, lambi taang plus par.</p></div></li>
+    <li class="word" data-t="rgb"><canvas aria-hidden="true"></canvas><div><b>RGB LED</b><p>Three LEDs in one: mix red, green and blue. Each colour needs its own resistor.</p><p lang="hi-Latn">Ek mein teen LED: laal, hara, neela milao. Har rang ko apna resistor chahiye.</p></div></li>
+    <li class="word" data-t="bar"><canvas aria-hidden="true"></canvas><div><b>LED bar</b><p>Ten LEDs in a row, for example to show a level. Plus pins above, minus pins below.</p><p lang="hi-Latn">Das LED ek line mein, level dikhane ke liye. Upar plus, neeche minus.</p></div></li>
+    <li class="word" data-t="seg"><canvas aria-hidden="true"></canvas><div><b>Seven-segment display</b><p>Seven small lights that form a digit. The pins a to g belong to the seven strokes.</p><p lang="hi-Latn">Saat lights milkar ek number banati hain. Pin a se g ek-ek line ke liye.</p></div></li>
+    <li class="word" data-t="lamp"><canvas aria-hidden="true"></canvas><div><b>Bulb</b><p>Glows when enough current heats its wire. Too much voltage burns it out.</p><p lang="hi-Latn">Current se taar garam hokar chamakta hai. Zyada voltage se fuse ho jaata hai.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Transistors and chips</summary>
+  <ul class="words">
+    <li class="word" data-t="npn"><canvas aria-hidden="true"></canvas><div><b>NPN transistor</b><p>A small current into the base lets a big current run from collector to emitter.</p><p lang="hi-Latn">Base mein thoda current do, to collector se emitter tak bada current chalta hai.</p></div></li>
+    <li class="word" data-t="pnp"><canvas aria-hidden="true"></canvas><div><b>PNP transistor</b><p>Like the NPN, but it switches on when its base is pulled down towards 0 V.</p><p lang="hi-Latn">NPN jaisa, par base ko 0 V ki taraf kheenchne par on hota hai.</p></div></li>
+    <li class="word" data-t="mos"><canvas aria-hidden="true"></canvas><div><b>MOSFET</b><p>A switch without moving parts. Voltage at the gate opens the way from drain to source.</p><p lang="hi-Latn">Bina hilne wala switch. Gate par voltage do to drain se source tak raasta khulta hai.</p></div></li>
+    <li class="word" data-t="opa"><canvas aria-hidden="true"></canvas><div><b>Op-amp</b><p>Makes the difference between its two inputs very big. With two resistors it becomes an exact amplifier.</p><p lang="hi-Latn">Do input ke farak ko bahut bada karta hai. Do resistor ke saath sahi amplifier banta hai.</p></div></li>
+    <li class="word" data-t="reg"><canvas aria-hidden="true"></canvas><div><b>Voltage regulator</b><p>Makes a steady voltage out of a higher one. The input needs about 2 V more.</p><p lang="hi-Latn">Zyada voltage se pakka 5 V banata hai. Input ko lagbhag 2 V zyada chahiye.</p></div></li>
+    <li class="word" data-t="t555"><canvas aria-hidden="true"></canvas><div><b>555 timer</b><p>Watches the voltage of a capacitor and switches its output: high below one third, low above two thirds.</p><p lang="hi-Latn">Capacitor ka voltage dekhta hai: ek tihai se neeche output on, do tihai se upar off.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Motion and sound</summary>
+  <ul class="words">
+    <li class="word" data-t="mot"><canvas aria-hidden="true"></canvas><div><b>Motor</b><p>Turns when current flows. Swap plus and minus and it turns the other way.</p><p lang="hi-Latn">Current se ghoomta hai. Plus-minus badlo to ulta ghoomega.</p></div></li>
+    <li class="word" data-t="buz"><canvas aria-hidden="true"></canvas><div><b>Buzzer</b><p>Makes a sound. One kind beeps as soon as it has voltage, the other repeats the tone you send.</p><p lang="hi-Latn">Awaaz karta hai. Ek kism voltage milte hi bajti hai, doosri ko tone bhejni padti hai.</p></div></li>
+    <li class="word" data-t="srv"><canvas aria-hidden="true"></canvas><div><b>Servo</b><p>A motor that goes to the angle you tell it, from 0 to 180 degrees. Driven by an Arduino.</p><p lang="hi-Latn">Jo angle bolo, wahan jaakar rukta hai, 0 se 180 degree. Arduino se chalta hai.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Sensors</summary>
+  <ul class="words">
+    <li class="word" data-t="ldr"><canvas aria-hidden="true"></canvas><div><b>Light sensor</b><p>A resistor that depends on light: many ohms in the dark, few in the sun.</p><p lang="hi-Latn">Roshni se badalne wala resistor: andhere mein zyada ohm, dhoop mein kam.</p></div></li>
+    <li class="word" data-t="ntc"><canvas aria-hidden="true"></canvas><div><b>Thermistor</b><p>A resistor that depends on heat: the warmer, the fewer ohms.</p><p lang="hi-Latn">Garmi se badalne wala resistor: jitna garam, utne kam ohm.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Arduino and displays</summary>
+  <ul class="words">
+    <li class="word" data-t="uno"><canvas aria-hidden="true"></canvas><div><b>Arduino Uno</b><p>A small computer. Your program switches its pins on and off and measures voltages.</p><p lang="hi-Latn">Chhota computer. Aapka program pins ko on-off karta hai aur voltage naapta hai.</p></div></li>
+    <li class="word" data-t="lcd"><canvas aria-hidden="true"></canvas><div><b>LCD 16×2</b><p>Shows two lines of 16 letters. Only four wires, because it speaks I2C (address 0x27).</p><p lang="hi-Latn">Do line mein 16-16 akshar dikhata hai. Sirf chaar taar, I2C se (address 0x27).</p></div></li>
+    <li class="word" data-t="oled"><canvas aria-hidden="true"></canvas><div><b>OLED 128×64</b><p>A small screen of 128 by 64 glowing dots for drawings and text (I2C, address 0x3C).</p><p lang="hi-Latn">128 x 64 chamakte dots ka chhota screen, drawing aur text ke liye (address 0x3C).</p></div></li>
+    <li class="word" data-t="mat"><canvas aria-hidden="true"></canvas><div><b>LED matrix 8×8</b><p>64 LEDs in a square with a driver chip. Three wires from the Arduino are enough.</p><p lang="hi-Latn">64 LED ek chaukor mein, driver chip ke saath. Arduino se teen taar kaafi hain.</p></div></li>
+  </ul></details>
+  <details class="grp" open><summary>Meters</summary>
+  <ul class="words">
+    <li class="word" data-t="vm"><canvas aria-hidden="true"></canvas><div><b>Voltmeter</b><p>Shows the voltage between two points. Connect it beside a part, not in the way of the current.</p><p lang="hi-Latn">Do point ke beech ka voltage dikhata hai. Part ke saath parallel lagao.</p></div></li>
+    <li class="word" data-t="am"><canvas aria-hidden="true"></canvas><div><b>Ammeter</b><p>Shows the current that runs through it. Put it into the wire, never straight across a battery.</p><p lang="hi-Latn">Jo current iske andar se jaata hai woh dikhata hai. Series mein lagao, battery par seedha nahi.</p></div></li>
+    <li class="word" data-t="osc"><canvas aria-hidden="true"></canvas><div><b>Oscilloscope</b><p>Draws voltage over time. Two channels, so you can compare two points of the circuit.</p><p lang="hi-Latn">Samay ke saath voltage ki line banata hai. Do channel se do point compare karo.</p></div></li>
+    <li class="word" data-t="prb"><canvas aria-hidden="true"></canvas><div><b>Logic probe</b><p>Touch a point: red means high, green means low, no light means open. For 5 V circuits.</p><p lang="hi-Latn">Kisi point ko chhuo: laal matlab high, hara matlab low, koi light nahi matlab khula.</p></div></li>
+  </ul></details>
+</div></section>
+
+<section class="psec" id="limits"><div class="wrap">
+  <div class="head"><h2>Where real parts behave differently</h2><p>The page calculates every voltage and current. To do that in your browser, it makes some things simpler.</p></div>
+  <ul class="limits">
+    <li><b>Values are exact.</b> Real resistors and capacitors always differ a little from their printed value.</li>
+    <li><b>Damage is simplified.</b> An LED burns out here when clearly more than 50 mA flow for a moment, a bulb when it gets far too much voltage. Transistors, resistors and Arduino pins only give a warning.</li>
+    <li><b>A bulb has the same resistance cold and hot.</b> A real one takes much more current in the first moment.</li>
+    <li><b>Light and heat sensors follow one usual formula.</b> Light sensor: 15 kΩ at 10 lux. Thermistor: 10 kΩ at 25 °C, B value 3950. Read the data sheet of your own part.</li>
+    <li><b>LCD, OLED and LED matrix take their picture straight from the program.</b> The page checks their wires, but the fast signals between the chips cannot be seen on the oscilloscope.</li>
+    <li><b>The Arduino always has power,</b> as if it hung on a USB cable. This page runs the program itself. It knows the commands and libraries that beginners use most, not everything the real chip can do.</li>
+    <li><b>Fast waves need much calculation.</b> If your device cannot keep up, the time runs slower and the page says so. Choose “100× slower” to watch fast things.</li>
+    <li><b>For real circuits use batteries or a USB supply.</b> Never connect your own circuit to a wall socket.</li>
+  </ul>
+</div></section>
+
+<dialog id="files" aria-labelledby="ftitle">
+  <div class="fhead"><h2 id="ftitle">Your circuits</h2><button type="button" id="fshut" aria-label="Close">×</button></div>
+  <p class="dim">What lies on the board is kept on this device by itself. Nothing is sent anywhere.</p>
+  <form id="saveas"><label class="f" for="fname">Name<input id="fname" maxlength="60" autocomplete="off" placeholder="My circuit"></label><button class="pri">Save</button></form>
+  <p id="nofile" class="dim">You have not saved a circuit yet.</p>
+  <ul id="flist"></ul>
+  <div class="acts"><button type="button" id="flink">Copy a link</button><button type="button" id="fout">Save as a file</button><button type="button" id="fin">Open a file</button><button type="button" id="fprint">Print</button><button type="button" id="fnew">Empty board</button></div>
+  <input type="file" id="ffile" accept=".json,application/json" hidden aria-label="Circuit file">
+  <label class="f" id="flinkbox" hidden>Link to this circuit<input readonly></label>
+  <p id="fsay" role="status"></p>
+</dialog>
+<div id="paper"></div>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p><p class="fsoc"><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>
+  <nav aria-label="Main areas"><b>Main areas</b><a href="learn.html">Learn</a><a href="live.html">Markets</a><a href="robots.html">Robotics</a><a href="index.html#gpus">GPU and AI</a><a href="space.html">Space and Earth</a><a href="battle.html">Games</a><a href="tools.html">Tools</a><a href="jobs.html">Jobs</a><a href="earn.html">Earn</a><a href="feed.html">Community</a></nav>
+  <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a><a href="circuit.html">Circuit simulator with Arduino code</a><a href="suspension.html">Truck suspension in 3D</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></nav>
+  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <p class="fcopy">© 2026 Mahesh. All Rights Reserved. <a href="policy.html#copyright">Photos, videos, music and maps by other people belong to them.</a></p>
+</div></footer>
+<script type="module" src="js/circuit/page.js?v=1be5b5f96d"></script>
+</body>
+</html>
