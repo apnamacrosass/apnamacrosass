@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="style" href="css/fonts.css?v=84e5dfde73">
+<link rel="preload" as="style" href="css/pages.css?v=84e5dfde73">
+<link rel="preload" as="style" href="css/kit.css?v=84e5dfde73">
+<link rel="preload" as="style" href="css/suspension.css?v=84e5dfde73">
+<!-- security: end -->
+<title>Truck suspension in 3D | ApNamaCroSasS</title>
+<meta name="description" content="Take a truck suspension apart in 3D, measure it, cut it open and drive it over bumps. Learn how springs, dampers and tyres work.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="js/theme.js?v=84e5dfde73"></script>
+<link rel="stylesheet" href="css/fonts.css?v=84e5dfde73">
+<link rel="stylesheet" href="css/pages.css?v=84e5dfde73">
+<link rel="stylesheet" href="css/kit.css?v=84e5dfde73">
+<link rel="stylesheet" href="css/suspension.css?v=84e5dfde73">
+<script src="js/site.js?v=84e5dfde73" defer></script>
+<script src="js/vendor/three/three.min.js?v=84e5dfde73" defer></script>
+<script src="js/vendor/three/OrbitControls.js?v=84e5dfde73" defer></script>
+<!-- seo: start (tools/seo.py) -->
+<meta name="author" content="Mahesh">
+<meta name="copyright" content="Mahesh">
+<link rel="canonical" href="https://apnamacrosass.github.io/apnamacrosass/suspension.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="ApNamaCroSasS">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Truck suspension in 3D">
+<meta property="og:description" content="Take a truck suspension apart in 3D, measure it, cut it open and drive it over bumps. Learn how springs, dampers and tyres work.">
+<meta property="og:url" content="https://apnamacrosass.github.io/apnamacrosass/suspension.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://apnamacrosass.github.io/apnamacrosass/assets/share/robotics.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="859">
+<meta property="og:image:height" content="451">
+<meta property="og:image:alt" content="A four-legged robot with a see-through body that shows its motors, battery and computer boards">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://apnamacrosass.github.io/apnamacrosass/#website","url":"https://apnamacrosass.github.io/apnamacrosass/","name":"ApNamaCroSasS","inLanguage":"en","creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","publisher":{"@type":"Organization","name":"ApNamaCroSasS","url":"https://apnamacrosass.github.io/apnamacrosass/","logo":"https://apnamacrosass.github.io/apnamacrosass/assets/icon-512.png","sameAs":["https://www.instagram.com/apnamacrosass"]}},{"@type":"TechArticle","@id":"https://apnamacrosass.github.io/apnamacrosass/suspension.html#page","url":"https://apnamacrosass.github.io/apnamacrosass/suspension.html","name":"Truck suspension in 3D","description":"Take a truck suspension apart in 3D, measure it, cut it open and drive it over bumps. Learn how springs, dampers and tyres work.","inLanguage":"en","isPartOf":{"@id":"https://apnamacrosass.github.io/apnamacrosass/#website"},"image":{"@id":"https://apnamacrosass.github.io/apnamacrosass/#picture-robotics"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","headline":"Take a truck suspension apart","mainEntityOfPage":"https://apnamacrosass.github.io/apnamacrosass/suspension.html"},{"@type":"ImageObject","@id":"https://apnamacrosass.github.io/apnamacrosass/#picture-robotics","contentUrl":"https://apnamacrosass.github.io/apnamacrosass/assets/share/robotics.jpg","url":"https://apnamacrosass.github.io/apnamacrosass/assets/share/robotics.jpg","name":"Robot dog from the inside","caption":"A four-legged robot with a see-through body that shows its motors, battery and computer boards","width":"859 px","height":"451 px","encodingFormat":"image/jpeg","creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","creditText":"Mahesh","license":"https://apnamacrosass.github.io/apnamacrosass/policy.html#copyright","acquireLicensePage":"https://apnamacrosass.github.io/apnamacrosass/policy.html#copyright"},{"@type":"BreadcrumbList","@id":"https://apnamacrosass.github.io/apnamacrosass/suspension.html#path","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apnamacrosass.github.io/apnamacrosass/"},{"@type":"ListItem","position":2,"name":"Truck suspension in 3D","item":"https://apnamacrosass.github.io/apnamacrosass/suspension.html"}]}]}</script>
+<!-- seo: end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ApNamaCroSasS, home page"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Languages</p><a href="english.html">English: 100 lessons in Hinglish</a><a href="japanese.html">Japanese: 100 lessons in English</a></div><div class="mg"><p class="mhd">Videos</p><a href="videos/">▶ 6,454 videos in 150 topics</a><a href="videos/categories/">Video categories</a><a href="videos/browse/">Search all videos</a><a href="videos/playlists/">My video playlists</a><a href="engineering-videos.html">Real engineering videos: factories and labs</a></div><div class="mg"><p class="mhd">Safety</p><a href="safety.html">🆘 In danger: what to do first</a><a href="safety.html#women">Women's safety and rights</a><a href="safety.html#learn">Self-defence: 13 lessons</a><a href="safety.html#arts">🥋 12 martial arts</a><a href="safety.html#help">Emergency numbers</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a><a href="semiconductors.html">Semiconductor engineering: real projects</a></div></div></div></details><details class="more" name="pnav" style="--gc:#2dd4bf"><summary>Markets</summary><div class="morelist"><a class="mmain" href="live.html"><b>📈 Markets</b><span>Every second: what falls, what rises and what could fall next.</span></a><div class="mcols"><div class="mg"><p class="mhd">Live</p><a href="live.html">🔴 Live market: every second</a><a href="live.html#shares">Shares of India, USA and the world</a><a href="live.html#open">Which exchange is open now</a><a href="live.html#alarm">Price alarm</a><a href="live.html#guess">60-second game: up or down?</a></div><div class="mg"><p class="mhd">Learn</p><a href="market.html">Market lab: 240 shares on the chart</a><a href="market.html#strategies">26 strategies tested</a><a href="market.html#practice">Practice without money</a><a href="market.html#risk">How many shares can I buy?</a></div></div></div></details><details class="more on" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a></div><div class="mg"><p class="mhd">Machines</p><a href="suspension.html" aria-current="page">Truck suspension in 3D</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a><a href="assistant.html">Offline assistant: ask anything</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and Earth</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and Earth</b><span>Fly to every planet and explore the real streets of any city.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Real world</p><a href="drive.html">World Explorer: any city</a><a href="listen.html">Drive and Listen: 3D drives and radio</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb7185"><summary>Games</summary><div class="morelist"><a class="mmain" href="battle.html"><b>🎮 Games</b><span>Full 3D games: a battle royale in India and an ambulance in city traffic.</span></a><div class="mcols"><div class="mg"><p class="mhd">Games</p><a href="battle.html">🎯 Battle royale: Last Zone India</a><a href="ambulance.html">🚑 Ambulance Run: 20 cities</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">Office</p><a href="sheets.html">Sheets: Excel files</a><a href="docs.html">Docs: Word files</a><a href="mail.html">Mail: send with Outlook</a><a href="mail.html#calendar">Calendar and tasks</a><a href="templates.html">1,038 work templates</a><a href="files.html">My drive</a></div><div class="mg"><p class="mhd">Developer</p><a href="code.html">Code playground</a><a href="code.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Shopping</p><a href="shop.html">🛒 Find a product in any country</a><a href="shop.html#compare">Compare prices</a><a href="shop.html#list">Grocery list</a><a href="shop.html#prices">My price list</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>50 kinds of part-time work with colleges, schools, companies and cafes.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html#work">50 kinds of part-time work</a><a href="earn.html#hours">Hourly pay and work log</a><a href="earn.html#offers">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="feed.html"><b>👥 Community</b><span>HumindHub: free account, photos, videos, stories and songs.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="feed.html">📸 HumindHub: photos, stories, songs</a><a href="community.html">Ideas and problem board</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">Contact</p><a href="mailto:humindhub@gmail.com">HumindHub: humindhub@gmail.com</a><a href="mailto:apnamacrosass@gmail.com">Website: apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/">@apnamacrosass on Instagram</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/">LinkedIn</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="install.html">⬇ Install the free app</a><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
+  <div class="pact">
+    <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="su-top"><div class="wrap">
+  <h1>Take a truck suspension apart</h1>
+  <p class="lead">The whole rear suspension of an off-road truck as a 3D machine. Turn it, open it, measure it. Then drive it over a bump and change the springs.</p>
+</div></section>
+
+<section class="su-lab" id="machine" aria-label="The machine" data-mode="parts">
+  <div class="su-stage">
+    <canvas id="sucan" role="img" aria-label="3D model of a rear truck suspension: two big wheels, bronze trailing arms, silver rockers, blue coil springs, shock absorbers, axle and a frame of steel tubes"></canvas>
+    <p class="su-wait" id="suwait">Building the machine …</p>
+    <p class="su-hint" id="suhint">Drag to turn. Tap a part to learn its name.</p>
+    <p class="su-hint su-live" id="sulive" hidden></p>
+    <div class="su-dim" id="sudim" hidden></div>
+    <div class="su-mini" id="sumini" aria-hidden="true" hidden><canvas></canvas><p><span class="su-key su-k1">Body</span> <span class="su-key su-k2">Wheel travel</span></p></div>
+    <div class="su-cap" id="sucap" hidden><p><b></b> <span></span></p><div class="row"><button type="button" id="sucaphide">Hide this part</button><button type="button" id="sucapalone">Show it alone</button></div></div>
+    <div class="su-view" role="group" aria-label="Turn and zoom">
+      <button type="button" data-view="whole" aria-label="Whole machine"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+      <button type="button" data-view="near" aria-label="Closer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+      <button type="button" data-view="far" aria-label="Further away"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+      <button type="button" data-view="left" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button>
+      <button type="button" data-view="right" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+      <button type="button" data-view="up" aria-label="Look from higher up"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12l6-6 6 6"/></svg></button>
+      <button type="button" data-view="down" aria-label="Look from lower down"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="su-side">
+    <div class="tabs su-tabs" role="tablist" aria-label="What to do with the machine">
+      <button type="button" role="tab" id="st-parts" data-tab="parts" aria-controls="sp-parts" aria-selected="true">Parts</button>
+      <button type="button" role="tab" id="st-measure" data-tab="measure" aria-controls="sp-measure" aria-selected="false" tabindex="-1">Measure</button>
+      <button type="button" role="tab" id="st-cut" data-tab="cut" aria-controls="sp-cut" aria-selected="false" tabindex="-1">Cut open</button>
+      <button type="button" role="tab" id="st-drive" data-tab="drive" aria-controls="sp-drive" aria-selected="false" tabindex="-1">Drive</button>
+    </div>
+
+    <div id="sp-parts" role="tabpanel" aria-labelledby="st-parts">
+      <div class="su-row"><label for="suapart">Take it apart</label><output id="suapartout" for="suapart">together</output><input type="range" id="suapart" min="0" max="100" value="0"></div>
+      <button type="button" id="suapartgo">Take it all apart</button>
+      <h2 class="su-h">All parts</h2>
+      <p class="dim">Press a name to see the part and what it does. Arrow keys move through the list.</p>
+      <ul class="su-parts" id="suparts"></ul>
+      <button type="button" id="suall" disabled>Nothing is hidden</button>
+    </div>
+
+    <div id="sp-measure" role="tabpanel" aria-labelledby="st-measure" hidden>
+      <h2 class="su-h">Measure a distance</h2>
+      <p class="su-out" id="sumeasure" aria-live="polite">Tap two points on the machine.</p>
+      <p class="dim">A point near a corner snaps to the corner. Or choose two parts here:</p>
+      <label class="f">From <select id="sufrom"></select></label>
+      <label class="f">To <select id="suto"></select></label>
+      <button type="button" id="suclear">Start again</button>
+    </div>
+
+    <div id="sp-cut" role="tabpanel" aria-labelledby="st-cut" hidden>
+      <h2 class="su-h">Cut the machine open</h2>
+      <div class="su-pick" id="sucutways" role="group" aria-label="Cut from"><button type="button" data-way="side" aria-pressed="true">Side</button><button type="button" data-way="front" aria-pressed="false">Front</button><button type="button" data-way="top" aria-pressed="false">Top</button></div>
+      <div class="su-row"><label for="sucut">How deep</label><output id="sucutout" for="sucut"></output><input type="range" id="sucut" min="0" max="1000"></div>
+      <p class="dim">Striped faces are solid material that was cut. In the shock absorbers you see the piston with its holes and thin steel discs. The oil has to pass there, and that is what brakes the movement.</p>
+    </div>
+
+    <div id="sp-drive" role="tabpanel" aria-labelledby="st-drive" hidden>
+      <form id="sudrive">
+      <h2 class="su-h">Drive over</h2>
+      <div class="su-pick" id="suroads" role="group" aria-label="What to drive over"></div>
+      <p class="dim" id="suroadline"></p>
+      <div class="row"><button type="button" class="pri" id="sugo" aria-pressed="false">Drive over it</button><label class="su-check"><input type="checkbox" id="suslow" checked> Slow motion</label></div>
+      <div class="su-row"><label for="su-speed">Speed</label><output id="su-speed-out" for="su-speed"></output><input type="range" id="su-speed" min="5" max="60" step="1"></div>
+      <h2 class="su-h">Set it up</h2>
+      <div class="su-row"><label for="su-spring">Spring</label><output id="su-spring-out" for="su-spring"></output><input type="range" id="su-spring" min="30" max="140" step="5"></div>
+      <div class="su-row"><label for="su-press">Damper, pressing in</label><output id="su-press-out" for="su-press"></output><input type="range" id="su-press" min="800" max="12000" step="400"></div>
+      <div class="su-row"><label for="su-back">Damper, coming back</label><output id="su-back-out" for="su-back"></output><input type="range" id="su-back" min="800" max="12000" step="400"></div>
+      <div class="su-row"><label for="su-load">Load on this wheel</label><output id="su-load-out" for="su-load"></output><input type="range" id="su-load" min="0" max="300" step="10"></div>
+      <div class="su-row"><label for="su-air">Tyre pressure</label><output id="su-air-out" for="su-air"></output><input type="range" id="su-air" min="0.6" max="3" step="0.1"></div>
+      <button type="button" id="sustart">Back to the start setting</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="su-charts" id="sucharts" hidden>
+    <figure class="su-plot"><figcaption><b>Movement</b> <span class="su-key su-k1">Body, up and down</span> <span class="su-key su-k2">Wheel travel, pressed in</span> <span class="su-key su-k3">Road</span> <span id="suold" hidden>Thin lines: start setting</span></figcaption><canvas id="suheights" role="img" aria-label="Curves of body movement and wheel travel over time. The same numbers are in the table below."></canvas></figure>
+    <figure class="su-plot su-low"><figcaption><b>Load on the tyre</b> <span>100 % is standing still. Red: tyre in the air.</span></figcaption><canvas id="suload" role="img" aria-label="Curve of the load on the tyre over time. The same numbers are in the table below."></canvas></figure>
+    <div class="su-row su-time"><label for="sumoment">Move through the drive</label><input type="range" id="sumoment" min="0" max="350" value="0"></div>
+    <div class="su-result">
+      <div class="su-nums"><p><b id="suf"></b> Natural frequency <small id="sufw"></small></p><p><b id="suz"></b> Damping ratio <small id="suzw"></small></p><p><b id="sus"></b> Sinks under the load</p><p><b id="suh"></b> Own frequency of the wheel</p></div>
+      <dl id="susay"></dl>
+    </div>
+    <details id="sutable"><summary>Show the numbers as a table</summary><div class="su-scroll" tabindex="0" role="region" aria-label="Numbers of this drive"><table><thead><tr><th scope="col">Second</th><th scope="col">Road, cm</th><th scope="col">Body, cm</th><th scope="col">Wheel travel, cm</th><th scope="col">Tyre load, %</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+</section>
+
+<section class="psec" id="lessons"><div class="wrap">
+  <div class="head"><h2>How a suspension works</h2><p>Five short lessons. Each one has a button that shows the part on the machine above.</p></div>
+  <div class="su-lessons">
+    <article><h3>The spring carries</h3><div><p>A spring pushes back harder the further you press it. Twice the way means twice the force. That is how it holds the truck up and lets the wheel move over a stone.</p><p class="su-f">F = k · s</p><p class="dim">F is the force, k says how stiff the spring is, s is how far it is pressed. A spring with 65 N/mm pushes with 6,500 N when it is pressed 100 mm.</p><button type="button" data-show="springs">Show the springs</button></div><figure class="su-fig"><svg viewBox="0 0 300 182" role="img" aria-label="A free spring and the same spring pressed together by the way s with the force F"><path class="gr" d="M24 158H276"/><path d="M72 50.0L72 57.0L85 60.9L59 68.6L85 76.4L59 84.1L85 91.9L59 99.6L85 107.4L59 115.1L85 122.9L59 130.6L85 138.4L59 146.1L72 150.0L72 157.0"/><path d="M54 50H90"/><path class="q" d="M96 50H262"/><path d="M186 90.0L186 97.0L199 99.2L173 103.6L199 108.0L173 112.5L199 116.9L173 121.3L199 125.7L173 130.1L199 134.5L173 139.0L199 143.4L173 147.8L186 150.0L186 157.0"/><path class="bd" d="M152 62h68v28h-68z"/><text x="186" y="81" text-anchor="middle" class="on">body</text><g><path d="M186.0 14.0L186.0 50.8"/><path class="hd" d="M186.0 58.0L182.2 49.0L189.8 49.0Z"/></g><text x="198" y="30">F</text><g><path d="M246.0 56.4L246.0 83.6"/><path class="hd" d="M246.0 90.0L242.6 82.0L249.4 82.0ZM246.0 50.0L249.4 58.0L242.6 58.0Z"/></g><text x="256" y="75">s</text><text x="98" y="108">k</text></svg></figure></article>
+    <article><h3>The lever saves room</h3><div><p>The rocker turns the long way of the wheel into a short way of the spring. On this machine the wheel rises 10 cm and the spring gets only 6 cm shorter. The price: the spring has to push harder.</p><p class="su-f">k<sub>wheel</sub> = k · i²</p><p class="dim">i is the lever, here about 0.6. It counts twice, once for the way and once for the force. So a spring feels much softer at the wheel than on the test bench.</p><button type="button" data-show="rocker">Show the rocker</button></div><figure class="su-fig"><svg viewBox="0 0 300 182" role="img" aria-label="A lever: the long end rises 10 cm with the wheel, the short end presses the spring 6 cm"><path class="gr" d="M76 166H146"/><path d="M110.622 101.5L110.622 108.5L122.622 111.0L98.6217 116.0L122.622 120.9L98.6217 125.9L122.622 130.8L98.6217 135.7L122.622 140.7L98.6217 145.6L122.622 150.6L98.6217 155.5L110.622 158.0L110.622 165.0"/><path class="q" d="M84 84H290"/><path d="M168 84L152 116H184Z"/><path class="lv" d="M110.6 101.5L263.6 54.8"/><circle class="hub" cx="168" cy="84" r="6"/><g class="wh"><path d="M263.6 164.0L263.6 67.0"/><path class="hd" d="M263.6 59.8L267.4 68.8L259.9 68.8Z"/></g><text x="251.63047559630354" y="146" text-anchor="end">from the wheel</text><g><path d="M284.0 78.4L284.0 60.4"/><path class="hd" d="M284.0 54.8L286.9 61.8L281.1 61.8ZM284.0 84.0L281.1 77.0L286.9 77.0Z"/></g><text x="286" y="45.762829527726325" text-anchor="end">10 cm</text><g><path d="M92.0 88.8L92.0 96.7"/><path class="hd" d="M92.0 101.5L89.5 95.5L94.5 95.5ZM92.0 84.0L94.5 90.0L89.5 90.0Z"/></g><text x="80" y="99" text-anchor="end">6 cm</text></svg></figure></article>
+    <article><h3>Every truck has its own beat</h3><div><p>Press the body down and let it go: it swings up and down with its own beat, the natural frequency. A stiffer spring makes it faster, more load makes it slower. Many bumps at exactly this beat make the truck swing higher and higher.</p><p class="su-f">f = √(k<sub>wheel</sub> / m) / 2π</p><p class="dim">m is the mass of the body on this wheel. k<sub>wheel</sub> is in N/m, m in kg, and f comes out in swings a second (Hz).</p><button type="button" data-show="frame">Show the frame</button></div><figure class="su-fig"><svg viewBox="0 0 300 182" role="img" aria-label="The body on a spring swings up and down. The time from one highest point to the next is one swing"><path class="gr" d="M24 162H104"/><path d="M64 96.0L64 103.0L77 105.1L51 109.4L77 113.6L51 117.9L77 122.1L51 126.4L77 130.6L51 134.9L77 139.1L51 143.4L77 147.6L51 151.9L64 154.0L64 161.0"/><path class="bd" d="M32 62h64v34h-64z"/><text x="64" y="84" text-anchor="middle" class="on">m</text><g><path d="M16.0 64.4L16.0 93.6"/><path class="hd" d="M16.0 100.0L12.6 92.0L19.4 92.0ZM16.0 58.0L19.4 66.0L12.6 66.0Z"/></g><path class="q" d="M104 79H288"/><path class="bl" d="M104 79.0L108 71.4L112 64.4L116 58.6L120 54.4L124 52.3L128 52.3L132 54.4L136 58.6L140 64.4L144 71.4L148 79.0L152 86.6L156 93.6L160 99.4L164 103.6L168 105.7L172 105.7L176 103.6L180 99.4L184 93.6L188 86.6L192 79.0L196 71.4L200 64.4L204 58.6L208 54.4L212 52.3L216 52.3L220 54.4L224 58.6L228 64.4L232 71.4L236 79.0L240 86.6L244 93.6L248 99.4L252 103.6L256 105.7L260 105.7L264 103.6L268 99.4L272 93.6L276 86.6L280 79.0L284 71.4"/><path class="q" d="M126 46V28M214 46V28"/><g><path d="M132.4 34.0L207.6 34.0"/><path class="hd" d="M214.0 34.0L206.0 37.4L206.0 30.6ZM126.0 34.0L134.0 30.6L134.0 37.4Z"/></g><text x="170" y="24" text-anchor="middle">one swing</text><text x="104" y="126" text-anchor="end">k</text></svg></figure></article>
+    <article><h3>The damper calms</h3><div><p>Without a damper the truck would bounce on and on. In the shock absorber a piston presses oil through small holes. The faster it moves, the more it brakes. The movement turns into heat.</p><p class="su-f">F = c · v &nbsp; and &nbsp; ζ = c / (2 · √(k · m))</p><p class="dim">v is the speed, c says how strong the damper is. The damping ratio ζ (zeta) tells how the body comes back. Below 1 it bounces, at 1 it comes back as fast as possible without a bounce.</p>
+      <div class="su-row"><label for="suzeta">Damping ratio ζ</label><output id="suzetaout" for="suzeta">0.35</output><input type="range" id="suzeta" min="0" max="1.5" step="0.05" value="0.35"></div>
+      <div class="su-swing"><canvas id="suswing" role="img" aria-label="Curve: the body is pressed 10 cm away and let go"></canvas></div><p class="dim"><span id="suzetasay" aria-live="polite"></span> Line: exact formula. Dots: the step-by-step calculation that also moves the truck. They differ by less than <span id="suzetadiff"></span> cm.</p><button type="button" data-show="damper">Show the shock absorber</button></div><figure class="su-fig"><svg viewBox="0 0 300 182" role="img" aria-label="Cut through a shock absorber: the piston moves down and the oil has to pass through its small holes"><path class="oil" d="M92 52h84v112h-84z"/><path d="M92 52h84v112h-84z"/><path class="pt" d="M92 102h16v14h-16zM120 102h28v14h-28zM160 102h16v14h-16zM130 14h8v88h-8z"/><g><path d="M156.0 12.0L156.0 36.8"/><path class="hd" d="M156.0 44.0L152.2 35.0L159.8 35.0Z"/></g><text x="168" y="32">v</text><g class="wh"><path d="M114.0 146.0L114.0 83.2"/><path class="hd" d="M114.0 76.0L117.8 85.0L110.2 85.0Z"/></g><g class="wh"><path d="M154.0 146.0L154.0 83.2"/><path class="hd" d="M154.0 76.0L157.8 85.0L150.2 85.0Z"/></g><path class="q" d="M158 90L196 78M168 140L196 140"/><text x="202" y="82">small holes</text><text x="202" y="145">oil</text></svg></figure></article>
+    <article><h3>The tyre must stay on the ground</h3><div><p>The tyre is a spring too, a very stiff one. It takes the small stones. Between tyre and spring sits the wheel with the axle, and it can start to hop. While the tyre is in the air, nobody can steer or brake. A light wheel follows the ground better.</p><p class="su-f">f<sub>wheel</sub> = √((k<sub>wheel</sub> + k<sub>tyre</sub>) / m<sub>wheel</sub>) / 2π</p><p class="dim">Try it: choose “Washboard” in the drive and go slowly, then faster. Watch the load on the tyre.</p><button type="button" data-show="tyre">Show the tyre</button></div><figure class="su-fig"><svg viewBox="0 0 300 182" role="img" aria-label="What the drive calculates: body, spring and damper, wheel, and the tyre as a spring on the road"><path class="gr" d="M24 172H98Q140 138 182 172H276"/><path d="M140 116.0L140 120.0L151 121.9L129 125.6L151 129.4L129 133.1L151 136.9L129 140.6L151 144.4L129 148.1L140 150.0L140 154.0"/><path class="wb" d="M92 92h96v24h-96z"/><text x="140" y="109" text-anchor="middle" class="on">wheel</text><path d="M116 44.0L116 49.0L127 50.9L105 54.7L127 58.5L105 62.3L127 66.1L105 69.9L127 73.7L105 77.5L127 81.3L105 85.1L116 87.0L116 92.0"/><path d="M164 44V60M154 60h20v20h-20zM158 70h12M164 70V92"/><path class="bd" d="M72 12h136v32h-136z"/><text x="140" y="33" text-anchor="middle" class="on">body</text><text x="198" y="66">spring</text><text x="198" y="83">and damper</text><text x="164" y="141">tyre</text></svg></figure></article>
+  </div>
+</div></section>
+
+<section class="psec" id="example"><div class="wrap">
+  <div class="head"><h2>One example, step by step</h2><p>The start setting of the machine: 350 kg on one rear wheel, a spring with 65 N/mm, a lever of 0.597, dampers with 5,600 N·s/m on average.</p></div>
+  <ol class="su-steps">
+    <li><b>Weight on the wheel</b><span>350 kg × 9.81 m/s² = 3,434 N</span></li>
+    <li><b>Force in the spring</b><span>3,434 N / 0.597 = 5,752 N, so it is pressed 5,752 / 65 = 88 mm</span></li>
+    <li><b>Spring at the wheel</b><span>65 N/mm × 0.597² = 23.2 N/mm = 23,200 N/m</span></li>
+    <li><b>Natural frequency</b><span>√(23,200 / 350) / 6.283 = 1.3 swings a second</span></li>
+    <li><b>Damper at the wheel</b><span>5,600 × 0.597² = 1,996 N·s/m</span></li>
+    <li><b>Damping ratio</b><span>1,996 / (2 × √(23,200 × 350)) = 0.35</span></li>
+  </ol>
+  <p class="dim su-after">Now you: give the spring 130 N/mm. The frequency does not double. It grows only by √2, to 1.8. Check it in the drive.</p>
+</div></section>
+
+<section class="psec" id="limits"><div class="wrap">
+  <div class="head"><h2>What is simplified</h2><p>This is a learning model, not the plan of a real vehicle. Do not build or set up a real suspension with it.</p></div>
+  <ul class="su-limits">
+    <li>All sizes, masses, spring and damper values were chosen for this model. They belong to no real truck.</li>
+    <li>The drive calculates one wheel with its share of the body. It moves only up and down. A real truck also dives, squats and leans.</li>
+    <li>The tyre is a simple spring that gets stiffer with its pressure. It can push, but it cannot pull.</li>
+    <li>The dampers brake in step with the speed. Near both ends of the travel they get up to 2.2 times stronger, like a bypass shock.</li>
+    <li>This is a solid rear axle, so nothing on this machine steers.</li>
+  </ul>
+</div></section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p><p class="fsoc"><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>
+  <nav aria-label="Main areas"><b>Main areas</b><a href="learn.html">Learn</a><a href="live.html">Markets</a><a href="robots.html">Robotics</a><a href="index.html#gpus">GPU and AI</a><a href="space.html">Space and Earth</a><a href="battle.html">Games</a><a href="tools.html">Tools</a><a href="jobs.html">Jobs</a><a href="earn.html">Earn</a><a href="feed.html">Community</a></nav>
+  <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a><a href="suspension.html">Truck suspension in 3D</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a><a href="space.html">Planet explorer</a></nav>
+  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <p class="fcopy">© 2026 Mahesh. All Rights Reserved. <a href="policy.html#copyright">Photos, videos, music and maps by other people belong to them.</a></p>
+</div></footer>
+<script type="module" src="js/suspension/page.js?v=84e5dfde73"></script>
+</body>
+</html>
