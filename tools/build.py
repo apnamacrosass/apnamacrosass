@@ -7,7 +7,8 @@ Run it after every change. Each step reads what the step before has written:
   1 pictures       sizes of the site's own pictures                      tools/pictures.py
   2 library        pages of the engineering library                      engineering/tools/build.mjs
   3 first words    first robot, first city, number of companies          tools/first_view.mjs
-  4 search lists   what the assistant finds                              tools/assistant_index.mjs
+  4 skills         which skills have lessons, the wall in skills.html    tools/skills_index.mjs
+    search lists   what the assistant finds                              tools/assistant_index.mjs
   5 menus          menu, footer, home tiles and the version of the files  tools/nav.py
   6 search engines owner, link previews, structured data, sitemap.xml     tools/seo.py
   7 security       the rules in the head of every page                   tools/security.py
@@ -17,7 +18,7 @@ Run it after every change. Each step reads what the step before has written:
 import pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STEPS = ['tools/pictures.py', 'engineering/tools/build.mjs', 'tools/first_view.mjs', 'tools/assistant_index.mjs', 'tools/nav.py', 'tools/seo.py', 'tools/security.py', 'tools/offline_files.mjs', 'tools/check.py']
+STEPS = ['tools/pictures.py', 'engineering/tools/build.mjs', 'tools/first_view.mjs', 'tools/skills_index.mjs', 'tools/assistant_index.mjs', 'tools/nav.py', 'tools/seo.py', 'tools/security.py', 'tools/offline_files.mjs', 'tools/check.py']
 
 
 def main():

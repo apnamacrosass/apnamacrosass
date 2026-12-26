@@ -1,0 +1,936 @@
+{
+ "id": "hotel",
+ "name": "Hotel and restaurant service",
+ "group": "Care, food and land",
+ "line": "You welcome guests, prepare rooms, serve food and drinks and solve small problems before they become big.",
+ "why": "The travel council WTTC expects 91 million new jobs in travel and tourism by 2035, and hotels and restaurants could be short of 8.6 million workers [1]. The largest gap is expected in Japan, 29% below the need [2]. Japan has room for up to 20,000 foreign hotel workers until March 2029 [3], Italy for 267,000 seasonal workers on farms and in tourism from 2026 to 2028 [4].",
+ "countries": [
+  "Japan",
+  "Germany",
+  "Italy",
+  "United Arab Emirates",
+  "Saudi Arabia"
+ ],
+ "start": "Normally you must be at least 18, because of alcohol and night shifts. You need clear English and the first level of the local language. A hotel course or some months in an Indian hotel help a lot. For a hotel in Japan you pass the accommodation skills test and a Japanese test (JFT-Basic or JLPT N4). Every country has its own rules, so read the official page first. Work only with a registered agent and ask for a receipt for every payment.",
+ "sources": [
+  [
+   "WTTC: 91 million new travel and tourism jobs by 2035, shortage of 8.6 million in hospitality",
+   "https://wttc.org/news/wttc-report-shows-travel-and-tourism-set-to-support-91mn-new-jobs-by-2035"
+  ],
+  [
+   "Travel Voice Japan on the WTTC report: Japan has the largest gap, 29%",
+   "https://www.travelvoice.jp/english/wttc-forecasts-japan-will-be-the-most-serious-country-in-shortage-of-tourism-workforces-in-2035"
+  ],
+  [
+   "Japan Tourism Agency: up to 20,000 foreign workers in hotels until March 2029 (Japanese)",
+   "https://www.mlit.go.jp/kankocho/content/002027838.pdf"
+  ],
+  [
+   "Italian Ministry of Labour: 267,000 seasonal places for farms and tourism, 2026 to 2028 (Italian)",
+   "https://lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi"
+  ],
+  [
+   "Japan, Specified Skilled Worker: the accommodation field, tests and language",
+   "https://www.ssw.go.jp/en/about/visa/accommodation_1/"
+  ],
+  [
+   "Gifu Prefecture, Japan: service training, bows of 15, 30 and 45 degrees (Japanese)",
+   "https://www.pref.gifu.lg.jp/uploaded/attachment/77968.pdf"
+  ],
+  [
+   "Birmingham City Council: national colour code for cleaning cloths",
+   "https://www.birmingham.gov.uk/download/downloads/id/20312/national_colour_coding.docx"
+  ],
+  [
+   "NHS: Bedbugs, the signs",
+   "https://www.nhs.uk/conditions/bedbugs/"
+  ],
+  [
+   "HSE: Cleaning substances in hotels and catering",
+   "https://www.hse.gov.uk/pubns/cais22.htm"
+  ],
+  [
+   "HSE: Cleaning and disinfecting, never mix bleach and acid",
+   "https://www.hse.gov.uk/food/occupational-health/disinfectants.htm"
+  ],
+  [
+   "HSE: Legionella (60 °C, 20 °C, weekly flushing)",
+   "https://www.hse.gov.uk/healthservices/legionella.htm"
+  ],
+  [
+   "NHS: Eye injuries (rinse for at least 20 minutes)",
+   "https://www.nhs.uk/conditions/eye-injuries/"
+  ],
+  [
+   "FSA: Talking about allergies, best practice for food businesses",
+   "https://www.food.gov.uk/business-guidance/allergen-information-for-non-prepacked-foods-best-practice-having-a-conversation-about-allergen-requirements"
+  ],
+  [
+   "NHS: Anaphylaxis, signs and first steps",
+   "https://www.nhs.uk/conditions/anaphylaxis/"
+  ],
+  [
+   "FSA: Hot food at 63 °C and the 2 hour rule",
+   "https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business"
+  ],
+  [
+   "FSA: Cold food at 8 °C and the 4 hour rule",
+   "https://www.food.gov.uk/business-guidance/chilling-food-correctly-in-your-business"
+  ],
+  [
+   "UK government: alcohol and young people",
+   "https://www.gov.uk/alcohol-young-people-law"
+  ],
+  [
+   "Germany: Youth Protection Act, section 9 (German)",
+   "https://www.gesetze-im-internet.de/juschg/__9.html"
+  ],
+  [
+   "National Tax Agency of Japan: no alcohol under 20 (Japanese)",
+   "https://www.nta.go.jp/about/organization/tokyo/sake/abc/abc-minority.htm"
+  ],
+  [
+   "UK government: specified quantities for wine and spirits",
+   "https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities"
+  ],
+  [
+   "Japan, Ministry of Health (MHLW): passport copies of foreign hotel guests (Japanese)",
+   "https://www.mhlw.go.jp/topics/2005/03/tp0331-1.html"
+  ],
+  [
+   "PCI Security Standards Council: card codes may not be stored",
+   "https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/can-card-verification-codes-values-be-stored-for-card-on-file-or-recurring-transactions/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "The first minute: posture, greeting, bow",
+   "goal": "After this lesson you can greet a guest so that he or she feels welcome, also in Japan.",
+   "minutes": 8,
+   "text": [
+    "A guest decides in the first minute if a house is friendly. Many hotels use the 10 and 5 rule: 10 feet (3 m) away you look up and smile, 5 feet (1.5 m) away you greet first.",
+    "Clean uniform, polished shoes, name badge straight, short nails, very little perfume. Stand on both feet with open hands, not in your pockets, not crossed over the chest. Your phone stays in the locker.",
+    "Never say only \"no\". Say what is possible: \"The pool is closed now. It opens at seven. May I show you the sauna?\" If you do not know something, say: \"I will find out for you\", and really come back.",
+    "In Japan you greet first and then bow from the hips, with a straight back: about 15 degrees when you pass a guest, 30 degrees for a welcome, 45 degrees for deep thanks or an apology."
+   ],
+   "steps": [
+    "Look up, stop what you are doing, smile.",
+    "Greet first: good morning, good afternoon or good evening.",
+    "Offer one clear thing: \"May I take your luggage?\"",
+    "Listen to the end and repeat the wish in your own words.",
+    "Walk one step ahead at the side. Show the way with an open hand.",
+    "Say goodbye with a wish: \"Enjoy your evening.\""
+   ],
+   "safety": "Never say the name, room or plans of a guest aloud, on the phone or to strangers. If a guest touches you or invites you, stay polite, go away and tell your manager. No job asks you to accept this.",
+   "words": [
+    [
+     "Guest",
+     "Mehmaan"
+    ],
+    [
+     "Posture",
+     "Khade hone ka tareeka"
+    ],
+    [
+     "Bow",
+     "Jhukkar abhivaadan karna"
+    ],
+    [
+     "Luggage",
+     "Saamaan"
+    ],
+    [
+     "Polite",
+     "Vinamr"
+    ],
+    [
+     "Apology",
+     "Maafi"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How deep is a bow for deep thanks or an apology in Japan?",
+     "a": [
+      "About 45 degrees",
+      "About 15 degrees",
+      "About 90 degrees"
+     ],
+     "why": "15 degrees is for passing by, 30 degrees for a welcome."
+    },
+    {
+     "q": "A guest asks for the bus and you do not know. What do you say?",
+     "a": [
+      "\"I will find out for you.\"",
+      "\"Sorry, I do not know.\"",
+      "\"Please ask my colleague.\""
+     ],
+     "why": "You take over the problem. The guest does not have to run."
+    },
+    {
+     "q": "How do you show the way?",
+     "a": [
+      "With an open hand",
+      "With one finger",
+      "With your head"
+     ],
+     "why": "In many cultures a pointing finger is rude."
+    }
+   ],
+   "try": "Stand sideways in front of a mirror and bow 15, 30 and 45 degrees with a straight back. Count: one down, two hold, three up. Say your greeting before the bow.",
+   "drawing": {
+    "alt": "Three bows from the side: 15 degrees when you pass a guest, 30 degrees for a welcome, 45 degrees for thanks or an apology. The back stays straight.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"14\" font-size=\"11\">Bow from the hips, back straight</text><path class=\"l\" d=\"M46 105L47 128L46 152L58 152M56.9 65.4L60.2 92L53 116\"/><path class=\"f\" d=\"M51.1 61.9L40.2 102.4A6 6 0 0 0 51.8 105.6L62.7 65A6 6 0 0 0 51.1 61.9Z\"/><circle class=\"f\" cx=\"63.3\" cy=\"47\" r=\"8\"/><path class=\"d\" d=\"M46 98L46 34\"/><path class=\"l2\" d=\"M46 33A71 71 0 0 1 64.4 35.4\"/><text class=\"tb\" x=\"62.4\" y=\"29.7\" font-size=\"11\" text-anchor=\"middle\">15°</text><text class=\"t\" x=\"60\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">pass by</text><path class=\"l\" d=\"M140 105L141 128L140 152L152 152M161 69.6L159 92L147 116\"/><path class=\"f\" d=\"M155.8 64.6L134.8 101A6 6 0 0 0 145.2 107L166.2 70.6A6 6 0 0 0 155.8 64.6Z\"/><circle class=\"f\" cx=\"171.5\" cy=\"52.9\" r=\"8\"/><path class=\"d\" d=\"M140 98L140 34\"/><path class=\"l2\" d=\"M140 33A71 71 0 0 1 175.5 42.5\"/><text class=\"tb\" x=\"166.7\" y=\"31.7\" font-size=\"11\" text-anchor=\"middle\">30°</text><text class=\"t\" x=\"154\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">welcome</text><path class=\"l\" d=\"M238 105L239 128L238 152L250 152M267.7 76.3L261.1 92L245 116\"/><path class=\"f\" d=\"M263.5 70.1L233.8 99.8A6 6 0 0 0 242.2 108.2L271.9 78.5A6 6 0 0 0 263.5 70.1Z\"/><circle class=\"f\" cx=\"281.7\" cy=\"62.3\" r=\"8\"/><path class=\"d\" d=\"M238 98L238 34\"/><path class=\"l2\" d=\"M238 33A71 71 0 0 1 288.2 53.8\"/><text class=\"tb\" x=\"274.6\" y=\"35.1\" font-size=\"11\" text-anchor=\"middle\">45°</text><text class=\"t\" x=\"252\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">thanks, sorry</text><path class=\"l2\" d=\"M8 152L312 152\"/></svg>"
+   }
+  },
+  {
+   "title": "Clean a room in the right order",
+   "goal": "After this lesson you can clean a hotel room so that nothing is forgotten and no germs travel.",
+   "minutes": 9,
+   "text": [
+    "You clean many rooms in one shift. The time is enough only with a fixed order: from top to bottom, from the back of the room to the door, once around. Dust falls down, so the floor comes last.",
+    "Cloths have colours. Hospitals and many cleaning firms in the UK use red for toilets and bathrooms, blue for general areas, green for kitchens and yellow for isolation rooms. A cloth from the toilet never touches a drinking glass. Your hotel may have other colours, so read the chart.",
+    "Things of the guest stay where they are. You may fold a shirt from the chair, but you never open bags or drawers. If a stranger says \"This is my room, please open\", you send him kindly to the reception.",
+    "At the end look from the door with the eyes of the guest: hair in the bath, finger marks on the mirror, dead bulbs, smell."
+   ],
+   "steps": [
+    "Knock, say \"Housekeeping\", wait, knock again, open slowly.",
+    "Open curtains and window, take out rubbish, glasses and used towels.",
+    "Spray the bathroom now, the cleaner needs time to work.",
+    "Strip and make the bed.",
+    "Dust from top to bottom, once around the room.",
+    "Clean mirror, basin and shower, the toilet last. New towels, soap, paper.",
+    "Vacuum from the window to the door. Look back once, report faults."
+   ],
+   "safety": "Never put your hand into a rubbish bag, there can be glass or needles in it. Hold the bag away from your legs. Use a step stool, never the edge of the bath.",
+   "words": [
+    [
+     "Do not disturb",
+     "Pareshan na karein"
+    ],
+    [
+     "Dust",
+     "Dhool"
+    ],
+    [
+     "Linen",
+     "Chadar, takiye ke cover, tauliye"
+    ],
+    [
+     "Checkout room",
+     "Guest chala gaya, poora kamra saaf karna"
+    ],
+    [
+     "Lost property",
+     "Guest ka bhoola hua saamaan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is cleaned last in the bedroom?",
+     "a": [
+      "The floor",
+      "The desk",
+      "The mirror"
+     ],
+     "why": "Dust and crumbs from above fall down. If you begin with the floor, you clean it twice."
+    },
+    {
+     "q": "A man without a key wants you to open a room. What do you do?",
+     "a": [
+      "Send him kindly to the reception",
+      "Open it, if he looks like a guest",
+      "Ask his first name and then open"
+     ],
+     "why": "Only the reception can check who he is. This protects the guest and you."
+    },
+    {
+     "q": "Why do you spray the bathroom before you make the bed?",
+     "a": [
+      "The cleaner needs time to work",
+      "The room gets a fresher smell",
+      "The bathroom must stay wet"
+     ],
+     "why": "Read the time on the label. Then you wipe instead of scrubbing."
+    }
+   ],
+   "try": "Clean your own room in this order: top to bottom, back to door, once around. Take the time. Look back from the door and note what you forgot.",
+   "drawing": {
+    "alt": "Plan of a hotel room with the order of work: 1 air and rubbish, 2 spray the bathroom, 3 make the bed, 4 dust once around, 5 clean the bathroom, 6 floor from the window to the door.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"10\" y=\"14\" width=\"176\" height=\"140\" rx=\"2\"/><rect class=\"a\" x=\"7\" y=\"46\" width=\"6\" height=\"62\"/><path class=\"l\" d=\"M186 148H156M122 14V76H146M170 76H186\"/><path class=\"d\" d=\"M156 148A31 31 0 0 1 186 117\"/><rect class=\"f\" x=\"40\" y=\"16\" width=\"58\" height=\"60\" rx=\"4\"/><rect class=\"f\" x=\"46\" y=\"137\" width=\"56\" height=\"16\"/><ellipse class=\"l2\" cx=\"177\" cy=\"27\" rx=\"6\" ry=\"8\"/><path class=\"l2\" d=\"M126 18h18v10h-18ZM158 48h26v26h-26ZM45 20h22v12h-22ZM71 20h22v12h-22Z\"/><path class=\"a\" d=\"M38 106.5L136.5 106.5L136.5 110.5L146 104L136.5 97.5L136.5 101.5L38 101.5Z\"/><text class=\"tb\" x=\"24\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">1</text><text class=\"tb\" x=\"140\" y=\"52\" font-size=\"11\" text-anchor=\"middle\">2, 5</text><text class=\"tb\" x=\"69\" y=\"60\" font-size=\"11\" text-anchor=\"middle\">3</text><text class=\"tb\" x=\"74\" y=\"149\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"tb\" x=\"30\" y=\"97\" font-size=\"11\" text-anchor=\"middle\">6</text><text class=\"t\" x=\"198\" y=\"32\" font-size=\"11\">1 air, rubbish</text><text class=\"t\" x=\"198\" y=\"54\" font-size=\"11\">2 spray bathroom</text><text class=\"t\" x=\"198\" y=\"76\" font-size=\"11\">3 make the bed</text><text class=\"t\" x=\"198\" y=\"98\" font-size=\"11\">4 dust, once round</text><text class=\"t\" x=\"198\" y=\"120\" font-size=\"11\">5 clean bathroom</text><text class=\"t\" x=\"198\" y=\"142\" font-size=\"11\">6 floor to the door</text><text class=\"t\" x=\"8\" y=\"170\" font-size=\"11\">window</text><text class=\"t\" x=\"186\" y=\"170\" font-size=\"11\" text-anchor=\"end\">door</text></svg>"
+   }
+  },
+  {
+   "title": "Make a bed with hospital corners",
+   "goal": "After this lesson you can make a smooth bed with tight corners in a few minutes.",
+   "minutes": 9,
+   "text": [
+    "A good bed is white, tight and without one hair. The corner is the secret. Lay the sheet so that it hangs down equally on all sides, and tuck in the foot end. Take the side edge about 30 cm from the corner and lift it onto the mattress: a fold of 45 degrees appears. Tuck in the piece that still hangs down. Let the lifted part fall and tuck it in too. This corner stays flat all night.",
+    "Finish one side of the bed first, then go to the other side. That saves many steps in every shift. Bend your knees, not your back.",
+    "Look before you make the bed. Small blood spots on the sheet and small brown spots on mattress or furniture can be signs of bed bugs (NHS). Then do not make the bed: touch nothing more, close the room and call the supervisor."
+   ],
+   "steps": [
+    "Take off the bed linen layer by layer. Look for phone, glasses, money.",
+    "Check mattress and pillows: stains, hair, bed bugs.",
+    "Lay the sheet, the middle fold on the middle of the bed.",
+    "Tuck in head and foot, then fold the four corners.",
+    "Lay the duvet, the same length on both sides, smooth from the middle.",
+    "Put the pillows with the closed side of the cover to the door.",
+    "Look along the bed from the foot end and pull out the last wrinkles."
+   ],
+   "safety": "Carry used linen in a bag, not against your body, and do not shake it, because dust and germs fly. Linen with blood or vomit goes into its own bag, with gloves. Lift a mattress with two people.",
+   "words": [
+    [
+     "Bed sheet",
+     "Chadar"
+    ],
+    [
+     "Duvet",
+     "Razai"
+    ],
+    [
+     "Pillow case",
+     "Takiye ka cover"
+    ],
+    [
+     "Tuck in",
+     "Gadde ke neeche dabana"
+    ],
+    [
+     "Bed bug",
+     "Khatmal"
+    ],
+    [
+     "Wrinkle",
+     "Silvat"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which angle has the fold of a hospital corner?",
+     "a": [
+      "45 degrees",
+      "15 degrees",
+      "80 degrees"
+     ],
+     "why": "It comes by itself when you lift the edge about 30 cm from the corner."
+    },
+    {
+     "q": "You see blood spots on the sheet and brown dots on the mattress. What now?",
+     "a": [
+      "Close the room and call the supervisor",
+      "Turn the mattress and make the bed",
+      "Use some perfume and open the window"
+     ],
+     "why": "Bed bugs travel in linen and on trolleys to the next room."
+    },
+    {
+     "q": "Why do you finish one side of the bed first?",
+     "a": [
+      "It saves steps in every room",
+      "It keeps the sheet cleaner",
+      "It makes the bed look wider"
+     ],
+     "why": "One walk around the bed is enough. With many rooms this is a long way."
+    }
+   ],
+   "try": "Make the four corners of your own bed as in the drawing. Look at them again tomorrow morning: do they still hold?",
+   "drawing": {
+    "alt": "Three steps of the corner, seen from the side: the sheet hangs down, the edge is lifted to a fold of 45 degrees, then the corner falls and is tucked in.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M6 112H94V124H6ZM112 112H200V124H112ZM218 112H306V124H218Z\"/><rect class=\"f\" x=\"6\" y=\"74\" width=\"88\" height=\"50\"/><path class=\"d\" d=\"M6 108H94\"/><path class=\"l2\" d=\"M112 74V108H150\"/><path class=\"f\" d=\"M112 74L200 74L150 24L112 24Z\"/><rect class=\"f\" x=\"150\" y=\"74\" width=\"50\" height=\"50\"/><path class=\"l2\" d=\"M170 74A30 30 0 0 1 179 53\"/><text class=\"tb\" x=\"155\" y=\"67\" font-size=\"11\" text-anchor=\"middle\">45°</text><path class=\"a\" d=\"M127.5 68L127.5 43.5L131.5 43.5L125 34L118.5 43.5L122.5 43.5L122.5 68Z\"/><rect class=\"f\" x=\"218\" y=\"74\" width=\"88\" height=\"34\"/><path class=\"l\" d=\"M306 74L272 108\"/><path class=\"a\" d=\"M244.5 140L244.5 125.5L248.5 125.5L242 116L235.5 125.5L239.5 125.5L239.5 140Z\"/><text class=\"tb\" x=\"8\" y=\"14\" font-size=\"11\">Side of the bed, foot end on the right</text><text class=\"t\" x=\"50\" y=\"140\" font-size=\"11\" text-anchor=\"middle\">1 side hangs</text><text class=\"t\" x=\"154\" y=\"140\" font-size=\"11\" text-anchor=\"middle\">2 lift and fold</text><text class=\"t\" x=\"282\" y=\"140\" font-size=\"11\" text-anchor=\"middle\">3 tuck in</text><text class=\"t\" x=\"8\" y=\"170\" font-size=\"11\">Lift the edge about 30 cm from the corner.</text></svg>"
+   }
+  },
+  {
+   "title": "Chemicals, water and hidden dangers",
+   "goal": "After this lesson you can use cleaning products in the right strength and see dangers that a guest does not see.",
+   "minutes": 9,
+   "text": [
+    "Strong products burn skin and eyes. So read the label first: what is it for, how much, how long, which gloves? More is not better. Too much leaves marks and costs money.",
+    "The strength is written as a ratio. 1:50 means one part product for 50 parts water, so 20 ml for each litre. A bucket with 5 litres needs 100 ml. Water first, then the product, so that nothing splashes into your face.",
+    "Never mix products. Bleach with an acid, for example a toilet descaler, gives poisonous chlorine gas (HSE). Never fill chemicals into drinking bottles, and put a label on every spray bottle.",
+    "Water can be dangerous too. Legionella germs grow in warm, standing water, and people breathe them in with the fine drops of a shower. British rules (HSE): hot water is stored at 60 °C or more, cold water stays below 20 °C, showers and taps that are little used are flushed at least once a week."
+   ],
+   "steps": [
+    "Read the label: use, amount, time, danger signs.",
+    "Put on gloves, for strong products also glasses. Open the window.",
+    "Fill the bucket with cool water, then measure the product.",
+    "Put the product on cloth or surface, not into the air.",
+    "Wait as long as the label says.",
+    "Wipe, rinse, dry. Marble and some metals do not like acid.",
+    "Close the bottles, wash your hands, use hand cream."
+   ],
+   "safety": "Product in the eye: rinse at once with clean, gently running water for at least 20 minutes and hold the eyelid open (NHS). Call for help and show the label to the doctor.",
+   "words": [
+    [
+     "Bleach",
+     "Safed karne wala tez chemical"
+    ],
+    [
+     "Acid",
+     "Tezaab"
+    ],
+    [
+     "Ratio",
+     "Anupaat"
+    ],
+    [
+     "Label",
+     "Bottle par likhi jaankari"
+    ],
+    [
+     "Flush",
+     "Nal khol kar paani bahana"
+    ],
+    [
+     "Ventilate",
+     "Taazi hawa aane dena"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The label says 1:50. How much product for 5 litres of water?",
+     "a": [
+      "100 ml",
+      "50 ml",
+      "250 ml"
+     ],
+     "why": "20 ml for each litre, and 5 × 20 = 100 ml."
+    },
+    {
+     "q": "There is bleach in the toilet, and it is still yellow. What do you do?",
+     "a": [
+      "Flush, open the window, ask the supervisor",
+      "Add an acid descaler and wait a little",
+      "Add more bleach and close the door"
+     ],
+     "why": "Bleach and acid together make a gas that burns the lungs."
+    },
+    {
+     "q": "A room was empty for two weeks. What about the shower?",
+     "a": [
+      "Let the water run and write it down",
+      "Cover the shower with a clean towel",
+      "Close the bathroom door very tightly"
+     ],
+     "why": "Warm standing water is where legionella grows. Flush weekly, also in empty rooms."
+    }
+   ],
+   "try": "Take a measuring cup and plain water. Pour 20 ml into 1 litre: this is 1:50. Do the same for 1:20 (50 ml) and 1:100 (10 ml).",
+   "drawing": {
+    "alt": "Left: a bucket with 5 litres of water and a cup with 100 ml of product, ratio 1 to 50. Right: bleach and acid together give a poisonous gas.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M16 58Q52 20 88 58\"/><path class=\"f\" d=\"M16 58H88L80 124H24Z\"/><path class=\"l2\" d=\"M20 72q4 3 8 0q4 -3 8 0q4 3 8 0q4 -3 8 0q4 3 8 0q4 -3 8 0q4 3 8 0q4 -3 8 0\"/><text class=\"t\" x=\"52\" y=\"100\" font-size=\"11\" text-anchor=\"middle\">5 litres</text><path class=\"f\" d=\"M104 90H132L129 124H107Z\"/><path class=\"a\" d=\"M106 106H131L129 123H107Z\"/><path class=\"f\" d=\"M192 60V48H202V60Q214 64 214 76V124H180V76Q180 64 192 60Z\"/><path class=\"f\" d=\"M272 60V48H282V60Q294 64 294 76V124H260V76Q260 64 272 60Z\"/><path class=\"w\" d=\"M212 42Q202 42 204 34Q206 27 215 28Q220 18 232 21Q244 15 252 24Q266 21 268 32Q272 42 260 42Z\"/><path class=\"l\" d=\"M230 94H244M237 87V101\"/><text class=\"tb\" x=\"8\" y=\"14\" font-size=\"11\">1:50</text><text class=\"t\" x=\"118\" y=\"142\" font-size=\"11\" text-anchor=\"middle\">100 ml</text><text class=\"t\" x=\"8\" y=\"168\" font-size=\"11\">water first, then product</text><text class=\"t\" x=\"197\" y=\"142\" font-size=\"11\" text-anchor=\"middle\">bleach</text><text class=\"t\" x=\"277\" y=\"142\" font-size=\"11\" text-anchor=\"middle\">acid</text><text class=\"tb\" x=\"312\" y=\"168\" font-size=\"11\" text-anchor=\"end\">never: poison gas</text></svg>"
+   }
+  },
+  {
+   "title": "Lay a table",
+   "goal": "After this lesson you can lay a table for three courses in straight lines, and a simple Japanese place.",
+   "minutes": 9,
+   "text": [
+    "The guest sees the table before the food. One place, called a cover, needs about 60 cm of width, so that elbows do not touch. Put the plate or the folded napkin in the middle first. Plate and cutlery end about 2 cm before the edge of the table.",
+    "Forks lie on the left. Knives lie on the right, the sharp edge to the plate, and the soup spoon beside them. Guests eat from outside to inside, so the first course lies outside. Dessert spoon and fork lie above the plate. The bread plate stands on the left, the water glass above the tip of the knife, the wine glass beside it.",
+    "In Japan the chopsticks lie in front, with the tips to the left. Rice stands in front on the left, soup on the right. Never put chopsticks upright into the rice, this belongs to a funeral.",
+    "Hold cutlery at the handle and glasses at the stem. Never touch the rim."
+   ],
+   "steps": [
+    "Does the table stand still? Wipe it and lay the cloth, equal on all sides.",
+    "Put the chairs in place to find the middle of each cover.",
+    "Plate or napkin first, then knives, spoon and forks.",
+    "Dessert cutlery above, bread plate left, glasses right.",
+    "Polish glasses and cutlery and hold them against the light.",
+    "Flowers and candles stay lower than the eyes of the guests.",
+    "Step back: are all lines straight?"
+   ],
+   "safety": "A glass with a crack goes into the bin at once, wrapped in paper. When you polish, hold the bowl and not only the foot, or the stem breaks in your hand. Take ice with a scoop, never with a glass.",
+   "words": [
+    [
+     "Cover",
+     "Ek guest ki jagah"
+    ],
+    [
+     "Cutlery",
+     "Chamach, kaanta, chhuri"
+    ],
+    [
+     "Napkin",
+     "Haath-muh pochhne ka kapda"
+    ],
+    [
+     "Stem",
+     "Glass ki patli dandi"
+    ],
+    [
+     "Rim",
+     "Glass ka kinara"
+    ],
+    [
+     "Chopsticks",
+     "Khane ki do patli lakdiyan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where do the forks lie?",
+     "a": [
+      "On the left of the plate",
+      "On the right of the plate",
+      "On the plate, in the napkin"
+     ],
+     "why": "Fork left, knife right. Only the dessert fork lies above."
+    },
+    {
+     "q": "How much width does one guest need?",
+     "a": [
+      "About 60 cm",
+      "About 40 cm",
+      "About 90 cm"
+     ],
+     "why": "Less is uncomfortable, more costs seats."
+    },
+    {
+     "q": "Where does the rice bowl stand in a Japanese setting?",
+     "a": [
+      "In front on the left",
+      "In front on the right",
+      "At the back on the right"
+     ],
+     "why": "Rice left, soup right, chopsticks in front of them."
+    }
+   ],
+   "try": "Lay a place at home for three courses, with paper cut-outs for missing pieces. Measure 60 cm and 2 cm with a ruler and take a photo from above.",
+   "drawing": {
+    "alt": "A place setting from above: two forks left, two knives and a soup spoon right, dessert cutlery above, bread plate left, water and wine glass on the upper right. Width 60 cm, 2 cm to the edge.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"f\" cx=\"160\" cy=\"86\" r=\"52\"/><circle class=\"l2\" cx=\"160\" cy=\"86\" r=\"36\"/><path class=\"l\" d=\"M98 138V82M93 60V74Q93 82 98 82Q103 82 103 74V60M98 60V78M82 138V82M77 60V74Q77 82 82 82Q87 82 87 74V60M82 60V78M252 138V84\"/><path class=\"f\" d=\"M224 102V56Q215 68 217 102Z\"/><path class=\"l\" d=\"M223 104V138\"/><path class=\"f\" d=\"M240 102V56Q231 68 233 102Z\"/><path class=\"l\" d=\"M239 104V138\"/><ellipse class=\"f\" cx=\"252\" cy=\"72\" rx=\"6\" ry=\"12\"/><path class=\"l\" d=\"M142 26H190M130 15H172M172 15Q172 11 178 11H190M172 15Q172 19 178 19H190M178 15H190\"/><ellipse class=\"f\" cx=\"134\" cy=\"26\" rx=\"8\" ry=\"4\"/><circle class=\"f\" cx=\"46\" cy=\"96\" r=\"24\"/><circle class=\"f\" cx=\"230\" cy=\"38\" r=\"12\"/><circle class=\"f\" cx=\"262\" cy=\"28\" r=\"11\"/><path class=\"l\" d=\"M14 147H292\"/><path class=\"l2\" d=\"M22 156V164M22 160H262M262 156V164M262 138H288\"/><text class=\"t\" x=\"46\" y=\"100\" font-size=\"11\" text-anchor=\"middle\">bread</text><text class=\"t\" x=\"160\" y=\"90\" font-size=\"11\" text-anchor=\"middle\">plate</text><text class=\"t\" x=\"213\" y=\"22\" font-size=\"11\" text-anchor=\"middle\">water</text><text class=\"t\" x=\"278\" y=\"32\" font-size=\"11\">wine</text><text class=\"t\" x=\"142\" y=\"175\" font-size=\"11\" text-anchor=\"middle\">60 cm</text><text class=\"t\" x=\"292\" y=\"142\" font-size=\"11\">2 cm</text></svg>"
+   }
+  },
+  {
+   "title": "Take the order and serve",
+   "goal": "After this lesson you can take an order without mistakes and serve a whole table at once.",
+   "minutes": 9,
+   "text": [
+    "Give every chair a number. Begin at a fixed point, for example the chair next to the door, and go clockwise. Write: 1 soup, 2 steak medium, 3 rice, no nuts. Then you serve without asking \"Who gets the fish?\"",
+    "Ask about allergies before you write the food. Repeat the whole order at the end. This costs ten seconds, a wrong plate costs twenty minutes.",
+    "Serving rules differ from house to house. A common one: plates come from the right and are cleared from the right, dishes that you offer come from the left. All guests of one table get their food together.",
+    "Carry two plates in the left hand and one in the right. Your thumb lies on the rim, never in the food. After two or three bites come back and ask: \"Is everything as you like it?\""
+   ],
+   "steps": [
+    "Greet the table and bring menu and water within a few minutes.",
+    "Say what is special today and what is sold out.",
+    "Ask: \"Does anybody have an allergy?\" Write it in large letters.",
+    "Write the order by seat number, with cooking level and side dish.",
+    "Repeat the order, take the menus, bring the missing cutlery.",
+    "Serve all plates together and say the name of each dish.",
+    "Clear the table only when all guests have finished."
+   ],
+   "safety": "Say \"Careful, the plate is hot\" and use a cloth. Never carry hot soup over the head of a guest or a child. On a tray the heavy glasses stand in the middle.",
+   "words": [
+    [
+     "Course",
+     "Khane ka ek daur"
+    ],
+    [
+     "Side dish",
+     "Saath mein diya jane wala khana"
+    ],
+    [
+     "Sold out",
+     "Khatam ho gaya"
+    ],
+    [
+     "Clear the table",
+     "Khaali plate uthana"
+    ],
+    [
+     "Well done",
+     "Steak poora paka hua"
+    ],
+    [
+     "Tray",
+     "Tray, khana le jane ki thaali"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the seat number good for?",
+     "a": [
+      "You serve without asking who gets what",
+      "You know which guest gives a good tip",
+      "You can bring the bill before the food"
+     ],
+     "why": "Any colleague can carry the plates to the right guest."
+    },
+    {
+     "q": "When do you ask about allergies?",
+     "a": [
+      "Before you write the food",
+      "When the food is on the table",
+      "Only when a guest looks ill"
+     ],
+     "why": "Then the kitchen can still change the dish."
+    },
+    {
+     "q": "Three guests have finished, one is still eating. What do you do?",
+     "a": [
+      "Wait until all have finished",
+      "Take the three plates away",
+      "Ask the last guest to hurry"
+     ],
+     "why": "Taking plates away puts pressure on the last guest. Clear when a guest asks for it."
+    }
+   ],
+   "try": "Play waiter at dinner today: number the seats, write the orders by number, repeat them, serve without one question.",
+   "drawing": {
+    "alt": "A table from above with four seats: number 1 next to the door, then clockwise. Beside it the order pad with one line for each seat and NO NUTS in large letters.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"60\" y=\"58\" width=\"80\" height=\"60\" rx=\"8\"/><circle class=\"l2\" cx=\"74\" cy=\"88\" r=\"7\"/><circle class=\"l2\" cx=\"100\" cy=\"71\" r=\"7\"/><circle class=\"l2\" cx=\"126\" cy=\"88\" r=\"7\"/><circle class=\"l2\" cx=\"100\" cy=\"105\" r=\"7\"/><circle class=\"f\" cx=\"38\" cy=\"88\" r=\"13\"/><text class=\"tb\" x=\"38\" y=\"92\" font-size=\"11\" text-anchor=\"middle\">1</text><circle class=\"f\" cx=\"100\" cy=\"38\" r=\"13\"/><text class=\"tb\" x=\"100\" y=\"42\" font-size=\"11\" text-anchor=\"middle\">2</text><circle class=\"f\" cx=\"162\" cy=\"88\" r=\"13\"/><text class=\"tb\" x=\"162\" y=\"92\" font-size=\"11\" text-anchor=\"middle\">3</text><circle class=\"f\" cx=\"100\" cy=\"138\" r=\"13\"/><text class=\"tb\" x=\"100\" y=\"142\" font-size=\"11\" text-anchor=\"middle\">4</text><path class=\"d\" d=\"M34 60A70 70 0 0 1 76 24\"/><path class=\"l2\" d=\"M69.5 22.5L77 23L72.5 29\"/><path class=\"w\" d=\"M8 112V146\"/><path class=\"l2\" d=\"M8 40V110M8 148V156\"/><path class=\"l\" d=\"M8 112L30 126\"/><text class=\"t\" x=\"12\" y=\"146\" font-size=\"11\">door</text><rect class=\"f\" x=\"200\" y=\"12\" width=\"112\" height=\"134\" rx=\"4\"/><path class=\"l2\" d=\"M210 40L302 40\"/><text class=\"tb\" x=\"210\" y=\"32\" font-size=\"11\">Table 5</text><text class=\"t\" x=\"210\" y=\"60\" font-size=\"11\">1 soup</text><text class=\"t\" x=\"210\" y=\"82\" font-size=\"11\">2 steak, medium</text><text class=\"t\" x=\"210\" y=\"104\" font-size=\"11\">3 rice</text><text class=\"t\" x=\"210\" y=\"126\" font-size=\"11\">4 fish, salad</text><text class=\"tb\" x=\"246\" y=\"104\" font-size=\"11\">NO NUTS</text><text class=\"t\" x=\"8\" y=\"172\" font-size=\"11\">Seat 1 is next to the door, then clockwise.</text></svg>"
+   }
+  },
+  {
+   "title": "Drinks: wine, coffee and the law",
+   "goal": "After this lesson you can pour drinks correctly and know when you must not serve alcohol.",
+   "minutes": 9,
+   "text": [
+    "Carry glasses on a tray, hold them at the stem and put them down from the right. Red wine fills about one third of the glass, white wine half, sparkling wine three quarters. Good temperatures: sparkling 6 to 8 °C, white 8 to 12 °C, red 14 to 18 °C.",
+    "Coffee: a classic espresso has about 25 ml and runs for about 25 seconds. Too fast: grind finer. Too slow: grind coarser.",
+    "In the UK wine by the glass is sold in 125 or 175 ml or multiples, whisky, gin, rum and vodka in 25 or 35 ml. A bottle of 750 ml gives six glasses of 125 ml.",
+    "Alcohol has an age limit: 18 in the UK, 20 in Japan, in Germany 16 for beer and wine and 18 for spirits. If you are not sure, ask for an identity card. In some countries and houses no alcohol is served at all."
+   ],
+   "steps": [
+    "Show the label and say name and year of the wine.",
+    "Cut the foil below the lip of the bottle and wipe the top.",
+    "Turn the corkscrew into the middle of the cork.",
+    "Pull slowly, the last part by hand, without a loud noise.",
+    "Pour a small taste for the guest who ordered and wait for a nod.",
+    "Serve the others first, then this guest. Turn the bottle to stop the last drop.",
+    "Put white wine into the cooler, leave red wine on the table."
+   ],
+   "safety": "Sparkling wine has high pressure. Keep a hand on the cork all the time, point the bottle away from people, and turn the bottle, not the cork. A guest who has had too much gets water, no more alcohol, and you call the manager.",
+   "words": [
+    [
+     "Corkscrew",
+     "Cork kholne ka pech"
+    ],
+    [
+     "Spirits",
+     "Tez sharab, jaise whisky, vodka"
+    ],
+    [
+     "Sparkling",
+     "Bulbule wali"
+    ],
+    [
+     "Grind",
+     "Peesna"
+    ],
+    [
+     "Identity card",
+     "Pehchaan patra"
+    ],
+    [
+     "Age limit",
+     "Umar ki seema"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How many glasses of 125 ml does a bottle of 750 ml give?",
+     "a": [
+      "6",
+      "5",
+      "8"
+     ],
+     "why": "750 ÷ 125 = 6. With 175 ml it is only 4 full glasses."
+    },
+    {
+     "q": "The espresso runs through in 10 seconds. What do you change?",
+     "a": [
+      "Grind the coffee finer",
+      "Grind the coffee coarser",
+      "Take a larger cup"
+     ],
+     "why": "Finer coffee holds the water longer, and the taste gets full."
+    },
+    {
+     "q": "A guest in Tokyo wants beer and looks very young. What do you do?",
+     "a": [
+      "Ask for the age: the limit is 20",
+      "Serve it: the limit there is 18",
+      "Serve it, if the parents agree"
+     ],
+     "why": "In Japan the limit for alcohol is 20, also with parents at the table."
+    }
+   ],
+   "try": "Fill three glasses with water: one third, half, three quarters. Carry them on a flat tray through your home. Then pour 125 ml by eye and measure it.",
+   "drawing": {
+    "alt": "Three glasses: red wine one third full, 14 to 18 °C, white wine half full, 8 to 12 °C, sparkling wine three quarters full, 6 to 8 °C.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"14\" font-size=\"11\">How full and how cold</text><path class=\"a\" d=\"M33.8 78Q37.2 100 58 100Q78.8 100 82.2 78Z\"/><path class=\"l\" d=\"M38 34Q22 100 58 100Q94 100 78 34ZM58 100V138M41 138H75\"/><path class=\"a\" d=\"M141.7 70Q141.6 100 160 100Q178.4 100 178.3 70Z\"/><path class=\"l\" d=\"M145 40Q134 100 160 100Q186 100 175 40ZM160 100V138M143 138H177\"/><path class=\"a\" d=\"M252.2 48Q250.7 108 262 108Q273.3 108 271.8 48Z\"/><path class=\"l\" d=\"M253 28Q249 108 262 108Q275 108 271 28ZM262 108V138M245 138H279\"/><text class=\"tb\" x=\"58\" y=\"156\" font-size=\"11\" text-anchor=\"middle\">red: one third</text><text class=\"t\" x=\"58\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">14 to 18 °C</text><text class=\"tb\" x=\"160\" y=\"156\" font-size=\"11\" text-anchor=\"middle\">white: half</text><text class=\"t\" x=\"160\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">8 to 12 °C</text><text class=\"tb\" x=\"262\" y=\"156\" font-size=\"11\" text-anchor=\"middle\">sparkling: 3/4</text><text class=\"t\" x=\"262\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">6 to 8 °C</text></svg>"
+   }
+  },
+  {
+   "title": "Allergies and the breakfast buffet",
+   "goal": "After this lesson you can keep a buffet safe and answer questions about allergens.",
+   "minutes": 9,
+   "text": [
+    "A buffet is a race against germs. In the UK hot food must stay at 63 °C or more. It may stand below this for up to 2 hours. Then you cool it quickly to 8 °C or throw it away (FSA). Cold food stays at 8 °C or colder. Once it may stand warmer for up to 4 hours. What guests have touched goes into the bin. Write the starting time on a small card.",
+    "Never put fresh scrambled eggs on old ones, because the old rest stays warm for hours. Bring a clean new container. Every dish has its own spoon, or the spoon for the cheese ends up in the nuts.",
+    "Allergies can kill. The British food agency FSA says: give the wish to the kitchen in writing, never guess, mark the finished dish and confirm it at the table: \"Here is the pasta with no milk.\"",
+    "On a buffet each dish needs its own card with its allergens. One sign for the whole buffet is not enough."
+   ],
+   "steps": [
+    "Switch on the hot plates early and check the fridge counter.",
+    "Set plates at the beginning of the line, cutlery at the end.",
+    "Put a card with name and allergens at every dish.",
+    "Bring out cold food first, hot food last, and write down the time.",
+    "Measure hot and cold food with a clean probe, write the values down.",
+    "Change spoon and container when you refill.",
+    "At the end throw away what stood too long."
+   ],
+   "safety": "Swollen lips, trouble breathing or sudden weakness after eating: call the emergency number at once, let the guest lie down, ask for the adrenaline pen and stay (NHS). If breathing is hard, the guest may sit up slowly.",
+   "words": [
+    [
+     "Allergy",
+     "Kisi cheez se sharir ka bura reaction"
+    ],
+    [
+     "Hot plate",
+     "Khana garam rakhne ki machine"
+    ],
+    [
+     "Container",
+     "Bartan"
+    ],
+    [
+     "Refill",
+     "Dobara bharna"
+    ],
+    [
+     "Nuts",
+     "Akhrot, kaju, badam"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The hot plate fails at 08:00 and the eggs are at 50 °C. How long may they stay out (UK)?",
+     "a": [
+      "Until 10:00, then they go into the bin",
+      "Until 12:00, if they still smell good",
+      "As long as guests are still eating"
+     ],
+     "why": "Hot food may stand below 63 °C for up to 2 hours. Eggs from a buffet are not used again."
+    },
+    {
+     "q": "\"Is there sesame in the bread?\" You are not sure. What do you say?",
+     "a": [
+      "\"I will ask the kitchen and come back.\"",
+      "\"I think not. You can eat it safely.\"",
+      "\"Only a little. It will be no problem.\""
+     ],
+     "why": "Never guess. A wrong yes can cost a life."
+    },
+    {
+     "q": "The bowl of yoghurt is nearly empty. What is right?",
+     "a": [
+      "Bring a clean bowl with fresh yoghurt",
+      "Pour fresh yoghurt on top of the rest",
+      "Mix the rest with fruit and leave it"
+     ],
+     "why": "The rest at the bottom has been warm the longest."
+    }
+   ],
+   "try": "Give one dish at home a card with name, allergens and the time when it came to the table. After the meal check how long it stood.",
+   "drawing": {
+    "alt": "Two time lines. Hot food below 63 °C may stay out for up to 2 hours, cold food above 8 °C for up to 4 hours. After that it is too long.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Hours on the buffet, rule of the UK</text><text class=\"t\" x=\"92\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">0</text><text class=\"t\" x=\"136\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">1</text><text class=\"t\" x=\"180\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">2</text><text class=\"t\" x=\"224\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">3</text><text class=\"t\" x=\"268\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"t\" x=\"312\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">5</text><path class=\"l2\" d=\"M92 46H312M92 43V49M136 43V49M180 43V49M224 43V49M268 43V49M312 43V49\"/><text class=\"tb\" x=\"8\" y=\"74\" font-size=\"11\">Hot food</text><text class=\"t\" x=\"8\" y=\"89\" font-size=\"11\">below 63 °C</text><rect class=\"a\" x=\"92\" y=\"74\" width=\"88\" height=\"14\"/><rect class=\"w\" x=\"180\" y=\"74\" width=\"132\" height=\"14\"/><text class=\"t\" x=\"92\" y=\"68\" font-size=\"11\">up to 2 hours</text><text class=\"t\" x=\"312\" y=\"68\" font-size=\"11\" text-anchor=\"end\">too long</text><text class=\"tb\" x=\"8\" y=\"126\" font-size=\"11\">Cold food</text><text class=\"t\" x=\"8\" y=\"141\" font-size=\"11\">above 8 °C</text><rect class=\"a\" x=\"92\" y=\"126\" width=\"176\" height=\"14\"/><rect class=\"w\" x=\"268\" y=\"126\" width=\"44\" height=\"14\"/><text class=\"t\" x=\"92\" y=\"120\" font-size=\"11\">up to 4 hours</text><text class=\"t\" x=\"312\" y=\"120\" font-size=\"11\" text-anchor=\"end\">too long</text><text class=\"t\" x=\"8\" y=\"168\" font-size=\"11\">Write the starting time on a card.</text></svg>"
+   }
+  },
+  {
+   "title": "Front desk: check-in, phone, payment",
+   "goal": "After this lesson you can check in a guest, answer the phone and take a payment correctly.",
+   "minutes": 9,
+   "text": [
+    "Check-in has a fixed order: greet, find the booking, see the passport, fill in the form, take the payment, explain breakfast and emergency exit, give the key. Write the room number on the key folder and point to it. Do not say it aloud, strangers can listen.",
+    "Many countries want data about foreign guests. Japanese hotels ask foreign guests without an address in Japan for the passport and keep a copy. Explain it kindly: \"It is the law here.\"",
+    "On the phone: answer before the fourth ring. Say good morning, the name of the hotel, your name and \"How may I help you?\" Repeat names letter by letter and dates with the weekday.",
+    "Cards: the guest types the PIN and you look away. The three digits on the back of a card may never be stored after the payment, this is a rule of the card industry (PCI). Never write card numbers on paper."
+   ],
+   "steps": [
+    "\"Good afternoon, welcome. Do you have a booking?\"",
+    "\"May I see your passport, please?\" Compare name and photo.",
+    "\"You stay for two nights until Friday, with breakfast. Is this right?\"",
+    "\"How would you like to pay?\"",
+    "\"This is your room, the lift is on the left.\" Point to the number.",
+    "\"Breakfast is from seven to ten. The emergency plan is on your door.\"",
+    "\"Do you need help with your luggage? Enjoy your stay.\""
+   ],
+   "safety": "If a caller says that he is from the bank, the computer service or the head office and wants a password, a code or gift cards, hang up and ask your manager. This is a common trick against hotels.",
+   "words": [
+    [
+     "Booking",
+     "Pehle se liya hua kamra"
+    ],
+    [
+     "Emergency exit",
+     "Aapatkaal mein bahar jane ka raasta"
+    ],
+    [
+     "Receipt",
+     "Raseed"
+    ],
+    [
+     "Message",
+     "Sandesh"
+    ],
+    [
+     "Lift",
+     "Lift, elevator"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A caller asks: \"Is my friend in room 12?\" What do you say?",
+     "a": [
+      "\"I cannot say, but I can take a message.\"",
+      "\"Yes, he came back about an hour ago.\"",
+      "\"No, he is out. Please call again later.\""
+     ],
+     "why": "Every answer about a guest can put him or her in danger."
+    },
+    {
+     "q": "Why do you not say the room number aloud?",
+     "a": [
+      "Strangers in the lobby can hear it",
+      "The guest may forget the number",
+      "The number can still be changed"
+     ],
+     "why": "Somebody could follow the guest or try the door."
+    },
+    {
+     "q": "What may you do with the three digits on the back of a card after the payment?",
+     "a": [
+      "Nothing, they may not be stored",
+      "Write them on the booking form",
+      "Keep them in a locked drawer"
+     ],
+     "why": "With number and code together a thief can shop online."
+    }
+   ],
+   "try": "Learn to spell your name with the international alphabet: Alfa, Bravo, Charlie. Then let a friend call you and take a booking with dates and weekdays."
+  },
+  {
+   "title": "Complaints, emergencies and your first job",
+   "goal": "After this lesson you can calm an angry guest, act in a fire and start your first job well.",
+   "minutes": 10,
+   "text": [
+    "A complaint is a present: the guest still speaks with you. Five steps: listen to the end, say sorry, solve, thank, write it down. Say sorry for the trouble, also when it is not your mistake. Do not explain why it happened. Say what you do now and by when, then check that it was really done.",
+    "Fire: raise the alarm, close the doors, lead guests to the stairs, never use the lift, go to the meeting point and count. Nobody goes back for luggage. Learn on the first day: two ways out from every floor, fire extinguishers, meeting point.",
+    "Your first job: get the contract before the flight, in a language that you understand: place, hours, pay, free days, costs for room and food. Keep your passport yourself. Leave copies of all papers with your family. In the first weeks write everything down and ask twice, it is better than one wrong guess."
+   ],
+   "steps": [
+    "Stop, turn to the guest and listen without a \"but\".",
+    "Say: \"I am sorry. That is not how it should be.\"",
+    "Ask one question to understand the problem.",
+    "Offer a solution with a time: \"The technician comes in ten minutes.\"",
+    "You cannot decide it? Call your manager, do not send the guest away.",
+    "Go back and ask: \"Is everything fine now?\"",
+    "Write room, time, problem and solution for the next shift."
+   ],
+   "safety": "Smoke rises, so stay low. Feel a door with the back of your hand. If it is hot, leave it closed. Fight a fire only if it is small, you are trained and the way out behind you is free.",
+   "words": [
+    [
+     "Complaint",
+     "Shikayat"
+    ],
+    [
+     "Meeting point",
+     "Aag lagne par ikattha hone ki jagah"
+    ],
+    [
+     "Contract",
+     "Kaam ka likhit samjhauta"
+    ],
+    [
+     "Fire extinguisher",
+     "Aag bujhane ka cylinder"
+    ],
+    [
+     "Supervisor",
+     "Aapke kaam ka zimmedaar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A guest shouts: \"The room is cold!\" What is your first sentence?",
+     "a": [
+      "\"I am sorry. I will help you now.\"",
+      "\"The heating was fine this morning.\"",
+      "\"No other guest has complained.\""
+     ],
+     "why": "First the feeling, then the solution. An excuse makes the guest louder."
+    },
+    {
+     "q": "The fire alarm rings. How do the guests go down?",
+     "a": [
+      "By the stairs",
+      "By the guest lift",
+      "By the service lift"
+     ],
+     "why": "A lift can stop between two floors and fill with smoke."
+    },
+    {
+     "q": "You have solved a problem. What comes next?",
+     "a": [
+      "Ask the guest again and write it down",
+      "Forget it, because the problem is over",
+      "Tell the guests in the lobby about it"
+     ],
+     "why": "Then the next shift knows it too, and the guest feels taken seriously."
+    }
+   ],
+   "try": "Find the emergency plan in a public building near you, for example a station or a shopping centre. Find both ways out and the meeting point.",
+   "drawing": {
+    "alt": "Plan of a hotel floor: from the room two ways lead along the corridor to two different stairs. The lift is not used. Outside is the meeting point.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"10\" y=\"16\" width=\"300\" height=\"126\" rx=\"2\"/><path class=\"l2\" d=\"M10 62H310M62 98H258M62 16V62M111 16V62M160 16V62M209 16V62M258 16V62M62 98V142M111 98V142M160 98V142M209 98V142M258 98V142\"/><path class=\"l2\" d=\"M14 112h44M14 119h44M14 126h44M14 133h44M262 112h44M262 119h44M262 126h44M262 133h44\"/><path class=\"l\" d=\"M124 48V80H36V106M30 98L36 107L42 98\"/><path class=\"d\" d=\"M128 80H284V104\"/><path class=\"l2\" d=\"M278 98L284 107L290 98\"/><circle class=\"w\" cx=\"124\" cy=\"40\" r=\"5\"/><text class=\"t\" x=\"134\" y=\"44\" font-size=\"11\">you</text><text class=\"tb\" x=\"184.5\" y=\"124\" font-size=\"11\" text-anchor=\"middle\">no lift</text><text class=\"t\" x=\"36\" y=\"157\" font-size=\"11\" text-anchor=\"middle\">stairs</text><text class=\"t\" x=\"284\" y=\"157\" font-size=\"11\" text-anchor=\"middle\">stairs</text><text class=\"tb\" x=\"160\" y=\"157\" font-size=\"11\" text-anchor=\"middle\">two ways out</text><text class=\"t\" x=\"160\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">then to the meeting point outside</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why do you want to work in a hotel?",
+   "good": "A real experience with guests or service, joy in details, knowledge of shifts, and one fact about this house.",
+   "example": "At family weddings I was always the one who looked after the guests. I like to see a problem before the guest sees it. I read that many families stay in your hotel, and I speak Hindi, good English and some Japanese."
+  },
+  {
+   "q": "A guest shouts because the room is not ready. What do you do?",
+   "good": "Listen, say sorry, give a real time, offer something now (luggage, drink, seat), check with housekeeping, go back to the guest.",
+   "example": "I listen and say: I am sorry, you had a long trip. I take the luggage, offer a seat and a drink and call housekeeping. Then I tell the guest the real time, and I come back myself when the room is ready."
+  },
+  {
+   "q": "How do you clean a bathroom?",
+   "good": "Gloves, spray first, time to work, from top to bottom, own cloth for the toilet, toilet last, dry, look for hair, never mix products.",
+   "example": "I open the window, put on gloves and spray first, so that the cleaner can work. Then I clean mirror, basin and shower from top to bottom. The toilet comes last with its own cloth. At the end I dry everything and look for hair."
+  },
+  {
+   "q": "How do you recommend something without pushing the guest?",
+   "good": "Ask for the taste, offer two choices, describe them in a few words, say the price if it is higher, accept a no with a smile.",
+   "example": "I ask: do you prefer something light or something strong? Then I offer two dishes and say in one sentence how they taste. If the guest says no, I smile and say: of course, take your time."
+  },
+  {
+   "q": "A guest says: I am allergic to nuts. What happens next?",
+   "good": "Write it down in large letters, tell the kitchen, never guess, mark the plate, confirm at the table, know the emergency steps.",
+   "example": "I write it on the order in large letters and speak with the chef myself. I tell the guest which dishes are possible. When I serve, I say: here is your curry without nuts. If I am not sure, I say so and ask again."
+  },
+  {
+   "q": "You find 500 euros in a room after the guest has left. What do you do?",
+   "good": "Call the supervisor at once, count together, hand it in, write down room, date, time and amount. Never keep it, not even for a day.",
+   "example": "I leave it where it is and call my supervisor. We count it together and write down room, date, time and amount. Then it goes to lost property. My good name is worth more than any money."
+  },
+  {
+   "q": "Are you ready to work at weekends, on holidays and in split shifts?",
+   "good": "An honest yes with your limits, knowledge that service happens when others are free, a question about the plan and rest days.",
+   "example": "Yes. I know that hotels are full when others have holidays. I worked every weekend during my course. I only would like to know early which days I am free, so that I can rest and learn the language."
+  },
+  {
+   "q": "Your guests come from many cultures. What do you pay attention to?",
+   "good": "Ask, do not assume. Greeting, distance, food rules, names, prayer times. No jokes about religion or politics.",
+   "example": "I watch how a guest greets and do the same. I ask about food rules and do not guess them from the name. If I make a mistake, I say sorry and remember it. This way I learned a lot from guests."
+  }
+ ]
+}

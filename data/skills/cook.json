@@ -1,0 +1,942 @@
+{
+ "id": "cook",
+ "name": "Cook",
+ "group": "Care, food and land",
+ "line": "You prepare, cook and plate food for many guests, safely, on time and with the same quality every day.",
+ "why": "The travel council WTTC expects 91 million new jobs in travel and tourism by 2035 and says that hotels and restaurants could be short of 8.6 million workers [1]. In Germany cooks are on the official list of jobs with too few people [2]. Care homes, hospitals, schools, factories and ships need good cooks as well.",
+ "countries": [
+  "Germany",
+  "Australia",
+  "United Arab Emirates",
+  "Saudi Arabia"
+ ],
+ "start": "As a kitchen helper you can often start without a certificate, after a health check and a short hygiene course. A work visa as a cook usually needs finished training or proven years of experience. In India the food safety course FoSTaC and a craft or hotel management course are a good first step. Be careful with offers for Japan: it has given no new permits for its restaurant field since 13 April 2026, and the entry test is not held for the time being. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "WTTC: 91 million new travel and tourism jobs by 2035, shortage of 8.6 million in hospitality",
+   "https://wttc.org/news/wttc-report-shows-travel-and-tourism-set-to-support-91mn-new-jobs-by-2035"
+  ],
+  [
+   "German Federal Employment Agency: jobs with a shortage of skilled workers 2025, cooks included",
+   "https://www.arbeitsagentur.de/en/press/2026-32-specialists-remain-in-short-supply-immigration-continues-to-grow-in-importance"
+  ],
+  [
+   "Japan, Ministry of Agriculture (MAFF): restaurant field, no new certificates since 13 April 2026 (Japanese)",
+   "https://www.maff.go.jp/j/shokusan/gaisyoku/gaikokujinzai.html"
+  ],
+  [
+   "WHO: Five keys to safer food (5 to 60 °C, 2 hours, 70 °C)",
+   "https://cdn.who.int/media/docs/default-source/infographics-pdf/food-safety/five-keys-to-safer-food.pdf"
+  ],
+  [
+   "FSA: Cooking safely in your business (70 °C for 2 minutes, 75 °C for 30 seconds, hot food from 63 °C)",
+   "https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business"
+  ],
+  [
+   "FSA: Chilling food correctly in your business (8 °C, better 5 °C)",
+   "https://www.food.gov.uk/business-guidance/chilling-food-correctly-in-your-business"
+  ],
+  [
+   "FSA: Avoiding cross-contamination in your food business",
+   "https://www.food.gov.uk/business-guidance/avoiding-cross-contamination-in-your-food-business"
+  ],
+  [
+   "FSA: Fitness to work (48 hours)",
+   "https://www.food.gov.uk/business-guidance/fitness-to-work"
+  ],
+  [
+   "FSA: Safer food, better business, how to test a probe",
+   "https://www.food.gov.uk/sites/default/files/media/document/sfbb-management-02-prove-it_3.pdf"
+  ],
+  [
+   "FSA: Home food fact checker (rice, use by and best before)",
+   "https://www.food.gov.uk/safety-hygiene/home-food-fact-checker"
+  ],
+  [
+   "FSSAI, India: Guidance for the catering sector (65 °C, 5 °C, −18 °C, reheating to 75 °C)",
+   "https://www.fssai.gov.in/upload/uploadfiles/files/Guidance_Document_Catering_Sector_19_01_2018(4).pdf"
+  ],
+  [
+   "FSSAI, India: Inspection checklist (cooking and two-step cooling)",
+   "https://hygiene.fssai.gov.in/resources/sample_checklist.pdf"
+  ],
+  [
+   "Japan, Ministry of Health (MHLW): hygiene manual for large kitchens (Japanese)",
+   "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+  ],
+  [
+   "Food Standards Australia New Zealand: 5 °C, 60 °C and the 2 hour, 4 hour rule",
+   "https://www.foodstandards.gov.au/sites/default/files/2023-10/2hour4hour_Final.pdf"
+  ],
+  [
+   "FSA: Allergen guidance for food businesses (14 allergens)",
+   "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses"
+  ],
+  [
+   "Japan, Consumer Affairs Agency: 9 allergens that must be shown (Japanese)",
+   "https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261030_02.pdf"
+  ],
+  [
+   "NHS: Anaphylaxis, signs and first steps",
+   "https://www.nhs.uk/conditions/anaphylaxis/"
+  ],
+  [
+   "HSE: Knives in kitchens",
+   "https://www.hse.gov.uk/catering/knives.htm"
+  ],
+  [
+   "HSE: Cleaning fryers safely (cooling, 40 °C)",
+   "https://www.midlothian.gov.uk/download/downloads/id/275/cleaning_fryers_safely.pdf"
+  ],
+  [
+   "HSE: Cleaning and disinfecting, never mix bleach and acid",
+   "https://www.hse.gov.uk/food/occupational-health/disinfectants.htm"
+  ],
+  [
+   "London Fire Brigade: Pan fires",
+   "https://www.london-fire.gov.uk/safety/the-home/cooking/pan-fires/"
+  ],
+  [
+   "Dover District Council: Safe use of deep fat fryers (class F extinguisher, fire blanket)",
+   "https://www.dover.gov.uk/Port-Health-and-Public-Protection/Public-Protection/Food-Safety/Safe-use-of-deep-fat-fryers.aspx"
+  ],
+  [
+   "EU regulation 2017/2158: acrylamide, chips fried at 160 to 175 °C",
+   "https://www.legislation.gov.uk/eur/2017/2158"
+  ],
+  [
+   "NHS: Burns and scalds, treatment (20 minutes of cool water)",
+   "https://www.nhs.uk/conditions/burns-and-scalds/treatment/"
+  ],
+  [
+   "NHS: How to wash your hands (about 20 seconds)",
+   "https://www.nhs.uk/live-well/best-way-to-wash-your-hands/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "How a professional kitchen works",
+   "goal": "After this lesson you can find your way in a big kitchen and prepare your own station.",
+   "minutes": 8,
+   "text": [
+    "A big kitchen is a small factory. Every cook has a station: cold kitchen, vegetables, fish, meat and sauces, pastry. The head chef plans, the second chef leads the shift, the line cooks run one station each. You begin as kitchen helper or junior cook (commis).",
+    "Food travels in one direction: delivery, store, preparation, cooking, pass, guest. The pass is the counter where the chef checks every plate. Dirty plates go back on another way, so that they never cross clean food.",
+    "The secret of speed has a French name: mise en place, everything in its place before the first guest comes. Weighed, cut, covered, labelled, within reach of your hand. A lunch for 80 people is won at ten in the morning.",
+    "In service the calls are short. The chef reads the order aloud, you answer \"Yes, chef\" and repeat the number of portions. \"Behind\" or \"hot\" means: somebody passes you with a hot pan, so stand still."
+   ],
+   "steps": [
+    "Come ten minutes early, change your clothes, cover your hair, wash your hands.",
+    "Read the bookings and the list of dishes for today.",
+    "Switch on ovens and water baths first, they need time.",
+    "Bring all food from the store with one trolley, not piece by piece.",
+    "Weigh, cut, portion, cover and label.",
+    "Set the station: board, knife, cloths, spoons, salt, bin within reach.",
+    "Clean as you go. After each task the table is empty again."
+   ],
+   "safety": "Wear closed shoes with a grip sole and long cotton trousers. Wipe up every drop of oil or water at once and walk, never run. A wet floor and a hot pan together are the worst accident in a kitchen.",
+   "words": [
+    [
+     "Mise en place",
+     "Kaam se pehle sab taiyaar rakhna"
+    ],
+    [
+     "Station",
+     "Kitchen mein har cook ki apni jagah"
+    ],
+    [
+     "Pass",
+     "Counter jahan chef plate check karta hai"
+    ],
+    [
+     "Commis",
+     "Junior cook, seekhne wala"
+    ],
+    [
+     "Portion",
+     "Ek guest ka hissa"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does mise en place mean?",
+     "a": [
+      "Everything is weighed, cut and ready before service",
+      "The plates are served from the right side of the guest",
+      "The kitchen is cleaned and closed after the last guest"
+     ],
+     "why": "French for \"put in place\". Without it even a fast cook is slow."
+    },
+    {
+     "q": "Somebody calls \"Behind, hot!\" What do you do?",
+     "a": [
+      "Stand still and let the person pass",
+      "Turn around quickly to have a look",
+      "Step back to make some more room"
+     ],
+     "why": "Turning or stepping back is how hot oil ends up on two people."
+    },
+    {
+     "q": "Why do dirty plates have their own way?",
+     "a": [
+      "Their germs must not reach clean food",
+      "The guests must not see any leftovers",
+      "The chef can count the plates better"
+     ],
+     "why": "Clean and dirty never cross. This is the first thing an inspector looks at."
+    }
+   ],
+   "try": "Cook one dish today with full mise en place: first weigh and cut everything into small bowls, then light the stove. Compare time and mess with your normal way.",
+   "drawing": {
+    "alt": "A plan of the way of food: delivery, store, prepare, cook, pass, guest. The dirty plates go on a dashed way to the wash up and the rubbish, clean plates go back to the pass.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Food goes one way, dirty plates another</text><path class=\"f\" d=\"M8 30h62v26h-62ZM89 30h62v26h-62ZM170 30h62v26h-62ZM251 30h62v26h-62ZM8 92h62v26h-62ZM89 92h62v26h-62ZM170 92h62v26h-62ZM251 92h62v26h-62Z\"/><text class=\"t\" x=\"39\" y=\"47\" font-size=\"11\" text-anchor=\"middle\">Delivery</text><text class=\"t\" x=\"120\" y=\"47\" font-size=\"11\" text-anchor=\"middle\">Store</text><text class=\"t\" x=\"201\" y=\"47\" font-size=\"11\" text-anchor=\"middle\">Prepare</text><text class=\"t\" x=\"282\" y=\"47\" font-size=\"11\" text-anchor=\"middle\">Cook</text><text class=\"t\" x=\"39\" y=\"109\" font-size=\"11\" text-anchor=\"middle\">Rubbish</text><text class=\"t\" x=\"120\" y=\"109\" font-size=\"11\" text-anchor=\"middle\">Wash up</text><text class=\"t\" x=\"201\" y=\"109\" font-size=\"11\" text-anchor=\"middle\">Guest</text><text class=\"t\" x=\"282\" y=\"109\" font-size=\"11\" text-anchor=\"middle\">Pass</text><path class=\"l\" d=\"M73 43L87 43M80.4 39.4L87 43L80.4 46.6M154 43L168 43M161.4 39.4L168 43L161.4 46.6M235 43L249 43M242.4 39.4L249 43L242.4 46.6M282 58L282 89M285.6 82.4L282 89L278.4 82.4M249 105L235 105M241.6 108.6L235 105L241.6 101.4\"/><path class=\"d\" d=\"M168 105H154M87 105H73M120 120V148H282V124\"/><path class=\"l2\" d=\"M160 101L154 105L160 109M79 101L73 105L79 109M278 127L282 121L286 127\"/><text class=\"t\" x=\"161\" y=\"82\" font-size=\"11\" text-anchor=\"middle\">dirty plates</text><text class=\"t\" x=\"201\" y=\"164\" font-size=\"11\" text-anchor=\"middle\">clean plates</text></svg>"
+   }
+  },
+  {
+   "title": "Clean hands, separate boards",
+   "goal": "After this lesson you can keep germs from raw food away from food that is ready to eat.",
+   "minutes": 8,
+   "text": [
+    "Food poisoning often has a simple way: raw chicken, hand, salad, guest. So cooking begins with washing. Wash your hands with warm water and soap for about 20 seconds (NHS): when you come in, after the toilet, after raw meat, fish and eggs, after rubbish, after your phone, after coughing.",
+    "Raw and ready food never share a board, a knife or a shelf. Many kitchens use colours: red for raw meat, blue for raw fish, yellow for cooked meat, green for salad and fruit, brown for vegetables with soil, white for bread and dairy. Systems differ, so read the chart on the wall.",
+    "Never wash raw chicken. The water throws germs over sink, clothes and salad, and cooking kills them anyway (FSA).",
+    "With diarrhoea or vomiting you stay at home until 48 hours after the last time (FSA). Tell the chef the truth: one sick cook can make a whole wedding ill."
+   ],
+   "steps": [
+    "Wash hands: wet, soap, palms, backs, between the fingers, thumbs, nails, rinse, dry with paper.",
+    "Lay a damp cloth under the board so that it cannot slide.",
+    "Take the right board and a clean knife for this food.",
+    "Cut ready food first, raw meat last.",
+    "Remove scraps, wash board and knife with hot water and detergent.",
+    "Disinfect, wait as long as the label says, rinse if the label asks for it.",
+    "Wash your hands again before you touch anything else."
+   ],
+   "safety": "Never mix cleaning products. Bleach together with an acid, for example a descaler, gives poisonous chlorine gas (HSE). A cut on the hand gets a blue waterproof plaster and a glove over it.",
+   "words": [
+    [
+     "Cross-contamination",
+     "Kachche khane ke keetanu dusre khane mein jana"
+    ],
+    [
+     "Raw",
+     "Kachcha"
+    ],
+    [
+     "Chopping board",
+     "Kaatne ka takhta"
+    ],
+    [
+     "Disinfect",
+     "Keetanu maarna"
+    ],
+    [
+     "Diarrhoea",
+     "Dast"
+    ],
+    [
+     "Descaler",
+     "Paani ka safed daag hatane wala acid"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which board is for raw chicken in this colour system?",
+     "a": [
+      "The red one",
+      "The green one",
+      "The white one"
+     ],
+     "why": "Red is for raw meat. Green is for salad and fruit, which nobody cooks afterwards."
+    },
+    {
+     "q": "You vomit for the last time on Monday at 20:00. When may you work again?",
+     "a": [
+      "Wednesday at 20:00 or later",
+      "Tuesday at 08:00 or later",
+      "Monday at 23:00 or later"
+     ],
+     "why": "48 hours after the last symptom. You still carry the germs when you already feel well."
+    },
+    {
+     "q": "Why is raw chicken not washed?",
+     "a": [
+      "Splashes carry germs to other things",
+      "Water washes the good taste away",
+      "Wet chicken needs longer to cook"
+     ],
+     "why": "Only heat makes chicken safe. Water just spreads the germs."
+    }
+   ],
+   "try": "Rub a little turmeric powder on your hand and cut a cucumber as you always do. Then look for yellow spots on tap, fridge and knife. This is the way of the germs."
+  },
+  {
+   "title": "Temperature decides",
+   "goal": "After this lesson you can keep food out of the danger zone and check the middle with a probe.",
+   "minutes": 9,
+   "text": [
+    "Germs grow fast between cold and hot. WHO calls 5 to 60 °C the danger zone, British rules use 8 and 63 °C. Keep cold food cold and hot food hot, and leave cooked food not more than 2 hours at room temperature (WHO).",
+    "Heat must reach the middle of the thickest part. The UK says 70 °C for 2 minutes or 75 °C for 30 seconds. India says 70 °C for 2 minutes or 75 °C for 15 seconds, Japan asks large kitchens for 75 °C for at least 1 minute. Learn the value of your country.",
+    "Food on a hot buffet stays at 63 °C or more in the UK, 65 °C in India, 60 °C in Australia. Reheat only once, to at least 75 °C.",
+    "Colour is no proof. Only the probe thermometer tells the truth."
+   ],
+   "steps": [
+    "Test the probe regularly: −1 to 1 °C in ice water, 99 to 101 °C in boiling water (FSA).",
+    "Clean and disinfect the probe before and after every use.",
+    "Push the tip into the thickest part, not against bone or pan.",
+    "Wait until the number stands still, then count the time.",
+    "Too low? Cook on and measure again.",
+    "Write dish, time, temperature and your name on the list."
+   ],
+   "safety": "Chicken, pork, minced and rolled meat can have germs inside and are always cooked through. A steak from one piece has them outside and may stay pink after hot searing. Children, pregnant, old and sick people get everything well cooked.",
+   "words": [
+    [
+     "Probe thermometer",
+     "Khane ke andar ka temperature naapne wala thermometer"
+    ],
+    [
+     "Danger zone",
+     "Jis temperature mein keetanu tezi se badhte hain"
+    ],
+    [
+     "Reheat",
+     "Dobara garam karna"
+    ],
+    [
+     "Minced meat",
+     "Keema"
+    ],
+    [
+     "Well cooked",
+     "Andar tak paka hua"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The chicken shows 68 °C in the middle. What do you do?",
+     "a": [
+      "Cook on and measure again",
+      "Serve it, 68 °C is enough",
+      "Cut it and check the colour"
+     ],
+     "why": "It must reach 75 °C for 30 seconds or another safe pair of time and heat."
+    },
+    {
+     "q": "Cooked rice stood at 30 °C for five hours. What now?",
+     "a": [
+      "Throw the rice away",
+      "Cool it and use it later",
+      "Fry it hot and serve it"
+     ],
+     "why": "WHO allows at most 2 hours. Some poisons stay in the food even when you heat it again."
+    },
+    {
+     "q": "What must a correct probe show in ice water?",
+     "a": [
+      "About 0 °C",
+      "About 5 °C",
+      "About −18 °C"
+     ],
+     "why": "Ice water always has nearly 0 °C. So it is a free test for every thermometer."
+    }
+   ],
+   "try": "Write down today how long every cooked dish at home stands between stove and fridge. Bring each one under 2 hours.",
+   "drawing": {
+    "alt": "A thermometer from minus 20 to 100 °C. Freezer minus 18, fridge up to 8, danger zone 8 to 63, hot buffet from 63, middle of the meat 75 °C for 30 seconds. Values of the UK.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"18\" font-size=\"11\">Food and temperature in °C</text><rect class=\"f\" x=\"20\" y=\"62\" width=\"280\" height=\"20\"/><rect class=\"w\" x=\"85.3\" y=\"63\" width=\"128.3\" height=\"18\"/><rect class=\"a\" x=\"213.7\" y=\"63\" width=\"85.3\" height=\"18\"/><path class=\"l2\" d=\"M24.7 82V88M85.3 82V88M213.7 82V88M241.7 82V134M300 82V88\"/><text class=\"t\" x=\"40\" y=\"54\" font-size=\"11\" text-anchor=\"middle\">cold</text><text class=\"tb\" x=\"150\" y=\"54\" font-size=\"11\" text-anchor=\"middle\">danger: germs grow fast</text><text class=\"t\" x=\"262\" y=\"54\" font-size=\"11\" text-anchor=\"middle\">hot</text><text class=\"tb\" x=\"24.7\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">−18</text><text class=\"tb\" x=\"85.3\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">8</text><text class=\"tb\" x=\"213.7\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">63</text><text class=\"tb\" x=\"251.7\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">75</text><text class=\"tb\" x=\"300\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">100</text><text class=\"t\" x=\"8\" y=\"117\" font-size=\"11\">freezer</text><text class=\"t\" x=\"85\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">fridge</text><text class=\"t\" x=\"200\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">hot buffet</text><text class=\"t\" x=\"312\" y=\"117\" font-size=\"11\" text-anchor=\"end\">boils</text><text class=\"t\" x=\"312\" y=\"147\" font-size=\"11\" text-anchor=\"end\">middle of the meat: 75 for 30 seconds</text><text class=\"t\" x=\"8\" y=\"170\" font-size=\"11\">Values of the UK. WHO: danger from 5 to 60</text></svg>"
+   }
+  },
+  {
+   "title": "Fridge, freezer and labels",
+   "goal": "After this lesson you can store food in the right place and know which box is used first.",
+   "minutes": 8,
+   "text": [
+    "A kitchen fridge works at 5 °C or colder. UK law allows at most 8 °C, India says 5 °C. The freezer stays at −18 °C. Read the display at the start of each shift and write it down.",
+    "The order inside: food that nobody cooks again is on top, raw meat at the bottom. So from top to bottom: cooked food, milk and cheese, washed vegetables, raw fish, raw meat and chicken in a deep tray. No drop can fall on ready food.",
+    "Cooked food must get cold quickly. India gives two steps: from 60 to 21 °C within 2 hours, then to 5 °C within 2 more hours. Use flat trays, small portions, a cold water bath or a blast chiller. A big hot pot warms the whole fridge.",
+    "\"Use by\" is about safety: never use food after this date. \"Best before\" is about quality. The food may still be good, but look, smell and ask the chef."
+   ],
+   "steps": [
+    "Check the delivery: temperature, date, packing. Refuse warm or open food.",
+    "Store frozen food first, then chilled, then dry.",
+    "Take food out of the cardboard, cover it, keep it off the floor.",
+    "Write on the label: name of the food, day made, last day of use, your name.",
+    "New boxes go behind old ones: first in, first out.",
+    "Leave space between the boxes, cold air must move.",
+    "Move food from an opened tin into a box with a lid."
+   ],
+   "safety": "Smell does not show if food is safe, many dangerous germs have no smell. No date, no label: throw it away. In a walk-in cold room find out first how the door opens from inside.",
+   "words": [
+    [
+     "First in, first out",
+     "Pehle aaya, pehle istemal"
+    ],
+    [
+     "Use by",
+     "Is tarikh ke baad bilkul nahi"
+    ],
+    [
+     "Best before",
+     "Is tarikh tak sabse achchi quality"
+    ],
+    [
+     "Label",
+     "Naam aur tarikh ki parchi"
+    ],
+    [
+     "Deep tray",
+     "Gehri tray"
+    ],
+    [
+     "Blast chiller",
+     "Khana jaldi thanda karne ki machine"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where does raw chicken go in the fridge?",
+     "a": [
+      "At the bottom, in a deep tray",
+      "At the top, near the cold air",
+      "In the middle, next to salad"
+     ],
+     "why": "Then its juice cannot drop on food that is eaten without cooking."
+    },
+    {
+     "q": "How do you cool 10 litres of soup?",
+     "a": [
+      "In flat trays, then into the fridge",
+      "In the big pot on the floor all night",
+      "In the big pot directly in the fridge"
+     ],
+     "why": "Flat and small portions lose heat fast. A big pot stays warm in the middle for many hours."
+    },
+    {
+     "q": "The use-by date of fresh fish was yesterday. What is right?",
+     "a": [
+      "Throw it away",
+      "Smell it, then decide",
+      "Cook it for longer"
+     ],
+     "why": "After the use-by date food is not safe, also when it looks and smells normal."
+    }
+   ],
+   "try": "Sort your fridge at home: cooked food on top, raw meat or fish at the bottom in a bowl. Stick a date on three boxes.",
+   "drawing": {
+    "alt": "A fridge with five shelves. From top to bottom: cooked food, milk and cheese, washed vegetables, raw fish, raw meat and chicken in a deep tray. 5 °C or colder.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"70\" y=\"6\" width=\"182\" height=\"168\" rx=\"8\"/><path class=\"l2\" d=\"M70 38H252M70 70H252M70 102H252M70 134H252\"/><text class=\"t\" x=\"172\" y=\"27\" font-size=\"11\" text-anchor=\"middle\">cooked, ready to eat</text><text class=\"t\" x=\"172\" y=\"59\" font-size=\"11\" text-anchor=\"middle\">milk and cheese</text><text class=\"t\" x=\"172\" y=\"91\" font-size=\"11\" text-anchor=\"middle\">washed vegetables</text><text class=\"t\" x=\"172\" y=\"123\" font-size=\"11\" text-anchor=\"middle\">raw fish</text><text class=\"t\" x=\"172\" y=\"157\" font-size=\"11\" text-anchor=\"middle\">raw meat, chicken</text><path class=\"a\" d=\"M80 20H102A11 11 0 0 1 80 20ZM87 65V50L89 46V42H94V46L96 50V65Z\"/><path class=\"a\" d=\"M83 97L88 80L95 83ZM81 118Q90 110 98 118L103 113V123L98 118Q90 126 81 118Z\"/><path class=\"l\" d=\"M78 146V168H244V146\"/><text class=\"t\" x=\"36\" y=\"20\" font-size=\"11\" text-anchor=\"middle\">clean</text><path class=\"l\" d=\"M36 28L36 152M39.6 145.4L36 152L32.4 145.4\"/><text class=\"t\" x=\"36\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">raw</text><text class=\"tb\" x=\"284\" y=\"84\" font-size=\"11\" text-anchor=\"middle\">5 °C</text><text class=\"t\" x=\"284\" y=\"100\" font-size=\"11\" text-anchor=\"middle\">or colder</text></svg>"
+   }
+  },
+  {
+   "title": "The knife: grip, claw, sharp edge",
+   "goal": "After this lesson you can hold a chef's knife and the food so that your fingers are safe.",
+   "minutes": 9,
+   "text": [
+    "A chef's knife with a blade of about 20 cm does most of the work. Use the pinch grip: thumb and first finger hold the blade directly in front of the handle, the other three fingers hold the handle. Now the knife follows your hand and does not turn.",
+    "The other hand makes a claw. The fingertips point back, the thumb hides behind them. The middle joint of the fingers touches the flat side of the blade and guides it. So the edge never meets a fingertip. Lift the edge only as high as the food.",
+    "A sharp knife is safer than a blunt one. It cuts where you put it, a blunt one slips. The honing steel straightens the edge: hold the blade at 15 to 20 degrees to the steel, about five light strokes on each side, every day. If this does not help any more, the edge needs a whetstone or a grinder."
+   ],
+   "steps": [
+    "Lay a damp cloth under the board. Nothing may slide.",
+    "Cut round food in half first and lay it on the flat side.",
+    "Pinch the blade, make the claw, tip of the knife on the board.",
+    "Slide forward and down. The length of the blade does the work.",
+    "Move the claw back a little after each cut. Even first, fast later.",
+    "If you talk or look away, put the knife down.",
+    "Wash the knife alone, wipe it from the back to the edge, put it in its place."
+   ],
+   "safety": "Never catch a falling knife, step back. Walk with the point down, close to your leg. Never leave a knife in the sink, somebody will reach into the water. For boning meat wear a cut-resistant glove on the other hand. Use slicing machines only after training.",
+   "words": [
+    [
+     "Blade",
+     "Chaku ka phal"
+    ],
+    [
+     "Edge",
+     "Dhaar"
+    ],
+    [
+     "Handle",
+     "Chaku ka hattha"
+    ],
+    [
+     "Blunt",
+     "Kund, bina dhaar ka"
+    ],
+    [
+     "Honing steel",
+     "Dhaar seedhi karne wali rod"
+    ],
+    [
+     "Boning",
+     "Maans se haddi alag karna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where are the fingertips of the hand on the onion?",
+     "a": [
+      "Bent back, behind the joints",
+      "Stretched flat over the onion",
+      "In front, close to the blade"
+     ],
+     "why": "The joints guide the blade, the tips stay behind them."
+    },
+    {
+     "q": "A knife falls from the table. What do you do?",
+     "a": [
+      "Step back and let it fall",
+      "Catch it by the handle",
+      "Stop it with your foot"
+     ],
+     "why": "A falling knife has no safe side. The knife can be repaired, your hand maybe not."
+    },
+    {
+     "q": "Why is a blunt knife dangerous?",
+     "a": [
+      "You press harder and it slips",
+      "It gets hot while you cut",
+      "It cuts deeper than a sharp one"
+     ],
+     "why": "With more force you have less control."
+    }
+   ],
+   "try": "Take a banana and a butter knife. Practise the claw and cut 20 slices of the same width. Do not look at the clock.",
+   "drawing": {
+    "alt": "Left: a claw hand on half an onion, the fingertips point back and the middle joint guides the blade. Right: a blade at 15 to 20 degrees to the honing steel.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"8\" y=\"130\" width=\"156\" height=\"10\" rx=\"2\"/><path class=\"f\" d=\"M38 130A46 44 0 0 1 130 130Z\"/><path class=\"l2\" d=\"M112 130V96M119 130V102M125 130V111\"/><path class=\"f\" d=\"M39.2 89.9L67.2 93.9A6 6 0 0 0 68.8 82.1L40.8 78.1A6 6 0 0 0 39.2 89.9Z\"/><path class=\"f\" d=\"M16.7 74.6L60.7 60.6A9 9 0 0 0 55.3 43.4L11.3 57.4A9 9 0 0 0 16.7 74.6Z\"/><path class=\"f\" d=\"M55.8 59.7L90.8 69.7A8 8 0 0 0 95.2 54.3L60.2 44.3A8 8 0 0 0 55.8 59.7Z\"/><path class=\"f\" d=\"M86.8 58.7L76.8 77.7A7 7 0 0 0 89.2 84.3L99.2 65.3A7 7 0 0 0 86.8 58.7Z\"/><path class=\"a\" d=\"M102 24L110 24L104 130Z\"/><rect class=\"f\" x=\"228\" y=\"30\" width=\"9\" height=\"112\" rx=\"4\"/><rect class=\"f\" x=\"224\" y=\"142\" width=\"17\" height=\"28\" rx=\"4\"/><path class=\"a\" d=\"M237 128L262 38L270 41Z\"/><path class=\"l2\" d=\"M237 66Q247 63 255 68\"/><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Claw: fingertips bend back</text><text class=\"t\" x=\"116\" y=\"44\" font-size=\"11\">blade</text><text class=\"t\" x=\"86\" y=\"158\" font-size=\"11\" text-anchor=\"middle\">the joint guides the blade</text><text class=\"tb\" x=\"196\" y=\"16\" font-size=\"11\">Steel: small angle</text><text class=\"t\" x=\"274\" y=\"68\" font-size=\"11\">15–20°</text><text class=\"t\" x=\"256\" y=\"112\" font-size=\"11\">light</text><text class=\"t\" x=\"256\" y=\"126\" font-size=\"11\">strokes</text></svg>"
+   }
+  },
+  {
+   "title": "Cuts, weights and recipes",
+   "goal": "After this lesson you can cut standard sizes and change a recipe for any number of guests.",
+   "minutes": 10,
+   "text": [
+    "The same size means the same cooking time and a clean look. The chef will say only the name. Julienne: thin sticks of 3 × 3 × 50 mm. Brunoise: cubes of 3 mm, cut from julienne. Baton: 6 × 6 × 50 mm. Dice: small 6 mm, medium 12 mm, large 20 mm. Sizes differ a little from school to school, so cut one piece and show it.",
+    "Weigh, do not guess. To change a recipe find the factor: new number of guests divided by the old number. The recipe is for 10, you have 45 guests: 45 ÷ 10 = 4.5. Multiply every weight by 4.5. Be careful with salt, spices and cooking time: they do not grow in the same way, so taste and test.",
+    "Peeling costs weight. If 80% of the carrots remain and you need 2 kg clean, you take 2 ÷ 0.8 = 2.5 kg. This number is called yield, and it decides if the restaurant earns money."
+   ],
+   "steps": [
+    "Wash and peel. Cut a thin slice from one side so that the vegetable lies flat.",
+    "Cut pieces of 5 cm length.",
+    "Cut these into slices of 3 mm.",
+    "Lay two or three slices on each other and cut sticks of 3 mm: julienne.",
+    "Turn the sticks and cut across: brunoise.",
+    "Collect clean trimmings for stock or soup.",
+    "Measure three pieces with a ruler before you go on."
+   ],
+   "safety": "A mandoline slicer is very fast and very sharp. Use it only with the finger guard or a cut-resistant glove, and stop before the piece gets small.",
+   "words": [
+    [
+     "Julienne",
+     "Patli lambi kaat, teeli jaisi"
+    ],
+    [
+     "Dice",
+     "Chaukor tukde"
+    ],
+    [
+     "Yield",
+     "Chheelne ke baad kitna bacha"
+    ],
+    [
+     "Factor",
+     "Kitne guna"
+    ],
+    [
+     "Trimmings",
+     "Kaatne ke baad bache tukde"
+    ],
+    [
+     "Scale",
+     "Taraazu"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A recipe for 8 guests needs 1.2 kg of rice. How much for 20 guests?",
+     "a": [
+      "3.0 kg",
+      "2.4 kg",
+      "3.6 kg"
+     ],
+     "why": "20 ÷ 8 = 2.5 and 1.2 × 2.5 = 3.0 kg."
+    },
+    {
+     "q": "You need 1.8 kg of peeled potatoes, 90% remain after peeling. How much do you take?",
+     "a": [
+      "2.0 kg",
+      "1.6 kg",
+      "1.9 kg"
+     ],
+     "why": "1.8 ÷ 0.9 = 2.0 kg. Divide by the yield, do not multiply."
+    },
+    {
+     "q": "What is a brunoise?",
+     "a": [
+      "Cubes of about 3 mm",
+      "Sticks of about 50 mm",
+      "Cubes of about 20 mm"
+     ],
+     "why": "Brunoise is cut from julienne. It is used for fine soups and sauces."
+    }
+   ],
+   "try": "Weigh three potatoes, peel them and weigh them again. Calculate the yield: clean weight ÷ weight before × 100.",
+   "drawing": {
+    "alt": "Pieces in the same scale: julienne 3 by 3 by 50 mm, baton 6 by 6 by 50 mm, and cubes of 3, 6, 12 and 20 mm.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Same scale for all pieces</text><rect class=\"f\" x=\"8\" y=\"28\" width=\"150\" height=\"9\"/><text class=\"t\" x=\"166\" y=\"37\" font-size=\"11\">julienne 3 × 3 × 50</text><rect class=\"f\" x=\"8\" y=\"52\" width=\"150\" height=\"18\"/><text class=\"t\" x=\"166\" y=\"66\" font-size=\"11\">baton 6 × 6 × 50</text><rect class=\"f\" x=\"33.5\" y=\"149\" width=\"9\" height=\"9\"/><path class=\"l2\" d=\"M33.5 149l2.7 -2.2h9l-2.7 2.2M45.2 146.8v9l-2.7 2.2\"/><text class=\"t\" x=\"38\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">brunoise 3</text><rect class=\"f\" x=\"95\" y=\"140\" width=\"18\" height=\"18\"/><path class=\"l2\" d=\"M95 140l5.4 -4.5h18l-5.4 4.5M118.4 135.5v18l-5.4 4.5\"/><text class=\"t\" x=\"104\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">small 6</text><rect class=\"f\" x=\"154\" y=\"122\" width=\"36\" height=\"36\"/><path class=\"l2\" d=\"M154 122l10.8 -9h36l-10.8 9M200.8 113v36l-10.8 9\"/><text class=\"t\" x=\"172\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">medium 12</text><rect class=\"f\" x=\"226\" y=\"98\" width=\"60\" height=\"60\"/><path class=\"l2\" d=\"M226 98l18 -15h60l-18 15M304 83v60l-18 15\"/><text class=\"t\" x=\"256\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">large 20 mm</text></svg>"
+   }
+  },
+  {
+   "title": "Heat: water, steam, fat, oven",
+   "goal": "After this lesson you can choose the right cooking method and the right temperature.",
+   "minutes": 9,
+   "text": [
+    "Water does not get hotter than about 100 °C. So food in water becomes soft, but never brown. Poach at 70 to 80 °C without bubbles: eggs, fish. Simmer at 85 to 95 °C with a few small bubbles: stock, stew. Boil at 100 °C: pasta, potatoes. Steam has 100 °C too, and the water washes out fewer vitamins.",
+    "Brown colour and roast taste begin at about 140 °C, and only on a dry surface. So dry the meat, heat the pan, then oil, then meat. Too many cold pieces give water, and the meat boils in its own juice.",
+    "Deep fry at 160 to 175 °C. The EU rule for chips says: below 175 °C and golden yellow, because dark fried food contains more acrylamide, a harmful substance. Change oil that is dark, foams or smokes.",
+    "The oven works with 160 to 220 °C. Let roasted meat rest for 5 to 10 minutes, so that the juice stays inside."
+   ],
+   "steps": [
+    "Dry the meat with paper and season it.",
+    "Heat the empty pan. One drop of water must dance and disappear.",
+    "Add a thin film of oil.",
+    "Lay the meat in, away from your body, with space between the pieces.",
+    "Do not move it. When it comes off by itself, turn it once.",
+    "Finish at lower heat until the middle has the safe temperature.",
+    "Let it rest, then slice across the fibres."
+   ],
+   "safety": "Water and hot oil are enemies: wet food makes the oil jump over the edge. Dry the food, fill the basket only half, lower it slowly. Open lids and steamers away from your face.",
+   "words": [
+    [
+     "Simmer",
+     "Dheemi aanch par pakana"
+    ],
+    [
+     "Poach",
+     "Bina ubaal ke garam paani mein pakana"
+    ],
+    [
+     "Steam",
+     "Bhaap mein pakana"
+    ],
+    [
+     "Deep fry",
+     "Tel mein dubokar talna"
+    ],
+    [
+     "Roast",
+     "Oven mein bhoonna"
+    ],
+    [
+     "Season",
+     "Namak aur masala lagana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why does meat not turn brown in boiling water?",
+     "a": [
+      "Water stays at about 100 °C",
+      "Water takes the colour out",
+      "The lid keeps the air away"
+     ],
+     "why": "Browning needs a dry surface with about 140 °C or more."
+    },
+    {
+     "q": "Which temperature fits chips by the EU rule?",
+     "a": [
+      "160 to 175 °C",
+      "100 to 120 °C",
+      "200 to 220 °C"
+     ],
+     "why": "Colder oil makes them greasy, hotter oil makes more acrylamide."
+    },
+    {
+     "q": "The meat lies in grey water in the pan. What went wrong?",
+     "a": [
+      "The pan was too full or too cold",
+      "The meat was cut into thin slices",
+      "The oil was too fresh for frying"
+     ],
+     "why": "Fry in two or three rounds and give the pan time to get hot again."
+    }
+   ],
+   "try": "Heat water in a pot and watch: tiny bubbles at the bottom, a gentle simmer, big rolling bubbles. Hold the simmer for five minutes with the smallest flame.",
+   "drawing": {
+    "alt": "Bars with cooking temperatures: poach 70 to 80, simmer 85 to 95, boil and steam 100, deep fry 160 to 175, oven 160 to 220 °C. Food turns brown above about 140 °C.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"d\" d=\"M193.6 24L193.6 154\"/><text class=\"tb\" x=\"193.6\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">above 140 °C food turns brown</text><text class=\"t\" x=\"8\" y=\"42\" font-size=\"11\">poach</text><rect class=\"a\" x=\"101.2\" y=\"33\" width=\"13.2\" height=\"10\" rx=\"2\"/><text class=\"t\" x=\"120.4\" y=\"42\" font-size=\"11\">70 to 80</text><text class=\"t\" x=\"8\" y=\"68\" font-size=\"11\">simmer</text><rect class=\"a\" x=\"121\" y=\"59\" width=\"13.2\" height=\"10\" rx=\"2\"/><text class=\"t\" x=\"140.2\" y=\"68\" font-size=\"11\">85 to 95</text><text class=\"t\" x=\"8\" y=\"94\" font-size=\"11\">boil, steam</text><rect class=\"a\" x=\"138.8\" y=\"85\" width=\"4\" height=\"10\" rx=\"2\"/><text class=\"t\" x=\"148.8\" y=\"94\" font-size=\"11\">100</text><text class=\"t\" x=\"8\" y=\"120\" font-size=\"11\">deep fry</text><rect class=\"a\" x=\"220\" y=\"111\" width=\"19.8\" height=\"10\" rx=\"2\"/><text class=\"t\" x=\"245.8\" y=\"120\" font-size=\"11\">160 to 175</text><text class=\"t\" x=\"8\" y=\"146\" font-size=\"11\">oven</text><rect class=\"a\" x=\"220\" y=\"137\" width=\"79.2\" height=\"10\" rx=\"2\"/><text class=\"t\" x=\"259.6\" y=\"161\" font-size=\"11\" text-anchor=\"middle\">160 to 220</text><text class=\"t\" x=\"8\" y=\"174\" font-size=\"11\">Temperatures in °C</text></svg>"
+   }
+  },
+  {
+   "title": "Stock, sauce, rice and eggs",
+   "goal": "After this lesson you can cook the basics that every kitchen needs every day.",
+   "minutes": 10,
+   "text": [
+    "Stock is the base of soups and sauces. Start bones or vegetables in cold water, heat slowly, take off the foam, simmer and never boil hard, or it turns cloudy. Vegetable stock needs about 45 minutes, chicken 2 to 4 hours, beef bones 6 to 8 hours. Add no salt, because the liquid gets less and stronger.",
+    "White sauce: melt 60 g butter, stir in 60 g flour, cook 2 minutes without colour. Add 1 litre of milk little by little, whisk, simmer at least 10 minutes until the taste of flour is gone.",
+    "Rice: washed and soaked basmati needs about 1.5 parts of water, Japanese short grain rice 1.1 to 1.2 parts. Lid on, low heat, then 10 minutes of rest.",
+    "Cooked rice is a quiet danger. Some germs survive cooking, grow at room temperature and leave a poison that heat does not destroy. Serve rice hot, or cool it within one hour in flat trays and use it within 24 hours (FSA)."
+   ],
+   "steps": [
+    "Omelette, the classic test: beat 3 eggs with a pinch of salt until no white strings are left.",
+    "Heat a pan of about 20 cm, add 10 g butter and wait until it foams.",
+    "Pour in the eggs and stir gently for 20 to 30 seconds.",
+    "Stop when the bottom is firm and the top still shines.",
+    "Fold one third to the middle, tilt the pan, fold the other side.",
+    "Roll it onto a warm plate: yellow, soft, closed.",
+    "Wipe the edge of the plate and serve at once."
+   ],
+   "safety": "Raw or runny eggs are not for small children, pregnant, old or sick people, unless the rules of your country allow these eggs. For cold creams and mayonnaise use pasteurised egg.",
+   "words": [
+    [
+     "Stock",
+     "Haddi ya sabzi ka paani, yakhni"
+    ],
+    [
+     "Foam",
+     "Jhaag"
+    ],
+    [
+     "Whisk",
+     "Phentna, phentni"
+    ],
+    [
+     "Flour",
+     "Maida"
+    ],
+    [
+     "Short grain rice",
+     "Chhote daane ka chipchipa chawal"
+    ],
+    [
+     "Pasteurised",
+     "Halka garam karke surakshit kiya hua"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why does stock not boil hard?",
+     "a": [
+      "It turns cloudy",
+      "It turns sour",
+      "It turns sweet"
+     ],
+     "why": "Hard boiling mixes fat and foam into the liquid."
+    },
+    {
+     "q": "How much butter and flour for 2 litres of this white sauce?",
+     "a": [
+      "120 g and 120 g",
+      "60 g and 60 g",
+      "200 g and 20 g"
+     ],
+     "why": "Butter and flour have the same weight: 60 g of each for one litre."
+    },
+    {
+     "q": "Cooked rice stood warm on the table all evening. Can you fry it tomorrow?",
+     "a": [
+      "No, heat does not destroy the poison",
+      "Yes, great heat makes everything safe",
+      "Yes, if it smells fresh in the morning"
+     ],
+     "why": "Cool it within one hour or throw it away."
+    }
+   ],
+   "try": "Cook one cup of rice and write down grams, millilitres of water, minutes and result. Next time change only the water by a tenth. This is how a recipe is made."
+  },
+  {
+   "title": "Allergens and special diets",
+   "goal": "After this lesson you can answer a question about allergens without guessing.",
+   "minutes": 9,
+   "text": [
+    "For some guests a trace of nut is enough to stop the breathing. So a kitchen must know what is in every dish. The UK and the EU name 14 allergens: celery, cereals with gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, peanuts, sesame, soya, sulphites and tree nuts. Japan has 9 that must stand on packed food: shrimp, crab, walnut, cashew, wheat, buckwheat, egg, milk and peanut.",
+    "Allergens hide. Most soy sauce contains wheat, pesto contains nuts and cheese, many stock cubes contain celery. They also travel: with the oil of the fryer, a spoon, flour in the air. Cooking does not make them safe.",
+    "Halal is more than no pork: also no wine in the sauce and no pork gelatine. Jain guests eat no onion, garlic or potatoes. Vegans eat no ghee, honey or egg noodles. Never say yes when you are not sure."
+   ],
+   "steps": [
+    "Read the order and repeat the allergy aloud.",
+    "Check every ingredient and every label, also oil, stock and garnish.",
+    "Wash your hands, take a clean board, knife and pan, fresh oil.",
+    "Cook this dish apart from the others and cover it.",
+    "Mark the plate and tell the waiter: \"Table 5, no milk.\"",
+    "A mistake? Do not pick the nut out. Cook a new plate.",
+    "Not sure? Say: \"I cannot promise it.\" This is a good answer."
+   ],
+   "safety": "Signs of a severe reaction: swollen lips or tongue, trouble breathing, sudden dizziness or fainting. Call the emergency number at once, ask for the guest's adrenaline pen and let the guest lie down, or sit up slowly if breathing is hard (NHS).",
+   "words": [
+    [
+     "Allergen",
+     "Allergy karne wali cheez"
+    ],
+    [
+     "Gluten",
+     "Gehun mein milne wala protein"
+    ],
+    [
+     "Crustaceans",
+     "Jhinga, kekda"
+    ],
+    [
+     "Sesame",
+     "Til"
+    ],
+    [
+     "Mustard",
+     "Sarson"
+    ],
+    [
+     "Trace",
+     "Bahut thodi matra"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Walnuts lie by mistake on the salad of a guest with a nut allergy. What now?",
+     "a": [
+      "Make a completely new salad",
+      "Take the walnuts off by hand",
+      "Cover them with more dressing"
+     ],
+     "why": "Small pieces and oil stay on the leaves. That can be enough for a severe reaction."
+    },
+    {
+     "q": "Which of these normally contains wheat?",
+     "a": [
+      "Soy sauce",
+      "Olive oil",
+      "Tomato paste"
+     ],
+     "why": "Most soy sauce is brewed with wheat. There are types without it, so read the label."
+    },
+    {
+     "q": "Chips come from the oil where fish was fried. Are they safe with a fish allergy?",
+     "a": [
+      "No, traces of fish are in the oil",
+      "Yes, hot oil destroys the allergen",
+      "Yes, if they are fried two times"
+     ],
+     "why": "Heat does not remove the protein. Such chips need their own fryer."
+    }
+   ],
+   "try": "Take five packets from your kitchen and find the allergens. In the UK and the EU they stand out in the list of ingredients, in India look for the word \"Contains\"."
+  },
+  {
+   "title": "Service, fire, burns and your trial shift",
+   "goal": "After this lesson you can finish all plates of a table together and act right when something burns.",
+   "minutes": 11,
+   "text": [
+    "All plates of one table leave together, so count backwards. Meat needs 12 minutes, fish 6, salad 1. The meat starts at minute 0, the fish at minute 6, the salad at minute 11. At minute 12 everything is ready. Hot food goes on warm plates.",
+    "Oil that smokes is too hot: switch off the heat. If it burns, never use water. The water becomes steam at once and throws burning oil through the room. Switch off the heat if you can do it safely, do not move the pan, get out, close the door, call the fire service. Fire blanket and class F extinguisher are for trained staff.",
+    "A burn: cool it for 20 minutes under cool running water, no ice, no butter, then cover it with cling film (NHS).",
+    "Many restaurants invite you to a trial shift. Bring safe shoes, clean clothes and, if you have one, your own knife. Ask before if these hours are paid."
+   ],
+   "steps": [
+    "Come 15 minutes early: short nails, no rings, hair covered.",
+    "Say your name to everybody. Ask for hand basin, first aid box, fire blanket and exit.",
+    "Write your tasks in a small notebook.",
+    "Ask for one finished example and copy it exactly.",
+    "Work clean: board wiped, boxes labelled, floor dry.",
+    "Taste with a clean spoon every time.",
+    "Help to clean at the end, say thank you and ask when you will hear from them."
+   ],
+   "safety": "Fryer oil must cool before you drain it: not above 40 °C, and this can take 6 hours or more (HSE). Smell of gas: no switch, no flame, close the tap if you can, open the windows, leave the building and call for help from outside.",
+   "words": [
+    [
+     "Fire blanket",
+     "Aag bujhane ka kambal"
+    ],
+    [
+     "Burn",
+     "Jalne ka zakhm"
+    ],
+    [
+     "Cling film",
+     "Khana lapetne ki plastic film"
+    ],
+    [
+     "Fryer",
+     "Talne ki machine"
+    ],
+    [
+     "Trial shift",
+     "Kaam dikhane ka pehla din"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The meat needs 14 minutes, the fish 8. When does the fish start?",
+     "a": [
+      "6 minutes after the meat",
+      "8 minutes after the meat",
+      "Together with the meat"
+     ],
+     "why": "14 − 8 = 6. Then both are ready in the same moment."
+    },
+    {
+     "q": "Oil in the pan burns. What must you never do?",
+     "a": [
+      "Pour water on it",
+      "Switch the heat off",
+      "Leave the kitchen"
+     ],
+     "why": "Water sinks under the oil, becomes steam and throws the fire at you."
+    },
+    {
+     "q": "What helps a fresh burn?",
+     "a": [
+      "20 minutes of cool running water",
+      "20 minutes with ice on the skin",
+      "Butter or toothpaste on the skin"
+     ],
+     "why": "Ice damages the skin even more, butter keeps the heat inside."
+    }
+   ],
+   "try": "Write a timetable for a dinner with three dishes: when does each one start, so that all are hot at 19:30? Cook by this plan.",
+   "drawing": {
+    "alt": "Left, wrong: water on burning oil throws the fire up. Right: heat off, get out, close the door, call. Never carry the burning pan.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"12\" y=\"122\" width=\"96\" height=\"24\" rx=\"3\"/><circle class=\"l2\" cx=\"28\" cy=\"134\" r=\"6\"/><path class=\"l\" d=\"M28 134l5 3\"/><path class=\"f\" d=\"M26 100H94L88 120H32Z\"/><path class=\"l\" d=\"M26 104L4 98\"/><path class=\"w\" d=\"M32 100Q22 72 42 54Q46 66 54 58Q54 42 68 32Q66 52 78 60Q84 54 84 46Q102 70 88 100Z\"/><path class=\"f\" d=\"M108 38L126 24L142 44L122 58Z\"/><path class=\"l\" d=\"M106 44Q96 52 92 66M112 50Q102 58 99 72\"/><path class=\"l\" d=\"M121 69L147 95M147 69L121 95\"/><rect class=\"f\" x=\"172\" y=\"122\" width=\"96\" height=\"24\" rx=\"3\"/><circle class=\"l2\" cx=\"188\" cy=\"134\" r=\"6\"/><path class=\"l\" d=\"M188 134v-6\"/><path class=\"f\" d=\"M186 100H254L248 120H192Z\"/><path class=\"l\" d=\"M186 104L164 98\"/><path class=\"w\" d=\"M198 100Q190 82 204 70Q210 80 216 72Q224 86 220 100Z\"/><text class=\"t\" x=\"246\" y=\"40\" font-size=\"11\">1 heat off</text><text class=\"t\" x=\"246\" y=\"56\" font-size=\"11\">2 get out</text><text class=\"t\" x=\"246\" y=\"72\" font-size=\"11\">3 close door</text><text class=\"t\" x=\"246\" y=\"88\" font-size=\"11\">4 call</text><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Wrong: water</text><text class=\"tb\" x=\"178\" y=\"16\" font-size=\"11\">Right</text><text class=\"t\" x=\"8\" y=\"168\" font-size=\"11\">burning oil flies</text><text class=\"t\" x=\"178\" y=\"168\" font-size=\"11\">never carry the pan</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Which stations have you worked on, and what can you do alone?",
+   "good": "An honest list with numbers of guests, your strong dishes and what you still want to learn. No big words, because the trial shift shows the truth.",
+   "example": "I worked for two years in the cold kitchen of a hotel with about 150 breakfasts a day. Salads, sandwiches and fruit plates I do alone. On the hot side I have helped with rice and vegetables, and I want to learn sauces."
+  },
+  {
+   "q": "How do you make sure that chicken is safe?",
+   "good": "Raw apart from ready food, own board, never washed, 75 °C in the thickest part measured with a clean probe, written down.",
+   "example": "I keep raw chicken at the bottom of the fridge and use the board for raw meat. I measure the thickest part with a clean probe and serve it only when it had 75 °C for at least 30 seconds. Then I write the value on the list."
+  },
+  {
+   "q": "It is Saturday night, the restaurant is full and your sauce burns. What do you do?",
+   "good": "Say it at once, never serve it, clean pot, start again or offer another sauce, stay calm, learn from it afterwards.",
+   "example": "I say loudly: chef, the sauce is burnt, I need eight minutes. I take a clean pot and start again with the stock that I have ready. After the service I think about why it happened, and next time I set a timer."
+  },
+  {
+   "q": "An order says: nut allergy. What happens now in the kitchen?",
+   "good": "Repeat it aloud, check every ingredient and label, clean hands and tools, fresh pan and oil, cook apart, mark the plate, never guess.",
+   "example": "I repeat it so that everybody hears it and check the recipe and the labels. I wash my hands, take a clean board and a clean pan and cook this plate apart. If I am not sure about one ingredient, I tell the waiter that we cannot promise it."
+  },
+  {
+   "q": "How do you keep waste and food costs low?",
+   "good": "First in, first out, weighed portions, small batches, clean trimmings for stock, a list of what is thrown away.",
+   "example": "I look at the dates every morning and use the oldest box first. I weigh portions and do not cut more than we need. Clean vegetable ends go into the stock, and I write down what we throw away, so that we order less next week."
+  },
+  {
+   "q": "You have diarrhoea on the day of a big party. Do you come to work?",
+   "good": "No. Call at once, tell the truth, come back 48 hours after the last symptom, help with a handover by phone.",
+   "example": "No, I call you immediately and say why. I could make all the guests ill. I explain on the phone what is ready in the fridge and what is missing, and I come back when I have been without symptoms for 48 hours."
+  },
+  {
+   "q": "The chef shouts at you during service. How do you react?",
+   "good": "Short answer, work on, talk about it after the service. Say honestly that insults or violence are not accepted.",
+   "example": "In service I say: yes, chef, and I correct the plate. Loud words are normal when it is hot and full. After the service I ask calmly what I should do better. If somebody insults or hits people, I speak to the manager."
+  },
+  {
+   "q": "Cook something for us in 30 minutes from eggs, vegetables and rice. What do you make?",
+   "good": "A simple dish that you have cooked many times, a plan with times, clean work, tasting, a warm plate.",
+   "example": "I make a vegetable omelette with rice and a small tomato salad. I put on the rice first, then I cut the vegetables, and the eggs come last because they need only two minutes. I taste, wipe the edge of the plate and clean my board before I serve."
+  }
+ ]
+}

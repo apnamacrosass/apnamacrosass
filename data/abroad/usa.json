@@ -1,0 +1,554 @@
+{
+ "id": "usa",
+ "name": "United States",
+ "capital": "Washington, D.C.",
+ "currency": "US dollar (USD)",
+ "line": "The USA expects more work for nurses, care helpers, electricians, cooks and IT people. But every way is narrow, and the rules changed often in 2026.",
+ "ways": [
+  {
+   "name": "Specialty worker (H-1B)",
+   "who": "People with a degree whose job needs this degree, for example in software.",
+   "needs": [
+    "An employer in the USA who registers you and applies for you [1]",
+    "A bachelor's degree or higher in the field of the job",
+    "A free place: 65,000 a year, and 20,000 more for people with a master's degree from the USA",
+    "Luck: there is a selection. Since 27 February 2026 a higher pay level gives a better chance [2]",
+    "An answer to the question of the $100,000 payment. The sources do not agree, see below [3]"
+   ],
+   "stay": "Up to 3 years at first, normally 6 years at most.",
+   "src": 3,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "offer": true,
+    "luck": true,
+    "check": "Ask the employer about the $100,000 payment, and read the official page first.",
+    "note": "The places for 2027 are used up. The next registration is expected in spring 2027."
+   }
+  },
+  {
+   "name": "Work for a season (H-2A farm, H-2B other jobs)",
+   "who": "Farm workers (H-2A) and people in other jobs that are only for a time (H-2B).",
+   "needs": [
+    "An employer who shows that the need is only for a time and that there are not enough workers in the USA",
+    "A labor certificate that the employer gets first",
+    "Farm work: nobody may take a placement fee from you [5]",
+    "Other jobs: one of 66,000 places a year. The 64,716 extra places for 2027 are for 79 countries, and India is not one of them [6]"
+   ],
+   "stay": "As long as the certificate says, 3 years at most. Then you must be outside the USA for 60 days.",
+   "src": 6,
+   "fit": {
+    "jobs": [
+     "farming",
+     "hotel",
+     "cook",
+     "construction"
+    ],
+    "offer": true,
+    "luck": true,
+    "check": "The job must be for a season or a short time only."
+   }
+  },
+  {
+   "name": "Green card through an employer (EB-3)",
+   "who": "People with at least 2 years of training or work, people with a bachelor's degree, and other workers.",
+   "needs": [
+    "A full-time job offer without an end date",
+    "A labor certificate of the employer. For nurses and physiotherapists this step falls away",
+    "Many years of patience: in January 2027 it is the turn of cases from India from before 22 May 2014 [8]"
+   ],
+   "stay": "Without an end date, as a permanent resident.",
+   "src": 8,
+   "fit": {
+    "jobs": []
+   }
+  },
+  {
+   "name": "Special talent (O-1) or a move inside your company (L-1)",
+   "who": "O-1: people with extraordinary ability or achievement. L-1: people who already work for a company that also has an office in the USA.",
+   "needs": [
+    "O-1: strong proof of what you have done in your field",
+    "L-1: 1 year of work for the company outside the USA in the last 3 years [10]",
+    "L-1: a post as a manager (L-1A) or special knowledge of the company (L-1B) [11]"
+   ],
+   "stay": "O-1: up to 3 years, then up to 1 year each time. L-1: 3 years at first, or 1 year for a new office. The limit is 7 years for managers and 5 for special knowledge [11].",
+   "src": 11,
+   "fit": {
+    "jobs": []
+   }
+  },
+  {
+   "name": "Study (F-1), then work in your field",
+   "who": "People who can pay for a full-time course at an approved school.",
+   "needs": [
+    "A place at an approved school. The school gives you the form I-20 [13]",
+    "Money for the whole course",
+    "English that is good enough for the course, or a place in an English course",
+    "A home abroad that you do not give up"
+   ],
+   "stay": "As long as you study full-time. After that up to 12 months of work in your field, and 24 months more with some degrees in science and technology [14].",
+   "src": 14,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "learn": true,
+    "school": 1,
+    "money": "You must show money for the whole course.",
+    "note": "Each school decides which English it wants."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "Each school decides",
+   "for": "Study (F-1)",
+   "src": 12
+  },
+  {
+   "name": "English",
+   "level": "Test scores",
+   "for": "The certificate for health workers. The rules name the scores for physiotherapists; nurses ask the office that gives the certificate",
+   "src": 15
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 3,
+   "why": "In 2039 the USA could be short of 97,440 registered nurses (3%), and of 30% of the licensed practical nurses.",
+   "playlist": "care",
+   "src": 16,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Care helper",
+   "need": 2,
+   "why": "847,300 more home and personal care helpers are expected from 2025 to 2035, more than in any other job.",
+   "playlist": "care",
+   "src": 17,
+   "jobs": [
+    "care"
+   ]
+  },
+  {
+   "name": "Electrician",
+   "need": 2,
+   "why": "About 72,700 jobs for electricians are expected to be open each year from 2025 to 2035.",
+   "playlist": "electrician",
+   "src": 18
+  },
+  {
+   "name": "Restaurant cook",
+   "need": 2,
+   "why": "171,400 more restaurant cooks are expected from 2025 to 2035, a plus of 12.1%.",
+   "playlist": "cook",
+   "src": 17
+  },
+  {
+   "name": "Software developer",
+   "need": 2,
+   "why": "174,700 more software developers are expected from 2025 to 2035, a plus of 10.2%.",
+   "playlist": "software",
+   "src": 17
+  },
+  {
+   "name": "Security analyst",
+   "need": 2,
+   "why": "The number of security analysts is expected to grow by 21% from 2025 to 2035, with about 14,100 open jobs each year.",
+   "playlist": "security",
+   "src": 19
+  },
+  {
+   "name": "Chip technician",
+   "need": 3,
+   "why": "The chip industry says that 67,000 workers could be missing by 2030, and 26,400 of them are technicians (study of 2023).",
+   "playlist": "chips",
+   "src": 20
+  },
+  {
+   "name": "Solar installer and wind technician",
+   "need": 2,
+   "why": "From 2025 to 2035 solar installers are expected to grow by 36.5% and wind technicians by 29.5%.",
+   "playlist": "solar",
+   "src": 21,
+   "jobs": [
+    "solar",
+    "wind"
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 20,
+   "text": "Chip factories: 67,000 workers could be missing by 2030. The number comes from the industry itself, not from an office."
+  },
+  {
+   "from": 2027,
+   "to": 2035,
+   "kind": "number",
+   "est": true,
+   "src": 17,
+   "text": "From 2025 to 2035: 847,300 more care helpers, 174,700 more software developers, 171,400 more restaurant cooks and 75,900 more electricians."
+  },
+  {
+   "from": 2027,
+   "to": 2035,
+   "kind": "number",
+   "est": true,
+   "src": 22,
+   "text": "All jobs together grow by only 3.5% from 2025 to 2035. Office work loses 752,100 jobs."
+  },
+  {
+   "from": 2027,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 23,
+   "text": "Care: the OECD countries together, the USA among them, would need 60% more care workers by 2040 (study of 2020)."
+  },
+  {
+   "from": 2036,
+   "to": 2039,
+   "kind": "number",
+   "est": true,
+   "src": 16,
+   "text": "Nurse: in 2039 the USA could be short of 97,440 registered nurses. For most other jobs the official numbers end in 2035."
+  }
+ ],
+ "differ": [
+  {
+   "text": "The $100,000 payment for new H-1B workers from abroad. A court in Massachusetts cancelled the rules for it on 8 June 2026. On 24 July 2026 the appeal court did not stop this judgment. The ministry says that it obeys, but wants the money if the judgment falls. The President renewed the order on 18 September 2026 until 21 September 2027. The H-1B page of the visa office still names the payment.",
+   "src": [
+    2,
+    24,
+    25,
+    3
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "nurse",
+    "care",
+    "electrician",
+    "plumber",
+    "welder",
+    "warehouse",
+    "ev"
+   ],
+   "text": "The lasting way is the green card through an employer (EB-3). For people born in India it takes very long: in January 2027 it is the turn of cases from before 22 May 2014.",
+   "src": 7,
+   "check": true
+  },
+  {
+   "jobs": [
+    "driver"
+   ],
+   "text": "The rule for truck licences (CDL) changed on 16 March 2026. Workers with a visa for a limited time get one only in the groups H-2A, H-2B and E-2.",
+   "src": 26,
+   "check": true
+  }
+ ],
+ "papers": [
+  "Passport, valid for at least 6 months longer than your stay [28]",
+  "Approved petition of your employer (form I-129) with the receipt number [28]",
+  "Confirmation page of the online form DS-160 [28]",
+  "Degree, certificates and letters from your employers",
+  "Students: form I-20 from the school [13]",
+  "Students: proof of money for the whole course [15]",
+  "Nurses: health care certificate, and a licence or the result of the NCLEX-RN exam [29]",
+  "H-1B and students: your social media profiles must be set to public [30]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What will you do in the USA, and who is your employer?",
+   "good": "Company, town, job, tasks and time. It must be the same as in the petition.",
+   "example": "I will work as a software developer for a company in Austin. My team builds a program for bills, and the petition is for three years. Here is the letter with my tasks."
+  },
+  {
+   "by": "officer",
+   "q": "How does your degree fit this job?",
+   "good": "The degree, the subject, and one task in the job that needs it.",
+   "example": "I have a bachelor's degree in computer science. In this job I build and test databases. I learned that in my course and used it for two years at work in Pune."
+  },
+  {
+   "by": "officer",
+   "q": "Who pays for your studies?",
+   "good": "Say who pays and show the papers. Do not hide a loan.",
+   "example": "My parents pay one half, and a bank loan pays the other half. Here are the papers of the bank. The money covers the whole course."
+  },
+  {
+   "by": "officer",
+   "q": "What will you do after your course?",
+   "good": "The truth. This visa is for people who keep a home abroad, so speak about your real ties and plans.",
+   "example": "I want to finish my master's degree and then use the months of work that the rules allow. My family lives in Nagpur. After that I want to work in India."
+  },
+  {
+   "by": "employer",
+   "q": "Tell me about a fault that you found and repaired.",
+   "good": "One real case: what was wrong, how you looked for it, what you changed.",
+   "example": "Our payment page was slow every evening. I read the logs and found one heavy request to the database. I changed it, and the page was fast again."
+  },
+  {
+   "by": "employer",
+   "q": "What will you do if you are not selected this year?",
+   "good": "Stay calm. Show that you know the rules and have a second plan.",
+   "example": "I know that the selection is not sure. I would like to go on working for your team from India. You could register me again next spring."
+  }
+ ],
+ "life": [
+  "Your passport is yours. An employer who takes it breaks the law. [31]",
+  "You may leave a bad employer. But your status ends with the job, so look for a new employer who applies for you, and ask for help first. [31]",
+  "Free help line for workers in a bad situation: 1-888-373-7888. You do not have to say your name. [31]",
+  "Federal law does not give you paid holiday or paid sick days. They are in your contract or in the law of your state, so ask before you sign. [32]",
+  "Many workers get one and a half times their pay after 40 hours in a week. Ask if your job is one of them. [33]"
+ ],
+ "care": [
+  "Two new fees are only proposed, not decided. One is $103,265 for H-1B (25 August 2026). [34] The other is $70,000 for work after study, paid by the school (8 October 2026). [35] Look at the date of all news about visas.",
+  "Book the interview in the country of your passport or in the country where you live. [36] Nobody can sell you a visa or a better place in the queue.",
+  "People born in India cannot take part in the visa lottery of 2026. If somebody offers you a place, stop. [37]",
+  "Use only a registered agent in India. The fee is at most 30,000 rupees plus 18% tax, and you get a receipt. [38]"
+ ],
+ "official": [
+  [
+   "U.S. Embassy and Consulates in India: visas",
+   "https://in.usembassy.gov/visas/"
+  ],
+  [
+   "USCIS: working in the United States",
+   "https://www.uscis.gov/working-in-the-united-states"
+  ],
+  [
+   "State Department: temporary worker visas",
+   "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+  ],
+  [
+   "Waiting times for a visa interview",
+   "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html"
+  ],
+  [
+   "Study in the States",
+   "https://studyinthestates.dhs.gov"
+  ]
+ ],
+ "sources": [
+  [
+   "USCIS: H-1B cap season",
+   "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-cap-season",
+   "places for 2027 are used up; next registration"
+  ],
+  [
+   "Federal Register: weighted selection for H-1B, December 2025",
+   "https://www.federalregister.gov/documents/2025/12/29/2025-23853/weighted-selection-process-for-registrants-and-petitioners-seeking-to-file-cap-subject-h-1b",
+   "the pay level counts in the selection"
+  ],
+  [
+   "USCIS: order on certain nonimmigrant workers",
+   "https://www.uscis.gov/newsroom/alerts/presidential-proclamation-on-restriction-on-entry-of-certain-nonimmigrant-workers",
+   "payment of $100,000 for new workers"
+  ],
+  [
+   "USCIS: H-1B specialty occupations",
+   "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations",
+   "degree in the field, years, yearly limit"
+  ],
+  [
+   "USCIS: H-2A farm workers",
+   "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2a-temporary-agricultural-workers",
+   "farm work; no placement fee from the worker"
+  ],
+  [
+   "USCIS: extra H-2B places for 2027",
+   "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-non-agricultural-workers/temporary-increase-in-h-2b-nonimmigrant-visas-for-fy-2027",
+   "64,716 places for 79 countries, without India"
+  ],
+  [
+   "USCIS: H-2B workers outside farming",
+   "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-temporary-non-agricultural-workers",
+   "temporary need, 66,000 places, three years"
+  ],
+  [
+   "State Department: Visa Bulletin January 2027",
+   "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html",
+   "queue for people born in India"
+  ],
+  [
+   "USCIS: EB-3 green card through an employer",
+   "https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-third-preference-eb-3",
+   "three groups; nurses skip one step"
+  ],
+  [
+   "USCIS: L-1A managers inside a company",
+   "https://www.uscis.gov/working-in-the-united-states/temporary-workers/l-1a-intracompany-transferee-executive-or-manager",
+   "one year with the company abroad"
+  ],
+  [
+   "USCIS policy manual: L-1 time limits",
+   "https://www.uscis.gov/policy-manual/volume-2-part-l-chapter-10",
+   "three years first, seven or five at most"
+  ],
+  [
+   "USCIS: O-1 extraordinary ability",
+   "https://www.uscis.gov/working-in-the-united-states/temporary-workers/o-1-visa-individuals-with-extraordinary-ability-or-achievement",
+   "up to three years, then one year each"
+  ],
+  [
+   "Study in the States: English for students",
+   "https://studyinthestates.dhs.gov/2016/01/do-i-need-pass-english-language-test-study-united-states",
+   "each school decides about English"
+  ],
+  [
+   "USCIS: work after study (OPT)",
+   "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+   "12 months, plus 24 months for STEM"
+  ],
+  [
+   "USCIS: students and work",
+   "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment",
+   "full-time course, money, home abroad"
+  ],
+  [
+   "Federal rules: certificate for health workers",
+   "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-212/section-212.15",
+   "certificate and English test scores"
+  ],
+  [
+   "Health office HRSA: nurse projections, November 2026 (PDF)",
+   "https://bhw.hrsa.gov/sites/default/files/bureau-health-workforce/data-research/nursing-projections-factsheet.pdf",
+   "nurses missing in 2039"
+  ],
+  [
+   "Labor statistics: jobs with the most growth 2025 to 2035",
+   "https://www.bls.gov/emp/tables/occupations-most-job-growth.htm",
+   "care helpers, software, cooks, electricians"
+  ],
+  [
+   "Labor statistics: electricians",
+   "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "open jobs each year"
+  ],
+  [
+   "Labor statistics: information security analysts",
+   "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+   "growth and open jobs each year"
+  ],
+  [
+   "Chip industry association: missing workers by 2030",
+   "https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/",
+   "study of the industry from 2023"
+  ],
+  [
+   "Labor statistics: fastest growing jobs 2025 to 2035",
+   "https://www.bls.gov/emp/tables/fastest-growing-occupations.htm",
+   "solar installers, wind technicians"
+  ],
+  [
+   "Labor statistics: all jobs 2025 to 2035",
+   "https://www.bls.gov/news.release/ecopro.nr0.htm",
+   "total growth; office jobs fall"
+  ],
+  [
+   "OECD: care workers, 2020 (PDF)",
+   "https://www.oecd.org/health/health-systems/LTC-Who-Cares-Facts-and-Figures-June-2020.pdf",
+   "more care workers needed by 2040"
+  ],
+  [
+   "Fragomen: appeal court on the $100,000 payment, July 2026",
+   "https://www.fragomen.com/insights/united-states-federal-appeals-court-declines-to-stay-lower-court-order-vacating-dollar100000-h-1b-fee.html",
+   "law firm: court cancelled the rules, appeal open"
+  ],
+  [
+   "White House: order renewed, September 2026",
+   "https://www.whitehouse.gov/presidential-actions/2026/09/restriction-on-entry-of-certain-nonimmigrant-workers-faad/",
+   "the order runs until 21 September 2027"
+  ],
+  [
+   "Federal Register: truck licences for foreign workers, February 2026",
+   "https://www.federalregister.gov/documents/2026/02/13/2026-02965/restoring-integrity-to-the-issuance-of-non-domiciled-commercial-drivers-licenses-cdl",
+   "only with H-2A, H-2B or E-2"
+  ],
+  [
+   "State Department: visas for temporary workers",
+   "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+   "petition, receipt number, passport, DS-160"
+  ],
+  [
+   "State Department: list for immigrant nurses, January 2026 (PDF)",
+   "https://travel.state.gov/content/dam/visas/iv-dv-supplemental/MNL-Manila-1-27-2026.pdf",
+   "health certificate, licence or NCLEX-RN"
+  ],
+  [
+   "State Department: check of online profiles",
+   "https://travel.state.gov/en/newsroom/visas/2025/announcement-of-expanded-screening-and-vetting-for-h-1b-and-dependent-h-4-visa-applicants.html",
+   "social media set to public"
+  ],
+  [
+   "State Department: rights of temporary workers, June 2026 (PDF)",
+   "https://travel.state.gov/content/dam/visas/LegalRightsandProtections/Wilberforce/Documents/Wilberforce-Pamphlet-ENGLISH-JUN2026.pdf",
+   "passport, leaving a job, help line"
+  ],
+  [
+   "Labor Department: holiday leave",
+   "https://www.dol.gov/general/topic/workhours/vacation_leave",
+   "no paid leave by federal law"
+  ],
+  [
+   "Labor Department: overtime pay",
+   "https://www.dol.gov/agencies/whd/overtime",
+   "more pay after 40 hours a week"
+  ],
+  [
+   "USCIS: proposed new H-1B fee, August 2026",
+   "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-additional-h-1b-fee",
+   "proposal, not in force"
+  ],
+  [
+   "Study in the States: proposed fee for work after study, October 2026",
+   "https://studyinthestates.dhs.gov/2026/10/dhs-publishes-proposed-rule-establishing-fees-for-optional-practical-training",
+   "proposal, paid by the school"
+  ],
+  [
+   "State Department: interview where you live",
+   "https://travel.state.gov/content/travel/en/News/visas-news/adjudicating-niv-applicants-in-their-country-of-residence.html",
+   "country of passport or of residence"
+  ],
+  [
+   "State Department: visa lottery 2026",
+   "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-november-2025.html",
+   "people born in India cannot take part"
+  ],
+  [
+   "Government of Goa: fee limit for agents (PDF)",
+   "https://www.goa.gov.in/wp-content/uploads/2024/08/ADVISORY-ON-OVERCHARGING.pdf",
+   "at most 30,000 rupees plus 18% tax"
+  ]
+ ]
+}

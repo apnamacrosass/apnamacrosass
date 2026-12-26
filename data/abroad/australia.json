@@ -1,0 +1,471 @@
+{
+ "id": "australia",
+ "name": "Australia",
+ "capital": "Canberra",
+ "currency": "Australian dollar (AUD)",
+ "line": "Australia looks for nurses, electricians, builders and other trade workers, and for technology people. It checks your skills before you come.",
+ "ways": [
+  {
+   "name": "Skills in Demand visa (482), Core Skills",
+   "who": "People with a job offer in a job on the Core Skills list.",
+   "needs": [
+    "An employer who may sponsor you",
+    "1 year of work in the job",
+    "Pay of at least AUD 79,423 a year (1 July 2026 to 30 June 2027) [2]",
+    "An English test. The scores are on the official page [3]"
+   ],
+   "stay": "1 to 4 years.",
+   "src": 0,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "electrician",
+     "plumber",
+     "welder",
+     "construction",
+     "cook",
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "ev",
+     "accounts"
+    ],
+    "school": 2,
+    "soft": true,
+    "years": 1,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "B1"
+     ],
+     [
+      "en",
+      "C1",
+      "nurse"
+     ]
+    ],
+    "note": "Check that your job is on the Core Skills list. B1 is the lowest level that we would plan with; the test scores are on the official page."
+   }
+  },
+  {
+   "name": "Skills in Demand visa (482), Specialist Skills",
+   "who": "People with very high pay in a skilled job.",
+   "needs": [
+    "An employer who may sponsor you",
+    "Pay of at least AUD 146,576 a year (1 July 2026 to 30 June 2027)"
+   ],
+   "stay": "Check the official page.",
+   "src": 1,
+   "fit": {
+    "jobs": []
+   }
+  },
+  {
+   "name": "Points visas (189, 190, 491)",
+   "who": "People under 45 with a skill that Australia lists. You need no job offer for the 189.",
+   "needs": [
+    "At least 65 points. This is no promise of an invitation",
+    "A skills assessment for your job",
+    "English at the level \"competent\" or better",
+    "An invitation through SkillSelect"
+   ],
+   "stay": "189 and 190: for good. 491: for a region and for a limited time.",
+   "src": 3,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "electrician",
+     "plumber",
+     "welder",
+     "construction",
+     "cook",
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "ev",
+     "accounts"
+    ],
+    "school": 2,
+    "soft": true,
+    "years": 1,
+    "lang": [
+     [
+      "en",
+      "B2"
+     ],
+     [
+      "en",
+      "C1",
+      "nurse"
+     ]
+    ],
+    "luck": true,
+    "age": [
+     18,
+     44
+    ],
+    "note": "A new points test starts on 1 July 2027."
+   }
+  },
+  {
+   "name": "MATES for Indian graduates (403)",
+   "who": "Indian graduates from 18 to 30 years. You need no job offer.",
+   "needs": [
+    "A place from the ballot (AUD 25); up to 3,000 people a year",
+    "A degree from the last 2 years, from one of the top 100 places of the NIRF list",
+    "A field such as renewable energy, mining, engineering, ICT, AI, fintech or farm technology"
+   ],
+   "stay": "Up to 2 years.",
+   "src": 4,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "ev"
+    ],
+    "school": 3,
+    "luck": true,
+    "age": [
+     18,
+     30
+    ],
+    "note": "Look for the next ballot on the official page."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "An approved test; scores on the official page",
+   "for": "Skills in Demand visa",
+   "src": 2
+  },
+  {
+   "name": "English",
+   "level": "\"Competent\" or better",
+   "for": "Points visas",
+   "src": 3
+  },
+  {
+   "name": "English",
+   "level": "IELTS Academic 7, writing 6.5",
+   "for": "The register of nurses",
+   "src": 5
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 3,
+   "why": "About 79,500 nurses could be missing in 2035, says the health department.",
+   "playlist": "care",
+   "src": 6,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Carer for old and disabled people",
+   "need": 2,
+   "why": "103,900 more carers are expected from 2026 to 2036.",
+   "playlist": "care",
+   "src": 7,
+   "jobs": [
+    "care"
+   ]
+  },
+  {
+   "name": "Electrician",
+   "need": 3,
+   "why": "About 32,000 more electricians are needed by 2030 for clean energy, says a study of 2023.",
+   "playlist": "electrician",
+   "src": 9
+  },
+  {
+   "name": "Plumber",
+   "need": 3,
+   "why": "1,400 more plumbers would be needed to end the shortage of today.",
+   "playlist": "plumber",
+   "src": 7
+  },
+  {
+   "name": "Carpenter and builder",
+   "need": 3,
+   "why": "48% of all trade jobs are on the shortage list of October 2026.",
+   "playlist": "construction",
+   "src": 8
+  },
+  {
+   "name": "Software developer",
+   "need": 2,
+   "why": "59,000 more programmers are expected from 2026 to 2036, a growth of 29%.",
+   "playlist": "software",
+   "src": 7
+  },
+  {
+   "name": "Clean energy work",
+   "need": 2,
+   "why": "Work in clean energy is expected to grow from about 53,000 people (2023) to 84,000 by 2050.",
+   "playlist": "solar",
+   "src": 9,
+   "jobs": [
+    "solar",
+    "wind"
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 9,
+   "text": "About 32,000 more electricians are needed by 2030 (26,000 to 42,000, depending on the plan)."
+  },
+  {
+   "from": 2027,
+   "to": 2036,
+   "kind": "number",
+   "est": true,
+   "src": 7,
+   "text": "2.4 million more jobs from 2026 to 2036. Health and social care grow most, with 732,000."
+  },
+  {
+   "from": 2027,
+   "to": 2036,
+   "kind": "number",
+   "est": true,
+   "src": 7,
+   "text": "119,400 more nurses, 103,900 more carers and 59,000 more programmers from 2026 to 2036."
+  },
+  {
+   "from": 2035,
+   "to": 2035,
+   "kind": "number",
+   "est": true,
+   "src": 6,
+   "text": "About 79,500 nurses could be missing in 2035."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 9,
+   "text": "Clean energy is expected to need more electricians after 2036 too; the study looks as far as 2050."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 16,
+   "text": "No office of this country that we read gives a number for these years. In all OECD countries together the need for care workers for old people is expected to grow strongly until 2040."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Electricians: the clean energy study counts 32,000 more by 2030. The job outlook of 2026 counts 5,200 more to end the shortage of today. They measure different things.",
+   "src": [
+    9,
+    7
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "care"
+   ],
+   "check": true,
+   "text": "Carers: we found no open way in the pages we read. Ask the employer which visa and which agreement cover the job.",
+   "src": 0
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Skills assessment for your job",
+  "English test",
+  "Job offer and nomination, if an employer sponsors you",
+  "Letters from employers with dates and tasks",
+  "Certificates of your trade or degree",
+  "Police certificate",
+  "Health check",
+  "Electricians and plumbers: result of the practical test for a first licence [11]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What does your skills assessment say?",
+   "good": "Which office checked you, for which job and when. Say the job name exactly as in the letter.",
+   "example": "It was checked in March. The result is positive for the job Electrician, General."
+  },
+  {
+   "by": "officer",
+   "q": "Who pays for your sponsorship?",
+   "good": "The employer. Paying for a sponsorship is against the law. Say which costs were yours.",
+   "example": "My employer pays for the sponsorship. I paid my skills test and my English test."
+  },
+  {
+   "by": "officer",
+   "q": "Do you plan to go back or to stay?",
+   "good": "The truth that fits your visa: a visa for some years ends, a points visa is for good.",
+   "example": "My visa is for four years. If I want to stay longer, I will ask for the right visa in time."
+  },
+  {
+   "by": "employer",
+   "q": "What do you do if a workmate breaks a safety rule?",
+   "good": "Stop the work, speak to the person, tell the supervisor. Say that safety comes before time.",
+   "example": "I would say: stop, the power is still on. We make it safe first, and then I tell the supervisor."
+  },
+  {
+   "by": "employer",
+   "q": "Can you work in a small town far from the city?",
+   "good": "What you know about the place, how you travel there, where you live. A clear yes or no.",
+   "example": "Yes. I grew up in a village. I looked at the town on the map, and I can drive."
+  },
+  {
+   "by": "employer",
+   "q": "Explain your last job to someone who does not know it.",
+   "good": "Short words, three steps, no special terms. They listen to your English and your order.",
+   "example": "I made new houses safe for electricity. First I read the plan, then I put in the cables, then I tested every line."
+  }
+ ],
+ "life": [
+  "The lowest pay is AUD 26.44 an hour from 1 July 2026. [13]",
+  "People with a visa have the same rights at work as everybody else. [14]",
+  "Electricians and plumbers need a licence. After the test from abroad you get a first licence, not the full one. [12]",
+  "Places are far apart. Outside the big cities you often need a car."
+ ],
+ "care": [
+  "It is against the law to ask for money or to pay money for a sponsorship. [15]",
+  "Only registered migration agents and Australian lawyers may take money for help with a visa. [16]",
+  "The points test changes on 1 July 2027. Older advice on points may be wrong then. [4]",
+  "The skills test for electricians and plumbers costs up to AUD 5,320. Read the rules before you pay. [11]"
+ ],
+ "official": [
+  [
+   "Home Affairs: Skills in Demand visa",
+   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream"
+  ],
+  [
+   "Home Affairs: visa scams",
+   "https://immi.homeaffairs.gov.au/help-support/visa-scams"
+  ],
+  [
+   "Trades Recognition Australia",
+   "https://www.tradesrecognitionaustralia.gov.au/programs/offshore-skills-assessment-program-osap"
+  ],
+  [
+   "Jobs and Skills Australia: shortage list",
+   "https://www.jobsandskills.gov.au/data/occupation-shortage/occupation-shortage-list"
+  ],
+  [
+   "Fair Work: rights of visa holders",
+   "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/visa-holders-and-migrant-workers-workplace-rights-and-entitlements"
+  ]
+ ],
+ "sources": [
+  [
+   "Home Affairs: Skills in Demand visa, Core Skills",
+   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
+   "sponsor, one year of work, test"
+  ],
+  [
+   "Home Affairs: pay limits",
+   "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+   "AUD 79,423 and AUD 146,576"
+  ],
+  [
+   "Home Affairs: English for the 482 visa",
+   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/sufficient-english",
+   "approved tests and exceptions"
+  ],
+  [
+   "Home Affairs: points-tested visa 189",
+   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested",
+   "65 points, under 45, new test 2027"
+  ],
+  [
+   "Home Affairs: MATES",
+   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-work-403/mates/mobility-arrangement-for-talented-early-professionals-scheme-403",
+   "18 to 30 years, ballot, two years"
+  ],
+  [
+   "Nursing and Midwifery Board: English",
+   "https://www.nursingmidwiferyboard.gov.au/Codes-Guidelines-Statements/FAQ/fact-sheet-english-language-skills-registration-standard",
+   "IELTS 7, writing 6.5"
+  ],
+  [
+   "Health department: nurses until 2035",
+   "https://hwd.health.gov.au/supply-and-demand/nursing-supply-demand-study.html",
+   "70,707 full-time jobs, about 79,500 people"
+  ],
+  [
+   "Jobs and Skills Australia: jobs 2026 to 2036 (PDF)",
+   "https://www.jobsandskills.gov.au/sites/default/files/2026-12/jsa_detailed_employment_projections_-_2026_to_2036.pdf",
+   "2.4 million more jobs"
+  ],
+  [
+   "Jobs and Skills Australia: shortage list 2026 (PDF)",
+   "https://www.jobsandskills.gov.au/sites/default/files/2026-10/2026_osl_key_findings_report.pdf",
+   "279 of 1,021 jobs in shortage"
+  ],
+  [
+   "Jobs and Skills Australia: clean energy, 2023 (PDF)",
+   "https://www.jobsandskills.gov.au/download/19313/clean-energy-generation/2385/clean-energy-generation/pdf",
+   "32,000 more electricians by 2030"
+  ],
+  [
+   "Trades Recognition Australia: test from abroad",
+   "https://www.tradesrecognitionaustralia.gov.au/programs/offshore-skills-assessment-program-osap",
+   "needed for electricians and plumbers; costs"
+  ],
+  [
+   "Trades Recognition Australia: licences",
+   "https://www.tradesrecognitionaustralia.gov.au/licensing",
+   "first licence and full licence"
+  ],
+  [
+   "Fair Work Commission result 2026",
+   "https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026",
+   "AUD 26.44 an hour"
+  ],
+  [
+   "Fair Work: rights of visa holders",
+   "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/visa-holders-and-migrant-workers-workplace-rights-and-entitlements",
+   "same rights at work"
+  ],
+  [
+   "Home Affairs: work visa scams",
+   "https://immi.homeaffairs.gov.au/work-in-australia/Pages/rights-restrictions/work-visa-scams.aspx",
+   "money for sponsorship is illegal"
+  ],
+  [
+   "Home Affairs: visa scams",
+   "https://immi.homeaffairs.gov.au/help-support/visa-scams",
+   "only registered agents and lawyers"
+  ],
+  [
+   "OECD: care workers for old people, 2020",
+   "https://www.oecd.org/health/health-systems/LTC-Who-Cares-Facts-and-Figures-June-2020.pdf",
+   "60% more care workers needed by 2040"
+  ]
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "ireland",
+ "name": "Ireland",
+ "capital": "Dublin",
+ "currency": "Euro (EUR)",
+ "line": "Ireland looks for nurses, engineers, software people and nearly all building trades. English is the language at work.",
+ "ways": [
+  {
+   "name": "Critical Skills Employment Permit",
+   "who": "People in jobs on the Critical Skills list, for example nurses, engineers and software people.",
+   "needs": [
+    "A job offer in a job on the list [3]",
+    "Pay of at least EUR 40,904 a year from 1 March 2026; nurses on the public pay scale are exempt [4]"
+   ],
+   "stay": "2 years. After 21 months you can ask for Stamp 4: then you live and work without a permit.",
+   "src": 0,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind"
+    ],
+    "school": 2,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "C1",
+      "nurse"
+     ]
+    ],
+    "note": "Look up your exact job on the list. Employers test your English in the interview."
+   }
+  },
+  {
+   "name": "General Employment Permit",
+   "who": "People in jobs that are not on the closed list, for example nearly all building jobs and healthcare assistants.",
+   "needs": [
+    "A job that is not on the list of closed jobs [6]",
+    "Pay of at least EUR 36,605 a year from 1 March 2026; healthcare assistants EUR 32,691 [4]",
+    "The employer first looks for people in Ireland and Europe",
+    "Healthcare assistants: a QQI level 5 certificate, or get it within 2 years"
+   ],
+   "stay": "Up to 2 years at first. Ask about a longer permit in time.",
+   "src": 1,
+   "fit": {
+    "jobs": [
+     "care",
+     "electrician",
+     "plumber",
+     "welder",
+     "construction"
+    ],
+    "offer": true,
+    "note": "Look up your exact job. Employers test your English in the interview."
+   }
+  },
+  {
+   "name": "Jobs with a fixed number of permits",
+   "who": "For example home care workers, helpers on vegetable farms, butchers, mechanics for trucks and buses, managers of hotels and restaurants.",
+   "needs": [
+    "Free places in the number for your job",
+    "The rules of the General Employment Permit"
+   ],
+   "stay": "As for the General Employment Permit.",
+   "src": 4,
+   "fit": {
+    "jobs": [
+     "farming",
+     "ev",
+     "hotel"
+    ],
+    "offer": true,
+    "check": "Only some job titles count: mechanics for trucks and buses, helpers on vegetable farms, managers in hotels."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "IELTS Academic 7 (one part 6.5) or OET B (one part C+)",
+   "for": "The register of nurses",
+   "src": 6
+  },
+  {
+   "name": "English",
+   "level": "Good enough for an interview",
+   "for": "Other jobs. The permit pages that we read name no test",
+   "src": 1
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 3,
+   "why": "2,075 to 2,231 more nurses for homes and communities will be needed by 2040, says the institute ESRI.",
+   "playlist": "care",
+   "src": 7,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Healthcare assistant",
+   "need": 2,
+   "why": "Healthcare assistants can get a General Employment Permit with pay from EUR 32,691 a year (March 2026).",
+   "playlist": "care",
+   "src": 3,
+   "jobs": [
+    "care"
+   ]
+  },
+  {
+   "name": "Software and IT",
+   "need": 3,
+   "why": "IT people are on the Critical Skills list, the list of jobs with too few people.",
+   "playlist": "software",
+   "src": 2,
+   "jobs": [
+    "software",
+    "data",
+    "security",
+    "cloud"
+   ]
+  },
+  {
+   "name": "Building worker",
+   "need": 3,
+   "why": "Nearly 70,000 new people are needed for building jobs by 2030, says the government.",
+   "playlist": "construction",
+   "src": 10
+  },
+  {
+   "name": "Electrician",
+   "need": 2,
+   "why": "Since 13 May 2026 almost all building jobs can get a permit.",
+   "playlist": "electrician",
+   "src": 4
+  },
+  {
+   "name": "Plumber",
+   "need": 2,
+   "why": "Since 13 May 2026 almost all building jobs can get a permit.",
+   "playlist": "plumber",
+   "src": 4
+  },
+  {
+   "name": "Farm helper for vegetables",
+   "need": 2,
+   "why": "There is a fixed number of permits for this job.",
+   "playlist": "farming",
+   "src": 4
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 10,
+   "text": "Nearly 70,000 new people are needed for building jobs by 2030."
+  },
+  {
+   "from": 2027,
+   "to": 2035,
+   "kind": "number",
+   "est": true,
+   "src": 13,
+   "text": "The number of jobs grows by about 1.5% a year until 2035, fastest in building."
+  },
+  {
+   "from": 2031,
+   "to": 2035,
+   "kind": "direction",
+   "src": 13,
+   "text": "Building trades are expected to grow most, and care workers right after them."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 7,
+   "text": "By 2040: 2,075 to 2,231 more nurses for homes and communities."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 8,
+   "text": "By 2040: 761 to 868 more nurses in doctors' practices."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 9,
+   "text": "Hospitals and nursing homes are expected to need more beds and more staff until 2040."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Building workers until 2030: the government campaign says nearly 70,000. A housing paper of 2026 says about 40,000 for homes and 40,000 more for repair and big works. A skills report says 68,869 to almost 79,000.",
+   "src": [
+    10,
+    11,
+    12
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "cook",
+    "driver",
+    "warehouse"
+   ],
+   "check": true,
+   "text": "Cooks, drivers and warehouse workers: the rules depend on the exact job title and your years of work. Look up the list of closed jobs first.",
+   "src": 5
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Job offer or contract with pay and hours",
+  "Employment permit; the fee is EUR 1,000 for up to 2 years [2]",
+  "Certificates of your degree or trade",
+  "Letters from employers",
+  "For nurses: decision of the register (NMBI) [7]",
+  "Long-stay visa, after the permit",
+  "Address for the first weeks"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What is your job in Ireland and who is your employer?",
+   "good": "Job title, company, town and first day, exactly as on your permit.",
+   "example": "I will work as a steel fixer for a building company in Cork. My first day is the second of March."
+  },
+  {
+   "by": "officer",
+   "q": "What is written in your employment permit?",
+   "good": "The employer, the job, the pay and the dates. You keep your own papers with you.",
+   "example": "It names my employer, my job as an electrician, the yearly pay and two years of time."
+  },
+  {
+   "by": "officer",
+   "q": "Where will you live in the first weeks?",
+   "good": "An address or a booking, the price, and who helps you. Show that you looked before you travel.",
+   "example": "My employer has a room for the first month. I pay for it from my first pay, and it is written in my contract."
+  },
+  {
+   "by": "employer",
+   "q": "Tell us about a patient or customer you are proud of.",
+   "good": "One person, one problem, what you did, how it ended. No names of patients.",
+   "example": "An old man did not want to eat. I asked him about his farm every day. After a week he ate with the others."
+  },
+  {
+   "by": "employer",
+   "q": "How do you start when you get a new drawing or a new care plan?",
+   "good": "You read it completely, mark what is not clear, ask, and only then begin.",
+   "example": "I read it to the end and mark two or three points. I ask the supervisor, and then I plan my day."
+  },
+  {
+   "by": "employer",
+   "q": "What do you do when you are ill or late?",
+   "good": "Call before the work starts, say how long, say what is urgent. Do not send only a message.",
+   "example": "I call my supervisor before my shift. I say when I can come and which work cannot wait."
+  }
+ ],
+ "life": [
+  "Register with the immigration office within 90 days. [15] The card costs EUR 300. [2]",
+  "The employer may not take the cost of the permit or of finding you from your pay, and may not keep your papers. [2]",
+  "After 21 months with a Critical Skills permit you can ask to work without a permit. [1]",
+  "A home is often the hardest part. Look for a room before you book the flight."
+ ],
+ "care": [
+  "Nobody may take the permit fee or a recruiting cost from your pay. [2]",
+  "The lists changed on 13 May 2026. Older advice may name jobs that are open or closed today. [5]",
+  "Cooks and drivers: the exact job title decides. Look it up before you pay an agent. [6]"
+ ],
+ "official": [
+  [
+   "Department of Enterprise: employment permits",
+   "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/"
+  ],
+  [
+   "Citizens Information: General Employment Permit",
+   "https://www.citizensinformation.ie/en/moving-country/working-in-ireland/employment-permits/work-permits/"
+  ],
+  [
+   "Immigration Service: stamps",
+   "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/"
+  ],
+  [
+   "NMBI: nurses from other countries",
+   "https://www.nmbi.ie/Registration/Qualified-outside-the-EU/Application-Process/English-Language-Requirements"
+  ]
+ ],
+ "sources": [
+  [
+   "Citizens Information: Critical Skills Employment Permit",
+   "https://www.citizensinformation.ie/en/moving-country/working-in-ireland/employment-permits/green-card-permits/",
+   "two years, Stamp 4 after 21 months"
+  ],
+  [
+   "Citizens Information: General Employment Permit",
+   "https://www.citizensinformation.ie/en/moving-country/working-in-ireland/employment-permits/work-permits/",
+   "rules, fee, no costs from your pay"
+  ],
+  [
+   "Department of Enterprise: Critical Skills list",
+   "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/highly-skilled-eligible-occupations-list/critical%20skills%20occupations%20list.html",
+   "jobs with too few people"
+  ],
+  [
+   "Department of Enterprise: pay limits from March 2026",
+   "https://enterprise.gov.ie/en/news-and-events/department-news/2025/december/20251202.html",
+   "EUR 40,904, 36,605 and 32,691"
+  ],
+  [
+   "Department of Enterprise: changes of May 2026",
+   "https://enterprise.gov.ie/en/news-and-events/department-news/2026/may/20260528.html",
+   "32 changes; building jobs open"
+  ],
+  [
+   "Department of Enterprise: list of closed jobs",
+   "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/ineligible-list-of-occupations-for-employment-permits/",
+   "jobs without a permit"
+  ],
+  [
+   "NMBI: English for nurses",
+   "https://www.nmbi.ie/Registration/Qualified-outside-the-EU/Application-Process/English-Language-Requirements",
+   "IELTS 7 or OET B"
+  ],
+  [
+   "ESRI: nurses in homes and communities, May 2026",
+   "https://www.esri.ie/news/new-esri-report-projects-significant-increases-in-hse-primary-and-community-care-workforce",
+   "2,075 to 2,231 more by 2040"
+  ],
+  [
+   "ESRI: doctors' practices, June 2025",
+   "https://www.esri.ie/news/new-esri-report-projects-that-demand-for-gp-consultations-will-increase-by-at-least-23-per",
+   "761 to 868 more nurses by 2040"
+  ],
+  [
+   "Department of Health: future health workforce (PDF)",
+   "https://assets.gov.ie/static/documents/c68b88d0/Irelands_Future_Health_and_Social_Care_Workforce.pdf",
+   "more staff needed until 2040"
+  ],
+  [
+   "Government of Ireland: Build Back Home",
+   "https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/campaigns/build-back-home-building-ireland/",
+   "nearly 70,000 new people by 2030"
+  ],
+  [
+   "Housing and skills, government paper 2026 (PDF)",
+   "https://assets.gov.ie/static/documents/b80ebec9/4._Housing_and_Skills_Breakout_Session_NED_2026.pdf",
+   "40,000 for homes, 40,000 for other works"
+  ],
+  [
+   "Skills for building: government report",
+   "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/publications/meeting-the-demand-for-construction-and-mmc-skills/",
+   "68,869 to almost 79,000 people"
+  ],
+  [
+   "Cedefop: jobs in Ireland until 2035 (PDF)",
+   "https://www.cedefop.europa.eu/files/skills_forecast_-_ireland_2025.pdf",
+   "1.5% more jobs a year"
+  ],
+  [
+   "Immigration Service: stamps and registration",
+   "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/",
+   "register within 90 days"
+  ]
+ ]
+}

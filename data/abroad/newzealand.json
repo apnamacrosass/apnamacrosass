@@ -1,0 +1,508 @@
+{
+ "id": "newzealand",
+ "name": "New Zealand",
+ "capital": "Wellington",
+ "currency": "New Zealand dollar (NZD)",
+ "line": "New Zealand takes people with a job offer from an accredited employer. Since 20 October 2026 there are also two new visas only for people from India.",
+ "ways": [
+  {
+   "name": "Accredited Employer Work Visa",
+   "who": "People with a job offer and some years of work or a good school paper.",
+   "needs": [
+    "A job offer from an accredited employer, with an approved job check",
+    "At least 30 hours of work a week",
+    "At least 2 years of work in this job, with proof from other people, or a school paper on level 4 or higher",
+    "English for jobs on skill levels 3 to 5: IELTS 4.0 or a test like it. The test must be in person and not older than 2 years [1]",
+    "Visa fee from NZD 1,540"
+   ],
+   "stay": "Up to 5 years.",
+   "src": 1,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "nurse"
+    ],
+    "school": 2,
+    "soft": true,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "B1"
+     ]
+    ],
+    "note": "Jobs on skill levels 1 and 2 need no English test."
+   }
+  },
+  {
+   "name": "India Skilled Work Visa (new)",
+   "who": "People from India in shortage jobs, for example nurses and software engineers.",
+   "needs": [
+    "A job offer from an accredited employer, at least 30 hours a week",
+    "The training and the years for your job: 3 years of work for nurses, a bachelor's degree and 5 years of work for software [3]",
+    "A free place: about 4,400 people can have this visa at the same time, up to 1,000 of them in IT and 900 nurses [4]",
+    "An English test in person. The score is on the official page",
+    "An Indian passport, and a first application from outside New Zealand. The fee starts at NZD 1,355"
+   ],
+   "stay": "Up to 3 years. This visa is not a way to stay for good [4].",
+   "src": 4,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "software"
+    ],
+    "school": 3,
+    "years": 3,
+    "offer": true,
+    "check": "Software jobs need 5 years of work, nurses 3 years.",
+    "note": "Nurses must register with the Nursing Council first."
+   }
+  },
+  {
+   "name": "India Iconic Work Visa (new)",
+   "who": "People in typical Indian professions, for example chefs of Indian food and yoga teachers.",
+   "needs": [
+    "A job offer from an accredited employer [4]",
+    "Training and years of work in this profession [4]",
+    "English for chefs and yoga teachers: IELTS 5 in listening and speaking [6]",
+    "A free place: 600 people can have this visa at the same time [4]"
+   ],
+   "stay": "3 years. This visa is not a way to stay for good [4].",
+   "src": 6,
+   "fit": {
+    "jobs": [
+     "cook"
+    ],
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "B1"
+     ]
+    ],
+    "check": "This way is for chefs of Indian food. Ask how many years of work you need."
+   }
+  },
+  {
+   "name": "Residence through a shortage job",
+   "who": "People with a job on the Green List, for example nurses, electricians and plumbers, and people with skilled work in New Zealand.",
+   "needs": [
+    "Jobs in the first group of the list: residence at once, without work in New Zealand before [8]",
+    "Jobs in the second group: first 24 months of work in New Zealand within 30 months, and an age up to 55 [9]",
+    "Electricians and plumbers: a New Zealand registration",
+    "Nurses: IELTS 7 (6.5 in writing) [10], a theory exam and a practical exam in Christchurch [11]",
+    "Other skilled people: 5 years of work, 2 of them in New Zealand. Or a level 4 paper and 4 years of work, 18 months of them in New Zealand [12]"
+   ],
+   "stay": "Without an end date, as a resident.",
+   "src": 12,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "electrician",
+     "plumber"
+    ],
+    "school": 2,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "B1"
+     ],
+     [
+      "en",
+      "C1",
+      "nurse"
+     ]
+    ],
+    "check": "Ask first how you get the New Zealand registration for your job."
+   }
+  },
+  {
+   "name": "Seasonal work",
+   "who": "People who have done such seasonal work before, for example sheep shearers and wine makers.",
+   "needs": [
+    "Global Workforce Seasonal Visa: 3 seasons of work in the last 6 years and a job on the official list [14]",
+    "Peak Seasonal Visa: 1 season of work in the last 3 years [15]",
+    "A job offer from an accredited employer. The proof of your seasons must come from somebody else; a CV is not enough [14]"
+   ],
+   "stay": "Up to 9 months a year for 3 years, or up to 7 months with the Peak Seasonal Visa.",
+   "src": 15,
+   "fit": {
+    "jobs": [
+     "farming"
+    ],
+    "years": 1,
+    "offer": true,
+    "check": "Look at the official list: is your job on it?"
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "IELTS 4.0 or a test like it",
+   "for": "Accredited Employer Work Visa, jobs on skill levels 3 to 5",
+   "src": 0
+  },
+  {
+   "name": "English",
+   "level": "IELTS 5 in listening and speaking",
+   "for": "Chefs and yoga teachers with the India Iconic Work Visa",
+   "src": 5
+  },
+  {
+   "name": "English",
+   "level": "IELTS 7, in writing 6.5",
+   "for": "Registration as a nurse",
+   "src": 9
+  }
+ ],
+ "skills": [
+  {
+   "name": "Electrician",
+   "need": 3,
+   "why": "Electrician is on the Green List, the official list of shortage jobs (March 2026).",
+   "playlist": "electrician",
+   "src": 12
+  },
+  {
+   "name": "Plumber",
+   "need": 3,
+   "why": "Plumber is on the Green List, the official list of shortage jobs (March 2026).",
+   "playlist": "plumber",
+   "src": 12
+  },
+  {
+   "name": "Nurse",
+   "need": 2,
+   "why": "The new visa for people from India has 900 places for nurses.",
+   "playlist": "care",
+   "src": 3,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Software engineer",
+   "need": 2,
+   "why": "The new visa for people from India has up to 1,000 places for IT jobs.",
+   "playlist": "software",
+   "src": 3
+  },
+  {
+   "name": "Chef of Indian food",
+   "need": 2,
+   "why": "The new visa for typical Indian professions has 600 places, for example for chefs.",
+   "playlist": "cook",
+   "src": 3
+  },
+  {
+   "name": "Building worker",
+   "need": 2,
+   "why": "Building work is expected to grow from 2026 to NZ$65.4 billion in 2030.",
+   "playlist": "construction",
+   "src": 16
+  },
+  {
+   "name": "Farm worker for a season",
+   "need": 1,
+   "why": "Two new visas for seasonal work opened on 8 December 2025.",
+   "playlist": "farming",
+   "src": 15
+  },
+  {
+   "name": "Pressure welder",
+   "need": 1,
+   "why": "This job leaves the Green List on 8 March 2027, but the visa through an accredited employer stays possible.",
+   "playlist": "welder",
+   "src": 17
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 16,
+   "text": "Building: work is expected to grow to NZ$65.4 billion in 2030. NZ$19.6 billion of it is for infrastructure such as roads, water and power (report of 2025)."
+  },
+  {
+   "from": 2027,
+   "to": 2033,
+   "kind": "number",
+   "est": true,
+   "src": 18,
+   "text": "Nurse: a plan of 2024 expects that 4,120 nurses are missing in 2033. The plan calls this a broad estimate."
+  },
+  {
+   "from": 2031,
+   "to": 2040,
+   "kind": "direction",
+   "src": 19,
+   "text": "To build roads, water pipes and power lines, more workers are expected to be needed. In the long run the number goes from about 95,000 to 130,000."
+  },
+  {
+   "from": 2031,
+   "to": 2040,
+   "kind": "direction",
+   "src": 20,
+   "text": "About 1.29 million people are expected to be 65 or older in 2040. More care and health work is likely. The sources here have no number for single jobs after 2033."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Nurses: the plan of 2024 says that 4,120 nurses are missing in 2033. A briefing for the health minister from October 2025 says that the general shortage has ended. Nurses are still missing in mental health, primary care and critical care.",
+   "src": [
+    18,
+    21
+   ]
+  },
+  {
+   "text": "Infrastructure: the long view sees a need of about 130,000 workers. If you count only the projects that are known today, the number falls from about 100,000 to 28,000 by 2035.",
+   "src": [
+    19
+   ]
+  }
+ ],
+ "papers": [
+  "Indian passport",
+  "Job offer and employment agreement of an accredited employer [2]",
+  "Proof of your work from other people, for example letters and pay slips. A CV is not enough",
+  "Result of the English test, not older than 2 years [1]",
+  "Certificates of your training. For some jobs New Zealand must compare them first (IQA) [3]",
+  "Medical report and chest X-ray, not older than 3 months when you apply [5]",
+  "Police certificate, if the office asks for it [5]",
+  "Nurses: registration with the Nursing Council [10]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "Is your employer accredited, and what will you do there?",
+   "good": "Name, town, job, hours and pay. Show the agreement.",
+   "example": "Yes, the company is accredited. I will work as a plumber in Hamilton, 40 hours a week. Here is the agreement with my pay and my tasks."
+  },
+  {
+   "by": "officer",
+   "q": "Did you or your family pay anybody for this job?",
+   "good": "The truth. Nobody may take money for a job in New Zealand. The visa fee and the tests are something else.",
+   "example": "No. I paid for the visa, the English test and the doctor. Nobody asked me or my family for money for the job."
+  },
+  {
+   "by": "officer",
+   "q": "What will you do when your visa ends?",
+   "good": "The truth. The new visas for people from India are not a way to stay for good.",
+   "example": "My visa is for three years. I want to work well and learn new methods. After that I will go back to Kerala, or ask for another visa if the rules allow it."
+  },
+  {
+   "by": "employer",
+   "q": "How do you keep yourself and others safe at work?",
+   "good": "What you look for, what you wear, when you stop.",
+   "example": "Before I start, I look for things that can hurt somebody. I wear my gloves and glasses. If a machine is broken, I stop and report it."
+  },
+  {
+   "by": "employer",
+   "q": "What do you do when you think that the boss is wrong?",
+   "good": "Say it soon, politely and with a reason.",
+   "example": "I ask for a minute and say what I see. Once a plan had a wrong length, and I showed it to my boss. We measured again before we cut the pipe."
+  },
+  {
+   "by": "employer",
+   "q": "Tell me about your last season on a farm.",
+   "good": "Plants or animals, your tasks, the hours, and who can confirm it.",
+   "example": "I worked with apples in Himachal for five months. I cut the trees, picked the fruit and sorted it. The owner wrote this letter about my work."
+  }
+ ],
+ "life": [
+  "The minimum wage for adults is NZ$23.95 an hour since 1 April 2026. [23]",
+  "You must get a written agreement. After 12 months you have 4 weeks of paid holiday. [24]",
+  "In 8 hours of work you get two paid breaks of 10 minutes and one unpaid break of 30 minutes. [24]",
+  "People from abroad have the same rights at work. Keep your passport. For help call 0800 200 088. [25]",
+  "If your employer treats you badly, there is a protection visa for up to 6 months, without a fee. [26]"
+ ],
+ "care": [
+  "Nobody may sell you a job. A court said in 2025 that this also counts for money that is paid abroad or by your family. [27] One company took almost NZ$45,000 from a worker. [28]",
+  "Be careful with a package of visa, job and house, and with fees for \"processing\" or \"placement\". [29]",
+  "On 8 March 2027 17 jobs leave the Green List. [18] The working holiday visa for people from India is agreed, but not open yet. [30]",
+  "Use only a registered agent in India. The fee is at most 30,000 rupees plus 18% tax, and you get a receipt. [31]"
+ ],
+ "official": [
+  [
+   "Immigration New Zealand",
+   "https://www.immigration.govt.nz/"
+  ],
+  [
+   "Immigration New Zealand: India Skilled Work Visa",
+   "https://www.immigration.govt.nz/visas/india-skilled-work-visa/"
+  ],
+  [
+   "Employment New Zealand: your rights at work",
+   "https://www.employment.govt.nz/"
+  ],
+  [
+   "Nursing Council of New Zealand",
+   "https://nursingcouncil.org.nz/"
+  ],
+  [
+   "High Commission of India in Wellington",
+   "https://www.hciwellington.gov.in/"
+  ]
+ ],
+ "sources": [
+  [
+   "Immigration New Zealand: English for this visa",
+   "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/english-language-requirements/english-language-requirements-for-an-accredited-employer-work-visa/",
+   "IELTS 4.0 for skill levels 3 to 5"
+  ],
+  [
+   "Immigration New Zealand: Accredited Employer Work Visa",
+   "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
+   "employer, hours, experience, up to five years"
+  ],
+  [
+   "Immigration New Zealand: jobs for the India Skilled Work Visa",
+   "https://www.immigration.govt.nz/work/requirements-for-work-visas/requirements-for-india-skilled-work-visa-jobs/",
+   "degree and years of work for each job"
+  ],
+  [
+   "Immigration New Zealand: new visas for people from India",
+   "https://www.immigration.govt.nz/about-us/news-centre/india-new-zealand-free-trade-agreement-brings-new-visa-commitments/",
+   "places, three years, no residence"
+  ],
+  [
+   "Immigration New Zealand: India Skilled Work Visa",
+   "https://www.immigration.govt.nz/visas/india-skilled-work-visa/",
+   "who can apply, fee, one employer"
+  ],
+  [
+   "Foreign ministry: list of jobs in the agreement (PDF)",
+   "https://www.mfat.govt.nz/assets/Trade-agreements/NZ-India-FTA/45.-Annex-8L-Schedule-of-Specific-Committments-on-Temporary-Employment-Entry-New-Zealand.pdf",
+   "English for chefs and yoga teachers"
+  ],
+  [
+   "Immigration New Zealand: India Iconic Work Visa",
+   "https://www.immigration.govt.nz/visas/india-iconic-work-visa/",
+   "typical Indian professions"
+  ],
+  [
+   "Immigration New Zealand: Straight to Residence",
+   "https://www.immigration.govt.nz/visas/straight-to-residence-visa/",
+   "residence without work in New Zealand first"
+  ],
+  [
+   "Immigration New Zealand: Work to Residence",
+   "https://www.immigration.govt.nz/visas/work-to-residence-visa/",
+   "24 months of work, age up to 55"
+  ],
+  [
+   "Nursing Council: questions of nurses from abroad",
+   "https://nursingcouncil.org.nz/IQN/IQN/Overseas_Registrations_FAQs.aspx",
+   "English score and practice"
+  ],
+  [
+   "Nursing Council: exams for nurses from abroad",
+   "https://nursingcouncil.org.nz/IQN/IQN/Competence-assessment-process.aspx",
+   "theory exam and practical exam"
+  ],
+  [
+   "Immigration New Zealand: new ways for skilled people",
+   "https://www.immigration.govt.nz/about-us/news-centre/final-details-about-changes-to-the-skilled-migrant-category-resident-visa-and-work-to-residence-visa/",
+   "years of work for residence"
+  ],
+  [
+   "Immigration New Zealand: Green List, March 2026",
+   "https://www.immigration.govt.nz/opsmanual/89117.htm",
+   "electrician, plumber, registration"
+  ],
+  [
+   "Immigration New Zealand: Global Workforce Seasonal Visa",
+   "https://www.immigration.govt.nz/visas/global-workforce-seasonal-visa/",
+   "three seasons, nine months a year"
+  ],
+  [
+   "Immigration New Zealand: Peak Seasonal Visa",
+   "https://www.immigration.govt.nz/visas/peak-seasonal-visa/",
+   "one season, up to seven months"
+  ],
+  [
+   "Immigration New Zealand: visas for seasonal work",
+   "https://www.immigration.govt.nz/about-us/news-centre/new-seasonal-visas-open-8-december-2025/",
+   "two visas since December 2025"
+  ],
+  [
+   "Business ministry: building work to 2030 (PDF, 2025)",
+   "https://www.mbie.govt.nz/dmsdocument/31693-national-construction-pipeline-report-2025",
+   "NZ$65.4 billion in 2030"
+  ],
+  [
+   "Immigration New Zealand: Green List from March 2027",
+   "https://www.immigration.govt.nz/about-us/news-centre/changes-to-the-green-list-from-march-2027/",
+   "17 jobs leave the list"
+  ],
+  [
+   "Health New Zealand: nurses in the plan of 2024",
+   "https://www.healthnz.govt.nz/about-us/what-we-do/planning-and-performance/health-workforce-planning/health-workforce-plan-2024-detailed-analysis-and-data/workforce-plan-profession-specific-analysis/health-workforce-plan-profession-nursing-analysis",
+   "4,120 nurses missing in 2033"
+  ],
+  [
+   "Infrastructure commission: workers for infrastructure",
+   "https://tewaihanga.govt.nz/national-infrastructure-plan-online/6-making-it-easier-to-build-better/63-growing-a-skilled-infrastructure-workforce",
+   "long view and known projects"
+  ],
+  [
+   "Stats NZ: population to 2078",
+   "https://www.stats.govt.nz/information-releases/national-population-projections-2024base2078/",
+   "people of 65 or older in 2040"
+  ],
+  [
+   "Health ministry: briefing on health workers, October 2025 (PDF)",
+   "https://www.health.govt.nz/system/files/2025-10/H2025060876-Briefing-Strengthening-our-health-workforce.pdf",
+   "general shortage of nurses has ended"
+  ],
+  [
+   "Employment New Zealand: minimum wage from April 2026",
+   "https://www.employment.govt.nz/news-and-updates/minimum-wage-is-increasing-on-1-april-2026",
+   "NZ$23.95 an hour"
+  ],
+  [
+   "Employment New Zealand: rights and duties",
+   "https://www.employment.govt.nz/starting-employment/rights-and-responsibilities/employee-rights-and-responsibilities",
+   "contract in writing, holiday, breaks"
+  ],
+  [
+   "Employment New Zealand: help against bad employers",
+   "https://www.employment.govt.nz/resolving-problems/migrant-exploitation",
+   "same rights, passport, phone number"
+  ],
+  [
+   "Immigration New Zealand: protection visa",
+   "https://www.immigration.govt.nz/visas/migrant-exploitation-protection-work-visa/",
+   "up to six months, no fee"
+  ],
+  [
+   "Immigration New Zealand: court on payments for jobs",
+   "https://www.immigration.govt.nz/about-us/news-centre/important-employment-court-decision-overseas-payments-for-new-zealand-jobs-are-illegal/",
+   "also payments abroad are against the law"
+  ],
+  [
+   "Employment New Zealand: company took money for a job",
+   "https://www.employment.govt.nz/news-and-updates/auckland-company-charged-migrant-worker-almost-45000-for-his-job",
+   "almost NZ$45,000"
+  ],
+  [
+   "Immigration New Zealand: tricks with visas and jobs",
+   "https://www.immigration.govt.nz/work/protecting-yourself-from-immigration-scams/",
+   "signs of a false offer"
+  ],
+  [
+   "Foreign ministry: agreement between India and New Zealand",
+   "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-india-free-trade-agreement/key-outcomes",
+   "in force since 20 October 2026"
+  ],
+  [
+   "Government of Goa: fee limit for agents (PDF)",
+   "https://www.goa.gov.in/wp-content/uploads/2024/08/ADVISORY-ON-OVERCHARGING.pdf",
+   "at most 30,000 rupees plus 18% tax"
+  ]
+ ]
+}

@@ -14,12 +14,17 @@ PICTURES = json.loads((ROOT / 'tools/pictures.json').read_text(encoding='utf-8')
 NOTICE = f'© {SITE["year"]} {SITE["owner"]}. All Rights Reserved.'  # the name is in tools/site.json and nowhere else
 RIGHTS = f'{NOTICE} <a href="policy.html#copyright">Photos, videos, music and maps by other people belong to them.</a>'
 
+# Skills with finished lessons, counted from the lesson files (tools/skills_index.mjs), so that no menu promises more than there is
+INDEX = ROOT / 'data/skills/index.json'
+READY = [x for x in json.loads(INDEX.read_text(encoding='utf-8'))['skills'] if x.get('lessons')] if INDEX.exists() else []
+SKILLS = f'Work skills: {len(READY)} with 10 lessons each'
+
 # id, icon, name, colour, main page, one line, [(column, [(name, link)])]
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
         ('Languages', [('English: 100 lessons in Hinglish', 'english.html'), ('Japanese: 100 lessons in English', 'japanese.html')]),
-        ('Work skills', [('20 skills for work, 10 lessons each', 'skills.html'), ('Cybersecurity course', 'cybersecurity.html')]),
+        ('Work skills', [(SKILLS, 'skills.html'), ('Cybersecurity course', 'cybersecurity.html')]),
         ('Videos', [('▶ 6,454 videos in 150 topics', 'videos/'), ('Video categories', 'videos/categories/'), ('Search all videos', 'videos/browse/'), ('My video playlists', 'videos/playlists/'), ('Real engineering videos: factories and labs', 'engineering-videos.html')]),
         ('Safety', [('🆘 In danger: what to do first', 'safety.html'), ('Women\'s safety and rights', 'safety.html#women'), ('Self-defence: 13 lessons', 'safety.html#learn'), ('🥋 12 martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
         ('Explainers', [('Chips', 'index.html#chips'), ('CPU', 'index.html#cpu'), ('Operating systems', 'index.html#os'), ('Internet', 'index.html#internet'), ('Encryption', 'index.html#security'), ('GPS', 'index.html#gps'), ('Cutting metal', 'index.html#cutting'), ('Semiconductor engineering: real projects', 'semiconductors.html')])]),
@@ -149,7 +154,7 @@ WIDE = '(max-width: 760px) 100vw, (max-width: 1240px) 40vw, 360px'  # tiles that
 # The row "New labs" on the home page, newest first: picture (tools/pictures), page, name, line. A lab appears as soon as its page and its picture exist.
 LABS = [('lab-live', 'live.html', 'Live market', 'What falls and what rises, every second'),
         ('lab-abroad', 'abroad.html', 'Jobs abroad', 'The skills each country needs, 2027 to 2040'),
-        ('lab-skills', 'skills.html', 'Work skills', '10 lessons for each skill, from zero'),
+        ('lab-skills', 'skills.html', 'Work skills', f'{len(READY)} skills with 10 lessons each, from zero'),
         ('lab-english', 'english.html', '100 English lessons', 'Explained in Hinglish, typed finger by finger'),
         ('lab-japanese', 'japanese.html', '100 Japanese lessons', 'In simple English, from the first letter'),
         ('lab-circuit', 'circuit.html', 'Circuit simulator', 'Join parts, write the code, switch it on'),
@@ -167,6 +172,13 @@ def labs():
     arrow = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
     return (f'   <div class="hubsec" id="labs"><div class="labhead"><h2>New labs</h2><p class="labgo"><button type="button" aria-label="Show the labs before">{arrow("M15 5l-7 7 7 7")}</button>'
             f'<button type="button" aria-label="Show more labs">{arrow("M9 5l7 7-7 7")}</button></p></div><ul class="labrail">{out}</ul></div>')
+
+
+def playlists():
+    """Learn page: every list of lessons that plays one after the other, languages first, then the skills for work."""
+    rows = [('english.html', 'English in Hinglish', 100, 'Hello, how are you?'), ('japanese.html', 'Japanese in simple English', 100, 'Hiragana: the first letters')]
+    rows = [r for r in rows if (ROOT / r[0]).exists()] + [(f'skills.html#{x["id"]}', x['short'], len(x['lessons']), x['lessons'][0]) for x in READY]
+    return '  <ul class="lists">' + ''.join(f'<li><a href="{u}"><b>{html.escape(n)}</b><span>{k} lessons</span><small>Starts with: {html.escape(first)}</small></a></li>' for u, n, k, first in rows) + '</ul>'
 
 
 def hubs():
@@ -213,6 +225,8 @@ for f in sorted(ROOT.glob('*.html')):
         s = re.sub(r'<nav class="htop".*?</nav>', lambda _: '<nav class="htop" aria-label="Main areas">' + ''.join(f'<a href="{g[4].replace("index.html#", "#")}">{g[2]}</a>' for g in groups()) + '</nav>', s, count=1, flags=re.S)
         s = between(s, '<!-- hubs: start -->', '<!-- hubs: end -->', hubs())
         s = between(s, '<!-- labs: start -->', '<!-- labs: end -->', labs())
+    if '<!-- playlists: start -->' in s:
+        s = between(s, '<!-- playlists: start -->', '<!-- playlists: end -->', playlists())
         s = re.sub(r'(<a class="spotimg"[^>]*>)(?:<picture>.*?</picture>|<img[^>]*>)(</a>)', lambda m: m[1] + picture(re.search(r'assets/home/(\w+)\.webp', m[0])[1], '(max-width: 760px) 100vw, 580px') + m[2], s, flags=re.S)
         s = re.sub(r'(?:\s*<span class="fcopy">.*?</span>)?(\s*</div>\s*</footer>)', lambda m: f'\n    <span class="fcopy">{RIGHTS}</span>' + m[1], s, count=1, flags=re.S)
     else:

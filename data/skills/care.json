@@ -1,0 +1,961 @@
+{
+ "id": "care",
+ "name": "Care worker and nursing assistant",
+ "group": "Care, food and land",
+ "line": "You help old, sick or disabled people to wash, eat, move and live their day with dignity.",
+ "why": "Many countries grow old. The OECD says its members need 60% more care workers by 2040, that is 13.5 million people, only to keep the care of today [1]. Japan plans up to 160,700 foreign care workers until March 2029 [2]. WHO expects that the world will still be short of 4.1 million nurses in 2030 [3].",
+ "countries": [
+  "Japan",
+  "Germany",
+  "Australia",
+  "Canada",
+  "Singapore"
+ ],
+ "start": "Every country has its own rules, so read the official page first. Normally you need to be at least 18, with a clean police record, a health check, vaccinations and the language of the residents. Japan asks for a care skills test, a care Japanese test and basic Japanese (JFT-Basic or JLPT N4). Germany starts one national training of 18 months for nursing assistants in January 2027. The UK has stopped visas for new care workers from abroad since 22 July 2025. A course as general duty assistant or nursing assistant in India is a good first step.",
+ "sources": [
+  [
+   "OECD: Who Cares? Facts and figures on long-term care workers until 2040 (2020)",
+   "https://www.oecd.org/health/health-systems/LTC-Who-Cares-Facts-and-Figures-June-2020.pdf"
+  ],
+  [
+   "Immigration Services Agency of Japan: plan for the care field, 160,700 people until March 2029 (Japanese)",
+   "https://www.moj.go.jp/isa/content/001454688.pdf"
+  ],
+  [
+   "WHO: State of the World's Nursing 2025, shortage of nurses until 2030",
+   "https://www.who.int/news/item/12-05-2025-nursing-workforce-grows--but-inequities-threaten-global-health-goals"
+  ],
+  [
+   "Japan, Specified Skilled Worker: the long-term care field, tests and language",
+   "https://www.ssw.go.jp/en/about/visa/nursing_care_1/"
+  ],
+  [
+   "German Federal Ministry of Health: new training for nursing assistants from 2027 (German)",
+   "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/bundestag-verabschiedet-gesetz-zur-einfuehrung-eines-neuen-berufsbildes-pflegefachassistenz-pm-09-10-2025.html"
+  ],
+  [
+   "EIN: UK ends overseas recruitment of care workers from 22 July 2025",
+   "https://www.ein.org.uk/news/major-changes-immigration-rules-raise-skilled-worker-thresholds-and-end-overseas-recruitment"
+  ],
+  [
+   "WHO: Hand hygiene, why, how and when (five moments, 40 to 60 and 20 to 30 seconds)",
+   "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/infection-prevention-and-control/hand-hygiene-why-how-and-when-brochure.pdf?sfvrsn=dc8a0810_2"
+  ],
+  [
+   "NHS: How to wash your hands (about 20 seconds)",
+   "https://www.nhs.uk/live-well/best-way-to-wash-your-hands/"
+  ],
+  [
+   "UK Health Security Agency: putting on and removing PPE in adult social care",
+   "https://assets.publishing.service.gov.uk/media/65ba6bc93be8ad000da081d9/ppe-guide-to-donning-and-doffing_for-print_january2023.pdf"
+  ],
+  [
+   "HSE: Manual handling at work, INDG143 (guide values 25 kg and 16 kg)",
+   "https://www.hse.gov.uk/pubns/indg143.htm"
+  ],
+  [
+   "HSE: Health and safety in care homes, HSG220 (hoists, slings, training)",
+   "https://books.hse.gov.uk/gempdf/hsg220.pdf"
+  ],
+  [
+   "NICE CG179: Pressure ulcers, prevention (every 6 and every 4 hours)",
+   "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+  ],
+  [
+   "NHS: Pressure ulcers, early signs",
+   "https://www.nhs.uk/conditions/pressure-sores/"
+  ],
+  [
+   "NSW Health, Australia: repositioning for people in bed (30 degree tilt, heels free)",
+   "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0005/664232/Pressure-injury-prevention-repositioning-and-support-surfaces-for-people-in-bed.PDF"
+  ],
+  [
+   "HSE: Scalding and burning in health and social care (44 °C)",
+   "https://www.hse.gov.uk/healthservices/scalding-burning.htm"
+  ],
+  [
+   "NICE NG48: Oral health for adults in care homes",
+   "https://www.nice.org.uk/guidance/ng48/chapter/recommendations"
+  ],
+  [
+   "Leeds Community Healthcare NHS: eating and drinking strategies in care homes",
+   "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/adults-speech-and-language-therapy-2/i-work-in-a-care-home/e-learning-toolkit-and-resources-for-swallowing-difficulties/eating-and-drinking-strategies/"
+  ],
+  [
+   "Bradford District Care NHS: swallowing disorders (upright for 30 minutes)",
+   "https://www.bdct.nhs.uk/dysphagia-swallowing-disorders/"
+  ],
+  [
+   "IDDSI: international levels for food and drinks, 0 to 7",
+   "https://iddsi.org/framework/"
+  ],
+  [
+   "NHS (CNTW): But first, a drink, fluids for older adults (6 to 8 cups)",
+   "https://www.cntw.nhs.uk/resource-library/but-first-a-drink-information-leaflet-for-older-adults/"
+  ],
+  [
+   "Resuscitation Council UK: First aid guidelines 2025 (choking, stroke)",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines"
+  ],
+  [
+   "Resuscitation Council UK: Adult basic life support 2025 (5 to 6 cm, 100 to 120 a minute, 30 to 2)",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+  ],
+  [
+   "NHS England: Act FAST, one sign of a stroke is enough",
+   "https://www.england.nhs.uk/2024/11/nhs-launches-major-new-stroke-campaign-as-thousands-delay-calling-999-by-nearly-90-minutes/"
+  ],
+  [
+   "Ministry of Home Affairs, India: emergency number 112",
+   "https://www.mha.gov.in/emergency-response-support-system-erss"
+  ],
+  [
+   "European Union: emergency number 112",
+   "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm"
+  ],
+  [
+   "Royal College of Nursing: NEWS2 for adults",
+   "https://startingout.rcn.org.uk/Develop/Nursing-Essentials-Crib-Cards/NEWS2"
+  ],
+  [
+   "NHS: High temperature in adults (38 °C)",
+   "https://www.nhs.uk/symptoms/fever-in-adults/"
+  ],
+  [
+   "WHO: Dementia, fact sheet",
+   "https://www.who.int/news-room/fact-sheets/detail/dementia"
+  ],
+  [
+   "WHO: Falls, fact sheet",
+   "https://www.who.int/news-room/fact-sheets/detail/falls"
+  ],
+  [
+   "Department of Health Northern Ireland: post-falls guidelines for care homes",
+   "https://www.health-ni.gov.uk/sites/default/files/publications/health/doh-post-falls-care-home-guidance.PDF"
+  ],
+  [
+   "NICE SC1: Managing medicines in care homes (the six rights)",
+   "https://www.nice.org.uk/guidance/sc1/chapter/recommendations"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "The person comes first",
+   "goal": "After this lesson you can start any care task so that the person feels safe and respected.",
+   "minutes": 8,
+   "text": [
+    "Care work is more than washing and feeding. You enter the private life of another person. The first skill is respect: knock, say who you are, say what you want to do and wait for the answer. This is called consent. A person may say no, also to a bath that is in the plan. Then you ask why, offer another time and tell the nurse.",
+    "Keep the body covered. Uncover only the part that you wash, close the door and the curtain. Speak slowly, sit at eye level, check that glasses and hearing aid are in place. Let people do what they still can do. A man who buttons his own shirt in ten minutes stays strong longer than a man you dress in one minute.",
+    "As a beginner you help with daily life. Injections, wounds, catheters and medicines belong to nurses, or to staff with special training and written permission."
+   ],
+   "steps": [
+    "Knock and wait for an answer before you open the door.",
+    "Say your name and your job, with a calm voice.",
+    "Say what you would like to do and how long it takes.",
+    "Wait for a yes. A nod counts, silence does not.",
+    "Close door and curtain, keep the person covered with a towel.",
+    "Say each step before you touch: \"Now I wash your left arm.\"",
+    "Ask at the end: \"Are you comfortable? Is the bell near you?\""
+   ],
+   "safety": "Bruises, fear, hunger or missing money can be signs of abuse. Do not investigate yourself. Tell the nurse or manager the same day and write down exactly what you saw.",
+   "words": [
+    [
+     "Consent",
+     "Pehle poochna, vyakti ki ijazat"
+    ],
+    [
+     "Dignity",
+     "Izzat, sammaan"
+    ],
+    [
+     "Resident",
+     "Care home mein rehne wala vyakti"
+    ],
+    [
+     "Care plan",
+     "Dekhbhaal ka likha hua plan"
+    ],
+    [
+     "Abuse",
+     "Bura bartaav ya shoshan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A resident says no to the bath in the plan. What do you do?",
+     "a": [
+      "Respect it, ask why, offer another time, tell the nurse",
+      "Start the bath anyway, because the plan says it is for today",
+      "Leave the room and tell nobody, it is not your problem"
+     ],
+     "why": "The person decides about his or her own body. A refusal is respected and reported, not broken and not hidden."
+    },
+    {
+     "q": "What do you do first at the door?",
+     "a": [
+      "Knock, wait and say who you are",
+      "Open quickly and switch on the light",
+      "Call the name loudly in the corridor"
+     ],
+     "why": "The room is the home of this person. You would also wait at the door of a neighbour."
+    },
+    {
+     "q": "Who may give an injection in a care home?",
+     "a": [
+      "A nurse or a specially trained, authorised person",
+      "Any care worker who has watched it many times",
+      "The care worker who has been in this home the longest"
+     ],
+     "why": "Watching is not training. Without training and permission you can hurt the person and lose your job."
+    }
+   ],
+   "try": "Help a family member to put on a jacket. Say every step before you touch. Then change places and feel what it is like to be helped."
+  },
+  {
+   "title": "Clean hands and protection",
+   "goal": "After this lesson you can clean your hands at the right moment and put on and take off gloves, apron and mask in the right order.",
+   "minutes": 9,
+   "text": [
+    "Most germs in care travel on hands. WHO names five moments to clean them: before you touch a person, before a clean task such as a wound dressing, after contact with body fluids, after you touched the person and after you touched things around the person.",
+    "With soap and water the whole wash takes 40 to 60 seconds in care work (WHO). In daily life the NHS says about 20 seconds. Alcohol rub takes 20 to 30 seconds and works only on hands that look clean. Use soap and water when hands are dirty and after you helped with diarrhoea, because alcohol does not kill every germ.",
+    "Gloves do not replace clean hands. Wear them for one person and one task: blood, urine, stool, open skin. On: clean hands, apron, mask, eye protection, gloves. Off: gloves first, clean hands, apron, eye protection, mask last, clean hands again. Short nails, no rings, arms bare below the elbow."
+   ],
+   "steps": [
+    "Wet your hands and take enough soap to cover them.",
+    "Rub palm to palm, then the back of each hand, fingers between fingers.",
+    "Rub palm to palm with crossed fingers, then the backs of the fingers.",
+    "Turn each thumb inside the other hand.",
+    "Rub the fingertips in the other palm: germs sit under the nails.",
+    "Rinse, dry with a paper towel and close the tap with the towel."
+   ],
+   "safety": "Never touch your face or your phone with gloves on. After a needle prick wash at once under running water with soap, after blood in the eye rinse with water. Then report it immediately, do not wait until the end of the shift.",
+   "words": [
+    [
+     "Hand hygiene",
+     "Haathon ki safai"
+    ],
+    [
+     "Germs",
+     "Keetanu"
+    ],
+    [
+     "Gloves",
+     "Dastane"
+    ],
+    [
+     "Infection",
+     "Sankraman"
+    ],
+    [
+     "Body fluids",
+     "Khoon, peshab jaise sharir ke tarl"
+    ],
+    [
+     "Apron",
+     "Kapde bachane wala kavach"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What comes off first after the task?",
+     "a": [
+      "The gloves",
+      "The mask",
+      "The apron"
+     ],
+     "why": "Gloves are the dirtiest part. Then you clean your hands and take off the rest."
+    },
+    {
+     "q": "How long does the whole wash with soap take in care work (WHO)?",
+     "a": [
+      "40 to 60 seconds",
+      "5 to 10 seconds",
+      "3 to 4 minutes"
+     ],
+     "why": "You need this time to reach thumbs, fingertips and the skin between the fingers."
+    },
+    {
+     "q": "Your hands look dirty. What do you use?",
+     "a": [
+      "Soap and water",
+      "Alcohol rub",
+      "New gloves"
+     ],
+     "why": "Alcohol does not work well through dirt. Dirt must be washed away."
+    }
+   ],
+   "try": "Rub a little oil and coffee powder on your hands and wash them as you always do. Look for brown spots. Then wash with all six steps and compare.",
+   "drawing": {
+    "alt": "A bed from above with a dashed zone around it. Numbers show the five moments for clean hands: before touching, before a clean task, after body fluids, after touching, after touching things nearby.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"d\" x=\"16\" y=\"12\" width=\"148\" height=\"140\" rx=\"8\"/><rect class=\"f\" x=\"54\" y=\"24\" width=\"56\" height=\"118\" rx=\"6\"/><rect class=\"l2\" x=\"62\" y=\"30\" width=\"40\" height=\"18\" rx=\"5\"/><circle class=\"f\" cx=\"82\" cy=\"44\" r=\"9\"/><rect class=\"f\" x=\"60\" y=\"58\" width=\"44\" height=\"78\" rx=\"8\"/><rect class=\"f\" x=\"122\" y=\"26\" width=\"32\" height=\"30\" rx=\"3\"/><circle class=\"l2\" cx=\"138\" cy=\"41\" r=\"6\"/><path class=\"l\" d=\"M4 88L50 88M43.4 84.4L50 88L43.4 91.6\"/><path class=\"l\" d=\"M50 122L4 122M10.6 125.6L4 122L10.6 118.4\"/><text class=\"tb\" x=\"30\" y=\"82\" font-size=\"11\" text-anchor=\"middle\">1</text><text class=\"tb\" x=\"82\" y=\"84\" font-size=\"11\" text-anchor=\"middle\">2</text><text class=\"tb\" x=\"82\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">3</text><text class=\"tb\" x=\"30\" y=\"137\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"tb\" x=\"138\" y=\"72\" font-size=\"11\" text-anchor=\"middle\">5</text><text class=\"t\" x=\"178\" y=\"32\" font-size=\"11\">1 before touching</text><text class=\"t\" x=\"178\" y=\"61\" font-size=\"11\">2 before clean tasks</text><text class=\"t\" x=\"178\" y=\"90\" font-size=\"11\">3 after body fluids</text><text class=\"t\" x=\"178\" y=\"119\" font-size=\"11\">4 after touching</text><text class=\"t\" x=\"178\" y=\"148\" font-size=\"11\">5 after things nearby</text><text class=\"t\" x=\"90\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">zone of the person</text></svg>"
+   }
+  },
+  {
+   "title": "Move people without hurting your back",
+   "goal": "After this lesson you can help a person to stand up from a chair without lifting.",
+   "minutes": 10,
+   "text": [
+    "Back pain ends many careers in care. The rule: do not lift people with your arms. Help them to move themselves and use a slide sheet, a stand aid or a hoist when they cannot. The British safety office HSE gives guide values for lifting in good conditions: about 25 kg for men and 16 kg for women, close to the body at waist height. An adult is much heavier, so nobody lifts a person alone.",
+    "Raise the bed to your hip height and lock the brakes. Stand close, feet apart, knees bent, back straight. Never twist, turn with your feet.",
+    "To stand up a person needs four things: sit at the front edge, feet flat and behind the knees, lean forward until the nose is over the toes, push up from the armrests. Never pull at the arms or under the armpits, shoulders tear easily. For a hoist you need training, the right sling and usually a second person. In the UK a hoist for people is examined every 6 months: look for the label."
+   ],
+   "steps": [
+    "Read the care plan: what can this person do alone, which aid is written there?",
+    "Put on shoes with firm soles, clear the floor, lock the brakes.",
+    "Ask the person to slide forward to the edge of the seat.",
+    "Check the feet: flat, a little behind the knees, hip-wide apart.",
+    "Stand beside the person, knees bent, one hand flat on the back.",
+    "Say \"Ready, steady, stand\". The person leans forward and pushes up.",
+    "Wait a moment: is the person dizzy? Only then walk."
+   ],
+   "safety": "If a person falls, do not try to catch the full weight. Let the person slide down, protect the head if you can and call for help. Hoist and sling only after training on this model.",
+   "words": [
+    [
+     "Hoist",
+     "Vyakti ko uthane wali machine"
+    ],
+    [
+     "Sling",
+     "Hoist mein lagne wala kapde ka jhoola"
+    ],
+    [
+     "Slide sheet",
+     "Bistar mein khiskane wali chikni chadar"
+    ],
+    [
+     "Transfer",
+     "Ek jagah se doosri jagah le jana"
+    ],
+    [
+     "Armrest",
+     "Kursi ka haath rakhne wala hissa"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where are the feet before standing up?",
+     "a": [
+      "Flat, a little behind the knees",
+      "Stretched out far to the front",
+      "Crossed, so that they cannot slip"
+     ],
+     "why": "Only when the feet are back can the weight come over them."
+    },
+    {
+     "q": "The person cannot stand at all. What do you do?",
+     "a": [
+      "Use the hoist with a trained colleague",
+      "Lift quickly under both armpits, on your own",
+      "Ask two visitors to pull the arms"
+     ],
+     "why": "Lifting by hand hurts the shoulders of the person and your back."
+    },
+    {
+     "q": "Which bed height protects your back?",
+     "a": [
+      "About the height of your hips",
+      "As low as the motor of the bed can go",
+      "The height of your shoulders"
+     ],
+     "why": "At hip height you work with a straight back. Afterwards lower the bed again, so that nobody falls deep."
+    }
+   ],
+   "try": "Sit on a chair and try to stand up without leaning forward. You will not manage. Now pull your feet back, bring your nose over your toes and stand up. Teach it to someone at home.",
+   "drawing": {
+    "alt": "Three pictures of a person getting up from a chair: 1 feet behind the knees, 2 the nose is over the toes, 3 the person pushes up and stands.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M8 150H312M16 62L19 110H50M21 110V150M48 110V150M18 94H44V110M120 62L123 110H154M125 110V150M152 110V150M122 94H148V110M222 62L225 110H256M227 110V150M254 110V150M224 94H250V110\"/><path class=\"d\" d=\"M192 62L192 148\"/><path class=\"l\" d=\"M46 102L78 106L69 148L83 148M51 66L58 84L44 93\"/><path class=\"f\" d=\"M45.1 63.2L40.1 100.2A6 6 0 0 0 51.9 101.8L56.9 64.8A6 6 0 0 0 45.1 63.2Z\"/><circle class=\"f\" cx=\"52\" cy=\"46\" r=\"8\"/><path class=\"l\" d=\"M152 101L184 108L175 148L190 148M173 75L166 93L148 93\"/><path class=\"f\" d=\"M168.3 70.2L147.3 96.2A6 6 0 0 0 156.7 103.8L177.7 77.8A6 6 0 0 0 168.3 70.2Z\"/><circle class=\"f\" cx=\"184\" cy=\"60\" r=\"8\"/><path class=\"l\" d=\"M279 95L282 122L278 148L292 148M281 60L288 78L288 96\"/><path class=\"f\" d=\"M275 57.7L273 93.7A6 6 0 0 0 285 94.3L287 58.3A6 6 0 0 0 275 57.7Z\"/><circle class=\"f\" cx=\"282\" cy=\"40\" r=\"8\"/><path class=\"a\" d=\"M92 32.5L104.5 32.5L104.5 36.5L114 30L104.5 23.5L104.5 27.5L92 27.5Z\"/><path class=\"a\" d=\"M200 32.5L212.5 32.5L212.5 36.5L222 30L212.5 23.5L212.5 27.5L200 27.5Z\"/><text class=\"tb\" x=\"50\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">1 feet back</text><text class=\"tb\" x=\"158\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">2 nose over toes</text><text class=\"tb\" x=\"270\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">3 push up</text></svg>"
+   }
+  },
+  {
+   "title": "Turn a person in bed and protect the skin",
+   "goal": "After this lesson you can turn a person safely in bed and see the first sign of a pressure sore.",
+   "minutes": 10,
+   "text": [
+    "Where a bone presses on the mattress, blood cannot reach the skin and a pressure sore begins. The places: tailbone, hips, heels, shoulder blades, elbows, back of the head. Press with a finger. Healthy skin turns pale and then gets its colour back. If the mark does not change, this is the first sign. On dark skin look for purple or blue patches and for warm, hard or spongy places.",
+    "The British guideline (NICE) says: adults at risk change position at least every 6 hours, adults at high risk at least every 4 hours. The care plan can ask for more. Never rub or massage a red place.",
+    "Turn to a tilt of about 30 degrees, not flat on the hip bone. A pillow behind the back and one between the knees hold the position. The heels hang free over a pillow under the calves. Keep the sheet smooth and dry. Move the body with a slide sheet, do not drag it, because rubbing tears old skin."
+   ],
+   "steps": [
+    "Explain, lock the brakes, raise the bed. Stand on the side to which the person will turn.",
+    "Move the near arm away from the body. Lay the far arm over the chest, bend the far knee.",
+    "Put one hand behind the far shoulder, one behind the far hip.",
+    "Count to three and roll the person towards you in one calm movement.",
+    "Look at the skin: back, tailbone, hips, heels.",
+    "Place the pillows: behind the back, between the knees, under the calves.",
+    "Lower the bed, give the bell, write down time and side."
+   ],
+   "safety": "A mark that stays, a blister or an open place: tell the nurse at once. Never open or treat a sore yourself. After a broken hip or a back injury only trained staff turn the person.",
+   "words": [
+    [
+     "Pressure sore",
+     "Lete rehne se hone wala ghaav"
+    ],
+    [
+     "Tailbone",
+     "Reedh ki sabse neeche ki haddi"
+    ],
+    [
+     "Heel",
+     "Edi"
+    ],
+    [
+     "Calf",
+     "Pindli"
+    ],
+    [
+     "Skin check",
+     "Chamdi ki jaanch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How often does an adult at high risk change position at least (NICE)?",
+     "a": [
+      "Every 4 hours",
+      "Every 12 hours",
+      "Once a day"
+     ],
+     "why": "For adults at risk it is at least every 6 hours, at high risk at least every 4 hours."
+    },
+    {
+     "q": "Which side position is kind to the hip bone?",
+     "a": [
+      "A 30 degree tilt with a pillow",
+      "Flat on the side, 90 degrees",
+      "On the belly, without a pillow"
+     ],
+     "why": "At 90 degrees the full weight lies on the hip bone."
+    },
+    {
+     "q": "A red mark on the heel stays when you press it. What now?",
+     "a": [
+      "Take the pressure away, tell the nurse",
+      "Rub it with warm oil until it feels better",
+      "Wait one week and look at it again"
+     ],
+     "why": "Rubbing damages the skin more. The first hours count."
+    }
+   ],
+   "try": "Lie on the floor on your side for five minutes and feel where hip, knee and ankle press. Then lean back on a pillow and put one between your knees. Feel the difference.",
+   "drawing": {
+    "alt": "Left: the body from the feet, tilted by 30 degrees, a pillow supports the back, the tailbone is free. Right: a pillow under the calf, the heel hangs free above the mattress.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"10\" y=\"120\" width=\"152\" height=\"18\" rx=\"4\"/><rect class=\"f\" x=\"182\" y=\"120\" width=\"130\" height=\"18\" rx=\"4\"/><path class=\"a\" d=\"M104 119Q116 96 134 68Q158 84 160 119Z\"/><ellipse class=\"f\" cx=\"86\" cy=\"90\" rx=\"46\" ry=\"22\" transform=\"rotate(-30 86 90)\"/><circle class=\"w\" cx=\"96\" cy=\"107\" r=\"4\"/><path class=\"d\" d=\"M14 66H56M14 66L50 45\"/><path class=\"l2\" d=\"M44 66A30 30 0 0 0 40 51\"/><text class=\"tb\" x=\"59\" y=\"60\" font-size=\"11\">30°</text><path class=\"f\" d=\"M184 86H254Q264 86 266 76L270 58Q279 56 280 64L280 96Q278 105 268 105L184 104Z\"/><rect class=\"a\" x=\"204\" y=\"104\" width=\"40\" height=\"16\" rx=\"7\"/><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Seen from the feet</text><text class=\"tb\" x=\"182\" y=\"16\" font-size=\"11\">Leg from the side</text><text class=\"t\" x=\"8\" y=\"155\" font-size=\"11\">pillow behind the back,</text><text class=\"t\" x=\"8\" y=\"171\" font-size=\"11\">tailbone (dot) is free</text><text class=\"t\" x=\"182\" y=\"155\" font-size=\"11\">pillow under the calf,</text><text class=\"t\" x=\"182\" y=\"171\" font-size=\"11\">heel hangs free</text></svg>"
+   }
+  },
+  {
+   "title": "Washing, dressing and the toilet",
+   "goal": "After this lesson you can help a person to wash and dress in the right order, warm, safe and without shame.",
+   "minutes": 10,
+   "text": [
+    "Test the water with a thermometer, then with your elbow. For people who cannot protect themselves the British safety office HSE allows at most 44 °C in a bath or shower. Test it before the person gets in and never leave the person alone in the water.",
+    "Wash from clean to dirty: face, arms, chest, legs, back, private parts last with fresh water and a new cloth. Always wipe women from front to back, so that germs do not reach the bladder. Dry the folds of the skin well: under the breast, in the groin, between the toes. Look while you wash. It is the best moment to see new bruises or redness.",
+    "After a stroke one side is weak. Put clothes on the weak arm first and take them off it last. Teeth are brushed at least twice a day with fluoride toothpaste. Dentures are brushed every day and stay out during the night (NICE)."
+   ],
+   "steps": [
+    "Warm the room, close door and window, lay out towels, cloths, soap and clothes.",
+    "Test the water: warm, never above 44 °C.",
+    "Uncover one part, wash, rinse, dry, cover it again. Then the next part.",
+    "Change water and cloth before the private parts.",
+    "Dress the weak side first, then the strong side.",
+    "Help with teeth, hair, glasses and hearing aid.",
+    "Clean your hands and write down what you saw."
+   ],
+   "safety": "People with diabetes: toenails are cut only by a nurse or a foot specialist, because a small cut can become a deep wound. Never put a person under a shower that you have not felt yourself.",
+   "words": [
+    [
+     "Bed bath",
+     "Bistar par sponge se nehlana"
+    ],
+    [
+     "Towel",
+     "Tauliya"
+    ],
+    [
+     "Denture",
+     "Nakli daant"
+    ],
+    [
+     "Private parts",
+     "Gupt ang"
+    ],
+    [
+     "Weak side",
+     "Lakwe ke baad kamzor taraf"
+    ],
+    [
+     "Incontinence",
+     "Peshab ya potty par control na rehna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The left arm is weak after a stroke. Which sleeve comes first?",
+     "a": [
+      "The sleeve of the left, weak arm",
+      "The sleeve of the right, strong arm",
+      "Both sleeves at the same time"
+     ],
+     "why": "The strong arm can bend and find its way into the second sleeve, the weak arm cannot."
+    },
+    {
+     "q": "What is the highest bath temperature for people at risk (HSE)?",
+     "a": [
+      "44 °C",
+      "54 °C",
+      "60 °C"
+     ],
+     "why": "Old skin burns fast, and the person may not feel it or cannot get out."
+    },
+    {
+     "q": "Why do you wash the private parts last?",
+     "a": [
+      "So that germs do not reach clean skin",
+      "Because this part takes the longest time",
+      "Because the water is cooler by then"
+     ],
+     "why": "Clean to dirty is the rule for every wash, also for cleaning a room."
+    }
+   ],
+   "try": "Let one arm hang as if it were asleep and put on a shirt: first with the strong arm, then with the weak arm first. You feel at once why the rule exists.",
+   "drawing": {
+    "alt": "A body from the front with the order of washing: 1 face, 2 arms and hands, 3 chest and belly, 4 legs and feet, 5 back, 6 private parts last with new water and a new cloth.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"f\" cx=\"70\" cy=\"22\" r=\"13\"/><rect class=\"f\" x=\"52\" y=\"40\" width=\"36\" height=\"54\" rx=\"9\"/><path class=\"f\" d=\"M36.1 45.9L29.1 90.9A7 7 0 0 0 42.9 93.1L49.9 48.1A7 7 0 0 0 36.1 45.9Z\"/><path class=\"f\" d=\"M90.1 48.1L97.1 93.1A7 7 0 0 0 110.9 90.9L103.9 45.9A7 7 0 0 0 90.1 48.1Z\"/><rect class=\"f\" x=\"53\" y=\"97\" width=\"15\" height=\"68\" rx=\"7\"/><rect class=\"f\" x=\"72\" y=\"97\" width=\"15\" height=\"68\" rx=\"7\"/><text class=\"tb\" x=\"70\" y=\"26\" font-size=\"11\" text-anchor=\"middle\">1</text><text class=\"tb\" x=\"39.5\" y=\"74\" font-size=\"11\" text-anchor=\"middle\">2</text><text class=\"tb\" x=\"70\" y=\"64\" font-size=\"11\" text-anchor=\"middle\">3</text><text class=\"tb\" x=\"60.5\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"tb\" x=\"70\" y=\"90\" font-size=\"11\" text-anchor=\"middle\">6</text><text class=\"tb\" x=\"139\" y=\"71\" font-size=\"11\" text-anchor=\"middle\">5</text><path class=\"l\" d=\"M118 38Q138 64 120 92M121 83L120 92L128 88\"/><text class=\"t\" x=\"168\" y=\"26\" font-size=\"11\">1 face</text><text class=\"t\" x=\"168\" y=\"50\" font-size=\"11\">2 arms and hands</text><text class=\"t\" x=\"168\" y=\"74\" font-size=\"11\">3 chest and belly</text><text class=\"t\" x=\"168\" y=\"98\" font-size=\"11\">4 legs and feet</text><text class=\"t\" x=\"168\" y=\"122\" font-size=\"11\">5 back</text><text class=\"t\" x=\"168\" y=\"146\" font-size=\"11\">6 private parts last:</text><text class=\"t\" x=\"177\" y=\"164\" font-size=\"11\">new water and cloth</text></svg>"
+   }
+  },
+  {
+   "title": "Eating and drinking safely",
+   "goal": "After this lesson you can help a person to eat so that the food goes into the stomach and not into the lungs.",
+   "minutes": 9,
+   "text": [
+    "Swallowing can be weak after a stroke or with dementia. Food in the windpipe causes choking or a lung infection. The best protection is the position: the person is fully awake and sits upright, head straight. After the meal the person stays upright for at least 30 minutes.",
+    "Sit down at eye level. If you stand, the person looks up, the neck bends back and swallowing becomes dangerous. Give a small teaspoon, wait until it is swallowed, then the next one. Do not ask questions while the mouth is full.",
+    "Food and thick drinks have international numbers from 0 to 7 (IDDSI). 0 is thin like water, 4 is smooth like thick puree, 7 is normal food. A therapist or nurse decides the level and you keep to it exactly. Most adults need 6 to 8 cups or glasses of fluid a day. Dark urine, a dry mouth or new confusion can mean too little water."
+   ],
+   "steps": [
+    "Compare name, diet card and allergies before you serve.",
+    "Toilet first, then clean hands, glasses and dentures in.",
+    "Sit the person upright, feet flat, table near.",
+    "Sit down at eye level and say what is on the plate.",
+    "Small spoon, wait for the swallow, look, next spoon.",
+    "Stop when the person coughs or the voice sounds wet. Tell the nurse.",
+    "Write down how much was eaten and drunk. Upright for 30 minutes."
+   ],
+   "safety": "Never feed a person who is sleepy or lying down. Never change the food or the thickness by your own idea, not even \"just one normal biscuit\".",
+   "words": [
+    [
+     "Swallow",
+     "Nigalna"
+    ],
+    [
+     "Windpipe",
+     "Saans ki nali"
+    ],
+    [
+     "Thickener",
+     "Paani gaadha karne wala powder"
+    ],
+    [
+     "Upright",
+     "Seedha baithna"
+    ],
+    [
+     "Puree",
+     "Peesa hua naram khana"
+    ],
+    [
+     "Fluid chart",
+     "Kitna paani piya, uska hisaab"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why do you sit down when you help someone to eat?",
+     "a": [
+      "The head stays level and swallowing is safer",
+      "The meal is finished in half of the time",
+      "The other residents can see the plate better"
+     ],
+     "why": "When you stand, the person looks up and the neck bends back."
+    },
+    {
+     "q": "How long does the person stay upright after the meal?",
+     "a": [
+      "At least 30 minutes",
+      "About 2 minutes",
+      "Until the plate is empty"
+     ],
+     "why": "Lying down too early lets food and acid come up again."
+    },
+    {
+     "q": "The card says level 4. The person asks for a normal biscuit. What do you do?",
+     "a": [
+      "Say no kindly and ask the nurse",
+      "Give half of it, because it is small",
+      "Dip it in tea and then give it"
+     ],
+     "why": "Crumbs are the worst thing for a weak swallow. The level can be tested again by the therapist."
+    }
+   ],
+   "try": "Let someone give you a spoon of yoghurt twice: once standing, once sitting in front of you. Notice how your neck moves.",
+   "drawing": {
+    "alt": "Left, wrong: the helper stands and the person bends the neck back to look up. Right: the helper sits, both have the eyes on one level.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M8 150H150M170 150H314\"/><path class=\"l2\" d=\"M14 66L17 112H48M19 112V150M46 112V150\"/><path class=\"l2\" d=\"M179 66L182 112H213M184 112V150M211 112V150\"/><path class=\"l2\" d=\"M317 66L314 112H283M312 112V150M285 112V150\"/><path class=\"d\" d=\"M58 40L108 27\"/><path class=\"d\" d=\"M228 50L281 50\"/><path class=\"l\" d=\"M43 105L75 109L75 148L88 148M46 73L54 92L68 100\"/><path class=\"f\" d=\"M40 70.5L37 103.5A6 6 0 0 0 49 104.5L52 71.5A6 6 0 0 0 40 70.5Z\"/><circle class=\"f\" cx=\"44\" cy=\"52\" r=\"9\"/><path class=\"l\" d=\"M52 46L58 42L53 52\"/><path class=\"l\" d=\"M127 91L126 120L127 148L113 148M123 47L100 60L76 47L62 45\"/><path class=\"f\" d=\"M117 45.5L121 90.5A6 6 0 0 0 133 89.5L129 44.5A6 6 0 0 0 117 45.5Z\"/><circle class=\"f\" cx=\"120\" cy=\"26\" r=\"9\"/><path class=\"l\" d=\"M208 105L240 109L240 148L252 148M211 73L219 92L232 100\"/><path class=\"f\" d=\"M205 70.5L202 103.5A6 6 0 0 0 214 104.5L217 71.5A6 6 0 0 0 205 70.5Z\"/><circle class=\"f\" cx=\"210\" cy=\"52\" r=\"9\"/><path class=\"l\" d=\"M219 49L225 53L219 56\"/><path class=\"l\" d=\"M295 105L266 109L266 148L256 148M292 73L270 78L246 62L230 59\"/><path class=\"f\" d=\"M286 71.5L289 104.5A6 6 0 0 0 301 103.5L298 70.5A6 6 0 0 0 286 71.5Z\"/><circle class=\"f\" cx=\"292\" cy=\"52\" r=\"9\"/><text class=\"tb\" x=\"8\" y=\"168\" font-size=\"11\">Wrong</text><text class=\"t\" x=\"48\" y=\"168\" font-size=\"11\">neck bends back</text><text class=\"tb\" x=\"172\" y=\"168\" font-size=\"11\">Right</text><text class=\"t\" x=\"206\" y=\"168\" font-size=\"11\">eyes on one level</text></svg>"
+   }
+  },
+  {
+   "title": "Choking, collapse and stroke: the first minutes",
+   "goal": "After this lesson you can act in the right order until the ambulance comes.",
+   "minutes": 11,
+   "text": [
+    "Learn the emergency number on your first day: 112 in India and in the European Union, 999 in the UK. Then learn three emergencies by heart.",
+    "Choking: a person who can cough goes on coughing. If not, bend the person forward and give up to 5 sharp blows between the shoulder blades with the heel of your hand. No success: up to 5 abdominal thrusts, fist just above the navel, pull inwards and upwards. Then call for an ambulance and go on, 5 and 5. No abdominal thrusts for pregnant women and babies under one year.",
+    "No reaction and no normal breathing: call, put the phone on loudspeaker and press the middle of the chest 5 to 6 cm deep, 100 to 120 times a minute. Trained helpers give 2 breaths after every 30 pushes.",
+    "Stroke, the FAST test: the Face hangs on one side, one Arm sinks, Speech is unclear, Time to call. One sign is enough."
+   ],
+   "steps": [
+    "Look first: is the place safe for you?",
+    "Speak loudly and touch both shoulders: \"Can you hear me?\"",
+    "Call for help. Send one person to phone and to bring the defibrillator.",
+    "Choking: 5 back blows, look, 5 thrusts, look, again.",
+    "Not breathing normally: start to press and do not stop until help takes over.",
+    "Stroke: note the time of the first sign and tell the ambulance.",
+    "Write down all times. After thrusts a doctor must see the person."
+   ],
+   "safety": "Never practise blows, thrusts or chest presses on a real person. Learn them on a dummy in a first aid course. Some residents have a written decision against resuscitation. Ask the nurse on your first day how it is marked.",
+   "words": [
+    [
+     "Choking",
+     "Gale mein khana atakna"
+    ],
+    [
+     "Back blow",
+     "Peeth par zor ka thapka"
+    ],
+    [
+     "Abdominal thrust",
+     "Pet par andar aur upar jhatka"
+    ],
+    [
+     "Unconscious",
+     "Behosh"
+    ],
+    [
+     "Stroke",
+     "Dimaag ka daura, lakwa"
+    ],
+    [
+     "Defibrillator",
+     "Dil ko jhatka dene wali machine"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The person coughs strongly. What do you do?",
+     "a": [
+      "Encourage the cough and watch",
+      "Give 5 thrusts to the belly at once",
+      "Give water in small sips"
+     ],
+     "why": "A strong cough works better than anything you can do. Start with blows when the cough becomes weak or silent."
+    },
+    {
+     "q": "How deep do you press the chest of an adult?",
+     "a": [
+      "5 to 6 cm",
+      "1 to 2 cm",
+      "9 to 10 cm"
+     ],
+     "why": "Less does not move the blood, more can injure."
+    },
+    {
+     "q": "One arm sinks down and the speech is unclear. What now?",
+     "a": [
+      "Call the emergency number at once",
+      "Let the person sleep for an hour",
+      "Wait for a second sign to be sure"
+     ],
+     "why": "With a stroke brain cells die every minute. One sign is enough to call."
+    }
+   ],
+   "try": "Save the emergency number in your phone. Then tap on a pillow for 15 seconds and count: 25 to 30 taps are the right speed for chest presses.",
+   "drawing": {
+    "alt": "Left: the person bends forward, a helper supports the chest and hits between the shoulder blades. Right: the helper stands behind, the fist lies above the navel and pulls inwards and upwards.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M12 150H146M180 150H300\"/><path class=\"l\" d=\"M121 92L122 120L122 148L108 148M115 48L96 90L62 92M115 47L100 38L82 58\"/><path class=\"f\" d=\"M109.1 45.8L115.1 90.8A6 6 0 0 0 126.9 89.2L120.9 44.2A6 6 0 0 0 109.1 45.8Z\"/><circle class=\"f\" cx=\"116\" cy=\"26\" r=\"8\"/><path class=\"l\" d=\"M88 96L87 122L85 148L72 148M56 77L48 98L58 114\"/><path class=\"f\" d=\"M52.9 80.2L84.9 99.2A6 6 0 0 0 91.1 88.8L59.1 69.8A6 6 0 0 0 52.9 80.2Z\"/><circle class=\"f\" cx=\"42\" cy=\"70\" r=\"8\"/><path class=\"a\" d=\"M63 40L63 54.6L58.2 54.6L66 66L73.8 54.6L69 54.6L69 40Z\"/><path class=\"l\" d=\"M247 94L248 120L250 148L236 148\"/><path class=\"f\" d=\"M238 53.5L241 92.5A6 6 0 0 0 253 91.5L250 52.5A6 6 0 0 0 238 53.5Z\"/><circle class=\"f\" cx=\"246\" cy=\"34\" r=\"8\"/><path class=\"l\" d=\"M221 96L220 122L218 148L204 148M216 60L204 72L212 50\"/><path class=\"f\" d=\"M211 59.7L215 94.7A6 6 0 0 0 227 93.3L223 58.3A6 6 0 0 0 211 59.7Z\"/><circle class=\"f\" cx=\"216\" cy=\"40\" r=\"8\"/><path class=\"l\" d=\"M244 56L232 80L210 79\"/><circle class=\"w\" cx=\"208\" cy=\"79\" r=\"4.5\"/><path class=\"a\" d=\"M182.1 106.2L193.8 95L197.1 98.5L200 85L186.4 87.2L189.7 90.7L177.9 101.8Z\"/><text class=\"tb\" x=\"78\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">5 back blows</text><text class=\"tb\" x=\"240\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">5 thrusts, in and up</text></svg>"
+   }
+  },
+  {
+   "title": "Measure and report",
+   "goal": "After this lesson you can measure pulse, breathing, temperature and blood pressure and know when you must call the nurse.",
+   "minutes": 9,
+   "text": [
+    "You do not make a diagnosis. You measure, compare with the usual values of this person and tell the nurse. British hospitals use an early warning score, NEWS2. It gives zero points to these adult values: 12 to 20 breaths a minute, pulse 51 to 90, upper blood pressure 111 to 219, oxygen 96% or more, temperature 36.1 to 38.0 °C.",
+    "The NHS calls 38 °C or more a high temperature. Old people can be very ill with less fever. A sudden change is often more important than one number: new confusion, sleepiness, no appetite, a fall.",
+    "Count the breathing for a full minute and do not announce it, because people breathe differently when they feel watched. Feel the pulse at the wrist below the thumb with two fingers. For blood pressure the person sits quietly for some minutes, back supported, feet on the floor, arm on a table at heart height, no talking."
+   ],
+   "steps": [
+    "Clean your hands and the device, say what you will do.",
+    "Let the person rest, arm on the table at heart height.",
+    "Measure what the plan asks, always in the same order.",
+    "Write down value, unit and time at once, not from memory.",
+    "Compare with the last values of this person.",
+    "Outside the limits in the plan? Measure once more and tell the nurse at once."
+   ],
+   "safety": "Do not wait and see with blue lips, chest pain, very fast or very slow breathing or a person who does not wake up. Call the nurse or the emergency number at once.",
+   "words": [
+    [
+     "Pulse",
+     "Nabz"
+    ],
+    [
+     "Breathing rate",
+     "Ek minute mein kitni saans"
+    ],
+    [
+     "Blood pressure",
+     "BP, khoon ka dabaav"
+    ],
+    [
+     "Fever",
+     "Bukhaar"
+    ],
+    [
+     "Oximeter",
+     "Ungli par oxygen naapne ki machine"
+    ],
+    [
+     "Confusion",
+     "Achanak uljhan ho jana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which breathing rate gets zero points in NEWS2?",
+     "a": [
+      "16 a minute",
+      "8 a minute",
+      "28 a minute"
+     ],
+     "why": "Zero points are given for 12 to 20. Both 8 and 28 are alarm values."
+    },
+    {
+     "q": "Why do you not feel the pulse with your thumb?",
+     "a": [
+      "The thumb has its own strong pulse",
+      "The thumb is too warm for the skin",
+      "The thumb is too short for the wrist"
+     ],
+     "why": "You would count your own heart."
+    },
+    {
+     "q": "An old woman is suddenly confused, her temperature is 37.6 °C. What is right?",
+     "a": [
+      "Tell the nurse now, the change is important",
+      "Write it down and wait until tomorrow",
+      "Give a tablet, because it is under 38 °C"
+     ],
+     "why": "New confusion can be the only sign of an infection in old age."
+    }
+   ],
+   "try": "Count your pulse and your breathing for one minute: sitting, after 20 knee bends, and again after some minutes of rest. Write a small table with times.",
+   "drawing": {
+    "alt": "Five scales with the range that gets zero points in the score NEWS2: breaths 12 to 20, pulse 51 to 90, upper pressure 111 to 219, temperature 36.1 to 38.0 °C, oxygen 96 to 100%.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Adults: zero points in the score NEWS2</text><path class=\"l2\" d=\"M122 50H306M122 46v8M306 46v8M122 78H306M122 74v8M306 74v8M122 106H306M122 102v8M306 102v8M122 134H306M122 130v8M306 130v8M122 162H306M122 158v8M306 158v8\"/><path class=\"a\" d=\"M177.2 46H214v8H177.2ZM154.2 74H214v8H154.2ZM166.4 102H283.3v8H166.4ZM177.2 130H227.1v8H177.2ZM256.9 158H306v8H256.9Z\"/><text class=\"t\" x=\"8\" y=\"54\" font-size=\"11\">Breaths a minute</text><text class=\"tb\" x=\"195.6\" y=\"42\" font-size=\"11\" text-anchor=\"middle\">12 to 20</text><text class=\"t\" x=\"8\" y=\"82\" font-size=\"11\">Pulse a minute</text><text class=\"tb\" x=\"184.1\" y=\"70\" font-size=\"11\" text-anchor=\"middle\">51 to 90</text><text class=\"t\" x=\"8\" y=\"110\" font-size=\"11\">Upper pressure</text><text class=\"tb\" x=\"224.8\" y=\"98\" font-size=\"11\" text-anchor=\"middle\">111 to 219</text><text class=\"t\" x=\"8\" y=\"138\" font-size=\"11\">Temperature °C</text><text class=\"tb\" x=\"202.2\" y=\"126\" font-size=\"11\" text-anchor=\"middle\">36.1 to 38.0</text><text class=\"t\" x=\"8\" y=\"166\" font-size=\"11\">Oxygen %</text><text class=\"tb\" x=\"280\" y=\"154\" font-size=\"11\" text-anchor=\"middle\">96 to 100</text></svg>"
+   }
+  },
+  {
+   "title": "Dementia, fear and falls",
+   "goal": "After this lesson you can calm a confused person and do the right thing after a fall.",
+   "minutes": 10,
+   "text": [
+    "WHO counts 57 million people with dementia and nearly 10 million new cases every year. Memory goes, feelings stay. A woman who asks for her mother does not lie. In her world she is a child. Do not argue. Answer the feeling: \"You miss your mother. Tell me about her.\"",
+    "Come from the front, slowly, at eye level. Say your name every time. Use short sentences, one question, and give time. Anger often has a simple reason: pain, hunger, a full bladder, noise, a strange room. Look for the reason first.",
+    "Falls are the second leading cause of deaths by accident in the world, most of these people are over 60 (WHO). Firm shoes, light at night, a dry floor, glasses, bell and water within reach prevent many falls. After a fall do not pull the person up. Talk, look for pain, blood, a crooked leg or a hit on the head, and call the nurse."
+   ],
+   "steps": [
+    "Stop, breathe, lower your voice. Keep a distance of two arm lengths.",
+    "Stand a little to the side, hands open, the way out free for both.",
+    "Say the name of the person and your own name. One short sentence.",
+    "Name the feeling: \"You are angry. I am here to help.\"",
+    "Look for the reason: pain, toilet, hunger, noise, heat.",
+    "Offer one simple thing: tea, a walk, music.",
+    "Write down what happened before and what helped."
+   ],
+   "safety": "Never tie, hold down or lock in a person to make work easier. In most countries this is against the law. After a hit on the head, or a fall with blood thinning medicine, get medical advice at once, even if the person feels well.",
+   "words": [
+    [
+     "Dementia",
+     "Yaaddasht jaane ki bimari"
+    ],
+    [
+     "Trigger",
+     "Gusse ya dar ki wajah"
+    ],
+    [
+     "Fall",
+     "Girna"
+    ],
+    [
+     "Restraint",
+     "Baandhna ya zabardasti rokna"
+    ],
+    [
+     "Blood thinner",
+     "Khoon patla karne ki dawa"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A resident wants to go to her mother, who died long ago. What do you say?",
+     "a": [
+      "\"You miss her. What was she like?\"",
+      "\"Your mother is dead, you know it.\"",
+      "\"Be quiet and eat your lunch now.\""
+     ],
+     "why": "The truth hurts her again every day. Answer the feeling and lead to a calm topic."
+    },
+    {
+     "q": "A man has fallen and wants to get up. What comes first?",
+     "a": [
+      "Let him lie, check and call the nurse",
+      "Pull him up quickly, one person on each arm",
+      "Give him tea and carry him to bed"
+     ],
+     "why": "With a broken hip or neck every pull makes it worse."
+    },
+    {
+     "q": "From where do you come to a person with dementia?",
+     "a": [
+      "From the front, at eye level",
+      "From behind, very quietly",
+      "From the side, with speed"
+     ],
+     "why": "What the person sees early does not frighten."
+    }
+   ],
+   "try": "Walk through your home in the evening and find five places where an old person could fall: loose carpet, cable, wet floor, dark step. Make one of them safe today.",
+   "drawing": {
+    "alt": "A person seen from above with the area that the person can see. Right: come slowly from the front. Wrong: come from behind.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"d\" d=\"M134 90L240 34L240 146Z\"/><ellipse class=\"f\" cx=\"112\" cy=\"90\" rx=\"9\" ry=\"23\"/><circle class=\"f\" cx=\"112\" cy=\"90\" r=\"11\"/><path class=\"l\" d=\"M122 85L129 90L122 95\"/><ellipse class=\"f\" cx=\"290\" cy=\"90\" rx=\"9\" ry=\"23\"/><circle class=\"f\" cx=\"290\" cy=\"90\" r=\"11\"/><path class=\"l\" d=\"M280 85L273 90L280 95\"/><path class=\"a\" d=\"M268 86L221.2 86L221.2 79.6L206 90L221.2 100.4L221.2 94L268 94Z\"/><ellipse class=\"f\" cx=\"30\" cy=\"90\" rx=\"9\" ry=\"23\"/><circle class=\"f\" cx=\"30\" cy=\"90\" r=\"11\"/><path class=\"l\" d=\"M40 85L47 90L40 95\"/><path class=\"l\" d=\"M59 79L81 101M81 79L59 101\"/><text class=\"tb\" x=\"312\" y=\"22\" font-size=\"11\" text-anchor=\"end\">Right</text><text class=\"t\" x=\"276\" y=\"22\" font-size=\"11\" text-anchor=\"end\">slowly from the front</text><text class=\"tb\" x=\"8\" y=\"22\" font-size=\"11\">Wrong</text><text class=\"t\" x=\"8\" y=\"38\" font-size=\"11\">from behind</text><text class=\"t\" x=\"188\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">what the person sees</text></svg>"
+   }
+  },
+  {
+   "title": "Write it down, hand it over, know your limits",
+   "goal": "After this lesson you can write a clear note, give a good handover and say honestly what you may not do.",
+   "minutes": 9,
+   "text": [
+    "What is not written did not happen: this is the rule in every care home. Write at once, with date, time and your name. Write what you saw, not what you think. Bad: \"He was lazy and ate badly.\" Good: \"12:30, ate half of the soup, refused rice, says his stomach hurts. Nurse informed 12:40.\"",
+    "For the handover use four short parts: the situation now, the background, what you found, what you need. Nurses know this as SBAR.",
+    "Medicines are not your job until you are trained and authorised. The British guideline names six rights: right person, right medicine, right dose, right time, right way, and the right to refuse. Never take photos of residents and never write about them online. What you hear in the house stays in the house.",
+    "Mistakes happen to everyone. Say it at once. A hidden mistake can hurt someone, an open one can be corrected."
+   ],
+   "steps": [
+    "Note facts during the shift, each with a time.",
+    "Mark what the next shift must know: changes, refusals, pain, falls.",
+    "Situation: \"The lady in room 12 has not drunk since noon.\"",
+    "Background: \"She had diarrhoea yesterday.\"",
+    "What you found: \"Dry mouth, dark urine, very tired.\"",
+    "What you need: \"Please look at her now.\"",
+    "Let the other person repeat the main point, then sign."
+   ],
+   "safety": "Never sign for something you did not do and never write notes in advance. Cross out a wrong entry with one line, so that it can still be read, and add your name and the time.",
+   "words": [
+    [
+     "Handover",
+     "Shift badalte waqt jaankari dena"
+    ],
+    [
+     "Record",
+     "Likhi hui report"
+    ],
+    [
+     "Confidential",
+     "Gopneeya, kisi ko nahi batana"
+    ],
+    [
+     "Dose",
+     "Dawa ki matra"
+    ],
+    [
+     "Refuse",
+     "Mana karna"
+    ],
+    [
+     "Shift",
+     "Duty ka samay"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which note is good?",
+     "a": [
+      "\"08:10, drank 150 ml of tea, refused bread\"",
+      "\"Was difficult again and ate nearly nothing\"",
+      "\"Everything is fine, the same as every day\""
+     ],
+     "why": "Time, amount and facts help the nurse. Opinions do not."
+    },
+    {
+     "q": "A resident refuses a tablet. What does trained staff do?",
+     "a": [
+      "Accept it, write it down, tell the nurse",
+      "Hide the tablet in a sweet yoghurt",
+      "Keep the tablet in your pocket for the evening"
+     ],
+     "why": "The right to refuse is one of the six rights. The nurse or doctor decides what happens next."
+    },
+    {
+     "q": "You forgot to turn a person at 14:00. What do you do?",
+     "a": [
+      "Say it at once and write the real time",
+      "Write 14:00, because it looks better",
+      "Say nothing, if the skin looks normal"
+     ],
+     "why": "A false entry is worse than the mistake itself."
+    }
+   ],
+   "try": "Watch your family at dinner for ten minutes and write only facts with times. Then cross out every word that is an opinion."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why do you want to work in care?",
+   "good": "A real experience with old or sick people, respect for them, and honest knowledge of the hard sides. Do not say only \"for the money\" or \"to go abroad\".",
+   "example": "I helped my grandfather for two years after his stroke. I learned to wash him without shame and to wait until he could speak. I know that this work is hard, but in the evening I know why I did it."
+  },
+  {
+   "q": "A resident has refused to wash for three days. What do you do?",
+   "good": "Respect the refusal, look for the reason, offer choices, inform the nurse, write it down. No force.",
+   "example": "I would not force her. I would ask if she is cold, has pain or prefers another person, and I would offer to wash only face and hands today. I tell the nurse and write down what I offered and what she said."
+  },
+  {
+   "q": "How do you prevent pressure sores?",
+   "good": "Change of position by the plan (at least every 4 or 6 hours), 30 degree tilt, heels free, dry and smooth sheet, daily skin check, food and drink, reporting at once.",
+   "example": "I turn the person as the plan says and use pillows for a 30 degree tilt with free heels. When I wash the person I look at tailbone, hips and heels. If a mark stays when I press it, I take the pressure away and call the nurse."
+  },
+  {
+   "q": "A person with dementia hits you. How do you react?",
+   "good": "Step back, stay calm, do not take it personally, look for the cause, get help, report. Never hit back, never punish.",
+   "example": "I step back and speak quietly, because she is probably afraid. I check if she has pain or needs the toilet. When she is calm I continue or ask a colleague. Then I write down what happened before."
+  },
+  {
+   "q": "Your colleague lifts a heavy man alone and says: do not tell anyone. What do you do?",
+   "good": "Safety comes before friendship: offer to use the hoist together, talk first, inform the manager if it goes on.",
+   "example": "I would say: please stop, I bring the hoist and we do it together. If he does it again, I have to tell the manager. The man could fall and my colleague could hurt his back for life."
+  },
+  {
+   "q": "You find a resident on the floor. What are your first steps?",
+   "good": "Do not pull up. Speak, look for injuries, call the nurse, keep the person warm, hoist only after the check, watch for a hit on the head, write it down.",
+   "example": "I stay with him, speak to him and press the alarm. I do not lift him. I look for blood, pain and a hit on the head and cover him with a blanket. The nurse decides how we get him up, and I write down the time and what I saw."
+  },
+  {
+   "q": "You do not fully understand an instruction in our language. What do you do?",
+   "good": "Ask at once, repeat in own words, never pretend, keep learning.",
+   "example": "I say: please say it once more, slowly. Then I repeat it in my own words, so that we both are sure. I keep a small notebook with new words and learn them after the shift."
+  },
+  {
+   "q": "Care means nights, smells and also death. How do you stay healthy?",
+   "good": "Honest answer, routines for sleep and body, talking with colleagues, use of aids for the back, respect for the dying.",
+   "example": "I know this from helping in a hospital ward. After a hard day I talk with a colleague and go for a walk, and before night shifts I sleep at fixed times. When someone dies, I take part in the goodbye. This helps me to go on."
+  }
+ ]
+}

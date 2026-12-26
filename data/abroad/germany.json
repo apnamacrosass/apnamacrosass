@@ -1,0 +1,477 @@
+{
+ "id": "germany",
+ "name": "Germany",
+ "capital": "Berlin",
+ "currency": "Euro (EUR)",
+ "line": "Germany looks for nurses, trade workers, truck drivers, cooks and IT people, and for young people who want to learn a trade there.",
+ "ways": [
+  {
+   "name": "Skilled worker with a job offer",
+   "who": "People with a finished trade training or a degree, for example nurses, electricians, plumbers, cooks.",
+   "needs": [
+    "A job offer from Germany",
+    "A training or degree that Germany recognises or can compare [2]",
+    "A licence for some jobs, for example nurse",
+    "From 45 years of age: pay of at least EUR 55,770 a year (2026) or proof of a pension [2]"
+   ],
+   "stay": "Up to 4 years at a time, linked to your contract.",
+   "src": 0,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "driver",
+     "care"
+    ],
+    "school": 2,
+    "offer": true,
+    "lang": [
+     [
+      "de",
+      "B2",
+      "nurse"
+     ]
+    ],
+    "note": "No level of German is fixed for every job, but most employers ask for it."
+   }
+  },
+  {
+   "name": "EU Blue Card",
+   "who": "People with a degree, and IT people with experience.",
+   "needs": [
+    "A job offer for at least 6 months",
+    "Pay in 2026: at least EUR 50,700 a year before tax, or EUR 45,934.20 for shortage jobs, new graduates and IT people",
+    "A degree that is recognised. IT people can show 3 years of work from the last 7 years instead"
+   ],
+   "stay": "Linked to your contract. Check the official page.",
+   "src": 2,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "alt": 3,
+    "altJobs": [
+     "software",
+     "data",
+     "security",
+     "cloud"
+    ],
+    "offer": true,
+    "note": "Ask the company which language the team speaks."
+   }
+  },
+  {
+   "name": "Training in Germany (Ausbildung)",
+   "who": "Young people who want to learn a trade in a company or in a care school.",
+   "needs": [
+    "A training contract",
+    "German, normally B1",
+    "A school paper that the company or school accepts",
+    "Money to live: EUR 1,048 a month before tax in 2026 for training in a company. Your training pay counts"
+   ],
+   "stay": "For the whole length of the training.",
+   "src": 3,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "data",
+     "security",
+     "cloud"
+    ],
+    "learn": true,
+    "school": 1,
+    "offer": true,
+    "lang": [
+     [
+      "de",
+      "B1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Opportunity Card",
+   "who": "People with a training or a degree who want to look for work in Germany.",
+   "needs": [
+    "A finished training or degree of at least 2 years",
+    "6 points, for example for language, experience and age up to 35",
+    "German A1 or English B2",
+    "EUR 1,091 for every month (2026), or a part-time job that pays it"
+   ],
+   "stay": "Up to 1 year. You may work 20 hours a week.",
+   "src": 4,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "care",
+     "nurse"
+    ],
+    "school": 2,
+    "any": [
+     [
+      "de",
+      "A1"
+     ],
+     [
+      "en",
+      "B2"
+     ]
+    ],
+    "money": "You must show EUR 1,091 for every month, or have a part-time job that pays it.",
+    "note": "Count your 6 points with the official self-check first."
+   }
+  },
+  {
+   "name": "Professional driver",
+   "who": "Truck and bus drivers.",
+   "needs": [
+    "An EU licence for trucks or buses and the basic qualification, or a contract with an employer to get both within 15 months",
+    "Agreement of the Federal Employment Agency",
+    "A job offer"
+   ],
+   "stay": "Linked to your contract. You may not drive for work before you have the EU licence.",
+   "src": 5,
+   "fit": {
+    "jobs": [
+     "driver"
+    ],
+    "offer": true,
+    "note": "Ask the employer who pays for the licence and in which language the exam is."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "German or English",
+   "level": "German A1 or English B2",
+   "for": "Opportunity Card",
+   "src": 4
+  },
+  {
+   "name": "German",
+   "level": "B1",
+   "for": "Training in Germany (Ausbildung)",
+   "src": 3
+  },
+  {
+   "name": "German",
+   "level": "B1",
+   "for": "Nurses in the Triple Win programme, at the visa",
+   "src": 19
+  },
+  {
+   "name": "German",
+   "level": "B2",
+   "for": "The licence to work as a nurse",
+   "src": 6
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 3,
+   "why": "The statistics office counts between 90,000 and 350,000 missing nurses in 2034.",
+   "playlist": "care",
+   "src": 10
+  },
+  {
+   "name": "Electrician",
+   "need": 3,
+   "why": "Electrical jobs are on the list of 157 shortage jobs for 2025.",
+   "playlist": "electrician",
+   "src": 8
+  },
+  {
+   "name": "Plumber and heating engineer",
+   "need": 3,
+   "why": "A free trade job stays open for 242 days on average, all jobs together 167 days (2026).",
+   "playlist": "plumber",
+   "src": 9
+  },
+  {
+   "name": "Building worker",
+   "need": 3,
+   "why": "Building trades are on the shortage list, and about 718,000 trade workers are between 55 and 65 years old.",
+   "playlist": "construction",
+   "src": 9
+  },
+  {
+   "name": "Truck driver",
+   "need": 3,
+   "why": "Truck drivers are on the list of shortage jobs for 2025.",
+   "playlist": "driver",
+   "src": 8
+  },
+  {
+   "name": "Cook",
+   "need": 3,
+   "why": "Cooks are on the list of shortage jobs for 2025.",
+   "playlist": "cook",
+   "src": 8
+  },
+  {
+   "name": "Software and IT",
+   "need": 2,
+   "why": "The labour ministry expects that IT people stay in demand until 2029.",
+   "playlist": "software",
+   "src": 11
+  },
+  {
+   "name": "Mechatronics and machines",
+   "need": 3,
+   "why": "Mechatronics is named among the trades that are hardest to fill (2026).",
+   "playlist": "robotics",
+   "src": 9
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2029,
+   "kind": "number",
+   "est": true,
+   "src": 11,
+   "text": "About 530,000 skilled people could be missing in Germany by 2029."
+  },
+  {
+   "from": 2027,
+   "to": 2029,
+   "kind": "direction",
+   "src": 11,
+   "text": "IT and health jobs are expected to stay in demand. Money for roads, rail and defence is expected to bring more building work."
+  },
+  {
+   "from": 2027,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 12,
+   "text": "Germany needs about 288,000 people from other countries every year until 2040, up to 368,000 in another case."
+  },
+  {
+   "from": 2034,
+   "to": 2034,
+   "kind": "number",
+   "est": true,
+   "src": 10,
+   "text": "Between 90,000 and 350,000 nurses could be missing in 2034. The office calls this a calculation, not a forecast."
+  },
+  {
+   "from": 2030,
+   "to": 2040,
+   "kind": "direction",
+   "src": 14,
+   "text": "Work in health jobs is expected to grow until 2040. Nurses and medical assistants are expected to be the hardest to find."
+  },
+  {
+   "from": 2040,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 12,
+   "text": "Without people from other countries the workforce would fall from 46.4 million to 41.9 million in 2040."
+  }
+ ],
+ "differ": [
+  {
+   "text": "How many people Germany needs from abroad each year: a study for the labour ministry says about 400,000 (net), the Bertelsmann Foundation says 288,000. The employment agency sees no lack of workers in every job, but 157 jobs that are hard to fill.",
+   "src": [
+    13,
+    12,
+    8
+   ]
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Job offer, work contract or training contract",
+  "Certificates of your training or degree, with translation",
+  "Paper about the recognition of your training. For trades this check takes 3 to 4 months [8]",
+  "Language certificate",
+  "CV without gaps",
+  "Proof of money, if your visa has no job offer",
+  "Online form at the Consular Services Portal [19]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What will your job be, and why does your training fit?",
+   "good": "Job, company, town, tasks, and the part of your training that prepares you for it.",
+   "example": "I will work as an electrician in Leipzig. I learned house wiring for two years and worked for three years. My papers were checked for recognition."
+  },
+  {
+   "by": "officer",
+   "q": "How did you find this employer?",
+   "good": "The real way: a job site, a fair, a school, a video talk. You can show the mails and the contract.",
+   "example": "I found the job on an official job site. I had two video talks with the manager, and here is the contract."
+  },
+  {
+   "by": "officer",
+   "q": "How do you pay for your life in the first months?",
+   "good": "The sum, where the money is, and the pay in your contract. For the Opportunity Card you know the sum for each month.",
+   "example": "My pay starts in the first month. I also saved money for two months of rent and food."
+  },
+  {
+   "by": "employer",
+   "q": "What do you do first before you work on a machine or a cable?",
+   "good": "Switch off, lock it, test it, then work. Safety comes before speed.",
+   "example": "First I switch it off and lock it. Then I test that there is no voltage. Only then I open the box."
+  },
+  {
+   "by": "employer",
+   "q": "Your German is still simple. How do we work together?",
+   "good": "Your honest level, your course, and how you make sure that you understood.",
+   "example": "I have B1 and I go to a course twice a week. If a task is not clear, I ask you to show me once."
+  },
+  {
+   "by": "employer",
+   "q": "What do you want to do in five years?",
+   "good": "A plan that fits your visa: the job, an exam, the next step. No empty promise.",
+   "example": "I want to finish my recognition, stay in this company and take the next exam in my trade."
+  }
+ ],
+ "life": [
+  "Register your address within 2 weeks. You need a paper from the person who rents you the room. [16]",
+  "Health insurance is a duty from the first day. [17]",
+  "Your tax number comes by post after you register. [16]",
+  "Come on time, and say early when you cannot come. People plan their day around it."
+ ],
+ "care": [
+  "Visa appointments go through the official way only and cost nothing. Nobody can sell you a visa. [18]",
+  "You do not need an agent for a national visa, says the German mission in India. [19]",
+  "Look at the company before you send money or papers: a real address, a real phone number, a video talk with your boss. [18]",
+  "The Triple Win programme for nurses is free for you. If somebody asks for money for it, stop. [20]"
+ ],
+ "official": [
+  [
+   "Make it in Germany, the official site for skilled workers",
+   "https://www.make-it-in-germany.com/en/"
+  ],
+  [
+   "German missions in India: national visa",
+   "https://india.diplo.de/in-en/service/2755482-2755482"
+  ],
+  [
+   "Consular Services Portal",
+   "https://digital.diplo.de"
+  ],
+  [
+   "Recognition in Germany",
+   "https://www.anerkennung-in-deutschland.de"
+  ],
+  [
+   "Goethe-Institut: practise German for free",
+   "https://www.goethe.de/en/spr/ueb.html"
+  ]
+ ],
+ "sources": [
+  [
+   "Make it in Germany: visa for qualified professionals",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals",
+   "job offer, recognition, up to four years"
+  ],
+  [
+   "Economy ministry: ways for skilled workers, 2026 (PDF)",
+   "https://www.make-it-in-germany.com/fileadmin/1_Rebrush_2022/b_Arbeitgeber/PDF-Dateien/BMWE_Possibilities_of_skilled_worker_immigration_2026_EN.pdf",
+   "recognition; pay from 45 years of age"
+  ],
+  [
+   "Make it in Germany: EU Blue Card",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
+   "pay limits 2026; IT without a degree"
+  ],
+  [
+   "Make it in Germany: visa for training",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training",
+   "contract, German B1, money in 2026"
+  ],
+  [
+   "Make it in Germany: Opportunity Card",
+   "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search",
+   "6 points, EUR 1,091 a month, one year"
+  ],
+  [
+   "Make it in Germany: professional drivers",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/professional-drivers",
+   "EU licence or contract for 15 months"
+  ],
+  [
+   "Make it in Germany: nurses",
+   "https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/nursing",
+   "German B2 for the licence"
+  ],
+  [
+   "Make it in Germany: craftspeople",
+   "https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/craftspeople",
+   "recognition takes 3 to 4 months"
+  ],
+  [
+   "Federal Employment Agency: skilled people, 2026",
+   "https://www.arbeitsagentur.de/en/press/2026-32-specialists-remain-in-short-supply-immigration-continues-to-grow-in-importance",
+   "157 shortage jobs in 2025"
+  ],
+  [
+   "Federal Employment Agency: trades, 2026",
+   "https://www.arbeitsagentur.de/en/press/2026-34-shortage-of-skilled-tradespeople-it-takes-242-days-to-fill-a-vacancy",
+   "242 days to fill a trade job"
+  ],
+  [
+   "Federal Statistical Office: nurses until 2049",
+   "https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/01/PD24_033_23_12.html",
+   "90,000 to 350,000 missing in 2034"
+  ],
+  [
+   "Labour ministry: outlook 2025 to 2029",
+   "https://www.bmas.de/DE/Service/Publikationen/Forschungsberichte/fb-670-mittelfristprognose-2025-2029.html",
+   "about 530,000 skilled people missing"
+  ],
+  [
+   "Bertelsmann Foundation, November 2024",
+   "https://www.bertelsmann-stiftung.de/en/themen/aktuelle-meldungen/2024/november/ohne-zuwanderung-geht-die-zahl-der-arbeitskraefte-in-deutschland-bis-2040-deutlich-zurueck",
+   "288,000 people a year until 2040"
+  ],
+  [
+   "Study for the labour ministry on visa offices, 2025 (PDF)",
+   "https://www.bmas.de/SharedDocs/Downloads/DE/Pressemitteilungen/2025/machbarkeitsstudie-zentralisierung-der-erwerbsmigrationsverfahren.pdf?__blob=publicationFile&v=1",
+   "about 400,000 people a year, net"
+  ],
+  [
+   "BIBB: health jobs until 2040, August 2026",
+   "https://www.bibb.de/de/226079.php",
+   "health jobs grow; nurses hard to find"
+  ],
+  [
+   "BAMF: first steps in Germany",
+   "https://www.bamf.de/EN/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Migrathek/ErsteSchritte/ersteschritte-node.html",
+   "register within two weeks"
+  ],
+  [
+   "Make it in Germany: questions and answers",
+   "https://www.make-it-in-germany.com/en/advice-support/faq",
+   "health insurance and first steps"
+  ],
+  [
+   "German Consulate General Mumbai: beware of fraud",
+   "https://india.diplo.de/in-en/ueber-uns/mumbai/beware-of-fraud-1988568",
+   "appointments cost nothing; false job offers"
+  ],
+  [
+   "German missions in India: national visa",
+   "https://india.diplo.de/in-en/service/2755482-2755482",
+   "online form; no agent needed"
+  ],
+  [
+   "Federal Employment Agency: Triple Win, India",
+   "https://www.arbeitsagentur.de/vor-ort/zav/projects-programs/health-and-care/triple-win/india",
+   "free for nurses, B1 at the visa"
+  ]
+ ]
+}

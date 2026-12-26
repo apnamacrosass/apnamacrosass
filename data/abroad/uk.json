@@ -1,0 +1,440 @@
+{
+ "id": "uk",
+ "name": "United Kingdom",
+ "capital": "London",
+ "currency": "Pound sterling (GBP)",
+ "line": "The United Kingdom takes people for degree-level jobs, nurses, and until July 2028 for 28 listed trade and technical jobs. Care homes are closed for new people from abroad.",
+ "ways": [
+  {
+   "name": "Skilled Worker visa",
+   "who": "People with a job offer at degree level, for example in software, engineering or accounting.",
+   "needs": [
+    "A certificate of sponsorship from an employer with a licence",
+    "Pay of at least £41,700 a year or the going rate of the job, whichever is higher; £33,400 for new entrants (2026)",
+    "English B2, since 8 January 2026 [2]"
+   ],
+   "stay": "Your certificate names the time. Check the official page.",
+   "src": 0,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "soft": true,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "B2"
+     ]
+    ],
+    "note": "The rule looks at the level of the job. Employers mostly ask for a degree or long experience."
+   }
+  },
+  {
+   "name": "Temporary Shortage List",
+   "who": "People in 28 listed jobs below degree level, for example electricians, welders, pipe fitters, plumbers, bricklayers, roofers, carpenters, engineering technicians and data analysts.",
+   "needs": [
+    "A job on the list and a certificate of sponsorship",
+    "English B2 [2]",
+    "The pay rule of your job. Look up your job and its code first [4]",
+    "Your family cannot come with you in these jobs [9]"
+   ],
+   "stay": "The list counts for certificates from 1 January 2027 to 31 July 2028.",
+   "src": 2,
+   "fit": {
+    "jobs": [
+     "electrician",
+     "welder",
+     "plumber",
+     "construction",
+     "robotics",
+     "data"
+    ],
+    "school": 2,
+    "soft": true,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "B2"
+     ]
+    ],
+    "from": "2027-01",
+    "until": "2028-07",
+    "note": "Your certificate must be given before 31 July 2028."
+   }
+  },
+  {
+   "name": "Health and Care Worker visa",
+   "who": "Nurses and other health staff with a job in the NHS or for it.",
+   "needs": [
+    "A job offer from an approved health employer",
+    "Pay of at least £25,000 on the NHS pay scales, £31,300 in other jobs (2026)",
+    "English B2 for the visa [2]",
+    "Nurses: IELTS Academic 7 (writing 6.5) or OET B (writing C+) for the register [14]"
+   ],
+   "stay": "Your certificate names the time. Nurses can ask to settle after 5 years [9]",
+   "src": 4,
+   "fit": {
+    "jobs": [
+     "nurse"
+    ],
+    "school": 2,
+    "offer": true,
+    "lang": [
+     [
+      "en",
+      "C1"
+     ]
+    ],
+    "note": "The visa asks for B2, but the register of nurses asks for IELTS Academic 7 or OET B. That is why we plan with C1."
+   }
+  },
+  {
+   "name": "India Young Professionals Scheme",
+   "who": "Indian citizens from 18 to 30 years with a degree. You need no job offer.",
+   "needs": [
+    "A place from the ballot. Entering is free [7]",
+    "A degree",
+    "£2,530 in savings for 28 days",
+    "Fee of £340 and £1,552 for health care (2026)"
+   ],
+   "stay": "Up to 2 years.",
+   "src": 5,
+   "fit": {
+    "jobs": "*",
+    "school": 3,
+    "luck": true,
+    "age": [
+     18,
+     30
+    ],
+    "note": "All ballots of 2026 are closed. Look for the next date on the official page."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "B2 in an approved test",
+   "for": "Skilled Worker, Temporary Shortage List, Health and Care Worker",
+   "src": 1
+  },
+  {
+   "name": "English",
+   "level": "IELTS Academic 7 (writing 6.5) or OET B (writing C+)",
+   "for": "The register of nurses",
+   "src": 13
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 2,
+   "why": "Nurses can still come. But the plan for England wants less than 10% of new health staff from abroad by 2035; now it is 34%.",
+   "playlist": "care",
+   "src": 12,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Electrician",
+   "need": 3,
+   "why": "Electricians are on the Temporary Shortage List until 31 July 2028.",
+   "playlist": "electrician",
+   "src": 2
+  },
+  {
+   "name": "Welder and pipe fitter",
+   "need": 3,
+   "why": "Welders and pipe fitters are on the Temporary Shortage List until 31 July 2028.",
+   "playlist": "welder",
+   "src": 2
+  },
+  {
+   "name": "Plumber",
+   "need": 3,
+   "why": "Plumbers and heating installers are on the Temporary Shortage List until 31 July 2028.",
+   "playlist": "plumber",
+   "src": 2
+  },
+  {
+   "name": "Bricklayer, roofer, carpenter",
+   "need": 3,
+   "why": "Building firms need 41,200 extra workers a year from 2026 to 2030, says the training board CITB.",
+   "playlist": "construction",
+   "src": 11
+  },
+  {
+   "name": "Engineering technician",
+   "need": 3,
+   "why": "Engineering and electronics technicians are on the Temporary Shortage List until 31 July 2028.",
+   "playlist": "robotics",
+   "src": 2
+  },
+  {
+   "name": "Data analyst",
+   "need": 3,
+   "why": "Data analysts are on the Temporary Shortage List until 31 July 2028.",
+   "playlist": "data",
+   "src": 2
+  },
+  {
+   "name": "Software developer",
+   "need": 2,
+   "why": "Skills England counts 87,000 more programmers needed from 2025 to 2030.",
+   "playlist": "software",
+   "src": 9
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2028,
+   "kind": "number",
+   "src": 2,
+   "text": "28 jobs below degree level are open for people from abroad until 31 July 2028, among them electricians, welders, plumbers and carpenters."
+  },
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 11,
+   "text": "Building firms need 41,200 extra workers a year, 206,000 in the five years from 2026 to 2030."
+  },
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 9,
+   "text": "Priority jobs grow from 5.9 million in 2025 to 6.7 million in 2030, with 90,000 more care workers and 87,000 more programmers."
+  },
+  {
+   "from": 2031,
+   "to": 2035,
+   "kind": "number",
+   "est": true,
+   "src": 10,
+   "text": "Priority jobs grow by 2.2% a year on average from 2025 to 2035. Skills England calls its method experimental."
+  },
+  {
+   "from": 2031,
+   "to": 2035,
+   "kind": "direction",
+   "src": 12,
+   "text": "Fewer nurses and health workers from abroad are expected to be hired in England: by 2035 the plan wants less than 10% of new staff from other countries."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 18,
+   "text": "No office of this country that we read gives a number for these years. In all OECD countries together the need for care workers for old people is expected to grow strongly until 2040."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Care workers: Skills England counts 90,000 more needed by 2030, but the visa rules closed this job for new people from abroad. A big need does not mean an open door.",
+   "src": [
+    9,
+    4
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "care"
+   ],
+   "text": "Care workers: no new visas for people from abroad since 22 July 2025.",
+   "src": 4
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Number of your certificate of sponsorship",
+  "Result of an approved English test",
+  "Tuberculosis test result, because you live in India [8]",
+  "Bank papers: £1,270 in savings, unless your employer covers it [15]",
+  "Degree or trade certificates",
+  "Police certificate, if you work in health, care or schools",
+  "For nurses: letter from the register (NMC) [14]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "Who is your sponsor and what does the company do?",
+   "good": "The exact name, the town, the business and your job title, as on your certificate of sponsorship.",
+   "example": "My sponsor is a hospital in Leeds. I will work there as a registered nurse on a ward for old people."
+  },
+  {
+   "by": "officer",
+   "q": "What is your pay and how many hours do you work?",
+   "good": "The yearly pay and the hours a week from the certificate. The numbers must be the same everywhere.",
+   "example": "My certificate shows the yearly pay before tax and 37.5 hours a week. My contract shows the same numbers."
+  },
+  {
+   "by": "officer",
+   "q": "Did you pay for your certificate of sponsorship?",
+   "good": "No. The employer pays for the licence, the certificate and the skills charge. Say what you really paid.",
+   "example": "No, my employer paid for the certificate. I paid the visa fee and my English test."
+  },
+  {
+   "by": "employer",
+   "q": "Tell me about a time when something went wrong at work.",
+   "good": "What happened, what you did, who you told, what you changed. Short and true.",
+   "example": "I brought a meal to the wrong bed. I said it at once, we checked the list, and since then I read the name first."
+  },
+  {
+   "by": "employer",
+   "q": "How do you talk with a customer or patient who is angry?",
+   "good": "Listen, stay calm, say sorry for the trouble, say what you will do and when.",
+   "example": "I let him finish. Then I say: I am sorry about the wait. I will ask now and come back in ten minutes."
+  },
+  {
+   "by": "employer",
+   "q": "Why should we choose you for this trade?",
+   "good": "Two facts from your work with numbers, and a paper that proves them.",
+   "example": "I wired forty flats in two years. My test reports are here, and my last employer can confirm it."
+  }
+ ],
+ "life": [
+  "You need a National Insurance number. It can take up to 4 weeks, but you may start to work before. [16]",
+  "The National Living Wage is £12.71 an hour from 1 April 2026 for people of 21 years and more. [17]",
+  "The visa costs £819 for up to 3 years and £1,618 for longer, if you apply from abroad. Health care costs usually £1,035 a year; not with the Health and Care Worker visa. [15]",
+  "To settle, the normal wait becomes 10 years from 27 January 2027. Some jobs keep 5 years. [9]"
+ ],
+ "care": [
+  "Care homes: no new visas for care workers from abroad. If somebody sells you such a job, stop. [5]",
+  "The employer pays for the licence, the certificate and the skills charge. Do not pay for them. [18]",
+  "False certificates exist. Look for your employer in the register of licensed sponsors before you pay anything. [18]",
+  "The Temporary Shortage List ends on 31 July 2028. Ask what happens to your job after that. [3]"
+ ],
+ "official": [
+  [
+   "GOV.UK: Skilled Worker visa",
+   "https://www.gov.uk/skilled-worker-visa"
+  ],
+  [
+   "GOV.UK: register of licensed sponsors",
+   "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+  ],
+  [
+   "GOV.UK: India Young Professionals Scheme",
+   "https://www.gov.uk/india-young-professionals-scheme-visa"
+  ],
+  [
+   "GOV.UK: health and care jobs from abroad",
+   "https://www.gov.uk/government/publications/applying-for-health-and-social-care-jobs-in-the-uk-from-abroad/part-1-applying-for-health-and-social-care-jobs-in-the-uk-from-abroad"
+  ]
+ ],
+ "sources": [
+  [
+   "Immigration Rules: Appendix Skilled Worker",
+   "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker",
+   "sponsor, pay and level of the job"
+  ],
+  [
+   "GOV.UK: knowledge of English",
+   "https://www.gov.uk/skilled-worker-visa/knowledge-of-english",
+   "level B2"
+  ],
+  [
+   "Change of the Immigration Rules HC 791, 10 December 2026",
+   "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible",
+   "28 jobs until 31 July 2028"
+  ],
+  [
+   "GOV.UK: jobs and their codes",
+   "https://www.gov.uk/government/publications/skilled-worker-visa-eligible-occupations/skilled-worker-visa-eligible-occupations-and-codes",
+   "names and codes of the jobs"
+  ],
+  [
+   "NHS Employers: Health and Care visa",
+   "https://www.nhsemployers.org/articles/skilled-worker-health-and-care-visa",
+   "pay limits; care workers closed"
+  ],
+  [
+   "GOV.UK: India Young Professionals Scheme",
+   "https://www.gov.uk/india-young-professionals-scheme-visa",
+   "18 to 30 years, up to two years"
+  ],
+  [
+   "GOV.UK: ballot for the scheme",
+   "https://www.gov.uk/guidance/india-young-professionals-scheme-visa-ballot-system",
+   "ballots of 2026 are closed"
+  ],
+  [
+   "GOV.UK: papers for the scheme",
+   "https://www.gov.uk/india-young-professionals-scheme-visa/documents-you-must-provide",
+   "tuberculosis test for people in India"
+  ],
+  [
+   "NHS Employers: changes of the visa rules",
+   "https://www.nhsemployers.org/articles/uk-immigration-policy-latest-updates-and-employer-implications",
+   "ten years to settle; family rules"
+  ],
+  [
+   "Skills England: priority skills to 2030",
+   "https://www.gov.uk/government/publications/assessment-of-priority-skills-to-2030/assessment-of-priority-skills-to-2030",
+   "5.9 to 6.7 million priority jobs"
+  ],
+  [
+   "Skills England: skills needs, 2026",
+   "https://www.gov.uk/government/publications/skills-england-annual-skills-report-and-sectoral-skills-needs-assessments-2026/skills-needs-assessments-introduction",
+   "2.2% growth a year until 2035"
+  ],
+  [
+   "CITB: building workers 2026 to 2030",
+   "https://www.citb.co.uk/news/updates-insights-and-stories/citb-publishes-construction-workforce-outlook-2026-2030",
+   "41,200 extra workers a year"
+  ],
+  [
+   "10 Year Health Plan for England (PDF)",
+   "https://assets.publishing.service.gov.uk/media/6888a0b1a11f859994409147/fit-for-the-future-10-year-health-plan-for-england.pdf",
+   "less than 10% from abroad by 2035"
+  ],
+  [
+   "Nursing and Midwifery Council: English tests",
+   "https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/",
+   "IELTS 7 or OET B"
+  ],
+  [
+   "GOV.UK: what the Skilled Worker visa costs",
+   "https://www.gov.uk/skilled-worker-visa/how-much-it-costs",
+   "fee, health surcharge, savings"
+  ],
+  [
+   "GOV.UK: National Insurance number",
+   "https://www.gov.uk/apply-national-insurance-number/who-can-apply",
+   "up to four weeks; work before is possible"
+  ],
+  [
+   "GOV.UK: minimum wage",
+   "https://www.gov.uk/national-minimum-wage-rates",
+   "£12.71 an hour from April 2026"
+  ],
+  [
+   "GOV.UK: health and care jobs from abroad, part 1",
+   "https://www.gov.uk/government/publications/applying-for-health-and-social-care-jobs-in-the-uk-from-abroad/part-1-applying-for-health-and-social-care-jobs-in-the-uk-from-abroad",
+   "costs the employer pays; false certificates"
+  ],
+  [
+   "OECD: care workers for old people, 2020",
+   "https://www.oecd.org/health/health-systems/LTC-Who-Cares-Facts-and-Figures-June-2020.pdf",
+   "60% more care workers needed by 2040"
+  ]
+ ]
+}

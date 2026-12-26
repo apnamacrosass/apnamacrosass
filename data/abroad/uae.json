@@ -1,0 +1,488 @@
+{
+ "id": "uae",
+ "name": "United Arab Emirates",
+ "capital": "Abu Dhabi",
+ "currency": "UAE dirham (AED)",
+ "line": "In the UAE the employer applies for your work permit and must pay the costs of recruitment. There is no income tax on your pay.",
+ "ways": [
+  {
+   "name": "Work permit through an employer",
+   "who": "People with a job offer from a company in the UAE.",
+   "needs": [
+    "A signed job offer on the official form. It is in Arabic, in English and in a language that you understand, for example Hindi, Malayalam, Tamil, Bengali or Urdu [1]",
+    "The school paper for the level of the job: levels 1 and 2 a bachelor's degree, levels 3 and 4 a diploma, level 5 a high school paper",
+    "A medical test, if you are 18 or older [2]",
+    "The employer pays the costs of recruitment, not you [3]"
+   ],
+   "stay": "2 years, and it can be renewed [4].",
+   "src": 4,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "nurse",
+     "care"
+    ],
+    "offer": true,
+    "note": "For jobs on levels 1 to 4 you need a degree or a diploma. Ask the employer for the level."
+   }
+  },
+  {
+   "name": "Nurse with a licence",
+   "who": "Nurses with a recognised degree or diploma and a licence at home.",
+   "needs": [
+    "A recognised nursing paper and your licence from home",
+    "An exam of the health office",
+    "English IELTS 5.0 or OET C, if your training and your licence are not in English",
+    "No break of more than 5 years in your work",
+    "Papers that are checked where they come from, and a certificate of good standing that is not older than 6 months [6]"
+   ],
+   "stay": "2 years with the work permit, and it can be renewed [4].",
+   "src": 6,
+   "fit": {
+    "jobs": [
+     "nurse"
+    ],
+    "school": 2,
+    "offer": true,
+    "test": true,
+    "lang": [
+     [
+      "en",
+      "B1"
+     ]
+    ],
+    "note": "Ask the health office how many years of work it wants to see."
+   }
+  },
+  {
+   "name": "Work in a private home",
+   "who": "House helpers and people who look after children or old people at home.",
+   "needs": [
+    "A permit from the labour ministry. The family applies through a licensed office",
+    "A contract, and one paid day of rest a week",
+    "Women with an ECR passport: an age of 30 years or more [8], and a state agency in India [9]"
+   ],
+   "stay": "Look at the dates in your contract and in the permit.",
+   "src": 9,
+   "fit": {
+    "jobs": [
+     "care"
+    ],
+    "offer": true,
+    "check": "Women with an ECR passport: ask the Protector of Emigrants first."
+   }
+  },
+  {
+   "name": "Green visa or Golden visa (no sponsor)",
+   "who": "People with a degree and high pay.",
+   "needs": [
+    "Green visa: a work contract on job level 1, 2 or 3 and a bachelor's degree",
+    "Green visa: pay of at least AED 15,000 a month",
+    "Golden visa: pay of at least AED 30,000 a month, and more conditions [11]"
+   ],
+   "stay": "Green visa 5 years, Golden visa 10 years [11].",
+   "src": 11,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "offer": true,
+    "check": "The pay must be at least AED 15,000 a month. Compare this with your offer."
+   }
+  },
+  {
+   "name": "Visa to look for a job",
+   "who": "People with a degree who want to look for a job in the UAE.",
+   "needs": [
+    "A bachelor's degree",
+    "A job on level 1, 2 or 3, or a new degree from one of the 500 best universities",
+    "A money guarantee",
+    "No sponsor is needed"
+   ],
+   "stay": "60, 90 or 120 days, for one entry. You may look for a job, but you may not work [13].",
+   "src": 13,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "money": "You must give a money guarantee.",
+    "note": "You may look for a job with this visa, but you may not work."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "IELTS 5.0 or OET C",
+   "for": "Nurses, if the training and the licence are not in English",
+   "src": 6
+  },
+  {
+   "name": "Your own language",
+   "level": "The job offer must be in a language that you understand",
+   "for": "Before you sign, for example Hindi, Tamil or Malayalam",
+   "src": 0
+  }
+ ],
+ "skills": [
+  {
+   "name": "Factory worker and welder",
+   "need": 2,
+   "why": "Factories could need 133,000 more workers by 2030, more than any other field in this study.",
+   "playlist": "welder",
+   "src": 14
+  },
+  {
+   "name": "IT specialist",
+   "need": 2,
+   "why": "More than 91,000 extra technology specialists could be needed by 2030, a plus of 54%.",
+   "playlist": "software",
+   "src": 14,
+   "jobs": [
+    "software",
+    "data",
+    "security",
+    "cloud",
+    "robotics"
+   ]
+  },
+  {
+   "name": "Accountant and finance worker",
+   "need": 2,
+   "why": "Finance could need more than 40,000 more workers by 2030.",
+   "playlist": "accounts",
+   "src": 14
+  },
+  {
+   "name": "Nurse and health worker",
+   "need": 2,
+   "why": "Health care could need 39,000 more workers by 2030.",
+   "playlist": "care",
+   "src": 14,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Solar and green energy worker",
+   "need": 2,
+   "why": "The energy plan of the state wants 50,000 new green jobs.",
+   "playlist": "solar",
+   "src": 15
+  },
+  {
+   "name": "Hotel worker",
+   "need": 2,
+   "why": "Dubai expects 53% more visitors a day by 2040.",
+   "playlist": "hotel",
+   "src": 16,
+   "jobs": [
+    "hotel",
+    "cook"
+   ]
+  },
+  {
+   "name": "Building worker",
+   "need": 2,
+   "why": "Dubai expects to grow from 3.3 million people in 2020 to 5.8 million in 2040.",
+   "playlist": "construction",
+   "src": 16,
+   "jobs": [
+    "construction",
+    "electrician",
+    "plumber"
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 14,
+   "text": "The UAE could need about 1.03 million more workers by 2030. Of these, 133,000 are for factories, more than 40,000 for finance and 39,000 for health care, for example nurses. This is a study of two companies, not of the state."
+  },
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 15,
+   "text": "The state wants 50,000 new green jobs, for example with solar energy. One official page says by 2030, another says by 2031."
+  },
+  {
+   "from": 2027,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 16,
+   "text": "Dubai expects 5.8 million people in 2040, up from 3.3 million in 2020, and 53% more visitors a day. The city plan expects a strong demand for hotels."
+  },
+  {
+   "from": 2031,
+   "to": 2040,
+   "kind": "direction",
+   "src": 16,
+   "text": "Work to build homes for more people should go on. In the sources here, the numbers for single jobs end in 2030."
+  }
+ ],
+ "differ": [
+  {
+   "text": "The 50,000 new green jobs: two official pages name different years, 2030 and 2031.",
+   "src": [
+    15,
+    17
+   ]
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Job offer on the official form, signed by you and the employer [1]",
+  "Work contract. It goes to the ministry within 14 days [1]",
+  "Degree or diploma that is confirmed for use in the UAE (attested) [19]",
+  "Result of the medical test in the UAE [2]",
+  "Emirates ID. You apply for it after you arrive [19]",
+  "Health insurance. The employer must buy it since 1 January 2025 [20]",
+  "Nurses: licence and certificate of good standing [6]",
+  "With an ECR passport: emigration clearance through eMigrate [21]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "Which visa do you have, and what will you do there?",
+   "good": "Name the company and the job. The visa must be for work, not for a visit.",
+   "example": "I have an entry permit for work. I will work as an electrician for a company in Sharjah. Here is the signed job offer."
+  },
+  {
+   "by": "officer",
+   "q": "Who found this job for you, and what did you pay?",
+   "good": "The name of the registered agent and the real sum. Show the receipt.",
+   "example": "A registered agent in Hyderabad found the job. I paid 30,000 rupees plus tax, and this is the receipt. The company pays for the work permit."
+  },
+  {
+   "by": "employer",
+   "q": "Can you work outside when it is very hot?",
+   "good": "Be honest about your health. Show that you know the midday break.",
+   "example": "Yes. I worked on building sites in Rajasthan in summer. I drink water often, and I know that work in the sun stops at midday in summer."
+  },
+  {
+   "by": "employer",
+   "q": "What do you do before you repair a machine?",
+   "good": "Safety first, step by step.",
+   "example": "I switch off the power and lock the switch. Then I test that the machine is dead. When I am ready, I tell the team before I switch it on again."
+  },
+  {
+   "by": "employer",
+   "q": "What pay do you expect?",
+   "good": "Ask what is inside: basic pay, room, food, transport. Then name a sum that you have looked up.",
+   "example": "First I would like to know the basic pay, because the pay at the end of service is counted from it. Is a room included? I looked at three offers for the same job, and this is my idea."
+  },
+  {
+   "by": "employer",
+   "q": "Why do you want to leave your job now?",
+   "good": "One good reason. No bad words about your boss.",
+   "example": "I have learned a lot in four years. Now I want to work on bigger buildings. My boss knows that I am looking for a new job."
+  }
+ ],
+ "life": [
+  "The normal limit is 8 hours a day and 48 hours a week. In Ramadan it is 2 hours less a day. [22]",
+  "From 15 June to 15 September work in the sun stops from 12:30 to 15:00 (rule of 2025). [23]",
+  "The trial time is 6 months at most. If you leave the job in this time, you can be shut out from a new work permit for 1 year. [24]",
+  "After 1 year or more you get money when you leave: 21 days of basic pay for each of the first 5 years. [25]",
+  "There is no tax on your income. When you buy something, 5% VAT is in the price. [26]"
+ ],
+ "care": [
+  "Never work with a visit visa. You pay a fine, and the employer pays AED 100,000 to 1 million. [13]",
+  "The employer must not take the costs of recruitment from you, also not later from your pay. [3] In India use only a registered agent: at most 30,000 rupees plus 18% tax, with a receipt. [27]",
+  "The Indian embassy warned on 16 October 2026 of false job offers and visa tricks. [28]",
+  "In early 2026 there were attacks in the region. Read the news of the Indian embassy before you fly. [29]"
+ ],
+ "official": [
+  [
+   "UAE government: jobs",
+   "https://u.ae/en/information-and-services/jobs"
+  ],
+  [
+   "Labour ministry MOHRE",
+   "https://www.mohre.gov.ae/en/"
+  ],
+  [
+   "Embassy of India in Abu Dhabi",
+   "https://www.indembassyuae.gov.in/"
+  ],
+  [
+   "eMigrate: check your agent",
+   "https://emigrate.gov.in/"
+  ],
+  [
+   "Ministry of External Affairs: help for workers",
+   "https://www.mea.gov.in/overseas-employment.htm"
+  ]
+ ],
+ "sources": [
+  [
+   "UAE government: job offer and contract",
+   "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/job-offers-and-the-employment-process",
+   "languages of the offer, contract in 14 days"
+  ],
+  [
+   "UAE government: rules for the residence visa",
+   "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa",
+   "medical test from 18 years of age"
+  ],
+  [
+   "UAE government: rights of workers",
+   "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/labour-rights",
+   "employer pays the costs of recruitment"
+  ],
+  [
+   "Dubai residence office: permit for private companies",
+   "https://gdrfad.gov.ae/en/services/bf4095ea-56e2-11ea-0320-0050569629e8",
+   "two years, can be renewed"
+  ],
+  [
+   "Labour ministry MOHRE: worker from abroad",
+   "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022",
+   "employer applies; school paper by job level"
+  ],
+  [
+   "Dubai Health Authority: check of papers (PDF)",
+   "https://www.dha.gov.ae/attachments/regulatoryDocuments/1790949482460-374216735.pdf",
+   "papers are checked where they come from"
+  ],
+  [
+   "Dubai Health Authority: rules for health workers, 2022 (PDF)",
+   "https://www.dha.gov.ae/uploads/072022/Unified%20Healthcare%20Professional%20Qualification202273235.pdf",
+   "degree, licence, exam, English, breaks"
+  ],
+  [
+   "Government of India: women with an ECR passport",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1498192&reg=48&lang=2",
+   "age of 30 years, nurses excepted"
+  ],
+  [
+   "Ministry of External Affairs: answer to parliament, no. 1159",
+   "https://mea.gov.in/lok-sabha.htm?dtl%2F40678%2FQUESTION+NO+1159+FEMALE+WORKERS+WITH+ECR+CATEGORY+PASSPORT=",
+   "women with ECR passport, state agencies only"
+  ],
+  [
+   "UAE government: workers in private homes",
+   "https://u.ae/en/information-and-services/jobs/Workplace-regulations/domestic-helpers",
+   "permit, licensed offices, rest day"
+  ],
+  [
+   "Federal residence office: Golden visa",
+   "https://icp.gov.ae/en/services/uae-golden-residency",
+   "ten years, pay limit"
+  ],
+  [
+   "Dubai residence office: Green visa for workers",
+   "https://www.gdrfad.gov.ae/en/services/c4d66f28-408c-11ed-4fe5-0050569629e8",
+   "five years, degree, pay limit"
+  ],
+  [
+   "UAE government: tricks with jobs and visas",
+   "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud",
+   "no work on a visit visa; fines"
+  ],
+  [
+   "UAE government: visa to look for a job",
+   "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa/jobseeker-visit-visa",
+   "60, 90 or 120 days, no sponsor"
+  ],
+  [
+   "Gulf News: study of ServiceNow and Pearson to 2030",
+   "https://gulfnews.com/business/uae-needs-1-million-more-workers-by-2030-here-are-the-top-sectors-driving-the-hiring-surge-1.500382341",
+   "newspaper on a study of two companies"
+  ],
+  [
+   "UAE government: Energy Strategy 2050",
+   "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/uae-energy-strategy-2050",
+   "50,000 new green jobs"
+  ],
+  [
+   "Dubai: city plan 2040, summary (PDF)",
+   "https://dmpmedia.dm.gov.ae/uploads/2024/04/Dubai-2040-Urban-Master-Plan-2040-Executive-Summary-v1.pdf",
+   "people and visitors in 2040"
+  ],
+  [
+   "Energy ministry: Energy Strategy 2050",
+   "https://www.moei.gov.ae/en/about-ministry/uae-energy-strategy-2050",
+   "the same goal on a second page"
+  ],
+  [
+   "UAE government: hiring people, step by step",
+   "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/recruiting-on-the-mainland-",
+   "stamped degree, Emirates ID, permit"
+  ],
+  [
+   "Labour ministry MOHRE: health insurance",
+   "https://www.mohre.gov.ae/en/media-center/awareness-and-guidance/health-insurance-scheme.aspx",
+   "employer buys it since January 2025"
+  ],
+  [
+   "Ministry of External Affairs: emigration clearance",
+   "https://www.mea.gov.in/issues-of-intending-emigrants.htm",
+   "ECR passport, eMigrate, insurance"
+  ],
+  [
+   "UAE government: working hours",
+   "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/working-hours",
+   "8 hours a day, 48 a week"
+  ],
+  [
+   "Labour ministry MOHRE: midday break 2025",
+   "https://mohre.gov.ae/en/media-center/news/3/6/2025/mohre-to-implement-midday-break-for-the-21st-consecutive-year-from-15-june-to-15-september-2025",
+   "no work in the sun at midday"
+  ],
+  [
+   "UAE government: contracts and trial time",
+   "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector",
+   "fixed end date, six months of trial"
+  ],
+  [
+   "UAE government: pay at the end of service",
+   "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector",
+   "21 days of basic pay a year"
+  ],
+  [
+   "UAE government: taxes",
+   "https://u.ae/en/information-and-services/finance-and-investment/taxation",
+   "no tax on income, 5% VAT"
+  ],
+  [
+   "Government of Goa: fee limit for agents (PDF)",
+   "https://www.goa.gov.in/wp-content/uploads/2024/08/ADVISORY-ON-OVERCHARGING.pdf",
+   "at most 30,000 rupees plus 18% tax"
+  ],
+  [
+   "The National: warning of the Indian embassy, October 2026",
+   "https://www.thenationalnews.com/news/uae/2026/10/16/indian-embassy-in-uae-issues-warning-over-fake-job-offers-and-visa-scams/",
+   "newspaper: false job offers and visa tricks"
+  ],
+  [
+   "Gulf News: advice of the Indian embassy after attacks, 2026",
+   "https://gulfnews.com/uae/indian-embassy-in-uae-issues-advisory-after-iran-attacks-1.500458451",
+   "newspaper: security in early 2026"
+  ]
+ ]
+}

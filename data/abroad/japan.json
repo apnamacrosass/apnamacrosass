@@ -1,0 +1,466 @@
+{
+ "id": "japan",
+ "name": "Japan",
+ "capital": "Tokyo",
+ "currency": "Yen (JPY)",
+ "line": "Japan looks for people in care homes, building, factories, farms, hotels and transport, and for engineers and software people.",
+ "ways": [
+  {
+   "name": "Employment for Skill Development",
+   "who": "People who want to learn a trade on the job. The programme starts on 1 April 2027 and takes the place of the technical intern training.",
+   "needs": [
+    "Japanese at level A1, for example JFT-Basic or JLPT N5, or about 100 hours of class instead",
+    "A contract and a training plan in one of the listed fields",
+    "An organisation that may send workers to Japan. Check it before you pay"
+   ],
+   "stay": "3 years, and up to 1 more year if you fail the test at the end. With the tests you can go on as a Specified Skilled Worker.",
+   "src": 0,
+   "fit": {
+    "jobs": [
+     "care",
+     "construction",
+     "electrician",
+     "plumber",
+     "welder",
+     "farming",
+     "hotel",
+     "warehouse",
+     "ev"
+    ],
+    "learn": true,
+    "offer": true,
+    "lang": [
+     [
+      "ja",
+      "A1"
+     ]
+    ],
+    "from": "2027-04",
+    "note": "Pipes and electrical work belong to the building field."
+   }
+  },
+  {
+   "name": "Specified Skilled Worker (i)",
+   "who": "People who pass a skills test and a Japanese test in one of 19 fields, for example care, building, factories, farming, hotels, warehouses and car repair.",
+   "needs": [
+    "Skills test of your field; tests are also held in India [3]",
+    "Japanese A2: JLPT N4 or JFT-Basic. Care also has its own language test",
+    "A contract with at least the pay of a Japanese person in the same work"
+   ],
+   "stay": "5 years in all, 6 with a good reason. Your family cannot live with you at this level.",
+   "src": 1,
+   "fit": {
+    "jobs": [
+     "care",
+     "construction",
+     "electrician",
+     "plumber",
+     "welder",
+     "farming",
+     "hotel",
+     "warehouse",
+     "ev"
+    ],
+    "test": true,
+    "offer": true,
+    "lang": [
+     [
+      "ja",
+      "A2"
+     ]
+    ],
+    "note": "Pipes and electrical work belong to the building field."
+   }
+  },
+  {
+   "name": "Truck, bus and taxi drivers",
+   "who": "Drivers. They are Specified Skilled Workers too, with some rules of their own.",
+   "needs": [
+    "Truck: Japanese N4 and the Japanese truck licence",
+    "Bus and taxi: Japanese N3 and the licence for carrying passengers",
+    "The skills test for drivers"
+   ],
+   "stay": "First 6 months (truck) or 1 year (bus, taxi) to get the licence. Then the rules of Specified Skilled Worker (i).",
+   "src": 4,
+   "fit": {
+    "jobs": [
+     "driver"
+    ],
+    "test": true,
+    "offer": true,
+    "lang": [
+     [
+      "ja",
+      "A2"
+     ]
+    ],
+    "note": "Bus and taxi drivers need JLPT N3."
+   }
+  },
+  {
+   "name": "Engineer, Humanities, International Services",
+   "who": "Office and engineering jobs: software, machines, design, accounts, translation.",
+   "needs": [
+    "A degree that fits the job, or long work experience in it",
+    "A contract with a company in Japan",
+    "Japanese at level B2 if you use it with people in the job"
+   ],
+   "stay": "The immigration office decides for each person. Check the official page.",
+   "src": 5,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "alt": 10,
+    "offer": true,
+    "note": "Ask the company which level of Japanese the team needs."
+   }
+  },
+  {
+   "name": "Specified Skilled Worker (ii)",
+   "who": "People with a higher skill level in 11 of the fields.",
+   "needs": [
+    "A harder skills test in your field",
+    "Work in one of the 11 fields"
+   ],
+   "stay": "Your husband, wife and children may come with this level. Check the official page for the length.",
+   "src": 1,
+   "fit": {
+    "jobs": []
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "Japanese",
+   "level": "A1: JFT-Basic or JLPT N5",
+   "for": "Start of Employment for Skill Development",
+   "src": 0
+  },
+  {
+   "name": "Japanese",
+   "level": "A2: JFT-Basic or JLPT N4",
+   "for": "Specified Skilled Worker (i), also truck drivers",
+   "src": 1
+  },
+  {
+   "name": "Japanese",
+   "level": "JLPT N3",
+   "for": "Bus and taxi drivers",
+   "src": 4
+  },
+  {
+   "name": "Japanese",
+   "level": "B2",
+   "for": "Office jobs in which you use Japanese with people",
+   "src": 5
+  }
+ ],
+ "skills": [
+  {
+   "name": "Care worker",
+   "need": 3,
+   "why": "The health ministry counts 2.72 million care workers needed in the year 2040, 570,000 more than in 2022.",
+   "playlist": "care",
+   "src": 7
+  },
+  {
+   "name": "Truck, bus and taxi driver",
+   "need": 3,
+   "why": "The transport ministry says about 34% of the truck capacity will be missing in 2030 if nothing is done.",
+   "playlist": "driver",
+   "src": 8
+  },
+  {
+   "name": "Building, pipes and electrical work",
+   "need": 3,
+   "why": "The programme is for fields that lack workers. The plan of January 2026 has up to 199,500 places in building until March 2029.",
+   "playlist": "construction",
+   "src": 9,
+   "jobs": [
+    "construction",
+    "electrician",
+    "plumber"
+   ]
+  },
+  {
+   "name": "Factory work and welding",
+   "need": 3,
+   "why": "Factories have the biggest number in the plan of January 2026: up to 319,200 places until March 2029.",
+   "playlist": "welder",
+   "src": 9
+  },
+  {
+   "name": "Farming",
+   "need": 2,
+   "why": "Farming is one of the 19 fields for Specified Skilled Workers.",
+   "playlist": "farming",
+   "src": 3
+  },
+  {
+   "name": "Hotel work",
+   "need": 2,
+   "why": "Hotels are one of the 19 fields for Specified Skilled Workers.",
+   "playlist": "hotel",
+   "src": 3
+  },
+  {
+   "name": "Software and IT",
+   "need": 3,
+   "why": "A study for the economy ministry (2019) sees about 450,000 IT people missing in 2030 in its middle case.",
+   "playlist": "software",
+   "src": 10
+  },
+  {
+   "name": "Robots, AI and machines",
+   "need": 3,
+   "why": "The economy ministry sees 3.4 million people missing in 2040 who can use AI and robots.",
+   "playlist": "robotics",
+   "src": 11
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2029,
+   "kind": "number",
+   "src": 6,
+   "text": "Japan has room for up to 1,231,900 foreign workers until March 2029. Care has 160,700 of these places."
+  },
+  {
+   "from": 2030,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 8,
+   "text": "Without action about 34% of the truck transport capacity would be missing in 2030."
+  },
+  {
+   "from": 2030,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 10,
+   "text": "About 450,000 IT people could be missing in 2030: 160,000 in the low case of the study, 790,000 in the high case."
+  },
+  {
+   "from": 2030,
+   "to": 2040,
+   "kind": "direction",
+   "src": 11,
+   "text": "The number of workers in Japan is expected to get smaller, so work on site, for example in factories, building, transport and care, is expected to stay hard to fill."
+  },
+  {
+   "from": 2040,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 11,
+   "text": "In 2040 Japan could miss 3.4 million people who can use AI and robots and 2.6 million workers on site, and have 4.4 million office workers too many."
+  },
+  {
+   "from": 2040,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 7,
+   "text": "2.72 million care workers are needed in the year 2040, 570,000 more than in 2022."
+  }
+ ],
+ "differ": [
+  {
+   "text": "How many people Japan will miss in 2040 depends on who counts. The economy ministry sees no big gap in all, but the wrong skills. Recruit Works counts 11 million missing people. A JICA study counts almost 1 million missing foreign workers.",
+   "src": [
+    11,
+    12,
+    13
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "cook"
+   ],
+   "text": "Restaurants: since 13 April 2026 there are no new certificates for Specified Skilled Workers in food service. Nobody has said when it opens again.",
+   "src": 14
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Work contract with pay, hours and housing, in a language you understand",
+  "Certificate of Eligibility: your employer asks for it in Japan, you show it for the visa",
+  "Test papers: skills test and Japanese test [3]",
+  "Visa form with photo",
+  "School and work certificates",
+  "Health check form, if your programme asks for it"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "Why do you want to work in Japan and not in another country?",
+   "good": "One true reason about the work, one thing you know about Japan, and how long you want to stay.",
+   "example": "I finished a care course last year. In Japan I can learn how they care for old people with new tools. I want to work there for five years."
+  },
+  {
+   "by": "officer",
+   "q": "What work will you do? Tell me about one normal day.",
+   "good": "The company, the town, your tasks and your hours. All of it must match your contract.",
+   "example": "I will work in a care home in Osaka. I help people to wash, eat and walk. I work eight hours a day, some weeks at night."
+  },
+  {
+   "by": "officer",
+   "q": "Did you pay money to anybody for this job?",
+   "good": "The truth: to whom, how much, for what, and the receipt. Nobody may take a deposit from you.",
+   "example": "I paid the service charge to a registered agent and I have the receipt. I paid no deposit."
+  },
+  {
+   "by": "employer",
+   "q": "What do you do when you do not understand an instruction?",
+   "good": "You ask at once, you repeat it in your own words, and you never guess when it is about safety.",
+   "example": "I say that I did not understand and ask to hear it again. Then I repeat it, so my boss can hear if it is right."
+  },
+  {
+   "by": "employer",
+   "q": "How will you learn more Japanese while you work?",
+   "good": "Your level now, fixed days and times, and the date of the next test.",
+   "example": "I have N5. I study 40 minutes every evening, and I will take the N4 test in July."
+  },
+  {
+   "by": "employer",
+   "q": "How do you work with people who are older and know more than you?",
+   "good": "Respect, a report in time, and clear words about a mistake. Give one small example.",
+   "example": "In my last job I told the supervisor every evening what was finished. When I broke a part, I told him the same day."
+  }
+ ],
+ "life": [
+  "Tell the city office your address within 14 days after you move in. Take your residence card with you. [16]",
+  "A Specified Skilled Worker must get at least the pay of a Japanese person in the same work. [17]",
+  "You may change your employer inside the same field. In Employment for Skill Development you can do this after 1 to 2 years, with a skills test and a language test. [1]",
+  "Every town has its own rules for rubbish and noise. Ask your employer in the first week."
+ ],
+ "care": [
+  "Restaurants are closed for new Specified Skilled Workers since 13 April 2026. [15]",
+  "Nobody may take a deposit from you or make you sign a penalty for leaving the job. [17]",
+  "Employment for Skill Development starts on 1 April 2027. Ask which programme your contract names, and pay for nothing that nobody shows you in writing. [18]"
+ ],
+ "official": [
+  [
+   "Support site for Specified Skilled Workers",
+   "https://www.ssw.go.jp/en/"
+  ],
+  [
+   "Immigration Services Agency: questions about Specified Skilled Workers",
+   "https://www.moj.go.jp/isa/policies/ssw/faq.html"
+  ],
+  [
+   "JFT-Basic, the Japanese test",
+   "https://www.jpf.go.jp/jft-basic/e/faq/index.html"
+  ],
+  [
+   "Embassy of Japan in India: working in Japan (PDF)",
+   "https://www.in.emb-japan.go.jp/files/100908093.pdf"
+  ]
+ ],
+ "sources": [
+  [
+   "Immigration Services Agency: Employment for Skill Development, outline",
+   "https://www.moj.go.jp/isa/content/001438365.pdf",
+   "A1 at the start, three years, change of employer"
+  ],
+  [
+   "Immigration Services Agency: Specified Skilled Worker, outline",
+   "https://www.moj.go.jp/isa/content/001335263.pdf",
+   "tests, A2, five years, limits until March 2029"
+  ],
+  [
+   "Tests for Specified Skilled Workers",
+   "https://www.ssw.go.jp/en/about/sswv/exam/",
+   "dates of the tests, also in India"
+  ],
+  [
+   "Support site: the 19 fields",
+   "https://www.ssw.go.jp/en/about/visa/",
+   "list of the fields; food service closed"
+  ],
+  [
+   "Support site: truck, bus and taxi drivers",
+   "https://www.ssw.go.jp/en/about/visa/automobile_transportation_business_1/",
+   "N4 or N3, Japanese licence"
+  ],
+  [
+   "Immigration Services Agency: Engineer, Humanities, International Services",
+   "https://www.moj.go.jp/isa/applications/status/gijinkoku.html",
+   "degree or experience; B2 for language work"
+  ],
+  [
+   "Cabinet decision of 15 December 2026",
+   "https://www.moj.go.jp/isa/content/001477968.pdf",
+   "new places for care, total unchanged"
+  ],
+  [
+   "Health ministry: care workers needed",
+   "https://www.mhlw.go.jp/stf/newpage_41379.html",
+   "2.72 million needed in 2040"
+  ],
+  [
+   "Transport ministry: freight in 2030",
+   "https://www.mlit.go.jp/seisakutokatsu/freight/content/001626756.pdf",
+   "34% of capacity missing without action"
+  ],
+  [
+   "Asia News Network on the plan by field, January 2026",
+   "https://asianews.network/japan-eyes-plan-to-accept-up-to-1-23-million-foreign-workers-by-end-of-fiscal-2028/",
+   "factories 319,200, building 199,500 places"
+  ],
+  [
+   "Study on IT people for the economy ministry, 2019",
+   "https://www.meti.go.jp/policy/it_policy/jinzai/houkokusyo.pdf",
+   "about 450,000 missing in 2030, middle case"
+  ],
+  [
+   "Economy ministry: work in 2040, March 2026",
+   "https://www.meti.go.jp/shingikai/sankoshin/shin_kijiku/pdf/030_s02_00.pdf",
+   "too few AI and site workers, too many clerks"
+  ],
+  [
+   "Recruit Works Institute: Japan in 2040",
+   "https://www.works-i.com/english/item/FuturePredictions2040_JP.pdf",
+   "11 million workers missing in 2040"
+  ],
+  [
+   "The Japan Times on the JICA study, July 2024",
+   "https://japantimes.co.jp/news/2024/07/04/japan/japan-foreign-worker-shortage",
+   "almost 1 million foreign workers missing"
+  ],
+  [
+   "Immigration Services Agency: food service",
+   "https://www.moj.go.jp/isa/applications/ssw/03_00001.html",
+   "no new certificates since 13 April 2026"
+  ],
+  [
+   "Immigration Services Agency: address and residence card",
+   "https://www.moj.go.jp/isa/content/001450885.pdf",
+   "tell the city office within 14 days"
+  ],
+  [
+   "Support site: questions and answers",
+   "https://www.ssw.go.jp/en/faq/",
+   "equal pay, no deposit, change of job"
+  ],
+  [
+   "Immigration Services Agency: questions about the new programme",
+   "https://www.moj.go.jp/isa/applications/faq/ikusei_qa_00002.html",
+   "start on 1 April 2027"
+  ]
+ ]
+}

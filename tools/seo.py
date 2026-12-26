@@ -35,8 +35,9 @@ PAGES = {
     'community.html': ('WebPage', 'community'), 'feed.html': ('CollectionPage', 'community'),
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
     'live.html': ('WebApplication', 'lab-live'), 'market.html': ('WebApplication', 'lab-market'),
-    'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'),
+    'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'),
  'suspension.html': ('TechArticle', 'ride'),
+    'abroad.html': ('Article', 'lab-abroad'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}

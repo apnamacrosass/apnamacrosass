@@ -1,0 +1,874 @@
+{
+ "id": "software",
+ "name": "Software developer",
+ "group": "Computers and data",
+ "line": "A software developer turns a problem into clear steps, writes them as code, tests them and keeps the program working.",
+ "why": "The World Economic Forum counts software and application developers among the fastest-growing jobs until 2030 [1]. In the USA, jobs for developers and testers are expected to grow by 10 percent from 2025 to 2035, against 3 percent for all jobs, with about 106,100 openings a year [2]. But companies choose carefully: in Germany the number of unfilled IT jobs fell from 149,000 in 2023 to 79,000 in 2026 [3], so beginners need finished projects to show, not only a certificate.",
+ "countries": [
+  "Germany",
+  "Ireland",
+  "Singapore",
+  "New Zealand"
+ ],
+ "start": "You need no licence. Employers look at your projects, and many also ask for a degree or diploma. Each country has its own visa rules. For the EU Blue Card, Germany accepts three years of IT experience from the last seven years instead of a degree, with a salary of at least 45,934.20 euros in 2026 [4]. Ireland, Singapore and New Zealand have software jobs on their official lists [5][6][7]. Many people work in India first and move later: the Indian technology industry has about 6 million jobs [8].",
+ "sources": [
+  [
+   "World Economic Forum: Future of Jobs Report 2025, jobs outlook",
+   "https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/"
+  ],
+  [
+   "US Bureau of Labor Statistics: software developers, quality assurance analysts and testers",
+   "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+  ],
+  [
+   "Bitkom, September 2026: unfilled IT jobs in Germany (in German)",
+   "https://www.bitkom.org/Presse/Presseinformation/IT-Fachkraeftemangel-in-den-letzten-drei-Jahren-halbiert"
+  ],
+  [
+   "Make it in Germany: EU Blue Card",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card"
+  ],
+  [
+   "Ireland: Critical Skills Occupations List",
+   "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/highly-skilled-eligible-occupations-list/"
+  ],
+  [
+   "Singapore Ministry of Manpower: Shortage Occupation List",
+   "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility/compass-c5-skills-bonus-shortage-occupation-list-sol"
+  ],
+  [
+   "Immigration New Zealand: Green List",
+   "https://www.immigration.govt.nz/opsmanual/89117.htm"
+  ],
+  [
+   "Nasscom: Technology sector in India, Strategic Review 2026",
+   "https://nasscom.in/knowledge-center/publications/technology-sector-india-strategic-review-2026"
+  ],
+  [
+   "Learn free: MDN Web Docs",
+   "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  ],
+  [
+   "Learn free: The Python Tutorial",
+   "https://docs.python.org/3/tutorial/"
+  ],
+  [
+   "Learn free: freeCodeCamp",
+   "https://www.freecodecamp.org/learn/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Your first program",
+   "goal": "After this lesson you can store values in variables and print a result.",
+   "minutes": 8,
+   "text": [
+    "A program is a list of instructions. The computer follows them line by line and does exactly what is written, not what you meant.",
+    "A value is a piece of data: the number 250, the text \"Patna\", or true and false. A variable is a name for a value, so that you can use it again. In JavaScript you create one with const, or with let if the value will change later.",
+    "const price = 250; const gst = price * 0.18; console.log(price + gst);",
+    "This prints 295. The star means multiply. Text always stands between quotation marks. That matters: 2 + 3 gives 5, but \"2\" + \"3\" gives \"23\", because the computer joins two texts. Mixing up numbers and texts is a typical beginner mistake.",
+    "You can run JavaScript, TypeScript, Python, SQL and simple C++ in the code playground of this site, code.html. Nothing has to be installed, and it also works on a phone."
+   ],
+   "steps": [
+    "Open code.html, choose JavaScript and delete the example.",
+    "Type: const name = \"Asha\"; console.log(\"Hello \" + name);",
+    "Press Run. The output must be: Hello Asha",
+    "Type the price line from above and check that 295 appears.",
+    "Change 250 to 1200. Predict the answer first, then press Run. It is 1416.",
+    "Remove one quotation mark on purpose and read the error message. You will meet it again many times."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Variable",
+     "Naam, jiske andar value rakhi jaati hai"
+    ],
+    [
+     "Value",
+     "Data ka ek tukda: number ya text"
+    ],
+    [
+     "String",
+     "Text, jo quotation marks ke beech hota hai"
+    ],
+    [
+     "Output",
+     "Program jo result screen par dikhata hai"
+    ],
+    [
+     "Syntax error",
+     "Code likhne ke niyam ki galti"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does console.log(\"2\" + \"3\") print?",
+     "a": [
+      "23",
+      "5",
+      "6"
+     ],
+     "why": "Both values are texts, so + joins them. Without quotation marks 2 + 3 gives 5."
+    },
+    {
+     "q": "When do you use let instead of const?",
+     "a": [
+      "When the value will change later",
+      "When the value is a long text",
+      "When the value is a whole number"
+     ],
+     "why": "const forbids giving the name a new value. let allows it."
+    },
+    {
+     "q": "A program shows no error, but the total is wrong. What happened?",
+     "a": [
+      "The code runs, but the logic is wrong",
+      "The computer made a mistake in adding",
+      "The internet connection was too slow"
+     ],
+     "why": "A computer only finds mistakes in the writing rules. You must check the result yourself."
+    }
+   ],
+   "try": "Write a program that prints your age in months. Check the result with a calculator.",
+   "drawing": {
+    "alt": "Two boxes with names: price holds 250, gst holds 45. Together they give the output 295.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"14\" y=\"56\" width=\"68\" height=\"46\" rx=\"4\" class=\"f\"/><text x=\"48\" y=\"47\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">price</text><text x=\"48\" y=\"85\" class=\"t\" font-size=\"16\" text-anchor=\"middle\">250</text><path d=\"M86 79L128 79M123 83L128 79L123 75\" class=\"l\"/><text x=\"107\" y=\"71\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">× 0.18</text><rect x=\"132\" y=\"56\" width=\"68\" height=\"46\" rx=\"4\" class=\"f\"/><text x=\"166\" y=\"47\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">gst</text><text x=\"166\" y=\"85\" class=\"t\" font-size=\"16\" text-anchor=\"middle\">45</text><path d=\"M204 79L240 79M235 83L240 79L235 75\" class=\"l\"/><text x=\"222\" y=\"71\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">+ 250</text><rect x=\"244\" y=\"52\" width=\"64\" height=\"52\" rx=\"4\" class=\"f\"/><path d=\"M276 104V114M260 114H292\" class=\"l\"/><text x=\"276\" y=\"43\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">output</text><text x=\"276\" y=\"85\" class=\"t\" font-size=\"16\" text-anchor=\"middle\">295</text><text x=\"160\" y=\"150\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">The name is on the box, the value is inside.</text></svg>"
+   }
+  },
+  {
+   "title": "Decisions and loops",
+   "goal": "After this lesson you can let a program decide and repeat.",
+   "minutes": 9,
+   "text": [
+    "With if a program makes a decision. The condition is either true or false: age >= 18 is true for 21 and false for 15. Careful: === compares two values, a single = stores a value.",
+    "const age = 17; if (age >= 18) { console.log(\"May vote\"); } else { console.log(\"Wait\", 18 - age, \"year\"); }",
+    "A loop repeats steps. This line prints the table of 7, from 7 to 70:",
+    "for (let i = 1; i <= 10; i++) { console.log(i * 7); }",
+    "A for loop has three parts: the start (i = 1), the condition for going on (i <= 10) and the step (i++ adds 1). Two mistakes are typical. The loop runs once too often or once too few, because someone wrote < instead of <=. Or it never ends, because the condition never becomes false. Test with the smallest and the largest value, because most mistakes hide there."
+   ],
+   "steps": [
+    "Run the voting example in code.html with the ages 17, 18 and 19.",
+    "Run the loop and count the lines: there must be ten.",
+    "Change <= to < and find out which number is missing.",
+    "Write FizzBuzz for 1 to 15: multiples of 3 print Fizz, multiples of 5 print Buzz, multiples of both print FizzBuzz, all others print the number.",
+    "Hint: the sign % gives the rest of a division. Test i % 15 === 0 first.",
+    "Explain each line aloud, as you would in an interview."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Condition",
+     "Shart, jo sahi ya galat hoti hai"
+    ],
+    [
+     "If / else",
+     "Agar aisa ho to yeh karo, nahi to woh"
+    ],
+    [
+     "Loop",
+     "Ek hi kaam ko baar baar karna"
+    ],
+    [
+     "Remainder (%)",
+     "Bhaag dene ke baad jo bachta hai"
+    ],
+    [
+     "Endless loop",
+     "Loop jo kabhi rukta nahi"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How often does for (let i = 0; i < 5; i++) run?",
+     "a": [
+      "5 times, for i = 0 to 4",
+      "6 times, for i = 0 to 5",
+      "4 times, for i = 1 to 4"
+     ],
+     "why": "It starts at 0 and stops as soon as i is 5. That makes 0, 1, 2, 3, 4."
+    },
+    {
+     "q": "What is 17 % 5?",
+     "a": [
+      "2",
+      "3",
+      "3.4"
+     ],
+     "why": "17 is 3 times 5 and a rest of 2."
+    },
+    {
+     "q": "Which line checks whether x is equal to 10?",
+     "a": [
+      "if (x === 10)",
+      "if (x = 10)",
+      "if (x => 10)"
+     ],
+     "why": "Three equal signs compare. One equal sign would store 10 in x."
+    }
+   ],
+   "try": "Write down three decisions from your day with if and else. Example: if it rains, take the bus, else take the bicycle.",
+   "drawing": {
+    "alt": "Flow chart of a loop: start with i = 1, ask whether i is at most 10, if yes print and add 1, if no stop.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"8\" y=\"74\" width=\"56\" height=\"30\" rx=\"12\" class=\"f\"/><text x=\"36\" y=\"93\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">i = 1</text><path d=\"M64 89L88 89M83 93L88 89L83 85\" class=\"l\"/><path d=\"M136 57L182 89L136 121L90 89Z\" class=\"f\"/><text x=\"136\" y=\"93\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">i &lt;= 10 ?</text><path d=\"M182 89L218 89M213 93L218 89L213 85\" class=\"l\"/><text x=\"199\" y=\"81\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">yes</text><rect x=\"222\" y=\"74\" width=\"90\" height=\"30\" rx=\"4\" class=\"f\"/><text x=\"267\" y=\"93\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">print i * 7</text><path d=\"M267 74V32H222\" class=\"l\"/><rect x=\"162\" y=\"18\" width=\"58\" height=\"28\" rx=\"4\" class=\"f\"/><text x=\"191\" y=\"36\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">i++</text><path d=\"M162 32H136V50M132 47L136 54L140 47\" class=\"l\"/><path d=\"M136 121L136 144M132 139L136 144L140 139\" class=\"l\"/><text x=\"150\" y=\"136\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">no</text><rect x=\"108\" y=\"147\" width=\"56\" height=\"26\" rx=\"12\" class=\"f\"/><text x=\"136\" y=\"164\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">stop</text></svg>"
+   }
+  },
+  {
+   "title": "Functions, arrays and objects",
+   "goal": "After this lesson you can group data and write your own function.",
+   "minutes": 10,
+   "text": [
+    "A function is a small machine with a name: something goes in, something comes out. You write it once and use it as often as you like.",
+    "const withGst = (price) => price * 1.18; console.log(withGst(100));",
+    "This prints 118. An array is a list, and its first place has the number 0. After const marks = [72, 45, 90]; the value marks[0] is 72 and marks.length is 3. An object holds named values. After const user = { name: \"Ravi\", city: \"Pune\" }; the value user.city is \"Pune\".",
+    "Real data is mostly an array of objects, for example the orders of a shop. Three tools do most of the work: filter keeps the items that pass a test, map changes every item, reduce makes one value out of all.",
+    "console.log([72, 45, 90].filter(m => m >= 50).length);",
+    "This prints 2, because two marks are 50 or more. A good function does one thing, and its name says which: totalPrice, not doStuff."
+   ],
+   "steps": [
+    "Write withGst and test it with 100, 0 and 250. The results are 118, 0 and 295.",
+    "Make an array prices with five numbers. Print the first and the last: prices[0] and prices[prices.length - 1]",
+    "Add them up: prices.reduce((sum, p) => sum + p, 0)",
+    "Make an array people with three objects, each with name and city.",
+    "Print only the names from Pune: people.filter(p => p.city === \"Pune\").map(p => p.name)",
+    "Read your code again tomorrow. Rename everything that you do not understand at once."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Function",
+     "Naam wala chhota machine: input lo, output do"
+    ],
+    [
+     "Array",
+     "List, jisme ginti 0 se shuru hoti hai"
+    ],
+    [
+     "Object",
+     "Naam wali values ka group"
+    ],
+    [
+     "Index",
+     "List mein jagah ka number"
+    ],
+    [
+     "Return value",
+     "Function jo result wapas deta hai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "const a = [5, 8, 13]; What is a[1]?",
+     "a": [
+      "8",
+      "5",
+      "13"
+     ],
+     "why": "Counting starts at 0, so a[1] is the second value."
+    },
+    {
+     "q": "What does map do with an array?",
+     "a": [
+      "It makes a new array with every item changed",
+      "It keeps only the items that pass a test",
+      "It adds up all the items to a single number"
+     ],
+     "why": "map changes each item, filter keeps some of them, reduce makes one value."
+    },
+    {
+     "q": "Which name fits a function that adds up a bill?",
+     "a": [
+      "billTotal",
+      "function2",
+      "doItNow"
+     ],
+     "why": "The name should say what comes out, so that nobody has to read the inside."
+    }
+   ],
+   "try": "Write the contents of your bag as an array on paper and give each thing its index. Which index has the last one?",
+   "drawing": {
+    "alt": "The array marks with the values 72, 45 and 90 at the places 0, 1 and 2. The filter keeps 72 and 90.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"12\" y=\"66\" class=\"tb\" font-size=\"13\">marks</text><text x=\"86\" y=\"36\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">0</text><text x=\"130\" y=\"36\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1</text><text x=\"174\" y=\"36\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">2</text><rect x=\"64\" y=\"42\" width=\"44\" height=\"36\" class=\"f\"/><rect x=\"108\" y=\"42\" width=\"44\" height=\"36\" class=\"d\"/><rect x=\"152\" y=\"42\" width=\"44\" height=\"36\" class=\"f\"/><text x=\"86\" y=\"65\" class=\"t\" font-size=\"14\" text-anchor=\"middle\">72</text><text x=\"130\" y=\"65\" class=\"t\" font-size=\"14\" text-anchor=\"middle\">45</text><text x=\"174\" y=\"65\" class=\"t\" font-size=\"14\" text-anchor=\"middle\">90</text><text x=\"210\" y=\"58\" class=\"t\" font-size=\"11\">counting</text><text x=\"210\" y=\"72\" class=\"t\" font-size=\"11\">starts at 0</text><path d=\"M130 84L130 114M126 109L130 114L134 109\" class=\"l\"/><text x=\"142\" y=\"103\" class=\"t\" font-size=\"11\">filter(m =&gt; m &gt;= 50)</text><rect x=\"86\" y=\"120\" width=\"44\" height=\"36\" class=\"f\"/><rect x=\"130\" y=\"120\" width=\"44\" height=\"36\" class=\"f\"/><text x=\"108\" y=\"143\" class=\"t\" font-size=\"14\" text-anchor=\"middle\">72</text><text x=\"152\" y=\"143\" class=\"t\" font-size=\"14\" text-anchor=\"middle\">90</text><text x=\"108\" y=\"171\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">0</text><text x=\"152\" y=\"171\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1</text></svg>"
+   }
+  },
+  {
+   "title": "How the web talks: requests and answers",
+   "goal": "After this lesson you can read a request, a response and a status code.",
+   "minutes": 9,
+   "text": [
+    "When you open a page, your browser sends a request to a server, and the server sends back a response. Their common language is HTTP. A request has a method and an address, for example GET /products/7. GET reads, POST creates, PUT and PATCH change, DELETE removes.",
+    "The response begins with a status code. The first digit tells you who has to act. 2xx: it worked. 3xx: go to another address. 4xx: something is wrong with the request. 5xx: the server failed.",
+    "Learn these: 200 OK, 201 Created, 301 Moved Permanently, 400 Bad Request, 401 not signed in, 403 not allowed, 404 Not Found, 429 Too Many Requests, 500 Internal Server Error, 503 Service Unavailable.",
+    "Programs mostly exchange data as JSON, for example {\"id\": 7, \"name\": \"Lamp\", \"price\": 499}. JSON.parse turns this text into a JavaScript object. HTTPS is HTTP inside an encrypted connection, so nobody on the way can read or change it."
+   ],
+   "steps": [
+    "On a computer open any website, press F12 and choose Network. On a phone go on with step 4.",
+    "Load the page again and click the first line. Find the method and the status code.",
+    "Open an address on this site that does not exist and find the 404.",
+    "In code.html run: const p = JSON.parse('{\"name\": \"Lamp\", \"price\": 499}'); console.log(p.price);",
+    "On the same page open the developer tool HTTP codes and look up 502 and 504.",
+    "Write next to each code: must the client act or the server?"
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Request",
+     "Browser ka sawaal server se"
+    ],
+    [
+     "Response",
+     "Server ka jawaab"
+    ],
+    [
+     "Status code",
+     "Number jo batata hai ki kaam hua ya nahi"
+    ],
+    [
+     "API",
+     "Do programs ke beech baat karne ka tay raasta"
+    ],
+    [
+     "JSON",
+     "Data likhne ka tareeka: naam aur value"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A correct request gets the answer 500. Where is the fault?",
+     "a": [
+      "In the server or a system behind it",
+      "In the spelling of the web address",
+      "In the password of the visitor"
+     ],
+     "why": "All 5xx codes mean that the server failed. A wrong address gives 404, a missing login 401."
+    },
+    {
+     "q": "Which method creates a new order?",
+     "a": [
+      "POST",
+      "GET",
+      "DELETE"
+     ],
+     "why": "POST sends new data to the server. GET only reads."
+    },
+    {
+     "q": "What does 403 mean?",
+     "a": [
+      "You have no right to do this",
+      "Nothing exists at this address",
+      "The server is overloaded now"
+     ],
+     "why": "The server understood the request but refuses it. 404 means not found, 503 overloaded or under repair."
+    }
+   ],
+   "try": "Type a wrong address behind the name of three websites you know. Compare their 404 pages: which one helps you to go on?",
+   "drawing": {
+    "alt": "The browser sends the request GET /products/7 to the server. The server answers with 200 OK and JSON.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"12\" y=\"46\" width=\"84\" height=\"82\" rx=\"4\" class=\"f\"/><path d=\"M12 62H96\" class=\"l2\"/><circle cx=\"21\" cy=\"54\" r=\"2.5\" class=\"a\"/><circle cx=\"30\" cy=\"54\" r=\"2.5\" class=\"a\"/><text x=\"54\" y=\"98\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Browser</text><rect x=\"224\" y=\"46\" width=\"84\" height=\"82\" rx=\"4\" class=\"f\"/><path d=\"M224 73H308M224 101H308\" class=\"l2\"/><circle cx=\"298\" cy=\"60\" r=\"3\" class=\"a\"/><circle cx=\"298\" cy=\"87\" r=\"3\" class=\"a\"/><circle cx=\"298\" cy=\"115\" r=\"3\" class=\"a\"/><text x=\"258\" y=\"91\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Server</text><text x=\"160\" y=\"40\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Request</text><text x=\"160\" y=\"57\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">GET /products/7</text><path d=\"M102 66L218 66M213 70L218 66L213 62\" class=\"l\"/><text x=\"160\" y=\"101\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">200 OK + JSON</text><path d=\"M218 110L102 110M107 106L102 110L107 114\" class=\"l\"/><text x=\"160\" y=\"130\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Response</text><text x=\"160\" y=\"164\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">4xx: check the request. 5xx: check the server.</text></svg>"
+   }
+  },
+  {
+   "title": "Build a page that reacts",
+   "goal": "After this lesson you can build a small web page that answers a click.",
+   "minutes": 12,
+   "text": [
+    "A web page has three layers. HTML gives the content, CSS the look, JavaScript the behaviour. The browser turns the HTML into a tree of elements, the DOM. JavaScript can find an element in this tree and change it.",
+    "<button id=\"b\">Count</button> <p id=\"n\">0</p>",
+    "<script> let n = 0; document.querySelector(\"#b\").addEventListener(\"click\", () => { n++; document.querySelector(\"#n\").textContent = n; }); </script>",
+    "Each click runs the function: n goes up by 1 and the new number appears in the paragraph.",
+    "Use textContent to show text. If you put text from a visitor into innerHTML, a stranger can smuggle code into your page. This attack is called cross-site scripting, XSS.",
+    "Think of all visitors. Many use a phone, some use only the keyboard or a screen reader. So take a real button for an action, give each input field a label and each picture a short alternative text."
+   ],
+   "steps": [
+    "In code.html choose HTML + CSS and delete the example.",
+    "Type the line with button and p and press Run.",
+    "Add the script line below it and run again. The number must go up with each click.",
+    "Add a look: <style> button { font-size: 20px; padding: 12px 20px; } </style>",
+    "Add a second button that sets the number back to 0.",
+    "Use your page with the keyboard only: Tab moves, Enter presses."
+   ],
+   "safety": "Never show text from other people through innerHTML, and never put secret keys into a web page: every visitor can read its code.",
+   "words": [
+    [
+     "Element",
+     "Page ka ek hissa, jaise button ya paragraph"
+    ],
+    [
+     "DOM",
+     "Page ke sab elements ka ped"
+    ],
+    [
+     "Event",
+     "Ghatna, jaise click"
+    ],
+    [
+     "Layout",
+     "Page par cheezon ki jagah"
+    ],
+    [
+     "Accessibility",
+     "Page sab log istemal kar saken"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which language says that a text is a heading?",
+     "a": [
+      "HTML",
+      "CSS",
+      "Python"
+     ],
+     "why": "HTML gives the meaning. CSS only changes how the heading looks."
+    },
+    {
+     "q": "How do you show the comment of a visitor safely?",
+     "a": [
+      "With textContent, as plain text",
+      "With innerHTML, as page code",
+      "With console.log, on the page"
+     ],
+     "why": "textContent never runs code. innerHTML would execute what a stranger has written."
+    },
+    {
+     "q": "Why is a real button better than a clickable picture?",
+     "a": [
+      "It also works with the keyboard",
+      "It loads the page again each time",
+      "It hides the code from visitors"
+     ],
+     "why": "Browsers, keyboards and screen readers know what a button is. A picture tells them nothing."
+    }
+   ],
+   "try": "Close your eyes and let your phone read a web page aloud (TalkBack or VoiceOver). Which buttons have a clear name?",
+   "drawing": {
+    "alt": "A page with a button and the number 3 next to its tree: body with button and p. A click starts JavaScript, JavaScript changes p.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"10\" y=\"26\" width=\"104\" height=\"112\" rx=\"4\" class=\"f\"/><rect x=\"28\" y=\"44\" width=\"68\" height=\"28\" rx=\"4\" class=\"l\"/><text x=\"62\" y=\"63\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">Count</text><text x=\"62\" y=\"112\" class=\"tb\" font-size=\"24\" text-anchor=\"middle\">3</text><text x=\"62\" y=\"156\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">the page</text><rect x=\"196\" y=\"18\" width=\"60\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"226\" y=\"35\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">body</text><path d=\"M226 44V58M176 74V58H278V74\" class=\"l\"/><rect x=\"144\" y=\"74\" width=\"64\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"176\" y=\"91\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">button</text><rect x=\"248\" y=\"74\" width=\"60\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"278\" y=\"91\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">p</text><path d=\"M180 100L200 132M194 129.9L200 132L200.7 125.6\" class=\"l\"/><text x=\"182\" y=\"122\" class=\"t\" font-size=\"11\" text-anchor=\"end\">click</text><rect x=\"174\" y=\"136\" width=\"104\" height=\"28\" rx=\"4\" class=\"f\"/><text x=\"226\" y=\"155\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">JavaScript</text><path d=\"M256 136L274 104M275 110.3L274 104L268.1 106.4\" class=\"l\"/><text x=\"270\" y=\"124\" class=\"t\" font-size=\"11\">changes</text></svg>"
+   }
+  },
+  {
+   "title": "Save versions and work in a team: Git",
+   "goal": "After this lesson you can save versions of your work and use a branch.",
+   "minutes": 12,
+   "text": [
+    "Git remembers every saved state of a project. A saved state is called a commit. It has a message, an author and a time. So you can always see who changed which line, when and why.",
+    "In a team nobody works directly on the common line, usually called main. You make a branch and commit your changes there. Then you push it to a server such as GitHub or GitLab and open a pull request. A colleague reads your change, asks questions and approves it. Only then is it merged into main.",
+    "Good commits are small. The message says what the change does: \"Show an error when the e-mail is empty\", not \"changes\".",
+    "If two people change the same line, Git reports a conflict. That is normal. Open the file, keep the right version, delete the lines with <<<<<<<, ======= and >>>>>>>, test it and commit."
+   ],
+   "steps": [
+    "Install Git. Tell it who you are: git config --global user.name \"Your Name\" and the same with user.email",
+    "git init -b main shop makes a project, cd shop goes into it.",
+    "Create a file prices.txt with one line. Then: git add prices.txt and git commit -m \"Add price list\"",
+    "git switch -c new-lamp makes a branch. Add a line to the file, then: git commit -am \"Add lamp\"",
+    "git switch main goes back: the new line is gone. git merge new-lamp brings it in.",
+    "git log --oneline shows both commits."
+   ],
+   "safety": "Never commit passwords or keys. They stay in the history even if you delete the line later. If it happens, change the password at once.",
+   "words": [
+    [
+     "Commit",
+     "Message ke saath save kiya hua version"
+    ],
+    [
+     "Branch",
+     "Kaam ki apni alag line"
+    ],
+    [
+     "Merge",
+     "Do lines ko jodna"
+    ],
+    [
+     "Pull request",
+     "Apna badlav jaanch ke liye dena"
+    ],
+    [
+     "Conflict",
+     "Do logon ne ek hi line badli"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is a commit?",
+     "a": [
+      "A saved state with a message",
+      "A copy of the whole computer",
+      "A list of all team members"
+     ],
+     "why": "Each commit is one step in the history of the project."
+    },
+    {
+     "q": "Why do you work on a branch?",
+     "a": [
+      "So that main keeps working meanwhile",
+      "So that the project needs less space",
+      "So that nobody sees your mistakes"
+     ],
+     "why": "Unfinished work stays on the branch until it is checked and merged."
+    },
+    {
+     "q": "You committed a password by mistake. What comes first?",
+     "a": [
+      "Change the password at once",
+      "Delete the line and commit again",
+      "Make the project private now"
+     ],
+     "why": "The old commit still contains the password. Only a new password makes it worthless."
+    }
+   ],
+   "try": "Write three commit messages for changes in your room, for example: \"Move table to the window\". Each has fewer than 50 characters.",
+   "drawing": {
+    "alt": "The line main with commits. A branch new-lamp leaves it, gets two commits and comes back after pull request and review.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M16 122H304M96 122C112 122 108 62 130 62H186C208 62 204 122 220 122\" class=\"l\"/><circle cx=\"48\" cy=\"122\" r=\"8\" class=\"f\"/><circle cx=\"96\" cy=\"122\" r=\"8\" class=\"f\"/><circle cx=\"270\" cy=\"122\" r=\"8\" class=\"f\"/><circle cx=\"136\" cy=\"62\" r=\"8\" class=\"a\"/><circle cx=\"180\" cy=\"62\" r=\"8\" class=\"a\"/><circle cx=\"220\" cy=\"122\" r=\"10\" class=\"a\"/><text x=\"16\" y=\"152\" class=\"tb\" font-size=\"13\">main</text><text x=\"158\" y=\"40\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">new-lamp</text><text x=\"222\" y=\"72\" class=\"t\" font-size=\"11\">pull request</text><text x=\"222\" y=\"87\" class=\"t\" font-size=\"11\">and review</text><text x=\"220\" y=\"152\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">merge</text><text x=\"48\" y=\"104\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">commit</text></svg>"
+   }
+  },
+  {
+   "title": "Behind the page: API and database",
+   "goal": "After this lesson you can follow a click to the database and write a safe query.",
+   "minutes": 12,
+   "text": [
+    "Most apps have three parts: the front end that people see, the back end with the rules, and the database that keeps the data. The front end calls an API, a fixed list of addresses such as GET /orders or POST /orders. It never talks to the database directly.",
+    "The back end checks everything again. Is this person signed in? Does this order belong to them? Is the amount a positive number? Checks in the browser are only for comfort, because anyone can change them there.",
+    "Never build a query by joining texts. If the input lands inside the SQL text, a visitor can type a piece of SQL and read the data of others. This is SQL injection. Send the value separately:",
+    "db.execute(\"SELECT name FROM customers WHERE city = ?\", (\"Patna\",))",
+    "The ? is a placeholder. The database treats the value only as data, never as a command. This is Python with SQLite. Other languages do the same with their own placeholders."
+   ],
+   "steps": [
+    "Draw the three parts of an app that you use every day.",
+    "In Python: import sqlite3; db = sqlite3.connect(\":memory:\")",
+    "db.execute(\"CREATE TABLE customers (name TEXT, city TEXT)\")",
+    "db.execute(\"INSERT INTO customers VALUES (?, ?)\", (\"Asha\", \"Patna\"))",
+    "rows = db.execute(\"SELECT name FROM customers WHERE city = ?\", (\"Patna\",)).fetchall()",
+    "print(rows) must show [('Asha',)]",
+    "Search for a city that is not there and explain the empty list."
+   ],
+   "safety": "Try attacks such as SQL injection only on your own practice database, never on the website of someone else.",
+   "words": [
+    [
+     "Front end",
+     "App ka woh hissa jo log dekhte hain"
+    ],
+    [
+     "Back end",
+     "Server wala hissa, jahan niyam chalte hain"
+    ],
+    [
+     "Database",
+     "Data rakhne ki jagah"
+    ],
+    [
+     "Placeholder",
+     "Value ke liye khaali jagah"
+    ],
+    [
+     "Validation",
+     "Input ki jaanch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why must the back end check the input again?",
+     "a": [
+      "Checks in the browser can be changed",
+      "The browser is too slow for checks",
+      "The database forgets old checks"
+     ],
+     "why": "A visitor controls their own browser. Only the server is under your control."
+    },
+    {
+     "q": "What protects against SQL injection?",
+     "a": [
+      "Placeholders for all values",
+      "A longer database password",
+      "A faster database server"
+     ],
+     "why": "With a placeholder the value can never become part of the command."
+    },
+    {
+     "q": "Which part should decide whether an order belongs to a user?",
+     "a": [
+      "The back end",
+      "The front end",
+      "The web browser"
+     ],
+     "why": "Rules about rights belong to the server, where nobody can switch them off."
+    }
+   ],
+   "try": "Take a food delivery app and write down four requests that it needs, with method and address, for example GET /restaurants.",
+   "drawing": {
+    "alt": "Front end, back end and database in a row. The front end sends POST /orders, the back end checks and sends INSERT with a placeholder.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"104\" y=\"40\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">POST /orders</text><text x=\"218\" y=\"40\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">INSERT ... ?</text><rect x=\"8\" y=\"52\" width=\"78\" height=\"62\" rx=\"4\" class=\"f\"/><text x=\"47\" y=\"78\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Front end</text><text x=\"47\" y=\"95\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">shows</text><rect x=\"121\" y=\"52\" width=\"78\" height=\"62\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"78\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Back end</text><text x=\"160\" y=\"95\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">checks</text><path d=\"M236 62C236 51 312 51 312 62V106C312 117 236 117 236 106Z\" class=\"f\"/><path d=\"M236 62C236 73 312 73 312 62\" class=\"l2\"/><text x=\"274\" y=\"86\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Database</text><text x=\"274\" y=\"101\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">keeps</text><path d=\"M90 70L117 70M112 74L117 70L112 66\" class=\"l\"/><path d=\"M117 96L90 96M95 92L90 96L95 100\" class=\"l\"/><path d=\"M203 70L232 70M227 74L232 70L227 66\" class=\"l\"/><path d=\"M232 96L203 96M208 92L203 96L208 100\" class=\"l\"/><path d=\"M160 114V134\" class=\"d\"/><text x=\"160\" y=\"149\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">signed in? allowed? valid?</text></svg>"
+   }
+  },
+  {
+   "title": "Fast enough? Big-O without fear",
+   "goal": "After this lesson you can say how the work grows when the data grows.",
+   "minutes": 11,
+   "text": [
+    "Big-O describes how the number of steps grows with the amount of data, called n. It does not measure seconds. It tells you what happens when ten customers become a million.",
+    "Looking through a list from start to end takes up to n steps: O(n). A loop inside a loop compares every item with every item: n times n steps, O(n²). With 1,000 items that is 1,000,000 steps, with 10,000 items already 100,000,000.",
+    "Binary search in a sorted list halves the rest with each step: O(log n). For 1,000,000 items it needs at most 20 steps, because 2 to the power of 20 is 1,048,576. A Set finds a value in about the same time, however large it is: O(1) on average.",
+    "So the slow double loop that searches for duplicates becomes one line. It is true if a value appears twice:",
+    "new Set(list).size < list.length",
+    "First make the code right, then measure, and only then make it fast."
+   ],
+   "steps": [
+    "In code.html make a list: const list = Array.from({ length: 1000 }, (_, i) => i);",
+    "Count the steps: let steps = 0; for (const a of list) for (const b of list) steps++; console.log(steps);",
+    "Change 1000 to 2000. Why are there four times as many steps, not twice?",
+    "Try the Set: console.log(new Set([3, 5, 3]).size < 3);",
+    "Look through your own programs: where is a loop inside a loop?"
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Algorithm",
+     "Kaam karne ke saaf steps"
+    ],
+    [
+     "Big-O",
+     "Data badhne par kaam kitna badhta hai"
+    ],
+    [
+     "Binary search",
+     "Har baar aadha hissa hata kar dhoondhna"
+    ],
+    [
+     "Duplicate",
+     "Woh cheez jo do baar aayi hai"
+    ],
+    [
+     "Set",
+     "List jisme har value ek hi baar hoti hai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A function runs over n items once and then once more. What is its big-O?",
+     "a": [
+      "O(n), because 2n grows like n",
+      "O(n²), because there are two loops",
+      "O(log n), because each loop is short"
+     ],
+     "why": "The loops stand one after the other. Only a loop inside a loop multiplies."
+    },
+    {
+     "q": "How many steps does binary search need at most for 1,000 sorted items?",
+     "a": [
+      "10",
+      "100",
+      "500"
+     ],
+     "why": "2 to the power of 10 is 1,024, so ten halvings are enough."
+    },
+    {
+     "q": "What must a list be, so that binary search works?",
+     "a": [
+      "Sorted",
+      "Short",
+      "Numeric"
+     ],
+     "why": "Only in a sorted list do you know in which half to go on."
+    }
+   ],
+   "try": "Think of a number from 1 to 100 and let a friend ask \"larger or smaller?\". With halving, 7 questions are always enough.",
+   "drawing": {
+    "alt": "Steps for 8 items as small squares: O(log n) has 3 squares, O(n) has 8, O(n squared) has 64.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"16\" y=\"38\" class=\"tb\" font-size=\"14\">n = 8 items</text><text x=\"16\" y=\"57\" class=\"t\" font-size=\"12\">one square is one step</text><rect x=\"24\" y=\"119\" width=\"33\" height=\"11\" class=\"f\"/><path d=\"M35 119V130M46 119V130\" class=\"l2\"/><rect x=\"96\" y=\"119\" width=\"88\" height=\"11\" class=\"f\"/><path d=\"M107 119V130M118 119V130M129 119V130M140 119V130M151 119V130M162 119V130M173 119V130\" class=\"l2\"/><rect x=\"214\" y=\"42\" width=\"88\" height=\"88\" class=\"f\"/><path d=\"M225 42V130M236 42V130M247 42V130M258 42V130M269 42V130M280 42V130M291 42V130M214 53H302M214 64H302M214 75H302M214 86H302M214 97H302M214 108H302M214 119H302\" class=\"l2\"/><text x=\"40\" y=\"148\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">3 steps</text><text x=\"140\" y=\"148\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">8 steps</text><text x=\"258\" y=\"148\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">64 steps</text><text x=\"40\" y=\"167\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">O(log n)</text><text x=\"140\" y=\"167\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">O(n)</text><text x=\"258\" y=\"167\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">O(n²)</text></svg>"
+   }
+  },
+  {
+   "title": "Find mistakes and test",
+   "goal": "After this lesson you can read an error message, find the cause and write a test.",
+   "minutes": 11,
+   "text": [
+    "An error message is help. Read three things: the kind of error, the message and the line number. In Chrome you will often see: TypeError: Cannot read properties of undefined (reading 'name'). It means: you wanted the name of something that does not exist.",
+    "Work in a fixed order. Make the error happen again. Make the example smaller until only the faulty part is left. Look at the values with console.log or the debugger. Change one thing at a time.",
+    "Then write a test, so that the mistake never comes back unnoticed. A unit test checks one small function with answers that you know. Example fare: 30 rupees for the first 2 km, then 15 for each km.",
+    "const fare = (km) => (km <= 2 ? 30 : 30 + (km - 2) * 15); console.log(fare(2) === 30, fare(5) === 75);",
+    "This prints true true. Good test values are the borders: 0, exactly 2, a little more than 2, a very large number. Teams run such tests automatically before every release."
+   ],
+   "steps": [
+    "Run: const user = undefined; console.log(user.name); and read the message.",
+    "Repair it: const user = undefined; console.log(user?.name); Now it prints undefined.",
+    "Run the function fare with 0, 2, 3 and 5 km.",
+    "Is 30 rupees for 0 km right? Decide on a rule, write it down, then change the code.",
+    "Break the function on purpose. At least one test must become false.",
+    "Write a bug report: steps, expected result, real result, browser."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Bug",
+     "Program ki galti"
+    ],
+    [
+     "Debugger",
+     "Tool jo program ko step by step rokta hai"
+    ],
+    [
+     "Test case",
+     "Input aur uska sahi jawaab"
+    ],
+    [
+     "Edge case",
+     "Seema wali value, jaise 0 ya sabse bada number"
+    ],
+    [
+     "Release",
+     "Naya version logon ko dena"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the first step with a reported bug?",
+     "a": [
+      "Make it happen again",
+      "Rewrite the program",
+      "Blame the new user"
+     ],
+     "why": "If you cannot repeat the bug, you cannot know whether your repair works."
+    },
+    {
+     "q": "A fare changes at 2 km. Which test values are best?",
+     "a": [
+      "0, 2, and a little more than 2",
+      "10, 20, and a little more than 30",
+      "100, 200, and 300 kilometres"
+     ],
+     "why": "Mistakes sit at the borders, there <= and < make the difference."
+    },
+    {
+     "q": "Why do you write a test after the repair?",
+     "a": [
+      "So that the bug cannot return unnoticed",
+      "So that the program becomes much faster",
+      "So that the code looks longer and better"
+     ],
+     "why": "The test runs again with each later change and reports the old mistake at once."
+    }
+   ],
+   "try": "Find one mistake in an app on your phone and write a short bug report: steps, what you expected, what happened.",
+   "drawing": {
+    "alt": "Four steps in a circle around a bug: make it fail, make it small, repair one thing, test so that it stays away.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"16\" y=\"22\" width=\"112\" height=\"46\" rx=\"4\" class=\"f\"/><text x=\"72\" y=\"41\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">1 Repeat</text><text x=\"72\" y=\"58\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">make it fail</text><path d=\"M132 45L188 45M183 49L188 45L183 41\" class=\"l\"/><rect x=\"192\" y=\"22\" width=\"112\" height=\"46\" rx=\"4\" class=\"f\"/><text x=\"248\" y=\"41\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">2 Narrow down</text><text x=\"248\" y=\"58\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">make it small</text><path d=\"M248 72L248 108M244 103L248 108L252 103\" class=\"l\"/><rect x=\"192\" y=\"112\" width=\"112\" height=\"46\" rx=\"4\" class=\"f\"/><text x=\"248\" y=\"131\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">3 Repair</text><text x=\"248\" y=\"148\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">change one thing</text><path d=\"M188 135L132 135M137 131L132 135L137 139\" class=\"l\"/><rect x=\"16\" y=\"112\" width=\"112\" height=\"46\" rx=\"4\" class=\"f\"/><text x=\"72\" y=\"131\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">4 Test</text><text x=\"72\" y=\"148\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">so it stays away</text><path d=\"M72 108L72 72M76 77L72 72L68 77\" class=\"d\"/><circle cx=\"144\" cy=\"90\" r=\"6\" class=\"w\"/><text x=\"156\" y=\"94\" class=\"tb\" font-size=\"13\">bug</text></svg>"
+   }
+  },
+  {
+   "title": "Ready for the first job",
+   "goal": "After this lesson you can show your work and know how a working week goes.",
+   "minutes": 12,
+   "text": [
+    "Work starts with a ticket, a short description of a wish or a bug. You ask questions, make a branch, write code and tests, open a pull request, answer the review and see your change go live. In a short daily meeting everybody says what is done, what is next and where they are stuck.",
+    "Two finished projects are worth more than ten that were only started. Choose something useful, for example a bill maker for a small shop. Put it online. Write a README with purpose, picture, start command and known limits.",
+    "AI assistants write code quickly, but you stay responsible. Read every line, run the tests and never enter passwords or customer data. Do not hand in code that you cannot explain.",
+    "Free official places to go on: MDN Web Docs for the web, the tutorial at docs.python.org for Python, freeCodeCamp for exercises and projects."
+   ],
+   "steps": [
+    "Write one sentence: who has which problem, and what does your project do about it?",
+    "Build the smallest version that helps one real person.",
+    "Let that person use it while you watch and say nothing. Note every place where they stop.",
+    "Repair the three worst places and write the README.",
+    "Prepare a two-minute talk about the project: problem, solution, one difficulty.",
+    "Read ten job advertisements and count the skills. Learn the most frequent missing one next."
+   ],
+   "safety": "Real employers do not take money for a job offer. Check the company and the address before you send papers.",
+   "words": [
+    [
+     "Ticket",
+     "Kaam ki chhoti likhi hui maang"
+    ],
+    [
+     "Review",
+     "Saathi dwara code ki jaanch"
+    ],
+    [
+     "README",
+     "Project samjhane wali file"
+    ],
+    [
+     "Portfolio",
+     "Apne kaam ka namuna"
+    ],
+    [
+     "Deploy",
+     "Program ko online chalu karna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which project helps you most in an application?",
+     "a": [
+      "A small one that is finished and online",
+      "A huge one that is half done at home",
+      "A copied one that you cannot explain"
+     ],
+     "why": "People want to try it, read the code and hear your reasons."
+    },
+    {
+     "q": "An assistant wrote a function for you. What do you do?",
+     "a": [
+      "Read it, test it, then use it",
+      "Use it, because it runs already",
+      "Hide it from the whole team"
+     ],
+     "why": "You are responsible for every line under your name."
+    },
+    {
+     "q": "What belongs in a README?",
+     "a": [
+      "Purpose, start command and limits",
+      "Your marks and your address",
+      "All passwords of the project"
+     ],
+     "why": "A stranger should be able to start the project with it. Secrets never belong there."
+    }
+   ],
+   "try": "Tell someone at home in one minute what your project does, without a technical word. Let them repeat it.",
+   "drawing": {
+    "alt": "The way of a change: ticket, branch, tests, review, live. Feedback of the users leads to the next ticket.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"8\" y=\"46\" width=\"52\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"34\" y=\"67\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">Ticket</text><path d=\"M61 63L71 63M67 66.2L71 63L67 59.8\" class=\"l\"/><rect x=\"73\" y=\"46\" width=\"52\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"99\" y=\"67\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">Branch</text><path d=\"M126 63L136 63M132 66.2L136 63L132 59.8\" class=\"l\"/><rect x=\"138\" y=\"46\" width=\"52\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"164\" y=\"67\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">Tests</text><path d=\"M191 63L201 63M197 66.2L201 63L197 59.8\" class=\"l\"/><rect x=\"203\" y=\"46\" width=\"52\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"229\" y=\"67\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">Review</text><path d=\"M256 63L266 63M262 66.2L266 63L262 59.8\" class=\"l\"/><rect x=\"268\" y=\"46\" width=\"46\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"291\" y=\"67\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">Live</text><text x=\"34\" y=\"97\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">what is</text><text x=\"34\" y=\"111\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">wanted</text><text x=\"99\" y=\"97\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">your own</text><text x=\"99\" y=\"111\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">line</text><text x=\"164\" y=\"97\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">run by</text><text x=\"164\" y=\"111\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">machine</text><text x=\"229\" y=\"97\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">a second</text><text x=\"229\" y=\"111\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">person</text><text x=\"291\" y=\"97\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">people</text><text x=\"291\" y=\"111\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">use it</text><path d=\"M291 118V140H34V120M30 125L34 118L38 125\" class=\"d\"/><text x=\"162\" y=\"157\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">feedback</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Tell me about a project you built. What was the hardest part?",
+   "good": "One real project, the problem it solves, your own part, one difficulty and how you solved it, and what you would do better today.",
+   "example": "I built a bill maker for a small shop with JavaScript. The hardest part was money: 0.1 + 0.2 gives 0.30000000000000004, so some totals were wrong. Now I calculate in paise as whole numbers and show rupees only at the end. Today I would write the tests first."
+  },
+  {
+   "q": "What is the difference between == and === in JavaScript?",
+   "good": "=== compares value and type, == first converts the types. One short example and the rule you follow.",
+   "example": "\"5\" == 5 is true, because JavaScript first turns the text into a number. \"5\" === 5 is false, because the types are different. I use ===, so there are no surprises."
+  },
+  {
+   "q": "How do you find duplicates in a list, and how fast is your way?",
+   "good": "The simple way first, then the better one, big-O for both, and what the better one costs.",
+   "example": "I could compare each item with all others, that is O(n²). Better is a Set: I go through the list once and stop when a value is already in the Set. That is O(n), but it needs extra memory for the Set."
+  },
+  {
+   "q": "Your app gets 401, 403 or 500 from the API. What does it do?",
+   "good": "The meaning of each code, who has to act, and what the user sees.",
+   "example": "With 401 the user is not signed in, so I show the login page. With 403 the user has no right, so I say that clearly. With 500 the server failed: I show a friendly message with a button to try again, and we look into the server log."
+  },
+  {
+   "q": "What is SQL injection and how do you prevent it?",
+   "good": "A plain explanation, placeholders as protection, and few rights for the database account.",
+   "example": "It happens when input from a visitor becomes part of the SQL command. Then the visitor can read or change data of others. I always send values through placeholders and never join texts to a query. The database account of the app also gets only the rights it needs."
+  },
+  {
+   "q": "You get a bug report, but the bug does not appear on your computer. What now?",
+   "good": "Ask for exact steps, version, device and time, read the logs, compare the surroundings, stay polite.",
+   "example": "I ask for the steps, the device, the browser and the time. Then I look into the log for that minute and try the same browser and the same kind of data. If I still cannot see it, I add more logging and tell the person when I will report back."
+  },
+  {
+   "q": "A colleague criticises your code in the review. How do you react?",
+   "good": "You listen, ask for the reason, separate code and person, decide by facts, and thank them.",
+   "example": "I read the comment twice and ask if I do not understand it. If the point is right, I change the code and thank them. If I see it differently, I give my reason and suggest a short test or talk. The review is about the code, not about me."
+  },
+  {
+   "q": "Do you use AI tools for programming?",
+   "good": "An honest answer, how you check the result, what you never enter, and that you can explain every line.",
+   "example": "Yes, for first drafts, for tests and to understand unknown code. I read and test everything before I commit it, because I am responsible for it. I never enter passwords, keys or customer data. And I practise without the tool, so that I can explain each line."
+  }
+ ]
+}

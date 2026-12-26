@@ -1,0 +1,914 @@
+{
+ "id": "electrician",
+ "name": "Electrician",
+ "group": "Build and repair",
+ "line": "An electrician brings power safely from the meter to every lamp, socket and machine, and finds the fault when something stops.",
+ "why": "The International Energy Agency counts electricians among the skilled people that energy companies find hard to get [1]. In the EU report on shortages for 2025, about 20 countries say that they need building electricians, Germany, Austria and Ireland among them [2]. The USA expects 9 % more jobs for electricians from 2025 to 2035 and about 72,700 openings every year [3].",
+ "countries": [
+  "Germany",
+  "Ireland",
+  "Canada",
+  "Australia",
+  "USA",
+  "Japan",
+  "Saudi Arabia"
+ ],
+ "start": "You learn this trade with a course and years of work next to a licensed electrician. In India the ITI course takes two years, and installation work is done through a licensed contractor by people with a permit. Germany checks your Indian certificate first, Saudi Arabia asks for a skill test before the visa, and in Australia you work under a licensed electrician until you have your own licence. Each country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "IEA: World Energy Employment 2025",
+   "https://www.iea.org/reports/world-energy-employment-2025/executive-summary"
+  ],
+  [
+   "European Labour Authority: shortages and surpluses 2025, annex by job and country",
+   "https://www.ela.europa.eu/sites/default/files/2026-06/annex-labour-shortages-report-ela-2025.pdf"
+  ],
+  [
+   "US Bureau of Labor Statistics: Electricians, outlook 2025 to 2035",
+   "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"
+  ],
+  [
+   "Jobs and Skills Australia: construction profile, October 2026",
+   "https://www.jobsandskills.gov.au/download/21603/construction-profile-industry-insights/4245/construction-profile-industry-insights-paper/pdf"
+  ],
+  [
+   "Job Bank Canada: prospects for apprentice electricians",
+   "https://www.jobbank.gc.ca/marketreport/outlook-occupation/20677/ca"
+  ],
+  [
+   "JAC Japan: Specified Skilled Worker in construction, with electrical work",
+   "https://jac-skill.or.jp/en/system/"
+  ],
+  [
+   "Make it in Germany: craftspeople and recognition",
+   "https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/craftspeople"
+  ],
+  [
+   "Vikaspedia: electrical safety rules of the Central Electricity Authority, 2023",
+   "https://en.vikaspedia.in/viewcontent/energy/best-practices/electrical-safety/central-electricity-authority-(measures-relating-to-safety-and-electric-supply)-regulations,-2023"
+  ],
+  [
+   "NSDC India: Skill Verification Programme for Saudi Arabia",
+   "https://nsdcindia.org/products/skill-verification-programme"
+  ],
+  [
+   "Energy Safe Victoria: supervised workers",
+   "https://www.energysafe.vic.gov.au/licensing/your-responsibilities/supervised-workers"
+  ],
+  [
+   "OSHA 3075: Controlling Electrical Hazards, effects of current on the body",
+   "https://www.osha.gov/sites/default/files/publications/OSHA3075.pdf"
+  ],
+  [
+   "HSE UK: electricity questions, isolate, lock and prove dead",
+   "https://www.hse.gov.uk/electricity/faq.htm"
+  ],
+  [
+   "DEHN: the five safety rules for electrical work",
+   "https://www.dehn-international.com/en/work-according-five-safety-rules"
+  ],
+  [
+   "Electrical Installation Guide (IEC): TN system and 0.4 seconds",
+   "https://www.electrical-installation.org/enwiki/TN_system_-_Principle"
+  ],
+  [
+   "Schneider Electric: protection against electric shock, 30 mA",
+   "https://download.se.com/doc/EIG-F-protection-electrical-shocks/EIG-F-protection-electrical-shocks.pdf"
+  ],
+  [
+   "Electrical Installation Guide (IEC): how much a cable can carry",
+   "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing"
+  ],
+  [
+   "ABB: cable tables after DIN VDE 0298-4 (German)",
+   "https://library.e.abb.com/public/a19220198bd04e058074627e0d8f1523/2CDC400027D0104_Rev_E_Kabel_Leitungsdimensionierung_DE_2023-10_WEB.pdf"
+  ],
+  [
+   "ABB: breaker curves B, C and D",
+   "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf"
+  ],
+  [
+   "Mike Holt: NEC 240.4(D), breakers for 14, 12 and 10 AWG",
+   "https://www.mikeholt.com/instructor2/img/product/pdf/1678822939.pdf"
+  ],
+  [
+   "Wikipedia: wire colours of IEC 60446 and 60445, with USA, Canada and Japan",
+   "https://en.wikipedia.org/wiki/IEC_60446"
+  ],
+  [
+   "OSHA: white or grey neutral, green or bare earth wire",
+   "https://www.osha.gov/laws-regs/standardinterpretations/2011-12-05"
+  ],
+  [
+   "InfraLens: IS 732, wiring rules and colours in India",
+   "https://infralens.in/code/IS-732"
+  ],
+  [
+   "RS Australia: wiring colours, old and new",
+   "https://au.rs-online.com/web/content/discovery/ideas-and-advice/wiring-colours-guide"
+  ],
+  [
+   "Wikipedia: mains voltage and frequency by country",
+   "https://en.wikipedia.org/wiki/Mains_electricity_by_country"
+  ],
+  [
+   "Metrel: testing low voltage installations after IEC 60364-6",
+   "https://www.metrel.si/assets/Metrel/PDF_dokumentacija/Kartice/Ang/Guide_for_testing_and_verification_of_low_voltage_installations_Short_ANG_Ver_1.0_20_750_xxx.pdf"
+  ],
+  [
+   "Wikipedia: two-way switching with travellers",
+   "https://en.wikipedia.org/wiki/Multiway_switching"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Live until you prove it is dead",
+   "goal": "After this lesson you can say what makes a shock deadly and which steps make a circuit safe.",
+   "minutes": 8,
+   "text": [
+    "Electricity gives no warning. You cannot see it or smell it. What hurts is the current through the body, measured in milliampere (mA). In the table of the US authority OSHA, 5 mA is a light shock. Between 9 and 30 mA a man often cannot open his hand any more. From 50 to 150 mA breathing can stop and people can die. A 9 watt lamp takes about 40 mA, so even a lamp circuit can kill.",
+    "That is why electricians work on dead circuits. In Germany every learner knows five steps by heart: switch off completely, lock it so that nobody can switch on, test that there is no voltage, connect to earth and short-circuit, cover live parts nearby. The UK teaches the same idea: isolate, lock, prove dead.",
+    "Test your tester on a live point before and after. A tester with an empty battery also shows nothing."
+   ],
+   "steps": [
+    "Find the right breaker and switch it off. Ask what else can feed the place: solar panels, generator, inverter.",
+    "Put on your own lock and a tag with your name. Keep the key in your pocket.",
+    "Hold the two-pole tester to a point that is surely live. It must show voltage.",
+    "Test your circuit: line to neutral, line to earth, neutral to earth. All must show nothing.",
+    "Test the tester again at the live point. Only now touch the wire.",
+    "After the work close all covers, take your lock off, tell everybody and switch on."
+   ],
+   "safety": "Work on mains voltage is only for trained and licensed electricians, and for learners under their eyes. If a person hangs on a live wire, do not touch the person. Switch off first, then call the emergency number.",
+   "words": [
+    [
+     "Electric shock",
+     "Bijli ka jhatka"
+    ],
+    [
+     "Live wire",
+     "Chaalu taar, jisme bijli hai"
+    ],
+    [
+     "Dead circuit",
+     "Band circuit, bina bijli ke"
+    ],
+    [
+     "Lock and tag",
+     "Taala aur naam ki parchi"
+    ],
+    [
+     "Voltage tester",
+     "Bijli jaanchne ka tester"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why do you test the tester before and after?",
+     "a": [
+      "To be sure that the tester works",
+      "To warm up the tester battery",
+      "To see how much power is used"
+     ],
+     "why": "A broken tester shows nothing, even on a live wire. That looks like a dead circuit and can kill you."
+    },
+    {
+     "q": "A man hangs on a live wire. What do you do first?",
+     "a": [
+      "Switch off the power",
+      "Pull him by the hand",
+      "Pour water on the wire"
+     ],
+     "why": "If you touch him, the current goes through you too. Without power the danger is over."
+    },
+    {
+     "q": "What decides how dangerous a shock is?",
+     "a": [
+      "Current through the body and time",
+      "Colour and age of the wire",
+      "Name and price of the breaker"
+     ],
+     "why": "More milliampere and a longer time mean more damage. The way through the chest is the worst."
+    }
+   ],
+   "try": "Stand in front of the breaker board at home and do not open it. Read the labels and write down which breaker belongs to which room. Where is the main switch?",
+   "drawing": {
+    "alt": "Three steps with a voltage tester: it lights up at a point that is surely live, stays dark at your wire, and lights up again at the live point",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"55\" y=\"17\" font-size=\"12\" text-anchor=\"middle\">1 Known live</text><rect class=\"f\" x=\"25\" y=\"27\" width=\"60\" height=\"20\"/><text class=\"t\" x=\"40\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"70\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">N</text><path class=\"l\" d=\"M40 47L46 88M70 47L64 88\"/><rect class=\"f\" x=\"37\" y=\"88\" width=\"36\" height=\"42\" rx=\"5\"/><circle class=\"a\" cx=\"55\" cy=\"108\" r=\"8\"/><text class=\"t\" x=\"55\" y=\"146\" font-size=\"11\" text-anchor=\"middle\">lights up</text><text class=\"tb\" x=\"160\" y=\"17\" font-size=\"12\" text-anchor=\"middle\">2 Your wire</text><rect class=\"f\" x=\"130\" y=\"27\" width=\"60\" height=\"20\"/><text class=\"t\" x=\"145\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"175\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">N</text><path class=\"l\" d=\"M145 47L151 88M175 47L169 88\"/><rect class=\"f\" x=\"142\" y=\"88\" width=\"36\" height=\"42\" rx=\"5\"/><circle class=\"f\" cx=\"160\" cy=\"108\" r=\"8\"/><text class=\"t\" x=\"160\" y=\"146\" font-size=\"11\" text-anchor=\"middle\">stays dark</text><text class=\"tb\" x=\"265\" y=\"17\" font-size=\"12\" text-anchor=\"middle\">3 Known live</text><rect class=\"f\" x=\"235\" y=\"27\" width=\"60\" height=\"20\"/><text class=\"t\" x=\"250\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"280\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">N</text><path class=\"l\" d=\"M250 47L256 88M280 47L274 88\"/><rect class=\"f\" x=\"247\" y=\"88\" width=\"36\" height=\"42\" rx=\"5\"/><circle class=\"a\" cx=\"265\" cy=\"108\" r=\"8\"/><text class=\"t\" x=\"265\" y=\"146\" font-size=\"11\" text-anchor=\"middle\">lights up</text><path class=\"l2\" d=\"M82 109L132 109M127.7 111.5L132 109 127.7 106.5\"/><path class=\"l2\" d=\"M187 109L237 109M232.7 111.5L237 109 232.7 106.5\"/><text class=\"t\" x=\"160\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">All three right? Only then touch the wire.</text></svg>"
+   }
+  },
+  {
+   "title": "Volt, ampere, ohm and watt",
+   "goal": "After this lesson you can calculate current, resistance and power with two short formulas.",
+   "minutes": 9,
+   "text": [
+    "Think of water in a pipe. Voltage (V) is the pressure. Current (A) is the amount that flows. Resistance (ohm, Ω) shows how narrow the pipe is. Ohm's law says: voltage = current × resistance. And power in watt = voltage × current.",
+    "Example: a kettle has 2,000 W at 230 V. Current = 2,000 ÷ 230 = 8.7 A. Its resistance is 230 ÷ 8.7 = about 26 Ω. The same power in Canada at 120 V needs 2,000 ÷ 120 = 16.7 A. That is why big machines there use 240 V.",
+    "Learn the voltage of your country. India, Germany and Australia have 230 V between line and neutral and 400 V between two lines, at 50 Hz. The USA and Canada have 120 and 240 V at 60 Hz. Japan has 100 and 200 V, with 50 Hz in the east and 60 Hz in the west. A machine for 100 V burns out at 230 V."
+   ],
+   "steps": [
+    "Take a 9 V battery, a 470 Ω resistor and a multimeter.",
+    "Calculate first: 9 ÷ 470 = 0.019 A, that is 19 mA.",
+    "Set the meter to DC volt and hold it across the resistor. It shows about 9 V.",
+    "Set the meter to DC mA, move the red lead to the mA socket and put the meter in the line, in series.",
+    "Compare. Between 17 and 20 mA is good, because battery and resistor are never exact.",
+    "Put the red lead back to the V socket at once. Forgotten there, the meter makes a short circuit next time."
+   ],
+   "safety": "Practise only with batteries up to 9 V. Never put meter leads into a wall socket to try something, and never measure ampere directly across a battery or a socket.",
+   "words": [
+    [
+     "Voltage",
+     "Bijli ka dabaav"
+    ],
+    [
+     "Current",
+     "Bijli ka bahaav"
+    ],
+    [
+     "Resistance",
+     "Bijli ki rukaavat"
+    ],
+    [
+     "Power",
+     "Bijli ki taaqat, watt mein"
+    ],
+    [
+     "In series",
+     "Ek ke baad ek joda hua"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A heater has 1,150 W at 230 V. How much current flows?",
+     "a": [
+      "5 A",
+      "0.2 A",
+      "50 A"
+     ],
+     "why": "1,150 ÷ 230 = 5 A. Power divided by voltage gives current."
+    },
+    {
+     "q": "How do you connect a meter to measure current?",
+     "a": [
+      "In series, in the line",
+      "In parallel, across the part",
+      "Between neutral and earth"
+     ],
+     "why": "All the current must flow through the meter. In parallel the meter would be a short circuit."
+    },
+    {
+     "q": "Two parts have the same voltage. Which one takes more current?",
+     "a": [
+      "The one with less resistance",
+      "The one with more resistance",
+      "The one with the longer cable"
+     ],
+     "why": "Current = voltage ÷ resistance. Less resistance gives more current."
+    }
+   ],
+   "try": "Read the labels of five machines at home. Each shows watt and volt. Calculate the ampere for each one and put them in order.",
+   "drawing": {
+    "alt": "Circuit with a 9 volt battery, a closed switch and a 470 ohm resistor. The ammeter sits in the line and shows 19 mA, the voltmeter sits across the resistor and shows 9 volts",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M80 84V34H112M148 34H196V62M196 112V146H151M121 146H80V95\"/><path class=\"l\" d=\"M66 84H94M73 95H87\"/><circle class=\"a\" cx=\"112\" cy=\"34\" r=\"2.5\"/><circle class=\"a\" cx=\"148\" cy=\"34\" r=\"2.5\"/><path class=\"l\" d=\"M112 34L149 31\"/><text class=\"t\" x=\"130\" y=\"20\" font-size=\"11\" text-anchor=\"middle\">switch closed</text><rect class=\"f\" x=\"186\" y=\"62\" width=\"20\" height=\"50\"/><text class=\"t\" x=\"180\" y=\"91\" font-size=\"11\" text-anchor=\"end\">470 Ω</text><path class=\"l2\" d=\"M196 50H256V72M256 102V124H196\"/><circle class=\"a\" cx=\"196\" cy=\"50\" r=\"2.5\"/><circle class=\"a\" cx=\"196\" cy=\"124\" r=\"2.5\"/><circle class=\"f\" cx=\"256\" cy=\"87\" r=\"15\"/><text class=\"tb\" x=\"256\" y=\"91\" font-size=\"12\" text-anchor=\"middle\">V</text><text class=\"t\" x=\"277\" y=\"91\" font-size=\"11\">9 V</text><text class=\"t\" x=\"264\" y=\"142\" font-size=\"11\" text-anchor=\"middle\">across the part</text><circle class=\"f\" cx=\"136\" cy=\"146\" r=\"15\"/><text class=\"tb\" x=\"136\" y=\"150\" font-size=\"12\" text-anchor=\"middle\">A</text><text class=\"t\" x=\"136\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">19 mA</text><text class=\"t\" x=\"116\" y=\"168\" font-size=\"11\" text-anchor=\"end\">in the line</text><text class=\"t\" x=\"60\" y=\"87\" font-size=\"11\" text-anchor=\"end\">9 V</text><text class=\"t\" x=\"60\" y=\"101\" font-size=\"11\" text-anchor=\"end\">battery</text><text class=\"t\" x=\"86\" y=\"79\" font-size=\"11\">+</text></svg>"
+   }
+  },
+  {
+   "title": "Wire colours around the world",
+   "goal": "After this lesson you know the live, neutral and earth colours in the countries where you may work.",
+   "minutes": 7,
+   "text": [
+    "A circuit has a live wire (line, L) that brings the current, a neutral (N) that takes it back, and an earth wire (PE) that carries current only when something is broken. The colours are not the same everywhere.",
+    "International rule IEC 60445, used in Germany and most of Europe: line brown, black or grey, neutral blue, earth green-yellow. USA and Canada: line black, red or blue, neutral white or grey, earth green or bare copper. Japan: neutral white, earth green. India: phases red, yellow and blue, neutral black, earth green or green-yellow. Australia: brown and blue in new work, red and black in older houses.",
+    "Now see the danger. Blue is neutral in Europe but a live phase in India. Black is neutral in India but live in Europe and North America. And in old houses somebody may have mixed everything. So a colour is only a first hint. The tester decides."
+   ],
+   "steps": [
+    "Ask the foreman on the first day: which colours are used here?",
+    "Take a piece of three-core cable that is not connected to anything.",
+    "Point at each wire and say its job aloud: live, neutral, earth.",
+    "Say what the same colours mean in India, Germany and Canada.",
+    "In an old house test every wire. Never trust the colour alone.",
+    "Never use green-yellow for anything but earth."
+   ],
+   "safety": "Green-yellow is only for protection. If you find it on a live wire, stop and tell your supervisor. The next person will think that this wire is safe.",
+   "words": [
+    [
+     "Line, live, phase",
+     "Phase, garam taar"
+    ],
+    [
+     "Neutral",
+     "Neutral, thanda taar"
+    ],
+    [
+     "Earth wire",
+     "Earthing ka taar"
+    ],
+    [
+     "Three-core cable",
+     "Teen taar wali cable"
+    ],
+    [
+     "Sleeve",
+     "Taar par chadhane wali rangeen nali"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which colour is the earth wire in Germany?",
+     "a": [
+      "Green-yellow",
+      "Light blue",
+      "Dark grey"
+     ],
+     "why": "Green-yellow is used only for the protective conductor in all IEC countries."
+    },
+    {
+     "q": "You see a white wire in a Canadian house. What is it normally?",
+     "a": [
+      "Neutral",
+      "Earth",
+      "Line"
+     ],
+     "why": "White or grey is the neutral in North America. Test it anyway: a white wire is sometimes used as a live wire and marked with tape."
+    },
+    {
+     "q": "Why must you be careful with a blue wire?",
+     "a": [
+      "Phase in India, neutral in Europe",
+      "Earth in India, neutral in Japan",
+      "Phase in Europe, earth in India"
+     ],
+     "why": "The same colour has another job in another country. The tester decides, not the colour."
+    }
+   ],
+   "try": "Draw the table for India, Germany and Canada with coloured pencils. Cover it and write it again from memory.",
+   "drawing": {
+    "alt": "Three cables with their wire colours. Europe: line brown, neutral blue, earth green-yellow. India: line red, neutral black, earth green. USA and Canada: line black, neutral white, earth green or bare",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"57\" y=\"16\" font-size=\"12\" text-anchor=\"middle\">Europe (IEC)</text><rect class=\"f\" x=\"33\" y=\"26\" width=\"48\" height=\"24\" rx=\"4\"/><path class=\"l\" d=\"M43 50V82\"/><path class=\"l2\" d=\"M57 50V82\"/><path class=\"d\" d=\"M71 50V82\"/><text class=\"t\" x=\"43\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"57\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">N</text><text class=\"t\" x=\"72\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">PE</text><text class=\"t\" x=\"57\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">L brown</text><text class=\"t\" x=\"57\" y=\"131\" font-size=\"11\" text-anchor=\"middle\">N blue</text><text class=\"t\" x=\"57\" y=\"145\" font-size=\"11\" text-anchor=\"middle\">PE green-yellow</text><text class=\"tb\" x=\"162\" y=\"16\" font-size=\"12\" text-anchor=\"middle\">India</text><rect class=\"f\" x=\"138\" y=\"26\" width=\"48\" height=\"24\" rx=\"4\"/><path class=\"l\" d=\"M148 50V82\"/><path class=\"l2\" d=\"M162 50V82\"/><path class=\"d\" d=\"M176 50V82\"/><text class=\"t\" x=\"148\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"162\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">N</text><text class=\"t\" x=\"177\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">E</text><text class=\"t\" x=\"162\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">L red</text><text class=\"t\" x=\"162\" y=\"131\" font-size=\"11\" text-anchor=\"middle\">N black</text><text class=\"t\" x=\"162\" y=\"145\" font-size=\"11\" text-anchor=\"middle\">E green</text><text class=\"tb\" x=\"263\" y=\"16\" font-size=\"12\" text-anchor=\"middle\">USA, Canada</text><rect class=\"f\" x=\"239\" y=\"26\" width=\"48\" height=\"24\" rx=\"4\"/><path class=\"l\" d=\"M249 50V82\"/><path class=\"l2\" d=\"M263 50V82\"/><path class=\"d\" d=\"M277 50V82\"/><text class=\"t\" x=\"249\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"263\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">N</text><text class=\"t\" x=\"278\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">E</text><text class=\"t\" x=\"263\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">L black</text><text class=\"t\" x=\"263\" y=\"131\" font-size=\"11\" text-anchor=\"middle\">N white</text><text class=\"t\" x=\"263\" y=\"145\" font-size=\"11\" text-anchor=\"middle\">E green or bare</text><text class=\"t\" x=\"160\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">Blue: neutral in Europe, a live phase in India.</text></svg>"
+   }
+  },
+  {
+   "title": "Cut, strip and join",
+   "goal": "After this lesson you can prepare a wire end and make a joint that stays cool.",
+   "minutes": 8,
+   "text": [
+    "Many faults are not in the cable but at its ends: a loose screw, a scratched wire, too much bare copper. A bad joint has a small extra resistance. With 16 A through only 0.1 Ω it makes 16 × 16 × 0.1 = 25.6 W of heat, like a small soldering iron. And it sits in a plastic box in the wall.",
+    "Strip only as much as the terminal needs, often 8 to 12 mm. The maker prints the length on the part. The copper must not be cut, and no bare copper may look out of the terminal. Wire made of many fine strands gets a ferrule, a small metal sleeve pressed on with the right tool. Under a screw head the wire goes around in the same direction in which the screw turns.",
+    "Good firms use a torque screwdriver, because the maker of the breaker gives a value, for example 2 Nm. Then pull each wire gently. If it moves, do it again."
+   ],
+   "steps": [
+    "Cut the cable straight with side cutters.",
+    "Take the outer sheath off, away from your body. Do not cut into the inner insulation.",
+    "Set the wire stripper to the size, for example 2.5 mm², and strip 10 mm.",
+    "Look at the copper. A deep scratch means: cut it off and start again.",
+    "Push a ferrule on stranded wire and crimp it.",
+    "Put the wire in the terminal, tighten it, pull gently and look for bare copper."
+   ],
+   "safety": "Practise only on loose cable that is not connected anywhere. Cut away from your hand and wear glasses, because small pieces of copper fly.",
+   "words": [
+    [
+     "Wire stripper",
+     "Taar chheelne ka auzaar"
+    ],
+    [
+     "Side cutters",
+     "Taar kaatne wala plier"
+    ],
+    [
+     "Ferrule",
+     "Taar ke sire ki chhoti nali"
+    ],
+    [
+     "Terminal",
+     "Taar jodne ki jagah"
+    ],
+    [
+     "Torque",
+     "Kasne ki taaqat"
+    ],
+    [
+     "Loose joint",
+     "Dheela jod"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why is a loose terminal dangerous?",
+     "a": [
+      "It gets hot and can start a fire",
+      "It makes the meter run backwards",
+      "It changes the colour of the light"
+     ],
+     "why": "Bad contact is extra resistance. Current through resistance makes heat."
+    },
+    {
+     "q": "The copper has a deep cut after stripping. What now?",
+     "a": [
+      "Cut it off and strip again",
+      "Cover the cut with tape",
+      "Bend it and use it anyway"
+     ],
+     "why": "The wire is thinner at the cut. It gets hot there and can break when it moves."
+    },
+    {
+     "q": "What is a ferrule good for?",
+     "a": [
+      "It holds fine strands together",
+      "It makes a short cable longer",
+      "It protects you from a shock"
+     ],
+     "why": "All strands stay together under the screw, so the full copper area is used."
+    }
+   ],
+   "try": "Take the cable of a broken charger that is not plugged in. First cut off the plug and throw it away. Strip 10 mm of each wire. Did you lose a strand? Try again until you lose none."
+  },
+  {
+   "title": "The right cable and the right breaker",
+   "goal": "After this lesson you can choose cable and breaker for a simple circuit and give the reason.",
+   "minutes": 10,
+   "text": [
+    "The breaker protects the cable. The rule is short: load ≤ breaker ≤ what the cable can carry. Example: a heater with 3,000 W at 230 V takes 13 A. The next usual breaker is 16 A. So the cable must carry at least 16 A.",
+    "How much a cable carries depends on its copper area and on how well it gets rid of its heat. Copper with PVC insulation at 30 °C: 1.5 mm² carries about 13 to 19.5 A, 2.5 mm² about 17.5 to 27 A. The low value is for cable inside thermal insulation, the high value for cable open on a wall. In conduit with three loaded wires, 2.5 mm² carries 21 A. Hot rooms and many cables together lower the value.",
+    "North America counts in AWG: copper 14 AWG gets at most 15 A, 12 AWG 20 A, 10 AWG 30 A. The letter on an IEC breaker shows when it trips at once: B at 3 to 5 times its current, C at 5 to 10, D at 10 to 20. The national code always decides."
+   ],
+   "steps": [
+    "Write down watt and volt of the load and calculate the current.",
+    "Take the next bigger standard breaker: 6, 10, 16, 20, 25 or 32 A.",
+    "Look at the route: in a wall, in a pipe, open, in the sun, next to other cables?",
+    "Take the cable size from the table of the national code for this route.",
+    "Check the length. A long thin cable loses voltage, so long routes need more copper.",
+    "Let a licensed electrician check and sign the choice."
+   ],
+   "safety": "Never put in a bigger breaker because the old one trips. Then the cable burns before the breaker acts. Find the reason.",
+   "words": [
+    [
+     "Breaker (MCB)",
+     "Zyada current par band hone wala switch"
+    ],
+    [
+     "Cable size",
+     "Taar ki motai, mm² mein"
+    ],
+    [
+     "Load",
+     "Machine jo bijli leti hai"
+    ],
+    [
+     "Overload",
+     "Zaroorat se zyada load"
+    ],
+    [
+     "Conduit",
+     "Taar ke liye pipe"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the breaker protect first?",
+     "a": [
+      "The cable from too much current",
+      "The person who touches a wire",
+      "The lamp from getting too old"
+     ],
+     "why": "Without a breaker the overloaded cable gets hot and burns. For people there is the RCD, in the next lesson."
+    },
+    {
+     "q": "A heater takes 13 A. Which choice is right?",
+     "a": [
+      "16 A breaker, cable for 21 A",
+      "32 A breaker, cable for 21 A",
+      "10 A breaker, cable for 21 A"
+     ],
+     "why": "13 ≤ 16 ≤ 21 is right. A 32 A breaker lets the cable burn, a 10 A breaker trips all the time."
+    },
+    {
+     "q": "A breaker trips every evening. What do you do?",
+     "a": [
+      "Look for overload or a fault",
+      "Put in a bigger breaker",
+      "Hold it up with tape"
+     ],
+     "why": "The breaker does its job. Something takes too much current or is broken."
+    }
+   ],
+   "try": "Add up the watt of everything on one extension board at home and divide by 230. Is it more than the ampere printed on the board? Then unplug something.",
+   "drawing": {
+    "alt": "Three bars in ampere: the heater takes 13, the breaker is rated 16, the cable can carry 21. Each one is bigger than the one before",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"170\" y=\"20\" font-size=\"13\" text-anchor=\"middle\">heater ≤ breaker ≤ cable</text><text class=\"t\" x=\"80\" y=\"53\" font-size=\"11\" text-anchor=\"end\">heater</text><rect class=\"f\" x=\"88\" y=\"36\" width=\"117\" height=\"26\"/><text class=\"t\" x=\"211\" y=\"53\" font-size=\"11\">13 A</text><text class=\"t\" x=\"80\" y=\"93\" font-size=\"11\" text-anchor=\"end\">breaker</text><rect class=\"a\" x=\"88\" y=\"76\" width=\"144\" height=\"26\"/><text class=\"t\" x=\"238\" y=\"93\" font-size=\"11\">16 A</text><text class=\"t\" x=\"80\" y=\"133\" font-size=\"11\" text-anchor=\"end\">cable</text><rect class=\"f\" x=\"88\" y=\"116\" width=\"189\" height=\"26\"/><text class=\"t\" x=\"283\" y=\"133\" font-size=\"11\">21 A</text><path class=\"l2\" d=\"M88 154H282M88 150V158M178 150V158M268 150V158\"/><text class=\"t\" x=\"88\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">0</text><text class=\"t\" x=\"178\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">10</text><text class=\"t\" x=\"268\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">20 A</text></svg>"
+   }
+  },
+  {
+   "title": "Earth, breaker and RCD",
+   "goal": "After this lesson you can explain what happens when a live wire touches a metal case.",
+   "minutes": 9,
+   "text": [
+    "A washing machine has a metal case. Inside, a wire rubs through and touches it. Without an earth wire the case now has 230 V and waits for a hand. With an earth wire the current has an easy way back. It gets so big that the breaker trips. In the usual earthed system (TN) at 230 V, the IEC rule for socket circuits is 0.4 seconds or less.",
+    "The RCD is the third guard. In North America it is called GFCI, in Australia safety switch, in Germany FI. It compares the current that goes out with the current that comes back. If a part is missing, it may be flowing through a person, and the RCD switches off. For sockets 30 mA is used, because more than 30 mA through the body can kill if nobody stops it quickly.",
+    "So there are three jobs: the earth wire gives the current a way, the breaker stops big currents, the RCD finds small leaks. One never replaces the other."
+   ],
+   "steps": [
+    "Look for the earth contact on a plug: a pin, a clip or a hole.",
+    "Follow the earth wire on the plan: machine, socket, board, earth electrode.",
+    "With the power off, a trained person measures if the earth wire is unbroken from the metal case to the board.",
+    "Press the test button of the RCD as often as the maker says. It must switch off at once.",
+    "If it does not switch off, report it the same day. The RCD is broken."
+   ],
+   "safety": "Never cut off the earth pin. Never join neutral and earth in a socket to stop an RCD from tripping. Both take the protection away. Earthing is built and measured only by licensed electricians.",
+   "words": [
+    [
+     "Earthing",
+     "Bijli ko zameen se jodna"
+    ],
+    [
+     "RCD, GFCI",
+     "Leakage par bijli kaatne wala switch"
+    ],
+    [
+     "Leakage",
+     "Current ka galat raaste se nikalna"
+    ],
+    [
+     "Metal case",
+     "Machine ka lohe ka dhaancha"
+    ],
+    [
+     "Earth electrode",
+     "Zameen mein gaadi hui rod"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A live wire touches an earthed metal case. What should happen?",
+     "a": [
+      "A big current flows, the breaker trips",
+      "The case stays live, nothing trips",
+      "The earth wire becomes the neutral"
+     ],
+     "why": "The earth wire is an easy way for the current. The big current makes the breaker trip."
+    },
+    {
+     "q": "What does an RCD compare?",
+     "a": [
+      "Current going out and coming back",
+      "Voltage in the day and at night",
+      "Heat of the cable and of the room"
+     ],
+     "why": "If less comes back than goes out, there is a leak, perhaps through a person."
+    },
+    {
+     "q": "Which RCD value is normal for sockets?",
+     "a": [
+      "30 mA",
+      "30 A",
+      "3 A"
+     ],
+     "why": "30 mA is 0.03 A. Bigger values protect against fire but not a person."
+    }
+   ],
+   "try": "Find the test button (T) on the RCD in your home board. Read what the label says about testing. Ask your family before you press it, because everything will go off.",
+   "drawing": {
+    "alt": "Earth fault: the live wire touches the metal case. The current flows through the case and the earth wire PE back to the supply, and the breaker trips",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"f\" cx=\"34\" cy=\"62\" r=\"13\"/><text class=\"tb\" x=\"34\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">~</text><path class=\"l\" d=\"M34 49V34H84M118 34H252V50M252 78V92H34M34 75V148\"/><rect class=\"f\" x=\"84\" y=\"24\" width=\"34\" height=\"20\"/><text class=\"t\" x=\"101\" y=\"17\" font-size=\"11\" text-anchor=\"middle\">breaker trips</text><path class=\"l\" d=\"M214 24H292V108H214Z\"/><rect class=\"f\" x=\"244\" y=\"50\" width=\"16\" height=\"28\"/><text class=\"t\" x=\"253\" y=\"17\" font-size=\"11\" text-anchor=\"middle\">metal case</text><path class=\"l\" d=\"M34 140H270V108\"/><path class=\"l2\" d=\"M24 148H44M28 153H40M31 158H37\"/><text class=\"t\" x=\"50\" y=\"162\" font-size=\"11\">earth</text><circle class=\"w\" cx=\"214\" cy=\"34\" r=\"7\"/><text class=\"t\" x=\"206\" y=\"54\" font-size=\"11\" text-anchor=\"end\">L touches the case</text><path class=\"l\" d=\"M165.9 37.5L172 34 165.9 30.5M266.5 113.9L270 120 273.5 113.9M146.1 136.5L140 140 146.1 143.5\"/><text class=\"t\" x=\"62\" y=\"30\" font-size=\"11\">L</text><text class=\"t\" x=\"62\" y=\"88\" font-size=\"11\">N</text><text class=\"t\" x=\"62\" y=\"136\" font-size=\"11\">PE</text><text class=\"t\" x=\"236\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">fault current goes back</text></svg>"
+   }
+  },
+  {
+   "title": "One lamp, two switches",
+   "goal": "After this lesson you can draw two-way switching and build it with a battery.",
+   "minutes": 9,
+   "text": [
+    "You switch the light on at the bottom of the stairs and off at the top. For this you need two two-way switches. North America calls them 3-way switches. Each one has three terminals: a common and two others.",
+    "The live wire goes to the common of switch 1. Two wires, the travellers, join the other terminals of switch 1 with those of switch 2. The common of switch 2 goes to the lamp. The neutral goes straight to the lamp, never through a switch. The earth wire goes to every metal part.",
+    "Look at the drawing. Both switches touch the same traveller, so the lamp is on. Flip one switch and the way is broken. Flip the other and it is closed again. For a third place you put an intermediate switch between the travellers.",
+    "A switch always cuts the live wire. If somebody cuts the neutral, the lamp is off but its holder is still live, and the next person who changes the bulb gets a shock."
+   ],
+   "steps": [
+    "Take a 9 V battery, two small changeover switches (SPDT), an LED and a 470 Ω resistor.",
+    "Connect plus to the middle pin of switch 1. The middle pin is the common.",
+    "Join the outer pins of both switches with two wires.",
+    "Connect the middle pin of switch 2 to the resistor, and the resistor to the long leg of the LED.",
+    "Connect the short leg of the LED to minus.",
+    "Try all four positions. The LED must be on in two of them and off in two."
+   ],
+   "safety": "Build this only with the battery. The same wiring on mains voltage is work for a licensed electrician, with the circuit dead and tested.",
+   "words": [
+    [
+     "Two-way switch",
+     "Do jagah se chalne wala switch"
+    ],
+    [
+     "Common terminal",
+     "Switch ka common point"
+    ],
+    [
+     "Travellers",
+     "Dono switch ke beech ke do taar"
+    ],
+    [
+     "Lamp holder",
+     "Bulb ka holder"
+    ],
+    [
+     "Intermediate switch",
+     "Teesri jagah ka switch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where does the live wire go first?",
+     "a": [
+      "To the common of switch 1",
+      "To the holder of the lamp",
+      "To both travellers at once"
+     ],
+     "why": "From the common the switch sends the current to one of the two travellers."
+    },
+    {
+     "q": "What joins the two switches?",
+     "a": [
+      "Two travellers",
+      "One neutral",
+      "One earth wire"
+     ],
+     "why": "The two travellers give the current two possible ways. Both switches must choose the same one."
+    },
+    {
+     "q": "Why must the switch cut the live wire?",
+     "a": [
+      "The holder must be dead when off",
+      "The neutral wire costs more",
+      "The lamp gets brighter this way"
+     ],
+     "why": "If only the neutral is cut, 230 V still wait in the lamp holder."
+    }
+   ],
+   "try": "Draw the circuit from memory. Follow the current with your finger for all four switch positions and write on or off next to each one.",
+   "drawing": {
+    "alt": "Two-way switching: the live wire goes to the common of switch 1, two travellers join both switches, the common of switch 2 goes to the lamp, the neutral goes straight to the lamp",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M14 84H66M66 84L97 62M98 60H214M98 108H214M246 84L215 62M246 84H273M286 97V150H14\"/><path class=\"d\" d=\"M54 44H108V124H54ZM204 44H258V124H204Z\"/><circle class=\"a\" cx=\"66\" cy=\"84\" r=\"3\"/><circle class=\"a\" cx=\"98\" cy=\"60\" r=\"3\"/><circle class=\"a\" cx=\"98\" cy=\"108\" r=\"3\"/><circle class=\"a\" cx=\"214\" cy=\"60\" r=\"3\"/><circle class=\"a\" cx=\"214\" cy=\"108\" r=\"3\"/><circle class=\"a\" cx=\"246\" cy=\"84\" r=\"3\"/><circle class=\"w\" cx=\"286\" cy=\"84\" r=\"13\"/><path class=\"l2\" d=\"M276.8 74.8L295.2 93.2M276.8 93.2L295.2 74.8\"/><text class=\"t\" x=\"81\" y=\"37\" font-size=\"11\" text-anchor=\"middle\">switch 1</text><text class=\"t\" x=\"231\" y=\"37\" font-size=\"11\" text-anchor=\"middle\">switch 2</text><text class=\"t\" x=\"286\" y=\"62\" font-size=\"11\" text-anchor=\"middle\">lamp on</text><text class=\"t\" x=\"156\" y=\"88\" font-size=\"11\" text-anchor=\"middle\">two travellers</text><text class=\"t\" x=\"66\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">C</text><text class=\"t\" x=\"246\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">C</text><text class=\"t\" x=\"16\" y=\"78\" font-size=\"11\">L</text><text class=\"t\" x=\"16\" y=\"144\" font-size=\"11\">N</text><text class=\"t\" x=\"160\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">C = common. Flip one switch: the lamp changes.</text></svg>"
+   }
+  },
+  {
+   "title": "Inside the distribution board",
+   "goal": "After this lesson you can name the parts of a board and follow a circuit from the meter to the socket.",
+   "minutes": 9,
+   "text": [
+    "The cable from the street goes through the meter into the board. There the supply is split into circuits. The usual order is main switch, RCD, then one breaker for each circuit. Lamps often have 1.5 mm² and 10 A, sockets 2.5 mm² and 16 A. An air conditioner or a cooker gets its own circuit. In North America the board is called a panel, and lamps and sockets have 15 or 20 A breakers.",
+    "Neutral wires go to the neutral bar, earth wires to the earth bar. All neutral wires behind an RCD must come back through the same RCD. If one sits on a wrong bar, the RCD trips although nothing is broken.",
+    "A good board is easy to read: straight wires, a label at every breaker, one wire under each screw if the maker does not allow two. With three phases the big loads are shared, so that no phase carries everything."
+   ],
+   "steps": [
+    "Read the plan: list each circuit with name, breaker, cable size and room.",
+    "Check that the supply is off, locked and tested. The part before the main switch can still be live.",
+    "Put the devices on the rail in the order of the plan.",
+    "Connect earth first, then neutral, then line.",
+    "Tighten with the torque that the maker gives and pull each wire.",
+    "Write labels that a stranger understands.",
+    "Close the cover without open holes, because a finger fits in."
+   ],
+   "safety": "The wires from the street to the main switch stay live even when the main switch is off. Only the supply company or a licensed electrician with its permission works there. Never open a board at home.",
+   "words": [
+    [
+     "Distribution board, panel",
+     "Bijli ka board, DB"
+    ],
+    [
+     "Main switch",
+     "Poore ghar ka switch"
+    ],
+    [
+     "Neutral bar",
+     "Neutral taar jodne ki patti"
+    ],
+    [
+     "Label",
+     "Breaker par likha naam"
+    ],
+    [
+     "Three phases",
+     "Teen phase, R Y B"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the usual order behind the meter?",
+     "a": [
+      "Main switch, RCD, breakers",
+      "Breakers, lamps, main switch",
+      "RCD, sockets, main switch"
+     ],
+     "why": "First one switch for all, then the RCD, then one breaker for each circuit."
+    },
+    {
+     "q": "Which part can be live when the main switch is off?",
+     "a": [
+      "The wires before the main switch",
+      "The socket in the bedroom",
+      "The lamp in the kitchen"
+     ],
+     "why": "The main switch cuts only what comes after it. The supply side stays live."
+    },
+    {
+     "q": "An RCD trips although every machine is good. What is a typical mistake?",
+     "a": [
+      "A neutral on the wrong bar",
+      "A label in the wrong colour",
+      "A lamp with too few watt"
+     ],
+     "why": "The current does not come back through the same RCD, so the RCD sees a leak."
+    }
+   ],
+   "try": "Draw the board of your home from its labels, with the cover closed. Add the ampere of each breaker. Which circuit has the biggest load?",
+   "drawing": {
+    "alt": "Distribution board as a line diagram: meter, main switch, RCD with 30 mA, then three breakers for lamps, sockets and an air conditioner",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"8\" y=\"72\" width=\"42\" height=\"32\"/><text class=\"t\" x=\"29\" y=\"92\" font-size=\"11\" text-anchor=\"middle\">meter</text><rect class=\"f\" x=\"64\" y=\"72\" width=\"46\" height=\"32\"/><text class=\"t\" x=\"87\" y=\"86\" font-size=\"11\" text-anchor=\"middle\">main</text><text class=\"t\" x=\"87\" y=\"98\" font-size=\"11\" text-anchor=\"middle\">switch</text><rect class=\"a\" x=\"124\" y=\"72\" width=\"44\" height=\"32\"/><text class=\"tb\" x=\"146\" y=\"120\" font-size=\"12\" text-anchor=\"middle\">RCD</text><text class=\"t\" x=\"146\" y=\"134\" font-size=\"11\" text-anchor=\"middle\">30 mA</text><path class=\"l\" d=\"M50 88H64M110 88H124M168 88H184M184 40V136\"/><path class=\"l\" d=\"M184 40H198M234 40H248\"/><rect class=\"f\" x=\"198\" y=\"27\" width=\"36\" height=\"26\"/><text class=\"t\" x=\"216\" y=\"44\" font-size=\"11\" text-anchor=\"middle\">B10</text><text class=\"t\" x=\"253\" y=\"38\" font-size=\"11\">lamps</text><text class=\"t\" x=\"253\" y=\"52\" font-size=\"11\">1.5 mm²</text><path class=\"l\" d=\"M184 88H198M234 88H248\"/><rect class=\"f\" x=\"198\" y=\"75\" width=\"36\" height=\"26\"/><text class=\"t\" x=\"216\" y=\"92\" font-size=\"11\" text-anchor=\"middle\">B16</text><text class=\"t\" x=\"253\" y=\"86\" font-size=\"11\">sockets</text><text class=\"t\" x=\"253\" y=\"100\" font-size=\"11\">2.5 mm²</text><path class=\"l\" d=\"M184 136H198M234 136H248\"/><rect class=\"f\" x=\"198\" y=\"123\" width=\"36\" height=\"26\"/><text class=\"t\" x=\"216\" y=\"140\" font-size=\"11\" text-anchor=\"middle\">C16</text><text class=\"t\" x=\"253\" y=\"134\" font-size=\"11\">AC unit</text><text class=\"t\" x=\"253\" y=\"148\" font-size=\"11\">2.5 mm²</text><text class=\"t\" x=\"160\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">One fault trips one breaker, not the whole house.</text></svg>"
+   }
+  },
+  {
+   "title": "Measure before you switch on",
+   "goal": "After this lesson you know the tests before the first switch-on, their order and their limits.",
+   "minutes": 9,
+   "text": [
+    "A new circuit is tested before anybody uses it. First you look: right cable, right breaker, no damage, labels. Then you measure with the power off. Only at the end you switch on.",
+    "Test 1, earth wire: is it unbroken from the last socket to the board? The meter must show a very small value. 20 m of 2.5 mm² copper have only about 0.14 Ω. Test 2, insulation: the meter puts 500 V DC between the live wires and earth. For circuits up to 500 V the result must be at least 1 MΩ. A good new cable shows much more. A low value means water, a nail or a crushed cable. Unplug lamps and electronics first, because 500 V can destroy them.",
+    "Test 3, polarity: the switch sits in the line, and line and neutral are on the right terminals. Then switch on and test the RCD. Write all values into the report with date and name."
+   ],
+   "steps": [
+    "Look at everything and compare it with the plan.",
+    "Switch off, lock, test dead. Unplug all devices.",
+    "Measure the earth wire from the board to every socket.",
+    "Measure the insulation with 500 V DC: line and neutral to earth.",
+    "Check polarity at every point.",
+    "Switch on, test the RCD and write the report."
+   ],
+   "safety": "The insulation tester gives 500 V. Nobody may touch the cable during the test, and the cable must be discharged after it. Only trained people do these measurements.",
+   "words": [
+    [
+     "Multimeter",
+     "Volt, ampere aur ohm ka meter"
+    ],
+    [
+     "Insulation test",
+     "Megger test, taar ke cover ki jaanch"
+    ],
+    [
+     "Continuity",
+     "Taar poora juda hai ya nahi"
+    ],
+    [
+     "Polarity",
+     "Phase aur neutral sahi jagah par"
+    ],
+    [
+     "Test report",
+     "Jaanch ka kaagaz"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which insulation value is enough for a 230 V circuit, tested with 500 V DC?",
+     "a": [
+      "1 MΩ or more",
+      "1 Ω or less",
+      "About 230 Ω"
+     ],
+     "why": "High resistance means that no current leaks through the insulation. 1 MΩ is one million ohm."
+    },
+    {
+     "q": "What must happen before the insulation test?",
+     "a": [
+      "Power off, devices unplugged",
+      "Power on, all lamps burning",
+      "Earth wire cut at the board"
+     ],
+     "why": "The tester makes its own 500 V. It would destroy electronics and must never meet mains voltage."
+    },
+    {
+     "q": "What does a very low insulation value tell you?",
+     "a": [
+      "The cable is wet or damaged",
+      "The cable is new and dry",
+      "The breaker is too small"
+     ],
+     "why": "Current finds a way through water or a crushed place. Find it before anybody switches on."
+    }
+   ],
+   "try": "Set a multimeter to continuity (beep). Test a key, a pencil line, a coin and a loose piece of wire on the table. What conducts and what does not?",
+   "drawing": {
+    "alt": "Insulation test: the meter puts 500 volts DC between line and earth of a dead cable whose far ends are open and shows 200 megaohm",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"8\" y=\"44\" width=\"66\" height=\"64\" rx=\"5\"/><text class=\"t\" x=\"41\" y=\"70\" font-size=\"11\" text-anchor=\"middle\">500 V DC</text><text class=\"tb\" x=\"41\" y=\"90\" font-size=\"12\" text-anchor=\"middle\">200 MΩ</text><rect class=\"f\" x=\"122\" y=\"34\" width=\"104\" height=\"86\" rx=\"6\"/><path class=\"l\" d=\"M74 56L96 50H268M96 77H268M74 96L96 104H268\"/><circle class=\"f\" cx=\"271\" cy=\"50\" r=\"3\"/><circle class=\"f\" cx=\"271\" cy=\"77\" r=\"3\"/><circle class=\"f\" cx=\"271\" cy=\"104\" r=\"3\"/><text class=\"t\" x=\"108\" y=\"45\" font-size=\"11\" text-anchor=\"middle\">L</text><text class=\"t\" x=\"108\" y=\"72\" font-size=\"11\" text-anchor=\"middle\">N</text><text class=\"t\" x=\"108\" y=\"99\" font-size=\"11\" text-anchor=\"middle\">PE</text><text class=\"t\" x=\"174\" y=\"67\" font-size=\"11\" text-anchor=\"middle\">cable</text><text class=\"t\" x=\"281\" y=\"81\" font-size=\"11\">open</text><text class=\"t\" x=\"160\" y=\"146\" font-size=\"11\" text-anchor=\"middle\">Power off, lamps and devices unplugged.</text><text class=\"tb\" x=\"160\" y=\"166\" font-size=\"12\" text-anchor=\"middle\">Good: 1 MΩ or more</text></svg>"
+   }
+  },
+  {
+   "title": "Find the fault, start the job",
+   "goal": "After this lesson you can search for a fault in order and you know what a new employer expects.",
+   "minutes": 8,
+   "text": [
+    "A customer says: the light does not work. A beginner opens every box. A good electrician first asks: since when, what was changed, what else is dead? Then test in the middle of the circuit. Is there voltage? Then the fault is behind this point. No voltage? Then it is before it. With 16 boxes you need only 4 tests instead of 16.",
+    "On site you work from a plan. It shows sockets, switches and lamps as symbols, their height and their circuit number. Symbols in North America differ from the IEC ones, so ask when one is new to you.",
+    "Abroad, your certificate from India is a start and not the end. Germany compares it with the German training and tells you what is missing. Saudi Arabia tests electricians before the visa. Bring a folder: certificate, work letters with dates, photos of your own work, and a list of the systems you know."
+   ],
+   "steps": [
+    "Ask three questions: since when, what changed, what else is dead?",
+    "Look at breaker and RCD. The one that tripped tells you the kind of fault.",
+    "Test in the middle of the circuit, then halve again.",
+    "Repair the cause, not only the sign. Why did the wire burn?",
+    "Test again and write down what you found.",
+    "Clean the place and explain it to the customer in two sentences."
+   ],
+   "safety": "Fault finding sometimes needs measuring on live parts. This is only for trained electricians with the right tester, protection and permission. As a learner you watch and write.",
+   "words": [
+    [
+     "Fault finding",
+     "Kharaabi dhoondhna"
+    ],
+    [
+     "Short circuit",
+     "Do taar ka seedha mil jaana"
+    ],
+    [
+     "Broken wire",
+     "Toota hua taar"
+    ],
+    [
+     "Wiring plan",
+     "Bijli ka naksha"
+    ],
+    [
+     "Apprentice",
+     "Kaam seekhne wala"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A long row of sockets is dead from some point on. Where do you test first?",
+     "a": [
+      "In the middle of the row",
+      "At the last socket",
+      "At each one in turn"
+     ],
+     "why": "One test in the middle removes half of all possible places."
+    },
+    {
+     "q": "The RCD has tripped, the breaker has not. What do you look for?",
+     "a": [
+      "A leak to earth",
+      "Too many lamps",
+      "A small breaker"
+     ],
+     "why": "The breaker reacts to too much current, the RCD to current that leaks away."
+    },
+    {
+     "q": "What helps most with an employer abroad?",
+     "a": [
+      "Papers and photos of real work",
+      "A long list of your hobbies",
+      "A promise to learn it later"
+     ],
+     "why": "The employer wants to see what you can really do, with dates and proof."
+    }
+   ],
+   "try": "Ask someone at home to take one battery out of a torch or to turn it around. Find the fault with the three questions. Write down your steps."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How do you make sure that a circuit is dead?",
+   "good": "The full order: switch off, lock, test, and test the tester before and after. Earth and cover where the rules ask for it.",
+   "example": "I switch off the breaker, lock it and put my tag on it. I check my two-pole tester on a live point, test all wires against each other and against earth, and then I check the tester again. Only after that I touch the wires."
+  },
+  {
+   "q": "Which cable and which breaker do you take for a 3 kW heater at 230 V?",
+   "good": "The calculation, the breaker, the cable with its route, and the sentence that the code decides.",
+   "example": "3,000 divided by 230 is 13 ampere, so I take a 16 ampere breaker. In conduit I use 2.5 mm² copper if the table of the code allows it. For a long or a hot route I check the next size."
+  },
+  {
+   "q": "What is the difference between a breaker and an RCD?",
+   "good": "Breaker: too much current, protects the cable. RCD: missing current, protects people. Both are needed.",
+   "example": "The breaker trips when the current is too high, so the cable does not burn. The RCD compares the current that goes out with the current that comes back and trips at 30 mA. One cannot replace the other."
+  },
+  {
+   "q": "An RCD trips again and again. What do you do?",
+   "good": "A calm order: unplug, switch on circuit by circuit, measure insulation, repair the cause. Never bridge the RCD.",
+   "example": "First I unplug all devices and switch the circuits on one by one. When I know the circuit, I switch it off and measure the insulation. I never bridge the RCD, even if the customer is in a hurry."
+  },
+  {
+   "q": "Tell me about a fault that you found yourself.",
+   "good": "A real example: what was wrong, how you searched, what you did, how you tested.",
+   "example": "In our workshop half of the sockets were dead. I tested in the middle, went back one box and found a loose neutral. I made a new end, tested the circuit and wrote it into the report."
+  },
+  {
+   "q": "Your supervisor wants you to work live because there is no time. What do you say?",
+   "good": "Polite but clear: not without need, permission and protection. Offer a solution.",
+   "example": "I say that I will not work live, because it can kill me and it is not allowed here without a special reason. I offer to switch off only this circuit for twenty minutes. If that is not possible, I ask the person who is responsible for electrical safety."
+  },
+  {
+   "q": "Which wire colours do you know from India, and which do we use here?",
+   "good": "Both systems, the danger of mixing them, and that you always test.",
+   "example": "In India I worked with red, yellow and blue for the phases and black for the neutral. Here in Germany the line is brown, black or grey and the neutral is blue. In old houses I trust only my tester."
+  },
+  {
+   "q": "Which papers do you have, and what may you do alone?",
+   "good": "An honest answer: certificate, years, what is still missing, and that you know the local rules.",
+   "example": "I have the ITI certificate as an electrician and two years of work under a licensed contractor. My papers are translated and I have asked for recognition. Until then I work under a licensed electrician."
+  }
+ ]
+}

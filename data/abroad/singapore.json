@@ -1,0 +1,520 @@
+{
+ "id": "singapore",
+ "name": "Singapore",
+ "capital": "Singapore",
+ "currency": "Singapore dollar (SGD)",
+ "line": "In Singapore your job and your pay decide which pass you can get, and the employer applies for it. The pay limits go up on 1 January 2027.",
+ "ways": [
+  {
+   "name": "Employment Pass (EP)",
+   "who": "People in specialist and management jobs with high pay.",
+   "needs": [
+    "Fixed pay of at least S$6,000 a month for new applications from 1 January 2027. The limit goes up with your age, to S$11,500 from 45 years. In finance it is higher",
+    "40 points in the points test COMPASS",
+    "A job on the shortage list helps: it can give 20 extra points, or 10 [1]"
+   ],
+   "stay": "Up to 2 years at first, then up to 3 years. For some technology jobs up to 5 years [2].",
+   "src": 2,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "offer": true,
+    "check": "Compare the pay in your offer with the limit for your age."
+   }
+  },
+  {
+   "name": "S Pass",
+   "who": "Skilled workers, for example technicians.",
+   "needs": [
+    "Fixed pay of at least S$3,600 a month for new applications from 1 January 2027. In finance it is S$4,000. The limit goes up with your age",
+    "School papers and work that fit the job. The employer can test this first with an official tool",
+    "A free place: only a part of the workers in a firm may have an S Pass, and the employer pays a levy [4]",
+    "Nurses: a job offer first, then the exam of the nursing board. You need your licence from home and work as a nurse in the last 5 years [5]"
+   ],
+   "stay": "Up to 2 years at first, then up to 3 years [4].",
+   "src": 5,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "electrician",
+     "plumber",
+     "welder",
+     "cook",
+     "hotel",
+     "ev",
+     "robotics",
+     "solar",
+     "wind",
+     "chips",
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "accounts"
+    ],
+    "school": 2,
+    "offer": true,
+    "check": "Compare the pay in your offer with the limit for your age.",
+    "note": "Ask the employer which pass it applies for: S Pass or Employment Pass."
+   }
+  },
+  {
+   "name": "Work Permit for building sites and shipyards",
+   "who": "Workers with a trade. India is an approved country.",
+   "needs": [
+    "An age from 18 to 62 years when the employer applies",
+    "A passed trade test (SEC(K)) with a written and a practical part [7]",
+    "The Settling-in Programme and a safety course in your first weeks",
+    "From January 2028 a new worker on a building site must pass the test in Singapore within 1 year, or the permit cannot be renewed [8]",
+    "Shipyards have rules of their own [9]"
+   ],
+   "stay": "Up to 2 years, and it can be renewed [10]. You may work on building sites until you are 64.",
+   "src": 10,
+   "fit": {
+    "jobs": [
+     "construction",
+     "electrician",
+     "plumber",
+     "welder"
+    ],
+    "test": true,
+    "offer": true,
+    "age": [
+     18,
+     62
+    ],
+    "note": "You need the trade test for building sites. Ask the employer where you can take it."
+   }
+  },
+  {
+   "name": "Work Permit for jobs on the official list",
+   "who": "People from India and some other countries, in jobs that are on the list.",
+   "needs": [
+    "A job on the list, for example cook, hotel cleaner, porter, driver of a heavy truck, welder or worker in a food factory",
+    "Since September 2026 also kitchen helper, waiter and carer for small children [12]",
+    "Fixed pay of at least S$2,000 a month",
+    "A free place: at most 8% of the workers in a firm"
+   ],
+   "stay": "Up to 2 years, and it can be renewed [10].",
+   "src": 12,
+   "fit": {
+    "jobs": [
+     "cook",
+     "hotel",
+     "driver",
+     "welder"
+    ],
+    "offer": true,
+    "check": "Look at the official list: is the job in your offer on it?"
+   }
+  },
+  {
+   "name": "Work Permit for house helpers",
+   "who": "Women from 23 to 49 years. India is an approved country.",
+   "needs": [
+    "At least 8 years of school, with a certificate",
+    "The Settling-in Programme, if it is your first time as a house helper",
+    "The employer buys your medical and accident insurance [14]"
+   ],
+   "stay": "Look at the dates in your permit. You can renew it until you are 60.",
+   "src": 14,
+   "fit": {
+    "jobs": [
+     "care"
+    ],
+    "offer": true,
+    "age": [
+     23,
+     49
+    ],
+    "check": "This way is for women only."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English",
+   "level": "No level is named, but the interview and the exam are in English",
+   "for": "Nurses and other health workers",
+   "src": 15
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 3,
+   "why": "Registered nurse is on the Shortage Occupation List from January 2027.",
+   "playlist": "care",
+   "src": 16,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Software developer",
+   "need": 3,
+   "why": "Software developer is on the Shortage Occupation List from January 2027.",
+   "playlist": "software",
+   "src": 16
+  },
+  {
+   "name": "IT security specialist",
+   "need": 3,
+   "why": "Security architect and penetration tester are on the Shortage Occupation List from January 2027.",
+   "playlist": "security",
+   "src": 16
+  },
+  {
+   "name": "Specialist for chips",
+   "need": 3,
+   "why": "Chips are one of the seven fields on the Shortage Occupation List from January 2027.",
+   "playlist": "chips",
+   "src": 16
+  },
+  {
+   "name": "Specialist for green energy",
+   "need": 3,
+   "why": "The green economy is one of the seven fields on the Shortage Occupation List from January 2027.",
+   "playlist": "solar",
+   "src": 16,
+   "jobs": [
+    "solar",
+    "wind"
+   ]
+  },
+  {
+   "name": "Building worker",
+   "need": 2,
+   "why": "Building contracts for S$39 to 46 billion a year are expected from 2027 to 2030.",
+   "playlist": "construction",
+   "src": 17
+  },
+  {
+   "name": "Welder",
+   "need": 2,
+   "why": "Welder is on the list of jobs that are open for people from India.",
+   "playlist": "welder",
+   "src": 12
+  },
+  {
+   "name": "Cook and hotel worker",
+   "need": 2,
+   "why": "Cook, hotel cleaner and porter are on the list of jobs that are open for people from India.",
+   "playlist": "cook",
+   "src": 12,
+   "jobs": [
+    "cook",
+    "hotel"
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 18,
+   "text": "Health care: Singapore wants 82,000 health workers by 2030, for example nurses. For this it needs about 6,000 new people a year."
+  },
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 17,
+   "text": "Building: contracts for S$39 to 46 billion a year are expected from 2027 to 2030 (forecast of January 2026)."
+  },
+  {
+   "from": 2031,
+   "to": 2035,
+   "kind": "direction",
+   "src": 19,
+   "text": "In 2035 more than one in four citizens is expected to be 65 or older, after 21.4% in 2026. More care and health work is likely."
+  },
+  {
+   "from": 2031,
+   "to": 2036,
+   "kind": "direction",
+   "src": 20,
+   "text": "The new airport terminal T5 is expected to open in the middle of the 2030s. Until then building work is likely to go on there."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 21,
+   "text": "The new port in Tuas is expected to be ready in the 2040s, with machines that work alone and with AI. People who look after such machines should be needed. In the sources here, the numbers for single jobs end in 2030."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Health workers in 2030: the health ministry says 82,000. An older paper of 2012 says 91,000, about 28,000 of them from abroad.",
+   "src": [
+    18,
+    22
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "warehouse",
+    "farming"
+   ],
+   "text": "In the sources here this job is not on the list for people from India. Look at the official list, because it changes.",
+   "src": 12,
+   "check": true
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Letter of the ministry before you travel (in-principle approval, IPA). It shows your pay and the fee of the agency [24]",
+  "School and training certificates",
+  "Proof of a checking company for your school papers, if the employer needs it. A stamp of a notary is not enough [25]",
+  "Letters about your work",
+  "Building sites: result of the trade test [7]",
+  "Nurses: licence from home, and proof of your work in the last 5 years [5]",
+  "Receipt for every payment to the agency [26]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What does your letter from the ministry say?",
+   "good": "Job, employer, pay and the fee of the agency. Read it before you travel.",
+   "example": "It says that I will work as a welder in a shipyard. My fixed pay and the fee of the agency are in the letter. Both are the same as in my contract."
+  },
+  {
+   "by": "officer",
+   "q": "How much did you pay the agency in Singapore?",
+   "good": "The real sum, with the receipt. The limit is one month of pay for each year of the pass, and two months at most.",
+   "example": "My pass is for two years, so I paid two months of pay. I have a receipt that shows each part. I paid nothing before."
+  },
+  {
+   "by": "employer",
+   "q": "What do you check before you work high above the ground?",
+   "good": "Belt, hooks, scaffold, weather, team. Say when you would not go up.",
+   "example": "I check my belt, the hooks and the scaffold. I tell the team where I work. If something is broken, I do not go up."
+  },
+  {
+   "by": "employer",
+   "q": "Tell me about a program that you built.",
+   "good": "What it does, which part you made, one problem and how you solved it.",
+   "example": "I built a small program for the stock of a shop. The search was slow, so I changed the table in the database. Now an answer takes less than one second."
+  },
+  {
+   "by": "employer",
+   "q": "A patient does not want to take her medicine. What do you do?",
+   "good": "Ask, explain, do not force, write it down, tell the nurse in charge.",
+   "example": "I ask her why and I listen. Then I explain what the medicine is for. If she still says no, I do not force her, and I tell the nurse in charge."
+  },
+  {
+   "by": "employer",
+   "q": "Why do you want to work in Singapore?",
+   "good": "One honest reason about the work, and how long you want to stay.",
+   "example": "I want to work on big ships, and your yard repairs them. I would like to learn your new machines. I plan to stay for the full time of the pass."
+  }
+ ],
+ "life": [
+  "Your passport is yours. The employer may not keep it. [27]",
+  "You have one rest day a week. The limit is 12 hours a day, and 72 hours of extra work a month. [27]",
+  "If you have trouble with pay or hours, call the ministry: 6438 5122. [27]",
+  "S Pass and Work Permit: the employer must buy medical insurance of at least S$60,000 a year. He may not take the cost from you. [28]",
+  "Employment Pass: the employer does not have to buy medical insurance. Ask before you sign. [29]"
+ ],
+ "care": [
+  "An agency in Singapore may take one month of pay for each year of the pass, two months at most [24]. It may not take money before you have the job, and it must have a licence [26].",
+  "The levy and the fee for the pass are paid by the employer, never by you. [24]",
+  "The limits go up again and again. For the S Pass the ministry expects S$4,000 to 4,500 around 2030. [30]",
+  "Use only a registered agent in India. The fee is at most 30,000 rupees plus 18% tax, and you get a receipt. [31]"
+ ],
+ "official": [
+  [
+   "Manpower ministry MOM: passes and permits",
+   "https://www.mom.gov.sg/passes-and-permits/"
+  ],
+  [
+   "Singapore Nursing Board",
+   "https://www.snb.gov.sg/"
+  ],
+  [
+   "Building authority BCA",
+   "https://www1.bca.gov.sg/"
+  ],
+  [
+   "High Commission of India in Singapore",
+   "https://www.hcisingapore.gov.in/"
+  ],
+  [
+   "eMigrate: check your agent",
+   "https://emigrate.gov.in/"
+  ]
+ ],
+ "sources": [
+  [
+   "MOM: extra points for shortage jobs",
+   "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility/compass-c5-skills-bonus-shortage-occupation-list-sol",
+   "20 or 10 extra points"
+  ],
+  [
+   "MOM: Employment Pass in short",
+   "https://www.mom.gov.sg/passes-and-permits/employment-pass/key-facts",
+   "how long the pass counts"
+  ],
+  [
+   "Manpower ministry MOM: Employment Pass",
+   "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+   "pay limits and 40 points"
+  ],
+  [
+   "MOM: S Pass in short",
+   "https://www.mom.gov.sg/passes-and-permits/s-pass/key-facts",
+   "places, levy, length"
+  ],
+  [
+   "Singapore Nursing Board: nurses from abroad",
+   "https://www.snb.gov.sg/for-professionals/becoming-a-nurse-or-midwife/apply-for-registration-enrolment/foreign-trained-nurses-midwives/",
+   "job offer, licence, exam"
+  ],
+  [
+   "MOM: S Pass",
+   "https://www.mom.gov.sg/passes-and-permits/s-pass/eligibility",
+   "pay limits from January 2027"
+  ],
+  [
+   "Building authority BCA: trade test abroad",
+   "https://www1.bca.gov.sg/growth-and-transformation/manpower/built-environment-firms/better-quality-workers/overseas-trade-testing/",
+   "written and practical test"
+  ],
+  [
+   "BCA: new rule for the trade test from 2028",
+   "https://www1.bca.gov.sg/resources/newsroom/-new-pro-enterprise-measures-to-accelerate--built-environment-sector-transformation/",
+   "test within one year for a new permit"
+  ],
+  [
+   "MOM: Work Permit for shipyards",
+   "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/sector-specific-rules/marine-sector-requirements",
+   "rules for shipyards"
+  ],
+  [
+   "MOM: Work Permit in short",
+   "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/key-facts",
+   "up to two years, insurance"
+  ],
+  [
+   "MOM: Work Permit for building sites",
+   "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/sector-specific-rules/construction-sector-requirements",
+   "India approved, age, courses"
+  ],
+  [
+   "MOM: questions about this list (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/nts-ol-faqs.pdf",
+   "new jobs since September 2026"
+  ],
+  [
+   "MOM: list of jobs for India and some other countries",
+   "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/sector-specific-rules/non-traditional-sources-occupation-list",
+   "jobs, pay limit, 8% of the workers"
+  ],
+  [
+   "MOM: Work Permit for house helpers in short",
+   "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/key-facts",
+   "course and insurance"
+  ],
+  [
+   "MOM: who can work as a house helper",
+   "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/eligibility-and-requirements/fdw-eligibility",
+   "women, 23 to 49 years, 8 years school"
+  ],
+  [
+   "Health ministry: English of health workers from abroad",
+   "https://www.moh.gov.sg/newsroom/english-language-proficiency-of-foreign-applicants/",
+   "interview and exam in English"
+  ],
+  [
+   "MOM: Shortage Occupation List from January 2027 (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/compass/sol-guidebook-upcoming.pdf",
+   "seven fields, nurse, software, security"
+  ],
+  [
+   "BCA: building work expected to 2030",
+   "https://www1.bca.gov.sg/resources/newsroom/steady-construction-demand-in-2026-as-singapore-steps-up-support-for-built-environment-firms-through-collaboration-and-innovation/",
+   "forecast of January 2026"
+  ],
+  [
+   "Health ministry: health workers by 2030",
+   "https://www.moh.gov.sg/newsroom/annual-hiring-targets-for-healthcare-workers-to-meet-projected-size-of-82-000-by-2030/",
+   "82,000 people, 6,000 new each year"
+  ],
+  [
+   "Population in Brief 2026 (PDF)",
+   "https://isomer-user-content.by.gov.sg/520/30bb9c45-8428-45cf-b295-d24118fcf6b7/PIB%202026%20Report.pdf",
+   "share of older citizens"
+  ],
+  [
+   "Transport ministry: new airport terminal",
+   "https://www.mot.gov.sg/news-resources/newsroom/enhancing-singapore-s-connectivity-securing-our-future/",
+   "Terminal 5 in the middle of the 2030s"
+  ],
+  [
+   "Transport ministry: new port in Tuas",
+   "https://www.mot.gov.sg/news-resources/newsroom/mot-addendum-to-the-president-s-address/",
+   "ready in the 2040s, with AI"
+  ],
+  [
+   "Population office: paper of 2012",
+   "https://www.population.gov.sg/media-centre/projection-of-foreign-manpower-demand-for-healthcare-sector-construction-workers-and-foreign-domestic-workers/",
+   "older number for 2030"
+  ],
+  [
+   "MOM: fee of the agency",
+   "https://www.mom.gov.sg/faq/employment-agencies/how-will-foreign-workers-know-the-amount-that-they-are-expected-to-pay-the-singapore-ea",
+   "limit, letter with pay and fee"
+  ],
+  [
+   "MOM: proof of school papers (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/faqs-to-apply-for-new-ep-and-s-pass.pdf",
+   "proof from a checking company"
+  ],
+  [
+   "MOM: rules for agencies (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/employment-agencies/guide-on-new-ea-regulatory-framework.pdf",
+   "receipt, money back, licence"
+  ],
+  [
+   "MOM: guide for workers from abroad (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/publications/mw-guides/mw-handy-guide-english.pdf",
+   "passport, rest day, hours, phone number"
+  ],
+  [
+   "MOM: medical insurance",
+   "https://www.mom.gov.sg/passes-and-permits/s-pass/medical-insurance",
+   "S$60,000 a year, paid by the employer"
+  ],
+  [
+   "MOM: answer to parliament on insurance, 2025",
+   "https://www.mom.gov.sg/newsroom/parliament-questions-and-replies/2025/0923-written-answer-to-pq-on-primary-care-plan-and-medical-insurance-for-other-work-pass-holders",
+   "no duty for the Employment Pass"
+  ],
+  [
+   "MOM: rules for workers from abroad, March 2026 (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/press-releases/2026/factsheet-on-foreign-workforce-policies-03032026.pdf",
+   "S Pass limit around 2030"
+  ],
+  [
+   "Government of Goa: fee limit for agents (PDF)",
+   "https://www.goa.gov.in/wp-content/uploads/2024/08/ADVISORY-ON-OVERCHARGING.pdf",
+   "at most 30,000 rupees plus 18% tax"
+  ]
+ ]
+}

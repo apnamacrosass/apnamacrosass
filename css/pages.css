@@ -412,3 +412,9 @@ footer.pfoot .fcopy a { padding: 12px 0; color: inherit; text-decoration: underl
 @media (max-width: 695px) { #wkToday { --room: 685px; } } @media (max-width: 667px) { #exTabs { --room: 94px; } } @media (max-width: 570px) { #pList { --room: 132px; } #shInfo { --room: 43px; } }
 @media (max-width: 535px) { #wkToday { --room: 770px; } } @media (max-width: 410px) { #pList { --room: 178px; } } @media (max-width: 363px) { #exTabs { --room: 144px; } #wkToday { --room: 827px; } }
 @media (max-width: 330px) { #pList { --room: 224px; } #wkToday { --room: 1001px; } #shInfo { --room: 65px; } }
+
+/* Learn: lists of lessons that play one after the other. Jobs: the countries of abroad.html */
+.lists { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 34px; }
+.lists a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; min-height: 66px; padding: 11px 0; align-content: center; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.lists b { font-size: 16.5px; } .lists span { color: var(--mute); font-size: 14.5px; font-variant-numeric: tabular-nums; } .lists small { grid-column: 1 / 3; color: var(--mute); font-size: 14px; } .lists a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.lands { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; } .lands a { display: inline-flex; align-items: center; min-height: 42px; }

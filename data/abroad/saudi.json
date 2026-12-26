@@ -1,0 +1,469 @@
+{
+ "id": "saudi",
+ "name": "Saudi Arabia",
+ "capital": "Riyadh",
+ "currency": "Saudi riyal (SAR)",
+ "line": "In Saudi Arabia the employer must pay for the recruitment and for your permits. Many trade workers need a skill test, and nurses need an exam. Look at the security news first.",
+ "ways": [
+  {
+   "name": "Work visa through an employer",
+   "who": "People with a job offer from a company in Saudi Arabia.",
+   "needs": [
+    "A contract in Arabic and English. The job and the sponsor on the visa must be the same as in the contract",
+    "A check of your papers about training and work before the visa. For people from India this started on 14 January 2025 [1]",
+    "A permit level: high-skilled, skilled or basic. Since 2025 it depends on training, work, skills, pay and age [2]",
+    "The employer pays the recruitment, the residence permit (iqama) and the work permit [3]"
+   ],
+   "stay": "As long as the contract says. If no end date is written, the contract ends with your work permit [4].",
+   "src": 4,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "electrician",
+     "plumber",
+     "welder",
+     "ev",
+     "construction",
+     "nurse",
+     "care",
+     "accounts"
+    ],
+    "offer": true,
+    "note": "Read the security advice of the Indian embassy before you sign."
+   }
+  },
+  {
+   "name": "Trade worker with a skill test",
+   "who": "Electricians, plumbers, welders, car electricians, people who repair air conditioning, and maybe other building trades.",
+   "needs": [
+    "A passed skill test for Saudi Arabia. You take it in India, before the visa",
+    "A job offer and a contract in Arabic and English [5]",
+    "A look at the list of trades. The sources do not agree which trades need the test, see below [6]"
+   ],
+   "stay": "As long as the contract says. If no end date is written, the contract ends with your work permit [4].",
+   "src": 6,
+   "fit": {
+    "jobs": [
+     "electrician",
+     "plumber",
+     "welder",
+     "ev",
+     "construction"
+    ],
+    "test": true,
+    "offer": true,
+    "check": "Ask NSDC if your trade needs the test now.",
+    "note": "Read the security advice of the Indian embassy before you sign."
+   }
+  },
+  {
+   "name": "Nurse with the Saudi exam",
+   "who": "Nurses with a nursing degree.",
+   "needs": [
+    "The Saudi nursing exam (SNLE). It is a test on the computer",
+    "The licence. A passed exam is not the licence yet [8]",
+    "A job offer and a contract in Arabic and English [5]"
+   ],
+   "stay": "As long as the contract says. If no end date is written, the contract ends with your work permit [4].",
+   "src": 8,
+   "fit": {
+    "jobs": [
+     "nurse"
+    ],
+    "school": 3,
+    "test": true,
+    "offer": true,
+    "note": "Read the security advice of the Indian embassy before you sign."
+   }
+  },
+  {
+   "name": "Work in a private home",
+   "who": "House helpers and people who care for somebody at home.",
+   "needs": [
+    "The state platform Musaned. It was open for 39 countries and 27 jobs in September 2026",
+    "Women: only the way that India and Saudi Arabia have agreed for house work [5]",
+    "Women with an ECR passport: an age of 30 years or more [10], and a state agency in India [11]"
+   ],
+   "stay": "Look at the dates in your contract and in the permit.",
+   "src": 11,
+   "fit": {
+    "jobs": [
+     "care"
+    ],
+    "offer": true,
+    "check": "Ask the Protector of Emigrants and the Indian embassy first.",
+    "note": "Read the security advice of the Indian embassy before you sign."
+   }
+  },
+  {
+   "name": "Premium Residency (no sponsor)",
+   "who": "People with a special talent, for example in health or science, and top managers.",
+   "needs": [
+    "High pay and special experience. The source here is from January 2024, so ask for the limits of today",
+    "A fee to the state"
+   ],
+   "stay": "5 years for special talent (rule of 2024).",
+   "src": 12,
+   "fit": {
+    "jobs": []
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English and Arabic",
+   "level": "The contract is in both languages",
+   "for": "Let somebody explain it to you before you sign",
+   "src": 4
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse and health worker",
+   "need": 2,
+   "why": "A report of 2023 says that 175,000 more doctors, nurses and other health workers are needed by 2030.",
+   "playlist": "care",
+   "src": 13,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Building worker",
+   "need": 2,
+   "why": "At least eight new stadiums are planned for the football World Cup 2034.",
+   "playlist": "construction",
+   "src": 14
+  },
+  {
+   "name": "Hotel worker",
+   "need": 2,
+   "why": "New hotel rooms are planned for the football World Cup 2034.",
+   "playlist": "hotel",
+   "src": 15,
+   "jobs": [
+    "hotel",
+    "cook"
+   ]
+  },
+  {
+   "name": "Electrician, plumber and welder",
+   "need": 1,
+   "why": "These trades are tested in India for jobs in Saudi Arabia.",
+   "playlist": "electrician",
+   "src": 5,
+   "jobs": [
+    "electrician",
+    "plumber",
+    "welder"
+   ]
+  },
+  {
+   "name": "Car electrician",
+   "need": 1,
+   "why": "This trade is tested in India for jobs in Saudi Arabia.",
+   "playlist": "ev",
+   "src": 5
+  },
+  {
+   "name": "Helper in a private home",
+   "need": 1,
+   "why": "The state platform for house work was open for 27 jobs and 39 countries in September 2026.",
+   "playlist": "care",
+   "src": 11,
+   "jobs": [
+    "care"
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 16,
+   "text": "About 650,000 more workers could be needed by 2030, if computers and AI do not take over a part of the work. This is a study, not a number of the state."
+  },
+  {
+   "from": 2027,
+   "to": 2030,
+   "kind": "number",
+   "est": true,
+   "src": 13,
+   "text": "Health care: 175,000 more doctors, nurses and other health workers could be needed by 2030 (report of 2023)."
+  },
+  {
+   "from": 2027,
+   "to": 2034,
+   "kind": "direction",
+   "src": 15,
+   "text": "New stadiums, hotel rooms and transport links are planned for the football World Cup 2034. Building work is expected to grow until then."
+  },
+  {
+   "from": 2035,
+   "to": 2040,
+   "kind": "direction",
+   "src": 17,
+   "text": "A paper of the central bank says that in 2050 one in four of 40 million people will be 60 or older. More care and health work is likely. In the sources here, the numbers for single jobs end in 2030."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Which trades need the skill test: Arab News names five trades for the start: plumber, electrician, welder, air conditioning and car electrician. A notice of NSDC names 23 jobs in four steps, for example bricklayer, carpenter and painter. Ask NSDC for the list of today.",
+   "src": [
+    5,
+    18
+   ]
+  },
+  {
+   "text": "The fee of an agent in India: the page of the embassy still names an old limit. It is 45 days of pay, at most 20,000 rupees. The Government of Goa (2024) names 30,000 rupees plus 18% tax.",
+   "src": [
+    4,
+    19
+   ]
+  },
+  {
+   "text": "How many accountants must be Saudi people: one source says 40% now and 70% later, another says 50% from 27 October 2026.",
+   "src": [
+    20,
+    21
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "accounts"
+   ],
+   "text": "Firms with five or more accountants must fill a part of these jobs with Saudi people. The sources say 40% or 50%. The share goes up. Ask the employer first.",
+   "src": 20,
+   "check": true
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Work contract in Arabic and English [5]",
+  "Visa for work, with the right job and the name of your sponsor [5]",
+  "Certificates of your training and work, checked before the visa [1]",
+  "Trades: the result of the skill test [7]",
+  "Nurses: the result of the SNLE exam [9]",
+  "With an ECR passport: emigration clearance through eMigrate, and the insurance PBBY [23]",
+  "Stamps on papers only from the official Indian centres in Saudi Arabia. There are false stamps [24]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What does your contract say about your job and your sponsor?",
+   "good": "Job, company, town, hours and pay. The job and the sponsor must be the same on the visa.",
+   "example": "The contract says plumber, and the company is in Dammam. The visa has the same job and the same company. I have a copy of both papers with me."
+  },
+  {
+   "by": "officer",
+   "q": "Is your agent registered?",
+   "good": "Give his name and his number. Show that you looked him up in eMigrate.",
+   "example": "Yes. The agent is in Chennai, and this is his number in eMigrate. I paid the fee through my bank, and I have the receipt."
+  },
+  {
+   "by": "officer",
+   "q": "Whom do you call when you have trouble with your employer?",
+   "good": "The help line 19911 and the Indian embassy.",
+   "example": "First I talk to my boss and write down what happened. If this does not help, I call 19911. I also have the number of the Indian embassy in my phone."
+  },
+  {
+   "by": "employer",
+   "q": "How do you join two water pipes?",
+   "good": "Step by step, with the test at the end.",
+   "example": "I cut the pipe straight and clean the ends. Then I join them and wait until the joint is hard. After that I test it with water."
+  },
+  {
+   "by": "employer",
+   "q": "You will live with people from many countries. How do you do that?",
+   "good": "Give a real case. Show that you keep to rules and speak early about a problem.",
+   "example": "I lived with five men in a house for workers in Mumbai. We had a plan for cooking and cleaning. When there was a problem, we talked about it on the same day."
+  },
+  {
+   "by": "employer",
+   "q": "How long do you want to stay?",
+   "good": "The truth. It should fit the contract.",
+   "example": "My contract is for two years, and I want to finish it. After that I would like to talk about a second contract. My family knows this plan."
+  }
+ ],
+ "life": [
+  "The limit is 8 hours a day and 48 hours a week. In Ramadan it is 6 hours a day and 36 a week. Ask if this counts for you. [25]",
+  "The trial time must be in the contract. It is 180 days at most. [25]",
+  "You get at least 21 days of paid holiday a year, and 30 days after 5 years with the same employer. [25]",
+  "When your job ends, you get half a month of pay for each of the first 5 years. [25]",
+  "The employer pays your way home at the end. You pay it yourself if you are not fit for the work or leave without a good reason. [26]"
+ ],
+ "care": [
+  "Security: in October 2026 rockets and drones hit Saudi Arabia, also the airport of Riyadh, and a man from India was killed. [27] The embassy said: stay inside during an attack. [28] Read its newest advice before you sign and before you fly.",
+  "There is no \"free visa\". With a visit visa you may not work. You can be locked up, fined and sent home. [5]",
+  "Use only a registered agent and look him up in eMigrate. [23] The employer must pay for the recruitment and the permits. [3]",
+  "Human Rights Watch says that workers on sites for the World Cup 2034 are not protected well enough (December 2026). Ask about safety, hours and heat. [16]"
+ ],
+ "official": [
+  [
+   "Embassy of India in Riyadh",
+   "https://www.eoiriyadh.gov.in/"
+  ],
+  [
+   "Consulate General of India in Jeddah",
+   "https://cgijeddah.gov.in/"
+  ],
+  [
+   "Labour ministry HRSD",
+   "https://www.hrsd.gov.sa/en"
+  ],
+  [
+   "Labour ministry HRSD: learn your rights",
+   "https://laboreducation.hrsd.gov.sa/en"
+  ],
+  [
+   "eMigrate: check your agent",
+   "https://emigrate.gov.in/"
+  ]
+ ],
+ "sources": [
+  [
+   "Business Today: check of papers since January 2025",
+   "https://www.businesstoday.in/nri/visa/story/saudi-arabia-work-visa-indians-must-complete-this-crucial-step-starting-january-14-heres-what-changed-460652-2025-01-13",
+   "newspaper: papers are checked before the visa"
+  ],
+  [
+   "Arab News: work permits by skill, 2025",
+   "https://www.arabnews.com/node/2607118",
+   "newspaper: high-skilled, skilled, basic"
+  ],
+  [
+   "Labour ministry HRSD: costs for the employer (article 40)",
+   "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434-0",
+   "recruitment, residence and work permit"
+  ],
+  [
+   "Labour ministry HRSD: work contract of foreign workers",
+   "https://laboreducation.hrsd.gov.sa/en/labor-education/292",
+   "in writing and with an end date"
+  ],
+  [
+   "Embassy of India in Riyadh: questions about work",
+   "https://www.eoiriyadh.gov.in/page/employment-in-saudi-arabia-faqs/",
+   "registered agents, visa, contract, help line"
+  ],
+  [
+   "Arab News: skill test for workers from India",
+   "https://arabnews.com/node/2223731",
+   "newspaper: trades with a test"
+  ],
+  [
+   "NSDC: skill test for Saudi Arabia",
+   "https://nsdcindia.org/products/skill-verification-programme",
+   "test in India before the visa"
+  ],
+  [
+   "Prometric: questions about the Saudi health exams (PDF)",
+   "https://www.prometric.com/sites/default/files/SCFHS_FAQ.pdf",
+   "a passed exam is not the licence"
+  ],
+  [
+   "Saudi health commission: guide to the nursing exam, 2024 (PDF)",
+   "https://scfhs.org.sa/sites/default/files/2024-10/SNLE%20Applicant%20Guide%202024.pdf",
+   "exam that nurses must pass"
+  ],
+  [
+   "Government of India: women with an ECR passport",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1498192&reg=48&lang=2",
+   "age of 30 years, nurses excepted"
+  ],
+  [
+   "Ministry of External Affairs: answer to parliament, no. 1159",
+   "https://mea.gov.in/lok-sabha.htm?dtl%2F40678%2FQUESTION+NO+1159+FEMALE+WORKERS+WITH+ECR+CATEGORY+PASSPORT=",
+   "women with ECR passport, state agencies only"
+  ],
+  [
+   "Saudi Gazette: platform Musaned, 2026",
+   "https://saudigazette.com.sa/article/664090/saudi-arabia/musaned-broadens-recruitment-reach-to-39-countries-and-27-professions-in-1h-2026",
+   "newspaper: 39 countries and 27 jobs"
+  ],
+  [
+   "Saudi Gazette: Premium Residency, January 2024",
+   "https://saudigazette.com.sa/article/639504/SAUDI-ARABIA/Saudi-Arabia-announces-criteria-for-five-new-premium-residency-categories",
+   "newspaper: special talent, five years"
+  ],
+  [
+   "Al Arabiya: health workers by 2030, report of 2023",
+   "https://english.alarabiya.net/amp/News/saudi-arabia/2023/06/13/Saudi-Arabia-needs-an-extra-175-000-healthcare-workers-by-2030-Report",
+   "news site on a report"
+  ],
+  [
+   "ABC News: plans for the World Cup 2034",
+   "https://abcnews.go.com/Sports/wireStory/saudi-arabia-details-ambitious-2034-world-cup-stadiums-112458162",
+   "new stadiums"
+  ],
+  [
+   "Human Rights Watch: workers and the World Cup, December 2026",
+   "https://www.hrw.org/news/2026/12/17/fifa-lacks-rights-safeguards-for-2034-saudi-world-cup",
+   "protection of workers on building sites"
+  ],
+  [
+   "Geo News: study on workers by 2030",
+   "https://www.geo.tv/latest/641473-uae-saudi-arabia-seek-over-15-million-workers-despite-ai-surge",
+   "news site on a study"
+  ],
+  [
+   "Saudi central bank: paper on older people (PDF)",
+   "https://www.sama.gov.sa/en-US/EconomicResearch/WorkingPapers/population%20aging%20in%20saudi%20arabia.pdf",
+   "share of people over 60 in 2050"
+  ],
+  [
+   "Skill Reporter: notice of NSDC on the skill test",
+   "https://www.skillreporter.com/notices-circulars/nsdc-saudi-arabia-skill-verification-program-eoi/",
+   "23 jobs in four steps"
+  ],
+  [
+   "Government of Goa: fee limit for agents, 2024 (PDF)",
+   "https://www.goa.gov.in/wp-content/uploads/2024/08/ADVISORY-ON-OVERCHARGING.pdf",
+   "at most 30,000 rupees plus 18% tax"
+  ],
+  [
+   "Gulf News: jobs for Saudi people, 2025",
+   "https://gulfnews.com/world/gulf/saudi/saudi-arabia-raises-saudization-rates-across-key-sectors-dentistry-pharmacy-accounting-and-engineering-1.500023438",
+   "newspaper: 40% of accountants, later 70%"
+  ],
+  [
+   "DLA Piper: jobs for Saudi people, 2026",
+   "https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/-saudi-arabia-announces-further-saudisation-increases-for-key-professions",
+   "law firm: 50% of accountants"
+  ],
+  [
+   "Ministry of External Affairs: emigration clearance",
+   "https://www.mea.gov.in/issues-of-intending-emigrants.htm",
+   "ECR passport, eMigrate, insurance"
+  ],
+  [
+   "Embassy of India in Riyadh: false stamps on papers",
+   "https://www.eoiriyadh.gov.in/section/public-advisories/1-public-advisory-on-fake-attestation-of-documents/",
+   "only at the official centres"
+  ],
+  [
+   "Labour ministry HRSD: rights and duties, 2025 (PDF)",
+   "https://www.hrsd.gov.sa/sites/default/files/2025-12/awareness-guide-on-the-rights-and-duties-of-employers-and-workers---1-.pdf",
+   "hours, holiday, trial time, final pay"
+  ],
+  [
+   "Labour ministry HRSD: who pays the way home",
+   "https://laboreducation.hrsd.gov.sa/en/labor-education/293",
+   "cases when the worker pays"
+  ],
+  [
+   "News On AIR: airport of Riyadh hit, October 2026",
+   "https://newsonair.gov.in/riyadh-airport-hit-again-dammam-also-targeted-an-indian-injured-in-saturdays-attack-dies/",
+   "Indian public radio on the attacks"
+  ],
+  [
+   "Embassy of India in Riyadh: advice of 13 October 2026 (PDF)",
+   "https://www.eoiriyadh.gov.in/content/EoI-Riyadh-Advisory-13.10.2026-3.pdf",
+   "stay inside during attacks"
+  ]
+ ]
+}

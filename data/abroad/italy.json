@@ -1,0 +1,480 @@
+{
+ "id": "italy",
+ "name": "Italy",
+ "capital": "Rome",
+ "currency": "Euro (EUR)",
+ "line": "Italy opens a fixed number of places each year for farms, hotels, building and care at home. The employer has to apply for you.",
+ "ways": [
+  {
+   "name": "Work for a season (yearly places)",
+   "who": "People who work for a season on a farm or in hotels and tourism.",
+   "needs": [
+    "An employer in Italy who applies online for your work permit (nulla osta)",
+    "A free place: 89,000 for seasonal work in 2027 and 90,000 in 2028 [1]. India is on the list of partner countries [2]",
+    "The right day: in 2027 the employer can send the form from 12 January for farms and from 9 February for tourism. He can apply until 31 December 2027, as long as places are left",
+    "The employer must confirm the job within 15 days after the message about your visa check. If not, the permit falls away [3]"
+   ],
+   "stay": "For the season. Look at the dates in your contract and in the permit.",
+   "src": 3,
+   "fit": {
+    "jobs": [
+     "farming",
+     "hotel",
+     "cook"
+    ],
+    "offer": true,
+    "luck": true,
+    "until": "2028-12",
+    "note": "The places are fixed until 2028. Nobody knows the numbers for later years yet."
+   }
+  },
+  {
+   "name": "Longer work (yearly places)",
+   "who": "People with a job offer for longer than a season, and helpers for families.",
+   "needs": [
+    "A free place: 76,200 in 2027 and again in 2028. Of these, 14,000 (2027) and 14,200 (2028) are for care at home [1]",
+    "The right field. In 2025 the rules named transport of goods, building, hotels and tourism, for example [5]. Ask which fields are open now",
+    "First the employer asks the job centre if somebody in Italy can do the job",
+    "The right day: in 2027 the employer can send the form from 16 February, and from 18 February for care at home [4]"
+   ],
+   "stay": "Linked to your work contract.",
+   "src": 5,
+   "fit": {
+    "jobs": [
+     "construction",
+     "driver",
+     "hotel",
+     "cook",
+     "electrician",
+     "plumber",
+     "welder",
+     "warehouse",
+     "ev",
+     "care"
+    ],
+    "offer": true,
+    "luck": true,
+    "until": "2028-12",
+    "check": "Ask the employer if your field is open for this way in this year."
+   }
+  },
+  {
+   "name": "EU Blue Card (no yearly limit)",
+   "who": "People with a degree, and people with long experience in their job.",
+   "needs": [
+    "A work contract or a job offer for at least 6 months",
+    "A degree or higher training of at least 3 years, or 5 years of experience. In IT jobs 3 years of experience from the last 7 years are enough",
+    "Pay above a limit. Ask for the number of this year on the official page"
+   ],
+   "stay": "2 years with a contract without an end date. If not, the length of the contract plus 3 months.",
+   "src": 6,
+   "fit": {
+    "jobs": [
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts"
+    ],
+    "school": 3,
+    "alt": 3,
+    "altJobs": [
+     "software",
+     "data",
+     "security",
+     "cloud"
+    ],
+    "offer": true,
+    "note": "Ask the company which language the team speaks."
+   }
+  },
+  {
+   "name": "Course in your country first (article 23, no yearly limit)",
+   "who": "People who finish a job course and an Italian course that the labour ministry has approved.",
+   "needs": [
+    "A place in an approved course. Look on the page of the ministry if one runs in India now",
+    "An employer in Italy who applies for you after the course. He does not have to ask the job centre first",
+    "Your visa application within 6 months after the end of the course"
+   ],
+   "stay": "Linked to your work contract.",
+   "src": 7,
+   "fit": {
+    "jobs": [
+     "construction",
+     "hotel",
+     "cook",
+     "care",
+     "electrician",
+     "plumber",
+     "welder",
+     "farming",
+     "driver",
+     "warehouse"
+    ],
+    "learn": true,
+    "offer": true,
+    "check": "Look on the page of the labour ministry if an approved course runs in India now."
+   }
+  },
+  {
+   "name": "Care workers and nurses (no place from the yearly number)",
+   "who": "Helpers for people over 80, for people with a disability or for children up to 6 years, and nurses.",
+   "needs": [
+    "Care at home: one of 10,000 extra places a year until 2028. An approved agency or an employers' association sends the application",
+    "Nurses: a work contract. Until 31 December 2027 employers may take nurses without the recognition by the health ministry [9]",
+    "Nurses: learn Italian early. The nurses' federation asks for language checks (November 2026) [10]"
+   ],
+   "stay": "Linked to your work contract.",
+   "src": 10,
+   "fit": {
+    "jobs": [
+     "care",
+     "nurse"
+    ],
+    "offer": true,
+    "until": "2028-12",
+    "check": "Nurses: ask the employer which recognition you need after 31 December 2027."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "Italian",
+   "level": "A1 to A2",
+   "for": "Often decides who gets the job in some fields",
+   "src": 11
+  },
+  {
+   "name": "Italian",
+   "level": "The course is part of the way",
+   "for": "Course in your country first (article 23)",
+   "src": 7
+  }
+ ],
+ "skills": [
+  {
+   "name": "Building worker",
+   "need": 3,
+   "why": "In 2026 more than 60% of the jobs in building were hard to fill, the highest share of all fields.",
+   "playlist": "construction",
+   "src": 12
+  },
+  {
+   "name": "Care helper at home",
+   "need": 2,
+   "why": "14,000 places are for care at home in 2027, and 10,000 more a year are outside this number.",
+   "playlist": "care",
+   "src": 0,
+   "jobs": [
+    "care"
+   ]
+  },
+  {
+   "name": "Nurse",
+   "need": 2,
+   "why": "Until 31 December 2027 employers may take nurses from abroad without the recognition by the health ministry.",
+   "playlist": "care",
+   "src": 8,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Hotel and kitchen worker",
+   "need": 2,
+   "why": "Trade and tourism could take almost 143,000 workers from abroad from 2025 to 2029, the most of all fields.",
+   "playlist": "hotel",
+   "src": 13,
+   "jobs": [
+    "hotel",
+    "cook"
+   ]
+  },
+  {
+   "name": "Farm worker",
+   "need": 2,
+   "why": "Farms are one of the fields where many of the planned workers come from abroad (March 2026).",
+   "playlist": "farming",
+   "src": 14
+  },
+  {
+   "name": "Metal worker and welder",
+   "need": 2,
+   "why": "Metal work is one of the fields where many of the planned workers come from abroad (March 2026).",
+   "playlist": "welder",
+   "src": 14
+  },
+  {
+   "name": "Warehouse worker",
+   "need": 2,
+   "why": "Transport and storage of goods is one of the fields where many of the planned workers come from abroad (March 2026).",
+   "playlist": "warehouse",
+   "src": 14
+  },
+  {
+   "name": "IT specialist",
+   "need": 1,
+   "why": "For the EU Blue Card 3 years of work in IT can count in place of a degree.",
+   "playlist": "software",
+   "src": 6,
+   "jobs": [
+    "software",
+    "data",
+    "security",
+    "cloud"
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2028,
+   "kind": "number",
+   "src": 0,
+   "text": "The state opens 165,850 places in 2027 and 166,850 in 2028. Of these, 89,000 and 90,000 are for seasonal work on farms and in hotels."
+  },
+  {
+   "from": 2027,
+   "to": 2029,
+   "kind": "number",
+   "est": true,
+   "src": 13,
+   "text": "From 2025 to 2029 about 635,000 workers from abroad could be needed, almost 143,000 of them in trade, hotels and tourism."
+  },
+  {
+   "from": 2030,
+   "to": 2035,
+   "kind": "direction",
+   "src": 15,
+   "text": "Open jobs are expected in all large job groups until 2035, because older people stop working. Work in health and care is expected to grow."
+  },
+  {
+   "from": 2030,
+   "to": 2040,
+   "kind": "number",
+   "est": true,
+   "src": 16,
+   "text": "By 2040 Italy could have about 5 million fewer people of working age, says the Bank of Italy (2025). The European forecast by job ends in 2035 [16]."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 17,
+   "text": "The share of people from 15 to 64 years is expected to fall from 63.4% in 2025 to 55.3% in 2050."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Workers from abroad that Italy needs from 2025 to 2029: the full report says about 635,000. A press release on the same forecast says about 617,000.",
+   "src": [
+    13,
+    18
+   ]
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Work permit (nulla osta) from your employer. You need its number and its date for the visa appointment [20]",
+  "Work contract or job offer in writing",
+  "Certificates of your training or degree, and letters about your work",
+  "For the course way: the paper that shows the end of the approved course [8]",
+  "After you arrive: contract of stay, signed online by you and the employer within 15 days [3]",
+  "After you arrive: request for the permit to stay, tax number and health card [21]"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "Who is your employer, and what will you do there?",
+   "good": "Name, town, work and dates. They must be the same as in the work permit.",
+   "example": "I will pick fruit on a farm near Verona from April to September. The name of the farm is in the permit. Here are the number and the date."
+  },
+  {
+   "by": "officer",
+   "q": "How did you find this job?",
+   "good": "The real way, with names and messages. Say it when an agent helped you, and show his registration.",
+   "example": "My cousin works on the same farm. He gave my papers to the owner, and we talked by video. I did not pay anybody for the job."
+  },
+  {
+   "by": "officer",
+   "q": "What will you do when the season ends?",
+   "good": "The truth. A permit for a season has an end date, and you have to keep to it.",
+   "example": "My permit is for this season only. After it I go home to Punjab and work on the farm of my family. The owner can apply for me again next year."
+  },
+  {
+   "by": "employer",
+   "q": "Do you speak Italian?",
+   "good": "Say what you can do today and how you learn. Then say one sentence in Italian.",
+   "example": "I am at level A1 now, and I learn one hour each day. I know the words for tools and for safety. Buongiorno, cerco lavoro e imparo l'italiano."
+  },
+  {
+   "by": "employer",
+   "q": "What can you do alone on a building site?",
+   "good": "Two or three tasks that you can do well, and one thing that you still have to learn.",
+   "example": "I can build a straight wall, mix mortar and read a simple plan. I worked on building sites in Kochi for three years. I do not know your machines yet, so please show me."
+  },
+  {
+   "by": "employer",
+   "q": "The old lady you care for falls down. What do you do?",
+   "good": "Stay calm, look, call for help, tell the family. Never hide it.",
+   "example": "I stay with her and do not pull her up at once. I ask where it hurts and call for help. Then I call the family and write down what happened."
+  }
+ ],
+ "life": [
+  "Within 15 days after you arrive, you and your employer sign the contract of stay online. Then you ask for the permit to stay. [3]",
+  "The handbook of 2019 says: ask for the permit to stay within 8 working days after you arrive. [21]",
+  "Get your tax number (codice fiscale) and put your name down at the public health service. Then you get a health card. [21]",
+  "If your permit is for 1 year or more, you sign an agreement with the state about your first years in Italy. [21]",
+  "The handbook is free, in English, Hindi and Punjabi. Read it before you go. [21]"
+ ],
+ "care": [
+  "The employer applies for the work permit, not you. Nobody can sell you a place from the yearly number. [3]",
+  "False data for a visa appointment can shut you out of the appointments for 3 months. [20]",
+  "In December 2026 an Indian embassy in Europe warned of agents who promise jobs and visas and take the money. Keep your passport with you. [22] The Indian consulate in Milan warns of false phone calls. [23]",
+  "Use only a registered agent in India. The fee is at most 30,000 rupees plus 18% tax, and you get a receipt. [24]"
+ ],
+ "official": [
+  [
+   "Embassy of Italy in New Delhi",
+   "https://ambnewdelhi.esteri.it/en/"
+  ],
+  [
+   "Interior ministry: places and dates (Italian)",
+   "https://www.interno.gov.it/it/notizie/decreto-flussi-2027-dal-23-ottobre-precompilazione-domande"
+  ],
+  [
+   "Labour ministry: approved courses abroad (Italian)",
+   "https://www.lavoro.gov.it/temi-e-priorita/immigrazione/focus-on/ingresso-e-soggiorno-per-lavoro-in-italia/pagine/formazione-all-estero"
+  ],
+  [
+   "Embassy of India in Rome",
+   "https://indianembassyrome.gov.in/"
+  ]
+ ],
+ "sources": [
+  [
+   "Interior ministry: places 2026 to 2028 (Italian)",
+   "https://www.interno.gov.it/it/notizie/decreto-flussi-2026-2028-previste-497550-quote-tre-anni-precompilazione-domande-dal-23-ottobre",
+   "497,550 places in three years"
+  ],
+  [
+   "Certifico: decree of 2 October 2025 (Italian)",
+   "https://www.certifico.com/news/dpcm-2-ottobre-2025",
+   "list of partner countries with India"
+  ],
+  [
+   "Interior ministry: rules for 2027, October 2026 (PDF, Italian)",
+   "https://www.interno.gov.it/sites/default/files/2026-10/prot._7185_circolare_congiunta_ingresso_flussi_anno_2027.pdf",
+   "employer confirms; contract of stay online"
+  ],
+  [
+   "Interior ministry: places and dates for 2027 (Italian)",
+   "https://www.interno.gov.it/it/notizie/decreto-flussi-2027-dal-23-ottobre-precompilazione-domande",
+   "first days for applications in 2027"
+  ],
+  [
+   "Interior ministry: rules for 2025 (PDF, Italian)",
+   "https://www.interno.gov.it/sites/default/files/2024-10/CIRCOLARE%20FLUSSI%202025.pdf",
+   "fields for longer work in 2025"
+  ],
+  [
+   "Labour ministry: rules 2026 to 2028 (PDF, Italian)",
+   "https://www.lavoro.gov.it/sites/default/files/documenti-e-norme/normativa/Circolare%20DPCM%20Flussi%202026-2028_signed.pdf",
+   "employer asks the job centre first"
+  ],
+  [
+   "EU immigration portal: Blue Card in Italy",
+   "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-italy_en",
+   "degree or experience, contract, length"
+  ],
+  [
+   "Labour ministry: training abroad (Italian)",
+   "https://www.lavoro.gov.it/temi-e-priorita/immigrazione/focus-on/ingresso-e-soggiorno-per-lavoro-in-italia/pagine/formazione-all-estero",
+   "approved courses, no yearly limit"
+  ],
+  [
+   "Assolombarda: nurses from abroad (Italian)",
+   "https://www.assolombarda.it/servizi/lavoro-e-previdenza/progetto-stranieri/sezioni/casi-particolari-art-27/infermieri-professionali",
+   "employers' group: exception until the end of 2027"
+  ],
+  [
+   "Quotidiano Sanita: nurses' federation, November 2026 (Italian)",
+   "https://www.quotidianosanita.it/lavoro-e-professioni/infermieri-dallestero-in-deroga-fnopi-servono-elenchi-speciali-per-garantire-competenze-e-unassistenza-di-qualita/",
+   "wants checks of training and language"
+  ],
+  [
+   "Integration portal: care at home outside the limit (Italian)",
+   "https://integrazionemigranti.gov.it/it-it/Ricerca-news/Dettaglio-news/id/4567/Badanti-e-baby-sitter-fuori-quota-nuovi-moduli-per-le-domande",
+   "10,000 places a year until 2028"
+  ],
+  [
+   "ILO: work from India in Italy, July 2026 (PDF)",
+   "https://www.ilo.org/sites/default/files/2026-07/India-Italy%20Annex%20.pdf",
+   "fields of work; Italian A1 and A2"
+  ],
+  [
+   "CNEL and Unioncamere: jobs hard to fill, July 2026 (Italian)",
+   "https://www.unioncamere.gov.it/sites/default/files/articoli/2026-07/CS%20CNEL_UNIONCAMERE%2030lug2026.docx",
+   "building has the highest share"
+  ],
+  [
+   "Excelsior: workers needed 2025 to 2029 (PDF, Italian)",
+   "https://excelsior.unioncamere.net/sites/default/files/pubblicazioni/2025/report_previsivo_2025-29_agg.pdf",
+   "workers from abroad, by field"
+  ],
+  [
+   "Labour ministry: planned jobs, March 2026 (Italian)",
+   "https://lavoro.gov.it/pn-giovani-donne-lavoro/comunicazione/notizie/bollettino-excelsior-marzo",
+   "fields with many workers from abroad"
+  ],
+  [
+   "Cedefop: skills forecast for Italy to 2035 (PDF)",
+   "https://www.cedefop.europa.eu/files/skills_forecast_-_italy_2025.pdf",
+   "open jobs because older people stop working"
+  ],
+  [
+   "Avvenire: speech of the Bank of Italy, 2025 (Italian)",
+   "https://www.avvenire.it/economia/pagine/panetta-bankitalia-italia-invecchia",
+   "newspaper: people of working age by 2040"
+  ],
+  [
+   "Istat: population forecast, 2026 (PDF, Italian)",
+   "https://www.istat.it/wp-content/uploads/2026/08/Previsioni-popolazione-residente-famiglie-forze-lavoro.pdf",
+   "share of people from 15 to 64"
+  ],
+  [
+   "Unioncamere: press release on 2025 to 2029 (Italian)",
+   "https://www.unioncamere.gov.it/comunicazione/comunicati-stampa/unioncamere-giovani-carta-vincente-vincere-le-sfide-di-oggi",
+   "617,000 workers from abroad"
+  ],
+  [
+   "Embassy of Italy in New Delhi: work visa appointments",
+   "https://ambnewdelhi.esteri.it/en/news/dall_ambasciata/2024/09/important-information-concerning-employment-visa-applications/",
+   "number and date of the work permit"
+  ],
+  [
+   "ILO: handbook for Indian workers in Italy, 2019",
+   "https://www.ilo.org/publications/handbook-integration-indians-italy",
+   "first steps, in English, Hindi, Punjabi"
+  ],
+  [
+   "Business Today: warning about job agents, December 2026",
+   "https://www.businesstoday.in/nri/story/schengen-visa-scam-indian-embassy-warns-of-fake-agents-promising-jobs-in-europe-572777-2026-12-12",
+   "Indian embassy in Budapest on false agents"
+  ],
+  [
+   "Consulate General of India in Milan: false phone calls",
+   "https://cgimilan.gov.in/section/public-advisories/advisory-on-fake-telephone-calls",
+   "ignore such calls and report them"
+  ],
+  [
+   "Government of Goa: fee limit for agents (PDF)",
+   "https://www.goa.gov.in/wp-content/uploads/2024/08/ADVISORY-ON-OVERCHARGING.pdf",
+   "at most 30,000 rupees plus 18% tax"
+  ]
+ ]
+}

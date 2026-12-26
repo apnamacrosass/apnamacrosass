@@ -1,0 +1,437 @@
+{
+ "id": "canada",
+ "name": "Canada",
+ "capital": "Ottawa",
+ "currency": "Canadian dollar (CAD)",
+ "line": "Canada picks people by points, experience and language. In 2026 it invites groups such as health, trades, science and technology, education and French speakers.",
+ "ways": [
+  {
+   "name": "Express Entry: Federal Skilled Worker",
+   "who": "People with skilled work experience and good English or French.",
+   "needs": [
+    "Skilled work experience and a check of your school papers [1]",
+    "English or French at CLB 7 in reading, writing, listening and speaking [2]",
+    "Enough points in the pool, then an invitation"
+   ],
+   "stay": "You live there for good: permanent residence.",
+   "src": 0,
+   "fit": {
+    "jobs": [
+     "nurse",
+     "software",
+     "data",
+     "security",
+     "cloud",
+     "robotics",
+     "chips",
+     "solar",
+     "wind",
+     "accounts",
+     "electrician",
+     "plumber",
+     "welder",
+     "construction",
+     "cook"
+    ],
+    "school": 2,
+    "years": 1,
+    "lang": [
+     [
+      "en",
+      "B2"
+     ]
+    ],
+    "luck": true,
+    "note": "CLB 7 is about level B2. Health, trades and technology are groups that got invitations in 2026. Nurses and many trades also need a licence from the province."
+   }
+  },
+  {
+   "name": "Express Entry: Federal Skilled Trades",
+   "who": "Trade workers, for example electricians, plumbers, welders, builders and cooks.",
+   "needs": [
+    "2 years of work in the trade in the last 5 years",
+    "CLB 5 for speaking and listening, CLB 4 for reading and writing [2]",
+    "A job offer for at least 1 year, or a certificate of qualification from a province or territory"
+   ],
+   "stay": "You live there for good: permanent residence.",
+   "src": 0,
+   "fit": {
+    "jobs": [
+     "electrician",
+     "plumber",
+     "welder",
+     "construction",
+     "cook"
+    ],
+    "years": 2,
+    "lang": [
+     [
+      "en",
+      "B1"
+     ]
+    ],
+    "offer": true,
+    "note": "No school paper is needed for this programme. A certificate of qualification can take the place of the job offer."
+   }
+  },
+  {
+   "name": "Invitations for groups",
+   "who": "People in the Express Entry pool who worked in a group that Canada picks: health and social services, trades, science and technology, education, transport, French.",
+   "needs": [
+    "You are in the pool through one of the two programmes above",
+    "1 year of work in one job of the group in the last 3 years",
+    "Your job is on the list of the group. Look it up"
+   ],
+   "stay": "You live there for good: permanent residence.",
+   "src": 2,
+   "fit": {
+    "jobs": []
+   }
+  },
+  {
+   "name": "Nominated by a province",
+   "who": "People whom a province picks for its own needs. Some streams are open to every skill level.",
+   "needs": [
+    "A stream of the province that fits your job",
+    "Often a job offer from that province",
+    "Medical check and police check"
+   ],
+   "stay": "Permanent residence after the province and Canada both say yes.",
+   "src": 3,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "care"
+    ],
+    "check": "Each province has its own list and rules. Look for your job on its page.",
+    "offer": true
+   }
+  },
+  {
+   "name": "Work permit through an employer",
+   "who": "People with a job offer from an employer who got a labour market check (LMIA).",
+   "needs": [
+    "A job offer and a contract",
+    "The employer asks for the check and pays its fee [16]",
+    "The place must be open: low-wage jobs in cities with 6% unemployment or more are refused, but not farm work, building, food factories and hospitals [5]"
+   ],
+   "stay": "For a limited time. Check your permit.",
+   "src": 4,
+   "fit": {
+    "jobs": "*",
+    "not": [
+     "care"
+    ],
+    "offer": true,
+    "check": "The employer needs a positive labour market check first. Ask for its number.",
+    "note": "Low-wage jobs are refused in cities with high unemployment. The list changes every 3 months."
+   }
+  }
+ ],
+ "language": [
+  {
+   "name": "English or French",
+   "level": "CLB 7 in all four parts",
+   "for": "Federal Skilled Worker",
+   "src": 1
+  },
+  {
+   "name": "English or French",
+   "level": "CLB 5 speaking and listening, CLB 4 reading and writing",
+   "for": "Federal Skilled Trades",
+   "src": 1
+  }
+ ],
+ "skills": [
+  {
+   "name": "Nurse",
+   "need": 3,
+   "why": "The government sees a strong risk of shortage: 179,800 job openings and 159,500 job seekers from 2024 to 2033.",
+   "playlist": "care",
+   "src": 7,
+   "jobs": [
+    "nurse"
+   ]
+  },
+  {
+   "name": "Truck driver",
+   "need": 3,
+   "why": "148,900 job openings and 139,400 job seekers from 2024 to 2033. The job is on the list with a shortage risk.",
+   "playlist": "driver",
+   "src": 9
+  },
+  {
+   "name": "Electrician",
+   "need": 3,
+   "why": "56,300 job openings and 55,800 job seekers from 2024 to 2033. The job is on the list with a shortage risk.",
+   "playlist": "electrician",
+   "src": 8
+  },
+  {
+   "name": "Plumber",
+   "need": 3,
+   "why": "Plumbers are on the government list with a shortage risk for 2024 to 2033.",
+   "playlist": "plumber",
+   "src": 6
+  },
+  {
+   "name": "Building worker",
+   "need": 3,
+   "why": "Building firms have to hire 306,200 people in the outlook for 2026 to 2035; up to 34,300 could be missing.",
+   "playlist": "construction",
+   "src": 10
+  },
+  {
+   "name": "Cook",
+   "need": 2,
+   "why": "A moderate risk of shortage: 41,100 job openings and 40,200 job seekers from 2024 to 2033.",
+   "playlist": "cook",
+   "src": 6
+  },
+  {
+   "name": "Software and technology",
+   "need": 2,
+   "why": "Science and technology jobs are one of the groups that get invitations in 2026.",
+   "playlist": "software",
+   "src": 2
+  },
+  {
+   "name": "Farm worker",
+   "need": 2,
+   "why": "Farm work is exempt from the stop for low-wage permits.",
+   "playlist": "farming",
+   "src": 4
+  }
+ ],
+ "demand": [
+  {
+   "from": 2027,
+   "to": 2029,
+   "kind": "number",
+   "src": 5,
+   "text": "Canada plans 380,000 new permanent residents a year, 64% of them for work. For 2027 it plans 220,000 temporary workers."
+  },
+  {
+   "from": 2027,
+   "to": 2033,
+   "kind": "number",
+   "est": true,
+   "src": 6,
+   "text": "8.1 million jobs open up from 2024 to 2033. About two of three open because somebody retires or leaves."
+  },
+  {
+   "from": 2027,
+   "to": 2033,
+   "kind": "number",
+   "est": true,
+   "src": 7,
+   "text": "Nurses: 179,800 job openings and 159,500 job seekers from 2024 to 2033."
+  },
+  {
+   "from": 2027,
+   "to": 2035,
+   "kind": "number",
+   "est": true,
+   "src": 10,
+   "text": "Building firms have to hire 306,200 people in the outlook for 2026 to 2035. Up to 34,300 could be missing."
+  },
+  {
+   "from": 2034,
+   "to": 2040,
+   "kind": "direction",
+   "src": 12,
+   "text": "The workforce is expected to get older, so many jobs are expected to open because people retire."
+  },
+  {
+   "from": 2036,
+   "to": 2040,
+   "kind": "direction",
+   "src": 16,
+   "text": "No office of this country that we read gives a number for these years. In all OECD countries together the need for care workers for old people is expected to grow strongly until 2040."
+  }
+ ],
+ "differ": [
+  {
+   "text": "Building workers: BuildForce counted up to 108,300 missing people in its outlook of 2025, and 34,300 in the outlook of July 2026. The newer number is on this page.",
+   "src": [
+    11,
+    10
+   ]
+  }
+ ],
+ "closed": [
+  {
+   "jobs": [
+    "care"
+   ],
+   "text": "Home care workers: the pilot programmes take no new applications from 2026 to 2030.",
+   "src": 13
+  }
+ ],
+ "papers": [
+  "Passport",
+  "Language test, not older than 2 years [2]",
+  "Check of your school papers (ECA) for the Federal Skilled Worker programme",
+  "Letters from employers with dates, hours and tasks",
+  "Job offer and number of the labour market check, if you come through an employer",
+  "Police certificates",
+  "Medical check",
+  "Bank letters, if you must show savings"
+ ],
+ "questions": [
+  {
+   "by": "officer",
+   "q": "What work did you do in the last three years?",
+   "good": "Job title, company, dates, hours and tasks. They must match your letters and your online profile.",
+   "example": "From May 2023 I worked as a cook in a hotel, 44 hours a week. I made the main dishes and trained two helpers."
+  },
+  {
+   "by": "officer",
+   "q": "Why did you choose this province?",
+   "good": "Work in your job, people you know, the cost of a home, the weather. It shows that you plan to stay.",
+   "example": "There are many jobs for electricians there. My cousin lives in Regina, and a flat costs less than in Toronto."
+  },
+  {
+   "by": "officer",
+   "q": "Who helped you with your application?",
+   "good": "The name. If you paid somebody, it must be a licensed consultant or a lawyer.",
+   "example": "I did it with my sister. We paid nobody."
+  },
+  {
+   "by": "officer",
+   "q": "How much money do you bring and where does it come from?",
+   "good": "The sum, the bank, who saved it. The bank letter must show the same.",
+   "example": "I saved it from my pay in four years. Here are the letters from my bank for the last six months."
+  },
+  {
+   "by": "employer",
+   "q": "How do you work safely outside when it is very cold?",
+   "good": "Warm layers, breaks, a look at the ice, and somebody knows where you are. Say honestly if it is new for you.",
+   "example": "I have not worked in snow yet. I would ask for the rules on the first day, wear layers and take the breaks."
+  },
+  {
+   "by": "employer",
+   "q": "Do you have a licence for your job here?",
+   "good": "You know if your job needs a licence of the province, and you know your next step.",
+   "example": "Not yet. I asked the office of the province. I can start as a helper and take the exam after my hours are checked."
+  }
+ ],
+ "life": [
+  "Ask for your Social Insurance Number at once. You cannot work without it. [15]",
+  "It can take 3 months until the health card counts. Buy insurance for this time. [15]",
+  "Driving licences come from the province or territory. Ask how long you may use yours. [15]",
+  "Help for newcomers is free: jobs, school, forms, language. [15]",
+  "Winters are long in most places. Plan money for warm clothes and boots."
+ ],
+ "care": [
+  "Nobody can promise you a job or a visa for Canada. [16]",
+  "The employer pays for the labour market check, not you. [16]",
+  "Only licensed consultants and lawyers may take money for help with your application. [16]",
+  "The programmes for home care workers are closed to new people. [14]"
+ ],
+ "official": [
+  [
+   "Canada.ca: Express Entry",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html"
+  ],
+  [
+   "Canada.ca: provincial nominees",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html"
+  ],
+  [
+   "Canada.ca: protect yourself from fraud",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/internet-email-telephone.html"
+  ],
+  [
+   "Canada.ca: before you apply from India",
+   "https://canada.ca/en/immigration-refugees-citizenship/campaigns/before-apply-india.html"
+  ]
+ ],
+ "sources": [
+  [
+   "Canada.ca: Express Entry, who can apply",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html",
+   "rules of the three programmes"
+  ],
+  [
+   "Canada.ca: language tests",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
+   "CLB levels; test younger than two years"
+  ],
+  [
+   "Canada.ca: invitations by group",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html",
+   "groups of 2026; one year of work"
+  ],
+  [
+   "Canada.ca: provincial nominees",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html",
+   "provinces choose people for their needs"
+  ],
+  [
+   "Canada.ca: when a labour market check is refused",
+   "https://www.canada.ca/en/employment-social-development/services/foreign-workers/refusal.html",
+   "6% unemployment rule and the exceptions"
+  ],
+  [
+   "Canada.ca: immigration plan 2027 to 2029",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels/supplementary-immigration-levels-2027-2029.html",
+   "380,000 permanent residents a year"
+  ],
+  [
+   "Canada: job outlook 2024 to 2033, summary",
+   "https://occupations.esdc.gc.ca/sppc-cops/l.3bd.2t.1ilshtml@-eng.jsp?lid=107&fid=64&lang=en",
+   "8.1 million openings; jobs with a shortage risk"
+  ],
+  [
+   "Canada: job outlook for nurses",
+   "https://occupations.esdc.gc.ca/sppc-cops/occupationsummarydetail.jsp?tid=150&amp=&lang=eng",
+   "strong risk of shortage"
+  ],
+  [
+   "Canada: job outlook for electricians",
+   "https://occupations.esdc.gc.ca/sppc-cops/occupationsummarydetail.jsp?lang=eng&amp=&tid=349",
+   "56,300 openings, 55,800 job seekers"
+  ],
+  [
+   "Canada: job outlook for truck drivers",
+   "https://occupations.esdc.gc.ca/sppc-cops/occupationsummarydetail.jsp?tid=395&lang=eng",
+   "148,900 openings, 139,400 job seekers"
+  ],
+  [
+   "BuildForce Canada: outlook 2026 to 2035, July 2026",
+   "https://www.buildforce.ca/en/press-release/buildforce-canadas-construction-and-maintenance-looking-forward-reports-for-2026-to-2035-project-renewed-residential-growth-and-sustained-high-levels-of-non-residential-activity/",
+   "306,200 people to hire, 34,300 missing"
+  ],
+  [
+   "BuildForce Canada: outlook 2025 to 2034",
+   "https://www.buildforce.ca/en/press-release/renewed-residential-activity-and-ongoing-work-on-major-non-residential-projects-elevate-construction-demands-to-2034/",
+   "older numbers: 380,500 and 108,300"
+  ],
+  [
+   "Statistics Canada: when the baby boomers retire",
+   "https://www150.statcan.gc.ca/n1/pub/75-006-x/2024001/article/00005-eng.htm",
+   "23% of workers over 55 in 2041"
+  ],
+  [
+   "Canada.ca: home care pilots are closed",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/home-care-worker-immigration-pilots/child-care-home-support.html",
+   "no new applications"
+  ],
+  [
+   "Canada.ca: what to do after you arrive (PDF)",
+   "https://www.canada.ca/content/dam/ircc/documents/pdf/english/corporate/publications-manuals/welcome_to_canada_important_things_to_do_after_you_arrive_e.pdf",
+   "number, health card, licence, free help"
+  ],
+  [
+   "Canada.ca: protect yourself from fraud",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/internet-email-telephone.html",
+   "no promised jobs; licensed helpers only"
+  ],
+  [
+   "OECD: care workers for old people, 2020",
+   "https://www.oecd.org/health/health-systems/LTC-Who-Cares-Facts-and-Figures-June-2020.pdf",
+   "60% more care workers needed by 2040"
+  ]
+ ]
+}

@@ -1,0 +1,971 @@
+{
+ "id": "farming",
+ "name": "Modern farming",
+ "group": "Care, food and land",
+ "line": "You grow food with healthy soil, the right water, safe machines and calm animals, in the field or in a greenhouse.",
+ "why": "No other job in the world grows as much: 35 million more farm workers by 2030, says the World Economic Forum [1]. Japan plans for up to 99,600 foreign farm workers until March 2029 [2]. Italy opens 267,000 seasonal places on farms and in tourism from 2026 to 2028 [3], the UK 41,000 seasonal visas for fruit, vegetables and flowers in 2026 [4].",
+ "countries": [
+  "Japan",
+  "Italy",
+  "United Kingdom",
+  "Australia"
+ ],
+ "start": "You need good health and the will to work outside in heat, cold and rain. Japan asks for an agriculture skills test and basic Japanese (JFT-Basic or JLPT N4). The UK gives seasonal visas for at most 6 months in any 10 months, and only through approved operators. For spraying, driving on the road, forklift, chainsaw or drone you need a licence or a certificate nearly everywhere. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "World Economic Forum: Future of Jobs Report 2025, 35 million more farm workers by 2030",
+   "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf"
+  ],
+  [
+   "Immigration Services Agency of Japan: agriculture, up to 99,600 people until March 2029 (Japanese)",
+   "https://www.moj.go.jp/isa/content/001454700.pdf"
+  ],
+  [
+   "Italian Ministry of Labour: 267,000 seasonal places for farms and tourism, 2026 to 2028 (Italian)",
+   "https://lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi"
+  ],
+  [
+   "UK government: Seasonal Worker visa, places for 2026 and the 6 month rule",
+   "https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-sponsor-a-seasonal-worker/workers-and-temporary-workers-guidance-for-sponsors-sponsor-a-seasonal-worker-accessible"
+  ],
+  [
+   "Japan, Specified Skilled Worker: the agriculture field, tests and language",
+   "https://www.ssw.go.jp/en/about/visa/agriculture_1/"
+  ],
+  [
+   "NIOSH (USA): Heat stress, hydration",
+   "https://www.cdc.gov/niosh/docs/2017-126/pdfs/2017-126.pdf"
+  ],
+  [
+   "HSE: Manual handling at work, INDG143 (guide values 25 kg and 16 kg)",
+   "https://www.hse.gov.uk/pubns/indg143.htm"
+  ],
+  [
+   "ICAR, Central Coastal Agricultural Research Institute: how to take a soil sample",
+   "https://ccari.icar.gov.in/soilgoa/soilsample.php"
+  ],
+  [
+   "Tamil Nadu Agricultural University: soil sampling",
+   "https://agritech.tnau.ac.in/agriculture/agri_soil_sampling.html"
+  ],
+  [
+   "FAO: Good practices for greenhouse vegetables (climate, pH for tomatoes)",
+   "https://www.fao.org/4/i3284e/i3284e.pdf"
+  ],
+  [
+   "FAO and IFA: Fertilizers and their use (nutrients and calculation)",
+   "https://www.fao.org/4/a0443e/a0443e03.pdf"
+  ],
+  [
+   "FAO: Irrigation efficiency (60, 75 and 90%)",
+   "https://www.fao.org/4/t7202e/t7202e08.htm"
+  ],
+  [
+   "IRRI: Saving water with alternate wetting and drying",
+   "https://www.knowledgebank.irri.org/training/fact-sheets/water-management/saving-water-alternate-wetting-drying-awd"
+  ],
+  [
+   "IRRI: Storage of rice (moisture 14% or less)",
+   "https://www.knowledgebank.irri.org/step-by-step-production/postharvest/storage"
+  ],
+  [
+   "National Institute of Plant Health Management, India: colours on pesticide labels",
+   "https://niphm.gov.in/Recruitments/ASO-PMD.pdf"
+  ],
+  [
+   "FAO: Pesticide containers, triple rinsing",
+   "https://www.fao.org/fileadmin/user_upload/pesticide_toolkit/pdfs/risk_mitigation/a-i4854e.pdf"
+  ],
+  [
+   "FAO: Handling of livestock (flight zone, point of balance)",
+   "https://openknowledge.fao.org/server/api/core/bitstreams/40337415-7852-4f37-adf1-16a38f726f74/content"
+  ],
+  [
+   "Health and Safety Executive for Northern Ireland: working safely with livestock",
+   "https://www.hseni.gov.uk/articles/animals-working-safely-livestock"
+  ],
+  [
+   "FAO: Normal body temperature of cattle",
+   "https://www.fao.org/4/s1250e/s1250e10.htm"
+  ],
+  [
+   "AHDB (UK): Cattle in hot weather, need of water",
+   "https://ahdb.org.uk/knowledge-library/managing-cattle-and-sheep-in-hot-weather"
+  ],
+  [
+   "AHDB (UK): Milking routines",
+   "https://ahdb.org.uk/knowledge-library/dairy-cow-milking-milking-routines"
+  ],
+  [
+   "University of Florida: Proper milking procedures",
+   "https://ask.ifas.ufl.edu/publication/an369"
+  ],
+  [
+   "EU regulation 853/2004: cooling of raw milk (8 °C and 6 °C)",
+   "https://eur-lex.europa.eu/eli/reg/2004/853"
+  ],
+  [
+   "HSE: Farm vehicles, the safe stop",
+   "https://www.hse.gov.uk/agriculture/topics/machinery/farm-vehicles-1.htm"
+  ],
+  [
+   "HSE: Overturning tractors",
+   "https://www.hse.gov.uk/agriculture/topics/machinery/farm-vehicles-2.htm"
+  ],
+  [
+   "HSA, Ireland: Safe use of tractors and machinery (PTO shaft)",
+   "https://hsa.ie/eng/publications_and_forms/publications/agriculture_and_forestry/guidance_on_the_safe_use_of_tractors_and_machinery_on_farms.pdf"
+  ],
+  [
+   "HSE: Entanglement, guards for the PTO shaft",
+   "https://www.hse.gov.uk/agriculture/topics/machinery/entanglement.htm"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "A safe day on the farm",
+   "goal": "After this lesson you can protect yourself against heat, heavy loads, machines and gas.",
+   "minutes": 9,
+   "text": [
+    "Farm work is healthy and dangerous at the same time. The big dangers are machines, animals, falls, heat and gas. For each of them there is a simple rule.",
+    "Heat: drink one cup (about 240 ml) every 15 to 20 minutes, also without thirst, but not more than 1.4 litres in one hour (NIOSH). Wear light, long clothes and a hat, do heavy work early, rest in the shade. If a colleague is confused or falls down in the heat, it is an emergency: call for help and cool the body with water at once.",
+    "Loads: the British safety office HSE gives guide values of about 25 kg for men and 16 kg for women, close to the body. A bag of 50 kg is work for two people or a trolley.",
+    "Gas: never climb into a silo, a slurry pit or a well. The gas gives no warning, and often the helper dies too. Stay outside and call the fire service."
+   ],
+   "steps": [
+    "Look at the weather and plan heavy work for the cool hours.",
+    "Firm shoes, hat, long sleeves, gloves. No scarf, no loose clothes near machines.",
+    "Fill your bottle and ask where the next clean water is.",
+    "Say where you work and when you come back. Phone charged.",
+    "Lift with your legs, load close to the body, turn with your feet.",
+    "Wash your hands before you eat and after animals, soil or chemicals.",
+    "Report every small accident and every broken guard on the same day."
+   ],
+   "safety": "The germs of tetanus live in soil and manure. Ask a doctor if your vaccination is up to date. Wash every wound at once and cover it.",
+   "words": [
+    [
+     "Heat stroke",
+     "Loo lagna"
+    ],
+    [
+     "Slurry pit",
+     "Gobar aur peshab ka gaddha"
+    ],
+    [
+     "Silo",
+     "Chara ya anaaj ka bada band godaam"
+    ],
+    [
+     "Load",
+     "Bojh, vazan"
+    ],
+    [
+     "Shade",
+     "Chhaaya"
+    ],
+    [
+     "Manure",
+     "Gobar ki khaad"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How often do you drink in great heat?",
+     "a": [
+      "One cup every 15 to 20 minutes",
+      "One litre at lunch and one at night",
+      "Only when you feel really thirsty"
+     ],
+     "why": "When you feel thirst, your body already has too little water."
+    },
+    {
+     "q": "A colleague lies at the bottom of a slurry pit. What do you do?",
+     "a": [
+      "Stay outside and call the fire service",
+      "Climb down and pull him out quickly",
+      "Hold your breath and go in for him"
+     ],
+     "why": "One breath of the gas can be enough. Only firefighters with breathing apparatus may go in."
+    },
+    {
+     "q": "A bag weighs 50 kg. What is right?",
+     "a": [
+      "Use a trolley or a second person",
+      "Carry it alone on one shoulder",
+      "Lift it fast with a bent back"
+     ],
+     "why": "Backs do not heal like skin. The guide value for a man is about 25 kg."
+    }
+   ],
+   "try": "Fill a bucket with 5 litres of water, it weighs about 5 kg. Hold it close to your body and then with long arms. Feel what your back says."
+  },
+  {
+   "title": "Know your soil",
+   "goal": "After this lesson you can judge a soil with your hands and take a good sample for the laboratory.",
+   "minutes": 9,
+   "text": [
+    "Soil is sand, silt and clay, with humus, water and air between them. Press a handful of moist soil. Sand falls apart, water runs through it. Clay makes a long shiny ribbon, holds water and gets hard like a brick when it dries. Loam holds together and breaks when you push it: the best soil for most crops.",
+    "The pH value shows if soil is acid or alkaline. The scale goes from 0 to 14, 7 is neutral. Tomatoes like 6.0 to 7.0 (FAO), many other vegetables too. Lime makes acid soil less acid.",
+    "Do not guess, take a sample. One place says nothing about the field, so take 10 to 15 places in a zigzag. Clear away leaves, dig a V of 15 cm depth and cut a thin slice from top to bottom. Mix all slices, make a flat circle, take away two opposite quarters, mix again, until about 500 g are left. Dry the sample in the shade."
+   ],
+   "steps": [
+    "Choose a field with the same soil and the same crop. If it differs, take two samples.",
+    "Stay away from borders, trees, wells, manure heaps and wet spots.",
+    "Walk a zigzag and mark 10 to 15 places.",
+    "At each place dig a V, 15 cm deep, and cut a thin slice.",
+    "Mix all in a clean bucket, never in an old fertiliser bag.",
+    "Quarter it until 500 g are left and dry it in the shade.",
+    "Write name, field, date and crop on the bag. Read the report before you buy fertiliser."
+   ],
+   "safety": "Soil can hide glass, wire and germs, so wear gloves. Before you dig deep, ask where electric cables and pipes lie.",
+   "words": [
+    [
+     "Loam",
+     "Domat mitti"
+    ],
+    [
+     "Clay",
+     "Chikni mitti"
+    ],
+    [
+     "Sand",
+     "Ret, baalu"
+    ],
+    [
+     "Humus",
+     "Sade patte aur gobar se bani kaali mitti"
+    ],
+    [
+     "Lime",
+     "Chuna"
+    ],
+    [
+     "Sample",
+     "Jaanch ka namoona"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The moist soil makes a long shiny ribbon between your fingers. What is it?",
+     "a": [
+      "Clay",
+      "Sand",
+      "Gravel"
+     ],
+     "why": "Clay sticks together. Sand cannot make a ribbon."
+    },
+    {
+     "q": "Why do you take soil from 10 to 15 places?",
+     "a": [
+      "One place does not show the whole field",
+      "The bag for the laboratory must be full",
+      "The holes let more air into the ground"
+     ],
+     "why": "Manure, shade or an old path change the soil in one spot."
+    },
+    {
+     "q": "Where do you dry the sample?",
+     "a": [
+      "In the shade",
+      "On the stove",
+      "In the hot sun"
+     ],
+     "why": "Heat changes the values that the laboratory wants to measure."
+    }
+   ],
+   "try": "Put a handful of garden soil into a glass jar, fill it with water, shake it for a minute and wait until tomorrow. Sand lies at the bottom, silt above it, clay on top. Measure the layers.",
+   "drawing": {
+    "alt": "Left: a V cut 15 cm deep, a thin slice is taken from top to bottom. Right: a field from above with 11 places on a zigzag line.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M8 48H32L70 122L108 48H164V146H8Z\"/><path class=\"a\" d=\"M18 48L32 48L70 122L64 136Z\"/><path class=\"l2\" d=\"M112 48H126M112 122H126M119 48V122M12 48v-8M22 48v-9M27 48l3 -8M140 48l-2 -8M146 48v-9M152 48l2 -8\"/><rect class=\"f\" x=\"184\" y=\"34\" width=\"128\" height=\"110\" rx=\"3\"/><path class=\"d\" d=\"M194 128L218 48L242 128L266 48L290 128L304 80\"/><path class=\"a\" d=\"M190 128a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M214 48a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M238 128a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M262 48a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M286 128a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M300 80a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M202 88a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M226 88a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M250 88a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M274 88a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M293 104a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><text class=\"tb\" x=\"8\" y=\"18\" font-size=\"11\">Dig a V, cut a slice</text><text class=\"tb\" x=\"184\" y=\"18\" font-size=\"11\">11 places, zigzag</text><text class=\"t\" x=\"125\" y=\"90\" font-size=\"11\">15 cm</text><text class=\"t\" x=\"8\" y=\"168\" font-size=\"11\">same depth everywhere</text><text class=\"t\" x=\"184\" y=\"168\" font-size=\"11\">mix all in one bucket</text></svg>"
+   }
+  },
+  {
+   "title": "Feed the plant: N, P and K",
+   "goal": "After this lesson you can read a fertiliser bag and calculate how much a field needs.",
+   "minutes": 11,
+   "text": [
+    "Plants need three nutrients most. Nitrogen (N) makes leaves: without it the old leaves turn pale yellow. Phosphorus (P) is for roots and flowers: without it the plant stays small, with weak roots. Potassium (K) helps fruit and water balance: without it the edges of old leaves turn brown.",
+    "The three numbers on a bag are percent, always in the order N, P, K. DAP 18-46-0 has 18% N and 46% P (as P2O5). Urea has 46% N, MOP 60% K (as K2O). The formula: kilos needed × 100 ÷ percent.",
+    "Example for one hectare: the soil report asks for 120 kg N and 60 kg P2O5. DAP: 60 × 100 ÷ 46 = 130 kg. This DAP also brings 23 kg N. Missing: 120 − 23 = 97 kg N. Urea: 97 × 100 ÷ 46 = 211 kg. Give urea in two or three parts, because rain washes away what the roots do not take."
+   ],
+   "steps": [
+    "Read the soil report: how much N, P2O5 and K2O for one hectare?",
+    "Read the three numbers on the bag.",
+    "Calculate the DAP from the need of phosphorus.",
+    "Subtract the nitrogen that comes with the DAP.",
+    "Calculate the urea for the rest, then MOP for potassium.",
+    "Small bed? Kilos per hectare ÷ 10 = grams per square metre.",
+    "Spread it evenly on moist soil, not on wet leaves, and water it in."
+   ],
+   "safety": "Wear gloves, long sleeves and closed shoes. Store fertiliser dry and locked, away from fuel, food and animals. Too much burns the roots and ends in the drinking water.",
+   "words": [
+    [
+     "Nutrient",
+     "Poshak tatva"
+    ],
+    [
+     "Fertiliser",
+     "Khaad, urvarak"
+    ],
+    [
+     "Nitrogen",
+     "Nitrogen, patton ke liye"
+    ],
+    [
+     "Potassium",
+     "Potash"
+    ],
+    [
+     "Hectare",
+     "10,000 varg meter, lagbhag 2.5 acre"
+    ],
+    [
+     "Deficiency",
+     "Kami"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You need 46 kg of nitrogen. How much urea (46% N) is this?",
+     "a": [
+      "100 kg",
+      "46 kg",
+      "21 kg"
+     ],
+     "why": "46 × 100 ÷ 46 = 100 kg."
+    },
+    {
+     "q": "What does the second number on the bag show?",
+     "a": [
+      "Phosphorus",
+      "Potassium",
+      "Nitrogen"
+     ],
+     "why": "The order is N, P, K in every country."
+    },
+    {
+     "q": "The oldest leaves at the bottom turn pale yellow first. What is probably missing?",
+     "a": [
+      "Nitrogen",
+      "Iron",
+      "Calcium"
+     ],
+     "why": "The plant moves nitrogen from old leaves to new ones. Without iron the new leaves turn pale first."
+    }
+   ],
+   "try": "Calculate: a field needs 30 kg of P2O5. How much DAP is this? Solution: 30 × 100 ÷ 46 = 65 kg. How much nitrogen comes with it? About 12 kg.",
+   "drawing": {
+    "alt": "A plant with signs of hunger: without nitrogen the old leaves are pale, without potassium the edge of old leaves is brown, without phosphorus the roots stay weak. New leaves stay green longer.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M100 136L220 136\"/><path class=\"l\" d=\"M160 136L160 34\"/><ellipse class=\"w\" cx=\"136\" cy=\"105\" rx=\"22\" ry=\"9\" transform=\"rotate(16 136 105)\"/><ellipse class=\"w\" cx=\"184\" cy=\"105\" rx=\"23\" ry=\"10\" transform=\"rotate(-16 184 105)\"/><ellipse class=\"f\" cx=\"184\" cy=\"105\" rx=\"16\" ry=\"5\" transform=\"rotate(-16 184 105)\"/><ellipse class=\"f\" cx=\"138\" cy=\"77\" rx=\"22\" ry=\"9\" transform=\"rotate(16 138 77)\"/><ellipse class=\"f\" cx=\"182\" cy=\"77\" rx=\"22\" ry=\"9\" transform=\"rotate(-16 182 77)\"/><ellipse class=\"f\" cx=\"143\" cy=\"47\" rx=\"17\" ry=\"7\" transform=\"rotate(16 143 47)\"/><ellipse class=\"f\" cx=\"177\" cy=\"47\" rx=\"17\" ry=\"7\" transform=\"rotate(-16 177 47)\"/><path class=\"l\" d=\"M160 136V170M160 142Q148 148 142 164M160 142Q172 148 178 164M160 152Q152 158 150 170M160 152Q168 158 170 170\"/><path class=\"l2\" d=\"M112 105H104M208 105H214M197 47H210M136 156H104\"/><text class=\"tb\" x=\"8\" y=\"94\" font-size=\"11\">N missing</text><text class=\"t\" x=\"8\" y=\"109\" font-size=\"11\">old leaves pale</text><text class=\"tb\" x=\"218\" y=\"100\" font-size=\"11\">K missing</text><text class=\"t\" x=\"218\" y=\"115\" font-size=\"11\">leaf edge brown</text><text class=\"tb\" x=\"8\" y=\"152\" font-size=\"11\">P missing</text><text class=\"t\" x=\"8\" y=\"167\" font-size=\"11\">few, weak roots</text><text class=\"t\" x=\"214\" y=\"44\" font-size=\"11\">new leaves stay</text><text class=\"t\" x=\"214\" y=\"59\" font-size=\"11\">green longer</text><text class=\"tb\" x=\"8\" y=\"18\" font-size=\"11\">Look at old and new leaves</text></svg>"
+   }
+  },
+  {
+   "title": "Water: how much, when and where",
+   "goal": "After this lesson you can water plants by their need and look after a drip line.",
+   "minutes": 10,
+   "text": [
+    "One millimetre of water on one square metre is exactly one litre. If a crop needs 5 mm a day, one hectare needs 50,000 litres a day. So the method matters. FAO calculates with these values for the water that plants can really use: flooding 60%, sprinklers 75%, drip 90%.",
+    "Do not water by the clock. Dig as deep as the roots go: is the soil moist there? Water early in the morning, then less is lost and the leaves dry quickly. A little every hour makes flat roots, more water with a pause makes deep roots.",
+    "Drip needs a filter, because sand and algae block the small holes. Test a dripper with a cup: 200 ml in 6 minutes are 2 litres in one hour.",
+    "Rice: the institute IRRI lets the water sink to 15 cm below the soil surface before the field is flooded again. This saves up to 30% of the water. Around flowering the field stays flooded."
+   ],
+   "steps": [
+    "Check the soil at root depth. If a handful holds together, it is moist enough.",
+    "Calculate: square metres × millimetres = litres.",
+    "Clean the filter and flush the ends of the drip lines.",
+    "Open the valve slowly and look for leaks and dry plants.",
+    "Put a cup under one dripper in each row and measure.",
+    "Stop before water stands between the rows.",
+    "Write down date, minutes and litres."
+   ],
+   "safety": "Water and electricity together kill. Never touch a pump or a cable with wet hands, and let an electrician repair it. Cover wells and tanks, because children drown in them. Water for the field is not drinking water.",
+   "words": [
+    [
+     "Irrigation",
+     "Sinchai"
+    ],
+    [
+     "Drip line",
+     "Boond-boond sinchai ki nali"
+    ],
+    [
+     "Root zone",
+     "Jad ka ilaaka"
+    ],
+    [
+     "Leak",
+     "Risaav"
+    ],
+    [
+     "Filter",
+     "Chhanni"
+    ],
+    [
+     "Algae",
+     "Kaai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You give 10 mm of water on 100 m². How many litres?",
+     "a": [
+      "1,000 litres",
+      "100 litres",
+      "10,000 litres"
+     ],
+     "why": "100 × 10 = 1,000. One millimetre is one litre on each square metre."
+    },
+    {
+     "q": "A dripper gives 100 ml in 3 minutes. How much in one hour?",
+     "a": [
+      "2 litres",
+      "3 litres",
+      "6 litres"
+     ],
+     "why": "One hour has 20 times 3 minutes: 20 × 100 ml = 2,000 ml."
+    },
+    {
+     "q": "Why does a drip line need a filter?",
+     "a": [
+      "Dirt blocks the small holes",
+      "Plants need warmer water",
+      "The water runs faster then"
+     ],
+     "why": "One blocked dripper means one dry plant, and you see it too late."
+    }
+   ],
+   "try": "Put a cup under a dripping tap for 6 minutes. Millilitres × 10 is the loss in one hour. Then tell somebody who can repair the tap.",
+   "drawing": {
+    "alt": "Left: flooding covers the field, a part of the water runs below the roots, 60% is used. Right: drip lines wet only the zone around the roots, 90% is used.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"8\" y=\"64\" width=\"144\" height=\"90\"/><rect class=\"a\" x=\"8\" y=\"57\" width=\"144\" height=\"7\"/><path class=\"l\" d=\"M44 64V34M44 48Q30 46 28 34Q40 34 44 48Q48 34 60 34Q58 46 44 48M44 64V104M44 72Q32 80 30 96M44 72Q56 80 58 96\"/><path class=\"l\" d=\"M116 64V34M116 48Q102 46 100 34Q112 34 116 48Q120 34 132 34Q130 46 116 48M116 64V104M116 72Q104 80 102 96M116 72Q128 80 130 96\"/><path class=\"a\" d=\"M23 112L23 134.6L18.2 134.6L26 146L33.8 134.6L29 134.6L29 112Z\"/><path class=\"a\" d=\"M77 112L77 134.6L72.2 134.6L80 146L87.8 134.6L83 134.6L83 112Z\"/><path class=\"a\" d=\"M131 112L131 134.6L126.2 134.6L134 146L141.8 134.6L137 134.6L137 112Z\"/><rect class=\"f\" x=\"168\" y=\"64\" width=\"144\" height=\"90\"/><ellipse class=\"a\" cx=\"204\" cy=\"88\" rx=\"24\" ry=\"23\"/><ellipse class=\"a\" cx=\"276\" cy=\"88\" rx=\"24\" ry=\"23\"/><path class=\"l\" d=\"M168 60H312\"/><path class=\"l\" d=\"M204 64V34M204 48Q190 46 188 34Q200 34 204 48Q208 34 220 34Q218 46 204 48M204 64V104M204 72Q192 80 190 96M204 72Q216 80 218 96\"/><path class=\"l\" d=\"M276 64V34M276 48Q262 46 260 34Q272 34 276 48Q280 34 292 34Q290 46 276 48M276 64V104M276 72Q264 80 262 96M276 72Q288 80 290 96\"/><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Flooding: 60% used</text><text class=\"tb\" x=\"168\" y=\"16\" font-size=\"11\">Drip: 90% used</text><text class=\"t\" x=\"8\" y=\"172\" font-size=\"11\">much runs too deep</text><text class=\"t\" x=\"168\" y=\"172\" font-size=\"11\">only the roots get wet</text></svg>"
+   }
+  },
+  {
+   "title": "Plant, prune, harvest",
+   "goal": "After this lesson you can sow, plant and pick so that the crop grows evenly and keeps long.",
+   "minutes": 10,
+   "text": [
+    "A seed lies about two to three times as deep as it is thick. Fine seeds like lettuce lie nearly on top. Press the soil on them and keep it moist until they come up.",
+    "Distance gives light and air. With 1.5 m between the rows and 0.5 m between the plants you need 10,000 ÷ (1.5 × 0.5) = 13,333 plants for one hectare. Plant in the evening or under clouds and water at once.",
+    "Tall tomato plants make side shoots in the corner between leaf and stem. Break them off by hand when they are as long as a finger, in the morning, so that the wound dries. Keep the top, the leaves and the fruit.",
+    "Harvest in the cool morning. Hold the fruit, turn it, do not pull. One scratch from a fingernail can rot a whole box. Lay it, do not throw it, and bring it into the shade. Rice is cut at 20 to 25% moisture and stored at 14% or less, or it gets mouldy (IRRI)."
+   ],
+   "steps": [
+    "Read the seed packet: season, depth, distance.",
+    "Stretch a string and mark the distance.",
+    "Plant as deep as in the pot, press, water.",
+    "Look again after a week and fill the gaps.",
+    "Break off side shoots every week. Healthy rows first, sick plants last.",
+    "Pick only the right colour and size. Look at the sample of the day.",
+    "Sort out damaged fruit. Never hide it at the bottom of the box."
+   ],
+   "safety": "Cut away from your body and close the knife when you walk. Stand a ladder on firm ground, keep three points of contact and do not lean out to the side, but move the ladder.",
+   "words": [
+    [
+     "Seedling",
+     "Chhota paudha, paudh"
+    ],
+    [
+     "Side shoot",
+     "Bagal se nikli shaakh"
+    ],
+    [
+     "Stem",
+     "Tana"
+    ],
+    [
+     "Harvest",
+     "Fasal todna, kataai"
+    ],
+    [
+     "Mould",
+     "Fafoond"
+    ],
+    [
+     "Moisture",
+     "Nami"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where does the side shoot of a tomato grow?",
+     "a": [
+      "Between leaf and stem",
+      "At the top of the plant",
+      "Below the first roots"
+     ],
+     "why": "In this corner a second stem begins. It takes strength from the fruit."
+    },
+    {
+     "q": "Rows 1 m apart, plants 0.5 m apart. How many plants for one hectare?",
+     "a": [
+      "20,000",
+      "5,000",
+      "50,000"
+     ],
+     "why": "10,000 ÷ (1 × 0.5) = 20,000."
+    },
+    {
+     "q": "At which moisture is rice stored (IRRI)?",
+     "a": [
+      "14% or less",
+      "20 to 25%",
+      "30 to 35%"
+     ],
+     "why": "20 to 25% is the moisture at harvest. Then the rice must be dried."
+    }
+   ],
+   "try": "Plant three beans in a pot: 1 cm, 3 cm and 8 cm deep. Water them and write down on which day each one comes up.",
+   "drawing": {
+    "alt": "A tomato plant: the side shoot in the corner between leaf and stem is broken off. Top, leaves and fruit stay.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M114 168L114 38A4 4 0 0 0 106 38L106 168A4 4 0 0 0 114 168Z\"/><path class=\"l\" d=\"M114 116L186 88M106 74L38 48M106 138Q84 134 72 146\"/><ellipse class=\"f\" cx=\"160\" cy=\"111\" rx=\"13\" ry=\"6\" transform=\"rotate(10 160 111)\"/><ellipse class=\"f\" cx=\"178\" cy=\"78\" rx=\"13\" ry=\"6\" transform=\"rotate(40 178 78)\"/><ellipse class=\"f\" cx=\"196\" cy=\"84\" rx=\"13\" ry=\"6\" transform=\"rotate(-20 196 84)\"/><ellipse class=\"f\" cx=\"66\" cy=\"46\" rx=\"13\" ry=\"6\" transform=\"rotate(50 66 46)\"/><ellipse class=\"f\" cx=\"62\" cy=\"68\" rx=\"13\" ry=\"6\" transform=\"rotate(-10 62 68)\"/><ellipse class=\"f\" cx=\"34\" cy=\"44\" rx=\"13\" ry=\"6\" transform=\"rotate(20 34 44)\"/><circle class=\"f\" cx=\"68\" cy=\"152\" r=\"8\"/><circle class=\"f\" cx=\"84\" cy=\"148\" r=\"8\"/><path class=\"l\" d=\"M113 112L130 84\"/><ellipse class=\"a\" cx=\"126\" cy=\"76\" rx=\"11\" ry=\"5\" transform=\"rotate(-80 126 76)\"/><ellipse class=\"a\" cx=\"140\" cy=\"78\" rx=\"11\" ry=\"5\" transform=\"rotate(-40 140 78)\"/><ellipse class=\"f\" cx=\"103\" cy=\"28\" rx=\"10\" ry=\"5\" transform=\"rotate(-60 103 28)\"/><ellipse class=\"f\" cx=\"118\" cy=\"28\" rx=\"10\" ry=\"5\" transform=\"rotate(60 118 28)\"/><path class=\"w\" d=\"M151.8 136.2L130.5 114.9L133.3 112.1L122 110L124.1 121.3L126.9 118.5L148.2 139.8Z\"/><text class=\"t\" x=\"136\" y=\"30\" font-size=\"11\">top: keep</text><text class=\"t\" x=\"214\" y=\"88\" font-size=\"11\">leaf: keep</text><text class=\"t\" x=\"8\" y=\"172\" font-size=\"11\">fruit: keep</text><text class=\"tb\" x=\"156\" y=\"142\" font-size=\"11\">side shoot: break off</text><text class=\"t\" x=\"156\" y=\"158\" font-size=\"11\">in the corner of the leaf</text></svg>"
+   }
+  },
+  {
+   "title": "Greenhouse climate",
+   "goal": "After this lesson you can read the climate in a greenhouse and open the right vent at the right time.",
+   "minutes": 9,
+   "text": [
+    "A greenhouse helps against cold, rain and insects, if somebody watches it. For tomatoes FAO gives 15 to 30 °C by day, the nights 5 to 7 degrees cooler. Below 10 to 12 °C and above 30 to 35 °C the plants suffer and set less fruit.",
+    "Warm air is light and leaves through the roof. Cool air comes in at the sides. So open the roof first, then the sides, in small steps. In strong wind open only the side away from the wind.",
+    "The humidity should be between 60 and 90%. If it stays above 95%, water sits on the leaves and grey mould grows. So let the wet air out in the morning.",
+    "In many modern greenhouses the plants do not stand in soil, but in coconut fibre or in water with nutrients. Two numbers are measured every day: pH and EC, the strength of the nutrient solution. The grower tells you the right values for each crop."
+   ],
+   "steps": [
+    "Read temperature and humidity in the shade, at the height of the plants.",
+    "Write down both values and the time.",
+    "Open the roof vents a little, later the sides.",
+    "Look for holes in the insect nets and close every door behind you.",
+    "Turn leaves over: water drops, white flies, spots?",
+    "Close the vents before the evening gets cold.",
+    "Report a dead fan, pump or heater at once. Plants can die in one hot afternoon."
+   ],
+   "safety": "On a sunny day a closed greenhouse gets dangerously hot in a short time. Work there early, drink, and never go in alone. After spraying stay out until the time on the label is over. A glass or film roof does not carry a person.",
+   "words": [
+    [
+     "Vent",
+     "Hawa ke liye khidki"
+    ],
+    [
+     "Humidity",
+     "Hawa ki nami"
+    ],
+    [
+     "Grey mould",
+     "Slaeti fafoond"
+    ],
+    [
+     "Nutrient solution",
+     "Paani mein ghuli khaad"
+    ],
+    [
+     "Insect net",
+     "Keede rokne ki jaali"
+    ],
+    [
+     "Fan",
+     "Pankha"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The greenhouse gets too warm. What do you open first?",
+     "a": [
+      "The roof vents",
+      "The entrance door",
+      "The insect nets"
+     ],
+     "why": "Warm air goes up and leaves there. Then cool air can come in at the sides."
+    },
+    {
+     "q": "Which humidity is good for tomatoes (FAO)?",
+     "a": [
+      "60 to 90%",
+      "20 to 40%",
+      "95 to 100%"
+     ],
+     "why": "Drier air makes the plants thirsty, wetter air brings mould."
+    },
+    {
+     "q": "Every morning drops of water hang on the leaves. What is the danger?",
+     "a": [
+      "Grey mould and other fungi",
+      "The leaves drink too much",
+      "The fruit gets much too sweet"
+     ],
+     "why": "Fungi need water on the leaf. Let the wet air out early."
+    }
+   ],
+   "try": "Lay a wet cloth in the sun and put a glass jar over it. After one hour you see drops inside. Lift one side with a stick and watch how they disappear.",
+   "drawing": {
+    "alt": "Section of a greenhouse: cool air comes in at the sides, warm and wet air leaves through the open roof. First open the roof, then the sides.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M160 49Q111 49 62 86V150H258V86Q228 63.4 198 54.6\"/><path class=\"l\" d=\"M160 49L193 27\"/><path class=\"l\" d=\"M106 150V96M90 98Q92 110 106 112Q120 110 122 98M90 116Q92 128 106 130Q120 128 122 116M160 150V96M144 98Q146 110 160 112Q174 110 176 98M144 116Q146 128 160 130Q174 128 176 116M214 150V96M198 98Q200 110 214 112Q228 110 230 98M198 116Q200 128 214 130Q228 128 230 116\"/><path class=\"l2\" d=\"M8 150H312\"/><path class=\"a\" d=\"M12 139L66.6 139L66.6 143.8L78 136L66.6 128.2L66.6 133L12 133Z\"/><path class=\"a\" d=\"M308 133L253.4 133L253.4 128.2L242 136L253.4 143.8L253.4 139L308 139Z\"/><path class=\"w\" d=\"M168.1 88.4L208.7 29.2L212 31.5L212 20L201.3 24.2L204.6 26.4L163.9 85.6Z\"/><path class=\"d\" d=\"M84 130Q132 94 156 90M236 130Q204 100 178 88\"/><text class=\"t\" x=\"8\" y=\"124\" font-size=\"11\">cool air</text><text class=\"t\" x=\"312\" y=\"124\" font-size=\"11\" text-anchor=\"end\">cool air</text><text class=\"t\" x=\"224\" y=\"26\" font-size=\"11\">warm, wet air</text><text class=\"tb\" x=\"8\" y=\"170\" font-size=\"11\">1 open the roof, 2 open the sides</text></svg>"
+   }
+  },
+  {
+   "title": "Pests: look first, spray last",
+   "goal": "After this lesson you can find pests early and choose the mildest way that works.",
+   "minutes": 10,
+   "text": [
+    "Good farmers look before they spray. Integrated pest management has a fixed order. Prevent: healthy seed, clean tools, another crop each year, nets. Look every week. Use traps and useful insects such as ladybirds. Spray last, only if the damage would be bigger than the cost.",
+    "Only trained people with the permission of the country mix and spray pesticides. But every worker must understand the label. In India a colour shows the danger: red is extremely toxic, yellow highly, blue moderately and green slightly toxic.",
+    "The label also says how many days you wait before the harvest. Example: sprayed on the 1st, waiting time 7 days, so picking begins on the 8th. Who picks earlier sells poison.",
+    "Empty containers are rinsed three times. The water goes into the spray tank, then the container gets a hole and is given back. Never use it for water or food."
+   ],
+   "steps": [
+    "Walk a zigzag through the field once a week and look at 20 plants.",
+    "Turn the leaves over. Eggs and young insects sit below.",
+    "Write down place, date, insect and number.",
+    "Take a photo and show it to the foreman or the plant doctor.",
+    "Put sick leaves into a closed bag, not on the compost.",
+    "Hang yellow sticky traps at the height of the plant tops.",
+    "After spraying: read the warning sign and stay out until the time is over."
+   ],
+   "safety": "Never touch, mix or spray without training and the protection that the label names: gloves, boots, suit, face shield, mask. Headache, sickness, sweating or trouble breathing after contact: leave the field, take off the clothes, wash, call the emergency number and show the label.",
+   "words": [
+    [
+     "Pest",
+     "Haanikarak keede"
+    ],
+    [
+     "Pesticide",
+     "Keetnashak dawa"
+    ],
+    [
+     "Useful insect",
+     "Mitra keet"
+    ],
+    [
+     "Waiting time",
+     "Spray ke baad rukne ke din"
+    ],
+    [
+     "Toxic",
+     "Zehreela"
+    ],
+    [
+     "Rinse",
+     "Paani se dhona"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What comes last in integrated pest management?",
+     "a": [
+      "Spraying",
+      "Looking",
+      "Preventing"
+     ],
+     "why": "Spraying costs money, kills useful insects too, and pests learn to survive it."
+    },
+    {
+     "q": "What does the red colour on an Indian pesticide label mean?",
+     "a": [
+      "Extremely toxic",
+      "Moderately toxic",
+      "Slightly toxic"
+     ],
+     "why": "Red, yellow, blue, green: from extremely to slightly toxic."
+    },
+    {
+     "q": "Sprayed on the 1st, waiting time 10 days. When may you pick?",
+     "a": [
+      "From the 11th",
+      "From the 6th",
+      "From the 2nd"
+     ],
+     "why": "1 + 10 = 11. The number of days stands on the label for each crop."
+    }
+   ],
+   "try": "Look at the lower side of 20 leaves in a garden or park, with the camera of your phone as a magnifier. Draw each insect and find out: friend or enemy?",
+   "drawing": {
+    "alt": "A pyramid with four levels from the bottom: 1 prevent and keep clean, 2 look every week, 3 traps and useful insects, 4 spraying as the last way.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"w\" d=\"M88 12L88 12L105.2 46L70.8 46Z\"/><path class=\"d\" d=\"M100.6 32L172 32\"/><text class=\"t\" x=\"178\" y=\"36\" font-size=\"11\">4 spray: the last way</text><path class=\"f\" d=\"M68.7 50L107.3 50L124.5 84L51.5 84Z\"/><path class=\"d\" d=\"M119.9 70L172 70\"/><text class=\"t\" x=\"178\" y=\"74\" font-size=\"11\">3 traps, useful insects</text><path class=\"f\" d=\"M49.5 88L126.5 88L143.7 122L32.3 122Z\"/><path class=\"d\" d=\"M139.1 108L172 108\"/><text class=\"t\" x=\"178\" y=\"112\" font-size=\"11\">2 look every week</text><path class=\"f\" d=\"M30.2 126L145.8 126L164 162L12 162Z\"/><path class=\"d\" d=\"M158.9 147L172 147\"/><text class=\"t\" x=\"178\" y=\"151\" font-size=\"11\">1 prevent, keep clean</text><text class=\"tb\" x=\"88\" y=\"72\" font-size=\"11\" text-anchor=\"middle\">3</text><text class=\"tb\" x=\"88\" y=\"110\" font-size=\"11\" text-anchor=\"middle\">2</text><text class=\"tb\" x=\"88\" y=\"149\" font-size=\"11\" text-anchor=\"middle\">1</text><text class=\"t\" x=\"8\" y=\"176\" font-size=\"11\">start at the bottom</text></svg>"
+   }
+  },
+  {
+   "title": "Cattle: calm handling and the daily check",
+   "goal": "After this lesson you can move a cow calmly and see early that an animal is ill.",
+   "minutes": 10,
+   "text": [
+    "A cow sees nearly all around, but not directly behind her. She does not understand shouting, she understands distance. Around her lies the flight zone. Step into it and she moves away, step back and she stops. The point of balance is her shoulder: stand behind the shoulder and she goes forward, stand in front of it and she goes back.",
+    "Move slowly, speak calmly, never come from directly behind. Always keep a way out. Bulls and cows with a new calf are the most dangerous animals on the farm, only experienced people go to them.",
+    "Look at every animal every day, at milking cows each time you milk. Does she eat, does she chew the cud, does she walk evenly? Are eyes and nose clean, is the dung normal? The normal temperature is 38.0 to 39.3 °C (FAO). In hot weather a milking cow drinks 120 to 140 litres a day (AHDB), so check the water first."
+   ],
+   "steps": [
+    "Look from outside first: who stands apart, who does not eat?",
+    "Speak before you go in, so that no animal gets a fright.",
+    "Go to the side of the cow, to the edge of the flight zone.",
+    "Step in and she walks. Step back at once, this is her reward.",
+    "Check water, feed, udder, feet and dung.",
+    "Clean the trough and take old feed away.",
+    "Write down the number of a sick animal and call the foreman or the vet."
+   ],
+   "safety": "Never stand between a cow and her calf, or between an animal and a wall. Medicine is given only as the vet says, and the milk of treated cows is kept apart until the waiting time is over. Wear safety boots and wash your hands: some diseases go from animals to people.",
+   "words": [
+    [
+     "Cud",
+     "Jugaali"
+    ],
+    [
+     "Udder",
+     "Gaay ka ayan"
+    ],
+    [
+     "Calf",
+     "Bachhda, bachhiya"
+    ],
+    [
+     "Dung",
+     "Gobar"
+    ],
+    [
+     "Vet",
+     "Pashu doctor"
+    ],
+    [
+     "Trough",
+     "Naand"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The cow should walk forward. Where do you stand?",
+     "a": [
+      "At her side, behind the shoulder",
+      "Directly behind her tail",
+      "At her side, in front of the head"
+     ],
+     "why": "Behind the shoulder means forward. Directly behind her is the blind spot, and she may kick."
+    },
+    {
+     "q": "Which temperature is normal for a cow?",
+     "a": [
+      "38.6 °C",
+      "36.6 °C",
+      "40.6 °C"
+     ],
+     "why": "Cows are warmer than people. The normal range is 38.0 to 39.3 °C."
+    },
+    {
+     "q": "A cow stands apart and does not chew the cud. What do you do?",
+     "a": [
+      "Check her and tell the foreman or the vet",
+      "Push her quickly back to the other cows",
+      "Give her a medicine from the shelf"
+     ],
+     "why": "No cud is one of the first signs of illness. Hours can decide."
+    }
+   ],
+   "try": "Watch birds in a park or goats in a field from a safe distance. At how many steps do they look up, at how many do they go away? This is the flight zone.",
+   "drawing": {
+    "alt": "A cow from above with the dashed flight zone, the blind spot behind her and a line at the shoulder. Person A stands behind the shoulder, the cow goes forward. Person B stands in front of it, she goes back.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><ellipse class=\"d\" cx=\"158\" cy=\"88\" rx=\"104\" ry=\"58\"/><path class=\"w\" d=\"M98 88L60 66L60 110Z\"/><path class=\"l\" d=\"M204 80L200 70M204 96L200 106M100 88Q90 84 86 92\"/><ellipse class=\"f\" cx=\"150\" cy=\"88\" rx=\"52\" ry=\"22\"/><ellipse class=\"f\" cx=\"214\" cy=\"88\" rx=\"15\" ry=\"10\"/><path class=\"l\" d=\"M222 84h1M222 92h1\"/><path class=\"d\" d=\"M184 22L184 152\"/><path class=\"a\" d=\"M238 92L268.8 92L268.8 98.4L284 88L268.8 77.6L268.8 84L238 84Z\"/><circle class=\"f\" cx=\"148\" cy=\"134\" r=\"10\"/><text class=\"tb\" x=\"148\" y=\"138\" font-size=\"11\" text-anchor=\"middle\">A</text><circle class=\"f\" cx=\"222\" cy=\"134\" r=\"10\"/><text class=\"tb\" x=\"222\" y=\"138\" font-size=\"11\" text-anchor=\"middle\">B</text><text class=\"t\" x=\"184\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">shoulder</text><text class=\"t\" x=\"8\" y=\"58\" font-size=\"11\">blind spot</text><text class=\"t\" x=\"312\" y=\"30\" font-size=\"11\" text-anchor=\"end\">flight zone</text><text class=\"t\" x=\"8\" y=\"172\" font-size=\"11\">A: she goes forward</text><text class=\"t\" x=\"312\" y=\"172\" font-size=\"11\" text-anchor=\"end\">B: she goes back</text></svg>"
+   }
+  },
+  {
+   "title": "Clean milking",
+   "goal": "After this lesson you can milk in the right order so that the milk stays clean and the udder healthy.",
+   "minutes": 9,
+   "text": [
+    "Milk from a healthy udder is nearly free of germs. The germs come from hands, dirty teats and dirty machines. Mastitis, an infection of the udder, hurts the cow and costs the farm a lot of milk.",
+    "So the order never changes. Strip: three or four jets from each teat into a dark cup, look for flakes or blood. Dip the teats in the disinfectant and wait about 30 seconds. Dry them with a clean cloth, one cloth for one cow. Your touch tells the cow to let the milk down. That is why the machine goes on 60 to 120 seconds after the first touch. Too early means little milk and sore teats.",
+    "When the flow stops, switch off the vacuum first, then take off the machine. Never pull. Dip all teats again.",
+    "Cool the milk at once. The EU rule: 8 °C or less if it is collected every day, otherwise 6 °C or less."
+   ],
+   "steps": [
+    "Clean gloves and apron, calm voice, no hurry.",
+    "Strip three or four jets from each teat into the dark cup and look.",
+    "Dip the teats and wait about 30 seconds.",
+    "Wipe them dry, one cloth or paper for one cow.",
+    "Attach the machine 60 to 120 seconds after the first touch.",
+    "Vacuum off, then take the machine off.",
+    "Dip again, rinse the machine, cool the milk."
+   ],
+   "safety": "Milk with flakes or blood, or from a cow under treatment, never goes into the tank. Mark this cow and milk her last. One cow can spoil the milk of the whole farm.",
+   "words": [
+    [
+     "Teat",
+     "Than"
+    ],
+    [
+     "Udder",
+     "Ayan"
+    ],
+    [
+     "Mastitis",
+     "Thanaila rog"
+    ],
+    [
+     "Flakes",
+     "Doodh mein thakke"
+    ],
+    [
+     "Vacuum",
+     "Hawa ka khichaav"
+    ],
+    [
+     "Dip",
+     "Dawa mein dubona"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "When does the machine go on after the first touch?",
+     "a": [
+      "After 60 to 120 seconds",
+      "After 5 to 10 seconds",
+      "After 5 to 10 minutes"
+     ],
+     "why": "Then the cow lets the milk down. Too early or too late costs milk."
+    },
+    {
+     "q": "You see flakes in the dark cup. What now?",
+     "a": [
+      "Keep the milk apart and report it",
+      "Mix it with much milk of good cows",
+      "Milk on and look again next week"
+     ],
+     "why": "Flakes are a first sign of mastitis. Early treatment saves the udder."
+    },
+    {
+     "q": "What comes first at the end of milking?",
+     "a": [
+      "Switch off the vacuum",
+      "Pull off the machine",
+      "Open the exit gate"
+     ],
+     "why": "Pulling under vacuum hurts the teats and opens the door for germs."
+    }
+   ],
+   "try": "Fill a rubber glove with water, the fingers are the teats. Practise with a timer: strip, dip, wait 30 seconds, dry, attach after 60 seconds. Say each step aloud.",
+   "drawing": {
+    "alt": "A time line in seconds after the first touch: 1 strip, 2 dip and wait 30 seconds, 3 dry, 4 attach the machine between 60 and 120 seconds.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Seconds after the first touch</text><text class=\"t\" x=\"20\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">0</text><text class=\"t\" x=\"89\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">30</text><text class=\"t\" x=\"158\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">60</text><text class=\"t\" x=\"227\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">90</text><text class=\"t\" x=\"296\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">120</text><path class=\"l2\" d=\"M20 48H296M20 44V52M89 44V52M158 44V52M227 44V52M296 44V52\"/><rect class=\"f\" x=\"20\" y=\"58\" width=\"23\" height=\"22\"/><text class=\"tb\" x=\"31.5\" y=\"73\" font-size=\"11\" text-anchor=\"middle\">1</text><rect class=\"f\" x=\"43\" y=\"58\" width=\"73.6\" height=\"22\"/><text class=\"tb\" x=\"79.8\" y=\"73\" font-size=\"11\" text-anchor=\"middle\">2</text><rect class=\"f\" x=\"116.6\" y=\"58\" width=\"36.8\" height=\"22\"/><text class=\"tb\" x=\"135\" y=\"73\" font-size=\"11\" text-anchor=\"middle\">3</text><rect class=\"a\" x=\"158\" y=\"58\" width=\"138\" height=\"22\"/><path class=\"f\" d=\"M250 122H292V136H284V166H258V136H250Z\"/><path class=\"l\" d=\"M264 104V130Q271 140 278 130V104\"/><path class=\"l\" d=\"M240 104H302\"/><path class=\"l2\" d=\"M271 166V176\"/><text class=\"t\" x=\"227\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">4 attach here</text><text class=\"t\" x=\"8\" y=\"118\" font-size=\"11\">1 strip into a dark cup</text><text class=\"t\" x=\"8\" y=\"142\" font-size=\"11\">2 dip, wait 30 seconds</text><text class=\"t\" x=\"8\" y=\"166\" font-size=\"11\">3 dry, one cloth for a cow</text></svg>"
+   }
+  },
+  {
+   "title": "Tractor, machines and smart tools",
+   "goal": "After this lesson you can leave a machine safely and understand what modern farms expect from you.",
+   "minutes": 10,
+   "text": [
+    "You drive a tractor only after training and with the licence of the country. But you walk near machines from the first day. Learn the safe stop: handbrake on, controls in neutral, engine off, key out (HSE). Only then you go near, clean or repair.",
+    "The PTO shaft gives the power of the tractor to the machine behind it. It usually turns 540 times a minute, that is 9 times a second. It pulls in a sleeve or long hair in less than a second (HSA, Ireland). The guard must cover the whole shaft, and a broken guard is as dangerous as no guard.",
+    "Slopes, wet ground, speed and a high load turn tractors over. Keep the safety frame up and the belt on, and never jump off (HSE). Nobody rides without a seat.",
+    "Modern farms steer by satellite and use milking robots, soil sensors and drones. The screen shows numbers, but you must see if they can be true."
+   ],
+   "steps": [
+    "Walk around the machine: tyres, oil, guards, children or animals near it?",
+    "Climb up with three points of contact, put the belt on.",
+    "Sound the horn, look back, start slowly.",
+    "On a slope: slow, load low, no sharp turns.",
+    "Stop: handbrake on, load down, controls in neutral.",
+    "Engine off, key out. Wait until everything stands still.",
+    "Write down hours, fuel and faults."
+   ],
+   "safety": "Never step over a turning shaft and never reach into a blocked machine while the engine runs. Look up for power lines. If the machine touches one, stay in the cab and call for help. Drones, spraying, forklifts and chainsaws need their own certificate in most countries.",
+   "words": [
+    [
+     "PTO shaft",
+     "Tractor ke peeche ghoomne wali shaft"
+    ],
+    [
+     "Guard",
+     "Suraksha cover"
+    ],
+    [
+     "Overturn",
+     "Palat jana"
+    ],
+    [
+     "Slope",
+     "Dhalaan"
+    ],
+    [
+     "Safety frame",
+     "Driver ko bachane wala frame"
+    ],
+    [
+     "Satellite steering",
+     "GPS se seedha chalana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What do you do before you clean a blocked machine?",
+     "a": [
+      "Engine off, key out, wait",
+      "Gear in neutral, engine on",
+      "Work fast with a long stick"
+     ],
+     "why": "As long as the engine runs, the machine can start to turn in any second."
+    },
+    {
+     "q": "The tractor begins to tip over. What is right?",
+     "a": [
+      "Stay in the seat with the belt on",
+      "Jump off on the lower side",
+      "Jump off on the upper side"
+     ],
+     "why": "The safety frame protects you only when you stay inside it."
+    },
+    {
+     "q": "The guard of the PTO shaft is broken. What now?",
+     "a": [
+      "Do not use it and report it",
+      "Work with half of the speed",
+      "Wrap a strong cloth around it"
+     ],
+     "why": "A cloth can be caught too. A new guard costs less than an arm."
+    }
+   ],
+   "try": "Learn the safe stop as a rhyme: brake, neutral, engine, key. Use it today with every bicycle, scooter or car that you leave.",
+   "drawing": {
+    "alt": "A tractor with its turning shaft and the guard. The safe stop in four steps: 1 brake on, 2 neutral, 3 engine off, 4 key out.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M66 86L78 32H134L140 86Z\"/><path class=\"l2\" d=\"M80 78L88 42H126L130 78Z\"/><path class=\"f\" d=\"M126 82H208Q218 82 218 94V120H126Z\"/><path class=\"l\" d=\"M170 82V56\"/><path class=\"l2\" d=\"M184 92H208M184 100H208M184 108H208\"/><circle class=\"f\" cx=\"92\" cy=\"116\" r=\"34\"/><circle class=\"l2\" cx=\"92\" cy=\"116\" r=\"14\"/><circle class=\"f\" cx=\"196\" cy=\"130\" r=\"20\"/><circle class=\"l2\" cx=\"196\" cy=\"130\" r=\"8\"/><rect class=\"w\" x=\"8\" y=\"112\" width=\"50\" height=\"8\"/><rect class=\"f\" x=\"18\" y=\"108\" width=\"28\" height=\"16\"/><path class=\"l2\" d=\"M4 150H226\"/><text class=\"tb\" x=\"238\" y=\"48\" font-size=\"11\">1 brake</text><text class=\"tb\" x=\"238\" y=\"72\" font-size=\"11\">2 neutral</text><text class=\"tb\" x=\"238\" y=\"96\" font-size=\"11\">3 engine</text><text class=\"tb\" x=\"238\" y=\"120\" font-size=\"11\">4 key</text><text class=\"t\" x=\"284\" y=\"48\" font-size=\"11\">on</text><text class=\"t\" x=\"290\" y=\"96\" font-size=\"11\">off</text><text class=\"t\" x=\"274\" y=\"120\" font-size=\"11\">out</text><text class=\"t\" x=\"8\" y=\"172\" font-size=\"11\">turning shaft: only with its guard</text><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">Before you go near:</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Which farm work have you done, and what can you do alone?",
+   "good": "Crops, animals and machines by name, size of the field or number of animals, honest limits, what you want to learn.",
+   "example": "My family has two acres with vegetables and four cows. I milk, plant and look after the drip lines alone. I have driven a small tractor on our field, but I know that I need your training and a licence here."
+  },
+  {
+   "q": "The harvest lasts six weeks, often six days a week, also in rain. Can you do this?",
+   "good": "An honest yes with proof, how you keep healthy, a question about rest days, hours and housing.",
+   "example": "Yes. In our tomato season I worked from sunrise for two months. I sleep early, drink a lot and keep dry clothes with me. I only would like to know my free day and the hours, so that I can plan."
+  },
+  {
+   "q": "How do you take a soil sample?",
+   "good": "10 to 15 places in a zigzag, a V cut of 15 cm, clean bucket, quartering to 500 g, dry in the shade, label.",
+   "example": "I walk a zigzag and take soil from 10 to 15 places, 15 cm deep, not near trees or manure. I mix it in a clean bucket and quarter it until 500 g are left. I dry it in the shade and write field, date and crop on the bag."
+  },
+  {
+   "q": "What do you do before you get off a tractor?",
+   "good": "Handbrake on, load down, controls neutral, engine off, key out, wait until everything stands still.",
+   "example": "I pull the handbrake, lower the load and put the controls in neutral. I switch off the engine and take the key with me. I wait until the shaft stands still, and only then I go to the machine."
+  },
+  {
+   "q": "In the morning a cow does not eat. What do you do?",
+   "good": "Look at cud, eyes, nose, dung, udder and legs, take the temperature if you have learned it, separate her, tell the foreman, note the number.",
+   "example": "I look if she chews the cud and check udder, dung and legs. I take the temperature, because 38 to 39.3 degrees are normal. I write down her number and tell you at once. I do not give any medicine by myself."
+  },
+  {
+   "q": "The foreman says: spray this quickly, we have no gloves today. What do you do?",
+   "good": "A polite but clear no: no spraying without training, permission and protection. Offer other work, inform the manager.",
+   "example": "I say: I am sorry, I cannot do this without training and gloves, it is dangerous and against the label. I can clear the weeds by hand in the meantime. If he insists, I speak with the manager."
+  },
+  {
+   "q": "How do you pick tomatoes so that they arrive in the shop without damage?",
+   "good": "Cool morning, clean hands, short nails, right colour, turn and do not pull, lay into the box, shade, sort out damaged ones.",
+   "example": "I start early, when it is cool. I hold the tomato, turn it and lay it into the box, never throw it. Damaged ones go into a separate box. When a box is full, I bring it into the shade at once."
+  },
+  {
+   "q": "How long do you want to stay, and what do you want to learn?",
+   "good": "A true answer that fits the visa, interest in one modern thing (greenhouse, robot, drone), language plan. No promise that you cannot keep.",
+   "example": "I would like to stay as long as my visa allows and do my work well. I want to learn how you control the climate in the greenhouse. In the evening I study the language, because I want to understand every instruction."
+  }
+ ]
+}
