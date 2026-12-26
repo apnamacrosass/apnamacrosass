@@ -63,7 +63,7 @@ mark.lg-key { background: linear-gradient(transparent 66%, color-mix(in srgb, va
 .lg-stage:focus { outline: none; } .lg-stage:focus-visible, [data-lang=ja] .lg-stage:focus-visible { outline: 2px solid var(--lg-acc); outline-offset: 2px; }
 .lg-stage p { margin: 0; }
 .lg-top { display: grid; gap: 7px; margin-bottom: 10px; min-height: 65px; align-content: start; }
-.lg-which { font-size: 13.5px; color: var(--lg-dim); } .lg-which b { color: var(--lg-ink); margin-right: 4px; }
+.lg-which { font-size: 13.5px; color: var(--lg-dim); } .lg-which b { flex: none; color: var(--lg-ink); margin-right: 4px; }
 .lg-which { display: flex; gap: 6px; white-space: nowrap; } .lg-tname { overflow: hidden; text-overflow: ellipsis; flex: 1; }
 .lg-stats { display: flex; gap: 16px; margin: 0; font-size: 13.5px; }
 .lg-stats div { display: flex; gap: 6px; align-items: baseline; } .lg-stats dt { color: var(--lg-dim); } .lg-stats dd { margin: 0; font-weight: 800; font-size: 16px; min-width: 2.6em; font-variant-numeric: tabular-nums; }
@@ -194,7 +194,7 @@ main .lg-tabs button[aria-selected=true] { background: var(--lg-acc); color: var
 
 @media (min-width: 760px) {
   .lg-stage { padding: 16px 22px; }
-  .lg-top { grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; align-content: center; gap: 22px; min-height: 31px; } .lg-which { font-size: 14.5px; } .lg-tname { flex: none; } .lg-count { margin-left: 12px; } .lg-stats { gap: 22px; font-size: 14.5px; } .lg-stats dd { font-size: 20px; }
+  .lg-top { grid-template-columns: minmax(0, auto) minmax(100px, 1fr) auto; align-items: center; align-content: center; gap: 22px; min-height: 31px; } .lg-which { font-size: 14.5px; } .lg-tname { flex: 0 1 auto; } .lg-count { margin-left: 12px; } .lg-stats { gap: 22px; font-size: 14.5px; } .lg-stats dd { font-size: 20px; }
   .lg-text, .lg-stage .lg-hint { width: min(1000px, 100%); margin-inline: auto !important; }
   .lg-text { min-height: 130px; } [data-lang=ja] .lg-text { min-height: 113px; }
   .lg-strip { --fs: 31px; min-height: 62px; padding-left: 30px; background-position: 20px 0, 0 0; }

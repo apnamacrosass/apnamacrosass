@@ -145,6 +145,30 @@ def sidebar():
     return '\n    '.join(out)
 
 
+WIDE = '(max-width: 760px) 100vw, (max-width: 1240px) 40vw, 360px'  # tiles that count double, see .hub-learn in css/lab.css
+# The row "New labs" on the home page, newest first: picture (tools/pictures), page, name, line. A lab appears as soon as its page and its picture exist.
+LABS = [('lab-live', 'live.html', 'Live market', 'What falls and what rises, every second'),
+        ('lab-abroad', 'abroad.html', 'Jobs abroad', 'The skills each country needs, 2027 to 2040'),
+        ('lab-skills', 'skills.html', 'Work skills', '10 lessons for each skill, from zero'),
+        ('lab-english', 'english.html', '100 English lessons', 'Explained in Hinglish, typed finger by finger'),
+        ('lab-japanese', 'japanese.html', '100 Japanese lessons', 'In simple English, from the first letter'),
+        ('lab-circuit', 'circuit.html', 'Circuit simulator', 'Join parts, write the code, switch it on'),
+        ('lab-boards', 'boards.html', 'Electronics lab', '8 boards in 3D to explore, build and wire'),
+        ('lab-esp32', 'esp32.html', 'ESP32 projects', '20 projects that run on the screen'),
+        ('lab-market', 'market.html', 'Market lab', '26 strategies tested on real prices'),
+        ('lab-suspension', 'suspension.html', 'Truck suspension', 'Take it apart, cut it open, drive it'),
+        ('lab-security', 'cybersecurity.html', 'Cyber security', 'See an attack, then stop it'),
+        ('lab-journal', 'journal.html', 'Typewriter journal', 'A private diary with a lock')]
+
+
+def labs():
+    out = ''.join(f'<li><a href="{page}">{picture(key, "(max-width: 944px) 236px, (max-width: 1360px) 25vw, 340px").replace(PICTURES[key]["alt"], "")}<b>{name}</b><span>{line}</span></a></li>'
+                  for key, page, name, line in LABS if key in PICTURES and (ROOT / page).exists())
+    arrow = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+    return (f'   <div class="hubsec" id="labs"><div class="labhead"><h2>New labs</h2><p class="labgo"><button type="button" aria-label="Show the labs before">{arrow("M15 5l-7 7 7 7")}</button>'
+            f'<button type="button" aria-label="Show more labs">{arrow("M9 5l7 7-7 7")}</button></p></div><ul class="labrail">{out}</ul></div>')
+
+
 def hubs():
     """Home page tiles. Each one opens in place and shows every part of that area, so nobody needs the menu."""
     loc = lambda u: u.replace('index.html#', '#')
@@ -163,7 +187,7 @@ def hubs():
     for gid, name, col, main, line, cols in tiles:
         n = sum(len(ls) for _, ls in cols)
         body = ''.join(f'<div><h3>{h}</h3>' + ''.join(f'<a href="{loc(u)}">{t}</a>' for t, u in ls) + '</div>' for h, ls in cols)
-        out += (f'<li class="hub hub-{gid}" style="--hc:{col}"><details name="hub"><summary class="hubmain"><span class="hubart noinv" aria-hidden="true">{picture(gid, "(max-width: 760px) 50vw, (max-width: 1240px) 33vw, 310px")}</span>'
+        out += (f'<li class="hub hub-{gid}" style="--hc:{col}"><details name="hub"><summary class="hubmain"><span class="hubart noinv" aria-hidden="true">{picture(gid, WIDE if gid in ("learn", "market", "robotics") else "(max-width: 760px) 50vw, (max-width: 1240px) 33vw, 310px")}</span>'
                 f'<b>{name}</b><span>{line}</span><span class="hubmore">{f"See all {n}" if n > 1 else "Open"}</span></summary><div class="hubbody">{body}<p><a class="btn pri" href="{loc(main)}">Open {name} →</a></p></div></details></li>')
     return f'<ul class="hubs">{out}</ul>'
 
@@ -188,6 +212,7 @@ for f in sorted(ROOT.glob('*.html')):
         s = between(s, '<!-- side: start -->', '<!-- side: end -->', '    ' + sidebar())
         s = re.sub(r'<nav class="htop".*?</nav>', lambda _: '<nav class="htop" aria-label="Main areas">' + ''.join(f'<a href="{g[4].replace("index.html#", "#")}">{g[2]}</a>' for g in groups()) + '</nav>', s, count=1, flags=re.S)
         s = between(s, '<!-- hubs: start -->', '<!-- hubs: end -->', hubs())
+        s = between(s, '<!-- labs: start -->', '<!-- labs: end -->', labs())
         s = re.sub(r'(<a class="spotimg"[^>]*>)(?:<picture>.*?</picture>|<img[^>]*>)(</a>)', lambda m: m[1] + picture(re.search(r'assets/home/(\w+)\.webp', m[0])[1], '(max-width: 760px) 100vw, 580px') + m[2], s, flags=re.S)
         s = re.sub(r'(?:\s*<span class="fcopy">.*?</span>)?(\s*</div>\s*</footer>)', lambda m: f'\n    <span class="fcopy">{RIGHTS}</span>' + m[1], s, count=1, flags=re.S)
     else:

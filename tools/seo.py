@@ -22,7 +22,7 @@ TODAY = date.today().isoformat()
 # What each page is, in the words of schema.org, and which picture goes with a shared link.
 # A page that is missing here stops the tool: nobody can forget one.
 PAGES = {
-    'index.html': ('WebPage', 'hero'), 'about.html': ('AboutPage', 'hero'), 'explore.html': ('CollectionPage', 'hero'),
+    'index.html': ('WebPage', 'ride'), 'about.html': ('AboutPage', 'hero'), 'explore.html': ('CollectionPage', 'hero'),
     'learn.html': ('TechArticle', 'learn'), 'robots.html': ('TechArticle', 'robotics'), 'space.html': ('TechArticle', 'space'),
     'semiconductors.html': ('TechArticle', 'gpu'), 'humanoids.html': ('TechArticle', 'robotics'), 'engineering-videos.html': ('CollectionPage', 'videos'),
     'models.html': ('CollectionPage', 'design'), 'create.html': ('TechArticle', 'design'),
@@ -34,9 +34,9 @@ PAGES = {
     'ambulance.html': ('VideoGame', 'games'), 'battle.html': ('VideoGame', 'games'),
     'community.html': ('WebPage', 'community'), 'feed.html': ('CollectionPage', 'community'),
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
-    'live.html': ('WebApplication', 'market'), 'market.html': ('WebApplication', 'market'),
-    'english.html': ('TechArticle', 'learn'), 'japanese.html': ('TechArticle', 'learn'),
- 'suspension.html': ('TechArticle', 'robotics'),
+    'live.html': ('WebApplication', 'lab-live'), 'market.html': ('WebApplication', 'lab-market'),
+    'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'),
+ 'suspension.html': ('TechArticle', 'ride'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}

@@ -20,12 +20,13 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / 'tools/site.json').read_text(encoding='utf-8'))
 FROM, HOME, SHARE = ROOT / 'tools/pictures', ROOT / 'assets/home', ROOT / 'assets/share'
-WIDTHS = {'hero': (1600, 2560, 3840)}
+WIDTHS = {'hero': (1600, 2560, 3840), 'ride': (960, 1600, 2400, 3200)}
 TILE = (320, 640, 960, 1440)
 AVIF = {'quality': 62, 'subsampling': '4:2:0', 'speed': 3}
 # On phones the home page shows only the right part of the big picture: 60 % of its width. The cut starts where the
 # position "74%" of css/lab.css stays true: 0.74 × (1 − 0.6) of the width.
-PHONE = {'hero': (0.6, 0.74, (720, 1200))}
+# If tools/pictures/phone has a picture of the same name, phones get that one instead, as it is.
+PHONE = {'hero': (0.6, 0.74, (720, 1200)), 'ride': (1, 0, (480, 720, 1080, 1440))}
 # Width of the small maps: enough for the size each planet has in the first view, also on a sharp screen. The Sun is big there and keeps its full map.
 MAPS = {'jupiter': 768, 'saturn': 768, 'uranus': 512, 'neptune': 512, 'earth': 512, 'clouds': 512, 'venus': 512, 'mars': 512, 'mercury': 384, 'moon': 384}
 MAPS_DONE = ROOT / 'tools/planets.json'
@@ -91,7 +92,8 @@ def sign_webp(file, exif, xmp):
 
 def number(key, about):
     """Names an original and its owner. Kept in tools/pictures.json to notice when one of the two has changed."""
-    return hashlib.sha256(next(FROM.glob(f'{key}.*')).read_bytes() + signature(about)[1]).hexdigest()[:12]
+    own = [f.read_bytes() for f in (FROM / 'phone' / f'{key}.webp', FROM / 'share' / f'{key}.webp') if f.exists()]
+    return hashlib.sha256(b''.join([next(FROM.glob(f'{key}.*')).read_bytes(), *own, signature(about)[1]])).hexdigest()[:12]
 
 
 def planets(again):
@@ -116,9 +118,11 @@ def make(key, about, again):
     if key in PHONE:
         part, place, widths = PHONE[key]
         left = round(img.width * place * (1 - part))
-        phone = img.crop((left, 0, left + round(img.width * part), img.height))
+        own = FROM / 'phone' / f'{key}.webp'
+        phone = Image.open(own).convert('RGB') if own.exists() else img.crop((left, 0, left + round(img.width * part), img.height))
         jobs += [(phone, w, HOME / f'{key}-phone-{w}.avif', 'AVIF', avif) for w in widths]
-    jobs.append((cut(img, 1200 / 630), 1200, SHARE / f'{key}.jpg', 'JPEG', {'quality': 84, 'optimize': True, 'progressive': True, 'exif': exif, 'xmp': xmp}))
+    own = FROM / 'share' / f'{key}.webp'  # a picture made for shared links, if there is one
+    jobs.append((cut(Image.open(own).convert('RGB') if own.exists() else img, 1200 / 630), 1200, SHARE / f'{key}.jpg', 'JPEG', {'quality': 84, 'optimize': True, 'progressive': True, 'exif': exif, 'xmp': xmp}))
     for picture, width, file, kind, how in jobs:
         if again or not file.exists():
             made.append(save(picture, width, file, kind, **how))
@@ -130,8 +134,8 @@ def make(key, about, again):
 def main():
     names = [a for a in sys.argv[1:] if not a.startswith('-')]
     texts = json.loads((ROOT / 'tools/pictures.json').read_text(encoding='utf-8'))
-    if {f.stem for f in FROM.iterdir()} != set(texts):
-        sys.exit(f'tools/pictures and tools/pictures.json do not list the same pictures: {sorted({f.stem for f in FROM.iterdir()} ^ set(texts))}')
+    if (there := {f.stem for f in FROM.iterdir() if f.is_file()}) != set(texts):
+        sys.exit(f'tools/pictures and tools/pictures.json do not list the same pictures: {sorted(there ^ set(texts))}')
     SHARE.mkdir(exist_ok=True)
     made = [line for key in names or texts for line in make(key, texts[key], '--all' in sys.argv or texts[key].get('from') != number(key, texts[key]))]
     size = lambda file: list(Image.open(file).size)
