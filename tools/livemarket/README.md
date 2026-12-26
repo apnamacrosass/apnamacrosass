@@ -16,6 +16,6 @@ repository: about 1.5 GB arrive in a folder `raw`. The licence allows no commerc
 | 5 | `python3 past.py coin 3` | Counts what came after sharp falls, jumps, highs and lows |
 | 6 | `python3 write_numbers.py` | Writes `js/livemarket/numbers.js` |
 
-Result on 721,500 moments of 141 names that the formula had never seen: where it said about 25 %, the price really fell 1 % or more in 24.9 %
+Result on 721,500 later moments that the formula had never seen (141 names, 78 of them new to it): where it said about 25 %, the price really fell 1 % or more in 24.9 %
 of the cases, where it said about 75 % in 71.8 %. AUC 0.773. It is good at how strongly a price will move and nearly blind for the
 direction: 51.9 of 100 were right.
