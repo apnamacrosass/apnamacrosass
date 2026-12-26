@@ -37,7 +37,7 @@ PAGES = {
     'live.html': ('WebApplication', 'lab-live'), 'market.html': ('WebApplication', 'lab-market'),
     'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'),
  'suspension.html': ('TechArticle', 'ride'),
-    'abroad.html': ('Article', 'lab-abroad'),
+    'abroad.html': ('Article', 'lab-abroad'), 'journal.html': ('WebApplication', 'lab-journal'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}
@@ -46,7 +46,7 @@ LIBRARY = {'semiconductors': ('semiconductors.html', 'gpu'), 'humanoids': ('huma
 APP = {'sheets.html': 'BusinessApplication', 'docs.html': 'BusinessApplication', 'mail.html': 'BusinessApplication', 'files.html': 'UtilitiesApplication',
        'code.html': 'DeveloperApplication', 'tools.html': 'UtilitiesApplication', 'shop.html': 'ShoppingApplication', 'assistant.html': 'EducationalApplication',
        'drive.html': 'TravelApplication', 'listen.html': 'EntertainmentApplication', 'ambulance.html': 'GameApplication', 'battle.html': 'GameApplication',
-       'live.html': 'FinanceApplication', 'market.html': 'FinanceApplication'}
+       'live.html': 'FinanceApplication', 'market.html': 'FinanceApplication', 'journal.html': 'LifestyleApplication'}
 
 PERSON = {'@type': 'Person', 'name': OWNER}
 MINE = {'creator': PERSON, 'author': PERSON, 'copyrightHolder': PERSON, 'copyrightYear': YEAR, 'copyrightNotice': NOTICE}

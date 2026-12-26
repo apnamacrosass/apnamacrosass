@@ -43,6 +43,7 @@
 ["My projects","Plan projects with milestones and build a portfolio.","create.html#projects","open page feature","page"],
 ["1000 3D models","Original CPU, GPU, car, rocket, satellite and energy designs to download.","models.html","open page feature","page"],
 ["Design canvas","Posters, thumbnails and diagrams, saved as PNG.","tools.html#canvas","open page feature","page"],
+["Night desk: typewriter journal","A private diary on a 3D typewriter. Every sheet is encrypted and stays on this device.","journal.html","open page feature","page"],
 ["Sheets","114 formulas, charts, sort and filter. Opens and saves Excel .xlsx files.","sheets.html","open page feature","page"],
 ["Docs","Tables, pictures and links. Opens and saves Word .docx files.","docs.html","open page feature","page"],
 ["Mail","Write emails with templates and send them with Outlook or Gmail.","mail.html","open page feature","page"],

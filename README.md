@@ -55,6 +55,7 @@ All pages share one header (Home, Learn, Explore, Create, Projects, Community, E
 | suspension.html | One rear suspension as a 3D machine: 16 parts with their job, take apart, measure, cut open, drive over four roads with live curves, five lessons, one worked example | js/suspension/ (link.js holds the geometry, sim.js the physics) |
 | skills.html | Wall with 20 skills for work. A skill has 10 lessons (read or listen), quiz, interview practice, learning record; skills without lessons show what is planned | js/skills/, data/skills/ (one file for each skill; `node tools/skills_index.mjs` makes the index and the wall, the build runs it) |
 | abroad.html | Working in 12 other countries: finder, demand 2027 to 2040 with sources, ways, papers, interview questions, comparison, own plan, how to check an agent | js/abroad/, data/abroad/ (one file for each country, with the date of the check) |
+| journal.html | Night desk: a diary on a 3D typewriter, with archive, stamps, search, questions, backup file and print. Every sheet is encrypted on the device (AES-GCM, passphrase with PBKDF2), nothing is sent | js/journal/ (vault.js locks and saves, desk.js draws the desk, sheet.js is the paper, page.js joins them), css/journal.css |
 | shop.html | Opens one product search in the shops of a country, compares price per kilo or litre, grocery list, price list. Shows no prices of its own | js/data/shops.js |
 | earn.html (work, hours) | 50 kinds of part-time work with a ready message, hourly pay planner, shift clock. No pay figures and no invented openings | js/data/work.js |
 | earn.html | Student earning programs with category, region and text filters, estimated payout converted to your currency, source link and check date. Buttons open the official site in a new tab | js/data/offersData.js (put your own referral link in `affiliateUrl`) |
@@ -122,7 +123,7 @@ Run it after every change. It brings all pages up to date in the only order that
 | `tools/offline_files.mjs` | The list of files that "Save the website on this device" keeps |
 | `tools/check.py` | The check. `python3 tools/check.py -v` also names own files that nothing uses |
 
-**Fonts** are our own files in `assets/fonts`, listed in `css/fonts.css`; no page asks another company for a font. `python3 tools/fonts.py` (needs fonttools and brotli) splits the rare letters of Inter into three files, so that one ₹ costs 9 KB and not 83. It is only needed when the font itself changes.
+**Fonts** are our own files in `assets/fonts`, listed in `css/fonts.css`; no page asks another company for a font. The typewriter letters of `journal.html` are Special Elite (Apache License 2.0, text beside the file). `python3 tools/fonts.py` (needs fonttools and brotli) splits the rare letters of Inter into three files, so that one ₹ costs 9 KB and not 83. It is only needed when the font itself changes.
 
 **Owner, year and address** of the website are in `tools/site.json` and nowhere else. Change them there and run the command; for the videos section also run `bash tools/videos.sh`.
 
