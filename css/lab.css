@@ -561,6 +561,11 @@ html[data-bg=blue] .lilink { filter: invert(1) hue-rotate(180deg); }
 
 /* ---------- Main areas on the home page ---------- */
 .hubsec { margin: 34px 0 10px; }
+/* the typewriter journal on the first page (js/home/desk.js): a frame of its own, so that nothing of the two pages mixes */
+.desksub { max-width: 62ch; margin: -6px 0 16px; color: var(--gmute, #b9c4d8); } .deskall { margin: 12px 0 0; } .deskall a { color: var(--c); }
+.deskroom { position: relative; height: min(680px, calc(100svh - 110px)); min-height: 520px; border-radius: 16px; overflow: hidden; background: #0a0c0c radial-gradient(90% 60% at 50% 80%, #2b1710, #0a0c0c); }
+.deskroom > a { position: absolute; inset: auto 0 45%; text-align: center; color: #efe6d0; } .deskroom.ready > a { display: none; }
+.deskroom iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s; } .lhome .deskroom.noinv iframe { filter: none; } .deskroom.ready iframe { opacity: 1; }
 .hubsec h2 { font-size: clamp(24px, 3vw, 36px); margin: 0 0 14px; color: var(--gink, #eef4ff); }
 .hubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; grid-auto-flow: dense; }
 .hub { border-radius: 16px; overflow: hidden; background: var(--n0d1f52); border: 1px solid color-mix(in srgb, var(--hc) 45%, transparent); color: #eef4ff; transition: box-shadow .2s; scroll-margin-top: 90px; }

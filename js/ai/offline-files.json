@@ -812,6 +812,7 @@
 "js/film/scenes.js",
 "js/home.js",
 "js/home/bay.js",
+"js/home/desk.js",
 "js/install.js",
 "js/jobs-data.js",
 "js/jobs.js",

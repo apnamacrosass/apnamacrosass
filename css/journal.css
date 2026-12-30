@@ -59,3 +59,7 @@ html.jd-full { overflow: hidden; } html.jd-full .jd { position: fixed; inset: 0;
 @media (prefers-reduced-motion: reduce) { .jd *, .jd *::before { transition: none !important; } }
 .jd-out { display: none; }
 @media print { html.jd-printing body > :not(.jd-out) { display: none !important; } html.jd-printing { filter: none !important; overflow: visible; } html.jd-printing body { background: #fff !important; } html.jd-printing .jd-out { display: block; color: #000; background: #fff; font: 400 12.5pt/1.65 'Special Elite', 'Courier New', monospace; white-space: pre-wrap; overflow-wrap: break-word; } }
+/* on the first page the journal stands in a frame (js/home/desk.js adds the class): only the desk, as large as the frame */
+html.jd-embed { overflow: hidden; } html.jd-embed body { margin: 0; padding: 0; min-height: 0; } html.jd-embed body > :not(main, .jd-out), html.jd-embed main > :not(.jd-hold) { display: none !important; }
+html.jd-embed main { margin: 0; padding: 0; } html.jd-embed :is(.jd-hold, .jd) { height: 100vh; min-height: 0; max-height: none; }
+html.jd-embed .jd-head { display: none; }

@@ -32,7 +32,7 @@ export function makeBoard(last, onKey) {
     const fade = svg('linearGradient', { id: 'lg-fade', x1: 0, y1: 0, x2: 0, y2: 1 }, svg('stop', { offset: 0, class: 'lg-fade0' }), svg('stop', { offset: 1, class: 'lg-fade1' }));
     node.replaceChildren(svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Keyboard. Type on your own keyboard or tap the keys here.' },
       svg('defs', {}, fade), caps, svg('g', { class: 'lg-hands' }, ...hands.map(h => h.node), svg('rect', { x: 0, y: kh * 4 - 6, width: W, height: H - kh * 4 + 6, fill: 'url(#lg-fade)' })), labels));
-    hands.forEach(shape); if (wanted) aim(wanted, true);
+    hands.forEach(shape); if (wanted) { for (const x of Object.values(keys.get(wanted) ?? {})) x.classList.add('now'); aim(wanted, true); }
   }
 
   function shape(h) {
