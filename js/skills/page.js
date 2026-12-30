@@ -7,6 +7,7 @@ import { bench } from './bench.js';
 import { record, plainList } from './sheet.js';
 const ADDRESS = /^#([a-z]+)(?:-(\d+|interview|why))?$/;
 
+$('#bench').classList.toggle('soon', ADDRESS.test(location.hash)); // keeps the room for the lesson that is about to come
 let list; // without the index (no internet at the first visit) the names on the wall still open their lessons
 try { list = await index(); if (!list) throw new Error('no index'); } catch { list = { lands: {}, skills: $$('.sk-spot').map(li => ({ id: li.id, name: $('b', li).textContent, short: $('b', li).textContent, group: li.closest('.sk-board').querySelector('h3').textContent, line: '', also: '', countries: [], asked: [], plan: [] })) }; }
 const { skills } = list, hang = wall({ skills }), lie = bench({ go, wall: hang, index: list }); let turn = 0;

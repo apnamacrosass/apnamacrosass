@@ -1,0 +1,894 @@
+{
+ "id": "cloud",
+ "name": "Cloud and networks",
+ "group": "Computers and data",
+ "line": "A cloud and network technician connects computers, sets up servers in the cloud and finds the fault when something does not work.",
+ "why": "Networks and cybersecurity are among the fastest-growing skills until 2030 in the survey of the World Economic Forum, close behind AI and big data [1]. In the USA jobs for computer network architects are expected to grow by 8 percent from 2025 to 2035, and cloud computing is one of the reasons [2]. Jobs for network and system administrators are expected to shrink by 4 percent in the same years, so learn the cloud and automation as well [3].",
+ "countries": [
+  "Germany",
+  "Ireland",
+  "Singapore"
+ ],
+ "start": "You need no licence for work with the cloud. But only trained electricians may work on mains power. Many begin in IT support. The network certificate CCNA from Cisco has no entry requirements, costs 300 US dollars before tax and is valid for three years [4]. The exam changes in February 2027, so learn for the new version [4]. Each country has its own visa rules. Germany can give an EU Blue Card to IT specialists without a degree, if they have three years of experience and earn enough [5]. Ireland has IT professionals on its Critical Skills list [6]. Singapore has cloud specialists on its shortage list for 2027 [7].",
+ "sources": [
+  [
+   "World Economic Forum: Future of Jobs Report 2025, digest",
+   "https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/"
+  ],
+  [
+   "US Bureau of Labor Statistics: computer network architects",
+   "https://www.bls.gov/ooh/computer-and-information-technology/computer-network-architects.htm"
+  ],
+  [
+   "US Bureau of Labor Statistics: network and computer systems administrators",
+   "https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm"
+  ],
+  [
+   "Cisco: the CCNA exam",
+   "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html"
+  ],
+  [
+   "Make it in Germany: EU Blue Card",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card"
+  ],
+  [
+   "Ireland: Critical Skills Occupations List",
+   "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/highly-skilled-eligible-occupations-list/"
+  ],
+  [
+   "Singapore Ministry of Manpower: Shortage Occupation List",
+   "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility/compass-c5-skills-bonus-shortage-occupation-list-sol"
+  ],
+  [
+   "Learn free: Cisco Networking Academy",
+   "https://www.netacad.com/catalogs/learn"
+  ],
+  [
+   "Learn free: AWS Educate",
+   "https://aws.amazon.com/education/awseducate/"
+  ],
+  [
+   "Learn free: AWS digital courses",
+   "https://aws.amazon.com/blogs/training-and-certification/make-the-most-of-free-training-from-aws-training-and-certification/"
+  ],
+  [
+   "Learn free: Docker, get started",
+   "https://docs.docker.com/get-started/"
+  ],
+  [
+   "Learn free: Microsoft Learn",
+   "https://learn.microsoft.com/training/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "How data travels",
+   "goal": "After this lesson you can explain the way of a message from your phone to a server.",
+   "minutes": 9,
+   "text": [
+    "When you send a photo, it does not travel in one piece. Your phone cuts it into small packets. Each packet carries the address of the sender and of the receiver, like a letter. The packets may take different ways, and the receiver puts them together again.",
+    "Two devices do most of the work. A switch connects devices inside one network, for example all computers of an office. A router connects one network with another. The box at home is usually both, and it also makes the Wi-Fi.",
+    "Networks work in layers, like an envelope inside an envelope. The program writes the message. The next layers add the port of the program, the address of the receiver, and the way over cable or radio. Each layer knows only its own job. So the same website works over Wi-Fi and over mobile data.",
+    "There are two common ways to send. TCP checks that everything arrives in the right order. That is good for files and mail. UDP just sends and does not wait. Calls and games like it, because a late word is useless."
+   ],
+   "steps": [
+    "On your phone open the details of your Wi-Fi. Find your own address and the address of the router.",
+    "On a computer you can ask for the same. On Windows type: ipconfig",
+    "On Linux type: ip address",
+    "Now look at the way to a website. On Windows type: tracert example.com",
+    "On Linux type: tracepath example.com",
+    "Each line is one router on the way. Some routers do not answer, and that is normal.",
+    "Draw the way on paper, from the phone to the router at home, to the provider and to the server."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Packet",
+     "Data ka chhota tukda"
+    ],
+    [
+     "Switch",
+     "Ek network ke devices ko jodta hai"
+    ],
+    [
+     "Router",
+     "Alag networks ko aapas mein jodta hai"
+    ],
+    [
+     "Protocol",
+     "Baat karne ke tay niyam"
+    ],
+    [
+     "Layer",
+     "Kaam ki ek parat"
+    ],
+    [
+     "Provider",
+     "Internet dene wali company"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which device connects your home network with the internet?",
+     "a": [
+      "The router",
+      "The switch",
+      "The printer"
+     ],
+     "why": "A router joins different networks. A switch only joins devices inside one network."
+    },
+    {
+     "q": "A file must arrive complete. Which way fits?",
+     "a": [
+      "TCP, because it checks",
+      "UDP, because it is quick",
+      "Both are equally good"
+     ],
+     "why": "TCP asks again for every packet that is missing. UDP does not notice that something was lost."
+    },
+    {
+     "q": "Why do networks work in layers?",
+     "a": [
+      "Each layer has its own job",
+      "It makes the cables cheaper",
+      "It hides the messages"
+     ],
+     "why": "So you can change from Wi-Fi to mobile data, and the website does not notice it."
+    }
+   ],
+   "try": "Send a message to a friend. Then draw the envelopes around it and name each one.",
+   "drawing": {
+    "alt": "Four envelopes inside each other. Outside is the way over cable or radio, then the address of the receiver, then the port of the program, and inside is your message.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"14\" y=\"20\" width=\"292\" height=\"142\" rx=\"4\" class=\"f\"/><text x=\"28\" y=\"39\" class=\"t\" font-size=\"12\">way over cable or radio</text><rect x=\"40\" y=\"48\" width=\"240\" height=\"102\" rx=\"4\" class=\"f\"/><text x=\"54\" y=\"67\" class=\"t\" font-size=\"12\">address of the receiver</text><rect x=\"66\" y=\"76\" width=\"188\" height=\"62\" rx=\"4\" class=\"f\"/><text x=\"80\" y=\"95\" class=\"t\" font-size=\"12\">port of the program</text><rect x=\"92\" y=\"104\" width=\"136\" height=\"24\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"120\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">your message</text></svg>"
+   }
+  },
+  {
+   "title": "Plan a network with subnets",
+   "goal": "After this lesson you can work out how many devices fit into a network.",
+   "minutes": 12,
+   "text": [
+    "Every device in a network needs its own address. In version four of the internet rules an address has 32 bits. The first bits name the network, the rest name the device. A number behind the address, the prefix, tells how many bits belong to the network.",
+    "Take the prefix 26. Then six bits are left for the devices, and six bits make 64 different numbers. The first number names the network itself, and the last one calls all devices at once. So 62 devices fit.",
+    "import ipaddress as ip\nn = ip.ip_interface(\"192.168.10.77/26\").network\nprint(n, n.netmask, n.num_addresses - 2)",
+    "The address in the code ends with 77. The blocks begin at 0, 64, 128 and 192, so it sits in the second block. Devices in this block may use the numbers from 65 to 126.",
+    "The best known private addresses begin with 10 or with 192.168. The open internet does not pass them on. When a packet leaves your home, the router puts its own public address on it."
+   ],
+   "steps": [
+    "Run the code in code.html with Python. It prints the network, the mask and the number of free addresses.",
+    "Change 26 to 27. Now only 30 devices fit.",
+    "Work out the prefix 28 by hand. Four bits are left, so there are 16 addresses, and 14 devices fit.",
+    "An office has 50 computers. Find the smallest block that is large enough.",
+    "Check your answer. The prefix 27 has room for 30, the prefix 26 has room for 62. So it is 26.",
+    "In the cloud a few more addresses of each block are taken. Look up the number in the guide of the provider."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "IP address",
+     "Network mein device ka pata"
+    ],
+    [
+     "Subnet",
+     "Bade network ka chhota hissa"
+    ],
+    [
+     "Prefix",
+     "Kitne bits network ke hain"
+    ],
+    [
+     "Mask",
+     "Prefix likhne ka doosra tareeka"
+    ],
+    [
+     "Broadcast",
+     "Sabko ek saath sandesh"
+    ],
+    [
+     "Private address",
+     "Sirf andar ke network ka pata"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How many devices fit into a network with the prefix 27?",
+     "a": [
+      "30",
+      "32",
+      "27"
+     ],
+     "why": "Five bits are left, and that makes 32 addresses. The first and the last one are taken."
+    },
+    {
+     "q": "What does the last address of a block do?",
+     "a": [
+      "It calls all devices at once",
+      "It belongs to the printer",
+      "It names the network"
+     ],
+     "why": "It is called broadcast. The name of the network is the first address."
+    },
+    {
+     "q": "Two addresses in one range end with 5 and with 200. Both have the prefix 25. What is true?",
+     "a": [
+      "They are in different networks",
+      "They are in the same network",
+      "One address is not allowed"
+     ],
+     "why": "With 25 there are two blocks, from 0 to 127 and from 128 to 255. So a router must connect them."
+    }
+   ],
+   "try": "Look at the address of your phone in the Wi-Fi details. Does it begin with 10 or with 192.168? Then it is private.",
+   "drawing": {
+    "alt": "A bar with four blocks of 64 addresses each. The address with the ending 77 sits in the second block, which goes from 64 to 127. 62 devices fit into it.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"102.6\" y=\"24\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">your address ends with 77</text><path d=\"M102.6 32L102.6 54M98.6 49L102.6 54L106.6 49\" class=\"l\"/><path d=\"M16 56h72v36h-72zM88 56h72v36h-72zM160 56h72v36h-72zM232 56h72v36h-72z\" class=\"f\"/><text x=\"52\" y=\"78\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">0 to 63</text><text x=\"124\" y=\"78\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">64 to 127</text><text x=\"196\" y=\"78\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">128 to 191</text><text x=\"268\" y=\"78\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">192 to 255</text><polyline points=\"88,99 160,99\" class=\"a\"/><text x=\"160\" y=\"126\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">64 names the network, 127 calls all devices.</text><text x=\"160\" y=\"149\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">65 to 126 are free for 62 devices.</text></svg>"
+   }
+  },
+  {
+   "title": "What happens when you open a page",
+   "goal": "After this lesson you can name the steps between typing a name and seeing the page.",
+   "minutes": 10,
+   "text": [
+    "You join a Wi-Fi, type a name and see a page. Between these moments several services work for you.",
+    "First your device asks the network for an address. The service behind this is called DHCP. It also tells your device the router and the name server.",
+    "Then the name server turns the name into an address. This service is DNS, the phone book of the internet. It has different kinds of entries. An A record holds the address of a server, and an MX record names the mail server.",
+    "Now your device connects to port 443 of that server. Both sides agree on a key, and only then the browser asks for the page. You can look at the answer without a browser.",
+    "curl -I https://example.com",
+    "The first line shows the status. 200 means fine, 404 means not found, and 503 means that the service is not available at the moment. Old answers of the phone book are kept for a while. So a new address is not visible everywhere at once."
+   ],
+   "steps": [
+    "Ask the phone book on any computer: nslookup example.com",
+    "Ask for the mail server of a name: nslookup -type=mx wikipedia.org",
+    "Type the command from the text and find the status in the first line.",
+    "Open the tool HTTP codes in code.html and look up 301, 404 and 503.",
+    "Switch the flight mode of your phone on and off. Watch how the Wi-Fi gets its address again.",
+    "Say the order aloud: address, name, connection, key, question, answer."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "DHCP",
+     "Device ko address dene wali service"
+    ],
+    [
+     "DNS",
+     "Naam ko address mein badalta hai"
+    ],
+    [
+     "Record",
+     "Phone book ki ek entry"
+    ],
+    [
+     "HTTPS",
+     "Taala laga hua web connection"
+    ],
+    [
+     "Status code",
+     "Server ke jawab ka number"
+    ],
+    [
+     "Cache",
+     "Thodi der ke liye yaad rakhna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A website opens by its address, but not by its name. Where do you look?",
+     "a": [
+      "At the name server",
+      "At the screen cable",
+      "At the page design"
+     ],
+     "why": "The way to the server works. Only the translation from name to address fails."
+    },
+    {
+     "q": "What does DHCP do?",
+     "a": [
+      "It gives your device an address",
+      "It locks the connection",
+      "It turns names into addresses"
+     ],
+     "why": "Names are the job of DNS, and the lock is the job of HTTPS."
+    },
+    {
+     "q": "Your site has a new address, but some people still reach the old one. Why?",
+     "a": [
+      "Old answers are still stored",
+      "Their computers are broken",
+      "The new server is too slow"
+     ],
+     "why": "Name servers and devices keep an answer for a set time. After that they ask again."
+    }
+   ],
+   "try": "Explain to somebody at home what a phone book has to do with the internet. Use three sentences.",
+   "drawing": {
+    "alt": "The device asks the name server for the address and gets 203.0.113.9. Then it opens a secure line to port 443 of the web server and receives the status 200 and the page.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M8 10h72v24h-72zM118 10h84v24h-84zM240 10h72v24h-72z\" class=\"f\"/><text x=\"44\" y=\"26\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">device</text><text x=\"160\" y=\"26\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">name server</text><text x=\"276\" y=\"26\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">web server</text><path d=\"M44 34V168M160 34V94M276 34V168\" class=\"l2\"/><path d=\"M46 58L158 58M153 62L158 58L153 54M158 84L46 84M51 80L46 84L51 88M46 118L274 118M269 122L274 118L269 114M274 148L46 148M51 144L46 148L51 152\" class=\"l\"/><text x=\"102\" y=\"52\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1 which address?</text><text x=\"102\" y=\"78\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">2 203.0.113.9</text><text x=\"160\" y=\"112\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">3 secure line to port 443</text><text x=\"160\" y=\"142\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">4 status 200 and the page</text></svg>"
+   }
+  },
+  {
+   "title": "Look after a Linux server",
+   "goal": "After this lesson you can log in to a server and see whether it is healthy.",
+   "minutes": 11,
+   "text": [
+    "Many servers in the cloud run Linux, and nobody sits in front of them. You log in over the network with a program called SSH and type commands.",
+    "ssh admin@203.0.113.20",
+    "Instead of a password you use a pair of keys. The private key stays on your computer, and you lock it with a passphrase. The public key lies on the server. The server sets a task that only the private key can solve. So no password travels through the network.",
+    "Look at four things every morning. Is there space on the disk? Is there free memory? Is the service running? What do the last lines of the log say? A full disk can stop a whole shop, and it is easy to prevent.",
+    "Change only one thing at a time. Copy the settings file first, then change it, then test it, and only then load it. If something goes wrong, you know the reason, and you can go back."
+   ],
+   "steps": [
+    "You have no server? A virtual machine on your own computer is enough. On Windows the free Linux subsystem works too.",
+    "Make your pair of keys: ssh-keygen -t ed25519",
+    "Look at the disks: df -h",
+    "Look at the memory: free -h",
+    "See whether the web server is running: systemctl status nginx",
+    "Read the last 50 lines of its log: sudo journalctl -u nginx -n 50",
+    "Test a changed settings file before you load it: sudo nginx -t"
+   ],
+   "safety": "Never show your private key to anyone, and never put it into a chat, a mail or a public project. Do not type a command that you do not understand, above all not as administrator.",
+   "words": [
+    [
+     "Server",
+     "Computer jo dusron ko service deta hai"
+    ],
+    [
+     "SSH",
+     "Server par surakshit login"
+    ],
+    [
+     "Private key",
+     "Gupt chaabi, sirf aapke paas"
+    ],
+    [
+     "Service",
+     "Program jo peeche chalta rehta hai"
+    ],
+    [
+     "Log",
+     "Server ki diary"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which key may lie on the server?",
+     "a": [
+      "The public key",
+      "The private key",
+      "Both of the keys"
+     ],
+     "why": "The public key is like an open lock. The private key is the only one that fits, and it stays with you."
+    },
+    {
+     "q": "A service does not start. Where do you look first?",
+     "a": [
+      "In its log",
+      "In your mailbox",
+      "In the price list"
+     ],
+     "why": "The last lines of the log usually say what is missing or which line is wrong."
+    },
+    {
+     "q": "What do you do before you change a settings file?",
+     "a": [
+      "Make a copy of it",
+      "Restart the server",
+      "Delete the old log"
+     ],
+     "why": "With the copy you can go back at once if the change does not work."
+    }
+   ],
+   "try": "Look at the storage of your phone. How much is free, and what takes the most space? This is the daily check of a server too.",
+   "drawing": {
+    "alt": "On the left your computer with the private key, on the right the server with the public key. The server sets a task, your computer sends the solution, and you are in.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M10 34h92v92h-92zM218 34h92v92h-92z\" class=\"f\"/><text x=\"56\" y=\"54\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">computer</text><text x=\"264\" y=\"54\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">server</text><circle cx=\"38\" cy=\"82\" r=\"9\" class=\"l\"/><path d=\"M47 82H78M69 82V91M78 82V91\" class=\"l\"/><path d=\"M246 78h36v24h-36zM253 78v-5a11 11 0 0 1 22 0v5\" class=\"l\"/><text x=\"56\" y=\"117\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">private key</text><text x=\"264\" y=\"117\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">public key</text><path d=\"M214 60L106 60M111 56L106 60L111 64M106 88L214 88M209 92L214 88L209 84M214 116L106 116M111 112L106 116L111 120\" class=\"l\"/><text x=\"160\" y=\"54\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1 a task</text><text x=\"160\" y=\"82\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">2 the solution</text><text x=\"160\" y=\"110\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">3 you are in</text><text x=\"160\" y=\"158\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">No password travels through the network.</text></svg>"
+   }
+  },
+  {
+   "title": "Find a fault from near to far",
+   "goal": "After this lesson you can find the place where a connection breaks.",
+   "minutes": 11,
+   "text": [
+    "The internet does not work. Many support calls begin with this sentence. A good technician does not guess, but walks along the way and tests every station, from near to far.",
+    "First ask who is affected, since when, and what was changed. If only one person has the problem, begin with this device. If the whole floor has it, begin with the switch or the router.",
+    "Then test. Does the device have an address? If it begins with 169.254, the device did not get one from the network. Does the router answer? Does an address on the internet answer? Does the name work? Does the page answer? The first test that fails shows you the place.",
+    "Read error messages word by word. Connection refused means that somebody answered and said no. Timed out means that nobody answered at all. Often a firewall is silent, the address is wrong or the machine is off. Some devices ignore a ping on purpose. So one missing answer is no proof yet."
+   ],
+   "steps": [
+    "Ask the three questions and write down the answers.",
+    "Look at the address of the device. On Windows type: ipconfig /all",
+    "Test your router. Its address stands next to the word gateway, for example: ping 192.168.1.1",
+    "Test the way to the internet: ping 1.1.1.1",
+    "Test the name: nslookup example.com",
+    "Test the page: curl -I https://example.com",
+    "Say in one sentence where the chain breaks, and write it into the ticket."
+   ],
+   "safety": "Do not restart a router or a server that other people need without asking first. You may cut off calls, payments and work.",
+   "words": [
+    [
+     "Ping",
+     "Device se poochna: kya tum ho?"
+    ],
+    [
+     "Gateway",
+     "Network se bahar jaane ka darwaza"
+    ],
+    [
+     "Timeout",
+     "Intezaar khatam, koi jawab nahi"
+    ],
+    [
+     "Ticket",
+     "Problem ka likhit record"
+    ],
+    [
+     "Cause",
+     "Asli wajah"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "An address on the internet answers, but no page opens by its name. What is likely?",
+     "a": [
+      "The name service fails",
+      "The cable is broken",
+      "The router is switched off"
+     ],
+     "why": "The way to the internet works. So the cable and the router are fine, and the next station is the name."
+    },
+    {
+     "q": "What does connection refused tell you?",
+     "a": [
+      "Somebody answered and said no",
+      "Nobody has answered at all",
+      "The cable is not plugged in"
+     ],
+     "why": "The machine can be reached, but it does not let you in at this port. Perhaps the program is not running."
+    },
+    {
+     "q": "Only one of thirty people has the problem. Where do you begin?",
+     "a": [
+      "At the device of this person",
+      "At the office of the provider",
+      "At the router of the building"
+     ],
+     "why": "The other twenty-nine use the same router and the same provider, and they work."
+    }
+   ],
+   "try": "Next time something at home does not work, write down the stations from near to far before you touch anything.",
+   "drawing": {
+    "alt": "Five stations with their tests: device, router, internet, name and page. The first three are fine. The test of the name fails, so the fault is in the name service.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M5 28h54v28h-54zM69 28h54v28h-54zM133 28h54v28h-54zM197 28h54v28h-54zM261 28h54v28h-54z\" class=\"f\"/><path d=\"M59 42h10M123 42h10M187 42h10M251 42h10\" class=\"l\"/><text x=\"32\" y=\"46\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">device</text><text x=\"32\" y=\"74\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">ipconfig</text><text x=\"96\" y=\"46\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">router</text><text x=\"96\" y=\"74\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">ping</text><text x=\"160\" y=\"46\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">internet</text><text x=\"160\" y=\"74\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">ping</text><text x=\"224\" y=\"46\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">name</text><text x=\"224\" y=\"74\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">nslookup</text><text x=\"288\" y=\"46\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">page</text><text x=\"288\" y=\"74\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">curl</text><text x=\"32\" y=\"98\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">fine</text><text x=\"96\" y=\"98\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">fine</text><text x=\"160\" y=\"98\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">fine</text><polyline points=\"218,88 230,100\" class=\"w\"/><polyline points=\"230,88 218,100\" class=\"w\"/><text x=\"160\" y=\"130\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">The first test that fails shows the place.</text><text x=\"160\" y=\"152\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Here the name service is broken.</text></svg>"
+   }
+  },
+  {
+   "title": "What the cloud really is",
+   "goal": "After this lesson you can explain what you rent and who is responsible for what.",
+   "minutes": 10,
+   "text": [
+    "The cloud is a large number of computers that belong to somebody else. You rent them as long as you need them. Before a festival a shop may need ten servers, and a week later only two. You pay for what you use, and also for what you forget.",
+    "A provider works in regions, for example Mumbai or Frankfurt. A region has several zones with their own power supply. If one zone fails, the others go on. Choose a region near your users, and check which law applies to the data.",
+    "You can rent on three levels. With a virtual machine you look after the system yourself. With a platform you bring only your program. With finished software, such as web mail, you just log in.",
+    "One rule is the same on all levels. The provider protects the buildings and the machines. You protect your data, your accounts and your access rights. If you open a storage to everyone, it is open, however good the building is."
+   ],
+   "steps": [
+    "Take five services that you use every day. Is each one a machine, a platform or finished software?",
+    "Make two columns, one for the provider and one for you.",
+    "Put these words into the right column: power, password, door of the building, access rights, broken hard disk.",
+    "Compare your answer. Power, door and hard disk belong to the provider. Password and access rights belong to you.",
+    "Look for a free training account. AWS Educate, for example, does not ask for a credit card.",
+    "Before the first click read what happens when the free time ends."
+   ],
+   "safety": "A cloud account can cost real money. Set a budget alarm before you start the first server. It warns you, but it does not stop the costs. So delete what you no longer need.",
+   "words": [
+    [
+     "Region",
+     "Woh ilaaka jahan data center hain"
+    ],
+    [
+     "Zone",
+     "Region ka alag hissa, apni bijli ke saath"
+    ],
+    [
+     "IaaS",
+     "Kiraye ki machine, system aap sambhalte ho"
+    ],
+    [
+     "PaaS",
+     "Kiraye ka platform, aap program laate ho"
+    ],
+    [
+     "SaaS",
+     "Taiyar software, bas login karo"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Who decides who may read your storage?",
+     "a": [
+      "You, the customer",
+      "The cloud provider",
+      "The guard at the door"
+     ],
+     "why": "Access rights are always your job, whatever you rent."
+    },
+    {
+     "q": "Why do you use two zones?",
+     "a": [
+      "One of them may fail",
+      "It makes the price lower",
+      "The data must travel farther"
+     ],
+     "why": "The zones have separate power, so a fault in one of them does not stop the other."
+    },
+    {
+     "q": "You use web mail in the browser. What have you rented?",
+     "a": [
+      "Finished software",
+      "A virtual machine",
+      "A private network"
+     ],
+     "why": "You only log in. The program, the system and the machine are the job of the provider."
+    }
+   ],
+   "try": "Find out where the photos on your phone are stored. Which company keeps them, and who may see them?",
+   "drawing": {
+    "alt": "Three levels side by side. With a machine you look after data, program and system. With a platform it is data and program. With finished software only the data and the access are your job.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"137\" y=\"28\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">machine</text><text x=\"207\" y=\"28\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">platform</text><text x=\"277\" y=\"28\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">software</text><text x=\"98\" y=\"54\" class=\"t\" font-size=\"12\" text-anchor=\"end\">data, access</text><text x=\"98\" y=\"82\" class=\"t\" font-size=\"12\" text-anchor=\"end\">program</text><text x=\"98\" y=\"110\" class=\"t\" font-size=\"12\" text-anchor=\"end\">system</text><text x=\"98\" y=\"138\" class=\"t\" font-size=\"12\" text-anchor=\"end\">building</text><path d=\"M106 38h62v24h-62zM176 38h62v24h-62zM246 38h62v24h-62zM106 66h62v24h-62zM176 66h62v24h-62zM106 94h62v24h-62z\" class=\"a\"/><path d=\"M246 66h62v24h-62zM176 94h62v24h-62zM246 94h62v24h-62zM106 122h62v24h-62zM176 122h62v24h-62zM246 122h62v24h-62z\" class=\"f\"/><rect x=\"106\" y=\"158\" width=\"14\" height=\"12\" rx=\"2\" class=\"a\"/><text x=\"126\" y=\"168\" class=\"t\" font-size=\"12\">your job</text><rect x=\"206\" y=\"158\" width=\"14\" height=\"12\" rx=\"2\" class=\"f\"/><text x=\"226\" y=\"168\" class=\"t\" font-size=\"12\">the provider</text></svg>"
+   }
+  },
+  {
+   "title": "A small network in the cloud",
+   "goal": "After this lesson you can plan a safe network for a small web shop.",
+   "minutes": 11,
+   "text": [
+    "Imagine a small web shop with three parts. A load balancer receives the visitors. Two servers run the program. And a database keeps the orders. Where do you put them?",
+    "Only the load balancer stands in the public part of the network and can be reached from the internet. The servers and the database stand in private subnets without a public address. So nobody outside can talk to them directly.",
+    "Firewall rules stand between the parts. The cloud often calls them security groups. The servers accept only the load balancer, and the database accepts only the servers. Everything else stays closed.",
+    "Put the two servers into two zones. If one zone fails, the load balancer sends all visitors to the other one. The database needs a second copy in the other zone too.",
+    "Never open remote control, which uses port 22, to the whole internet. The team comes in through a VPN or through the login service of the provider."
+   ],
+   "steps": [
+    "Draw a box for the whole network and write its range into it: 10.0.0.0/16",
+    "Draw two zones side by side. Each zone gets its own public and private subnets.",
+    "Write the first rule: everyone may reach the load balancer on port 443.",
+    "Write the second rule: only the load balancer may reach the servers on port 8080.",
+    "Write the third rule: only the servers may reach the database on port 5432.",
+    "Ask for every rule who needs this door, and from where.",
+    "Find out how private servers get their updates. The word to search for is: NAT gateway"
+   ],
+   "safety": "Never allow every address on every port, not even for a short test. Such a rule is quickly forgotten, and strangers search the internet for open doors all day.",
+   "words": [
+    [
+     "Public subnet",
+     "Network ka hissa jo internet se juda hai"
+    ],
+    [
+     "Private subnet",
+     "Andar ka hissa, bahar se band"
+    ],
+    [
+     "Load balancer",
+     "Visitors ko servers mein baantta hai"
+    ],
+    [
+     "Security group",
+     "Cloud mein firewall ke niyam"
+    ],
+    [
+     "VPN",
+     "Network ke andar aane ki band surang"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where does the database belong?",
+     "a": [
+      "Into a private subnet",
+      "Into the public subnet",
+      "Next to the load balancer"
+     ],
+     "why": "Visitors never talk to the database. Only the program on the servers needs it."
+    },
+    {
+     "q": "Who may reach the servers directly?",
+     "a": [
+      "Only the load balancer",
+      "Everyone with a browser",
+      "Only the database"
+     ],
+     "why": "The visitors stop at the load balancer. It passes their questions on."
+    },
+    {
+     "q": "Why do the two servers stand in two zones?",
+     "a": [
+      "One can fail without a stop",
+      "The shop gets two names",
+      "The database becomes smaller"
+     ],
+     "why": "If the power fails in one zone, the other one still serves the customers."
+    }
+   ],
+   "try": "Draw your home like a cloud network. Which door is public, which room is private, and who has which key?",
+   "drawing": {
+    "alt": "Visitors from the internet reach only the load balancer on port 443. It passes them on to two servers in two zones. Only the servers talk to the database.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"62\" y=\"10\" width=\"252\" height=\"144\" rx=\"6\" class=\"d\"/><text x=\"28\" y=\"86\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">internet</text><path d=\"M80 56h62v52h-62zM172 30h56v36h-56zM172 98h56v36h-56zM252 60h54v44h-54z\" class=\"f\"/><path d=\"M55 82L78 82M73 86L78 82L73 78M144 72L170 52M168.5 58.2L170 52L163.6 51.9M144 92L170 112M163.6 112.1L170 112L168.5 105.8M230 52L250 72M243.6 71.3L250 72L249.3 65.6M230 112L250 92M249.3 98.4L250 92L243.6 92.7\" class=\"l\"/><text x=\"111\" y=\"49\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">public</text><text x=\"111\" y=\"74\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">load</text><text x=\"111\" y=\"87\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">balancer</text><text x=\"111\" y=\"101\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">443</text><text x=\"200\" y=\"24\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">zone 1</text><text x=\"200\" y=\"46\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">server</text><text x=\"200\" y=\"59\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">8080</text><text x=\"200\" y=\"114\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">server</text><text x=\"200\" y=\"127\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">8080</text><text x=\"200\" y=\"147\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">zone 2</text><text x=\"279\" y=\"53\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">private</text><text x=\"279\" y=\"80\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">database</text><text x=\"279\" y=\"95\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">5432</text><text x=\"160\" y=\"172\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Each part talks only to its neighbour.</text></svg>"
+   }
+  },
+  {
+   "title": "Pack a program into a container",
+   "goal": "After this lesson you can explain what a container is and build a small one.",
+   "minutes": 12,
+   "text": [
+    "It works on my computer. Every team knows this sentence, and a container is the answer to it. It packs a program together with everything the program needs. So it runs in the same way on the laptop, on the test server and in the cloud.",
+    "A virtual machine brings a whole operating system. It is well separated from the others, but it is large and starts slowly. A container shares the core of the system, the kernel. So it is small and starts in a moment, but the wall to its neighbours is thinner.",
+    "The recipe is a text file with the name Dockerfile. From the recipe you build an image. From one image you can start many containers.",
+    "docker build -t hello .\ndocker run --rm hello",
+    "A container can be thrown away and started again at any time. So data that must stay belongs into a volume or a database. When many containers run on many machines, a system such as Kubernetes places them and starts them again when they fail."
+   ],
+   "steps": [
+    "Write a file with the name app.py. One line is enough: print(\"Hello from the container\")",
+    "Write a second file with the name Dockerfile. Its first line chooses the base: FROM python:3.13-slim",
+    "The second line copies your program: COPY app.py /app.py",
+    "The third line says what starts: CMD [\"python\", \"/app.py\"]",
+    "Build and start it with the two commands from the text. It prints your sentence.",
+    "Change the sentence, build again and start again.",
+    "List the images on your computer: docker image ls"
+   ],
+   "safety": "Take images only from sources that you trust, and never put a password into an image. Everyone who gets the image can read it.",
+   "words": [
+    [
+     "Container",
+     "Program apne saamaan ke saath packed"
+    ],
+    [
+     "Image",
+     "Container banane ka taiyar namuna"
+    ],
+    [
+     "Recipe",
+     "Image banane ke likhe hue steps"
+    ],
+    [
+     "Volume",
+     "Data rakhne ki pakki jagah"
+    ],
+    [
+     "Kernel",
+     "Operating system ka andar ka hissa"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does a container share with its neighbours?",
+     "a": [
+      "The core of the system",
+      "The files of the program",
+      "The password of the user"
+     ],
+     "why": "Every container has its own files, but they all use the same kernel."
+    },
+    {
+     "q": "A database runs in a container without a volume. The container is deleted. What happens?",
+     "a": [
+      "The data is gone",
+      "The data stays in the image",
+      "The data moves to the cloud"
+     ],
+     "why": "What a container writes disappears with it, if it has no volume."
+    },
+    {
+     "q": "What is an image?",
+     "a": [
+      "The pattern for containers",
+      "A photo of the server",
+      "A copy of the screen"
+     ],
+     "why": "You build it once and start as many containers from it as you need."
+    }
+   ],
+   "try": "Pack a lunch box for somebody who has no kitchen. What must be in it, so that nothing is missing? This is the idea of a container.",
+   "drawing": {
+    "alt": "On the left two virtual machines, each with its own system. On the right three containers that share one system. The containers are smaller and start quickly.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"80\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">virtual machines</text><text x=\"240\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">containers</text><path d=\"M10 32h66v28h-66zM84 32h66v28h-66zM10 64h66v28h-66zM84 64h66v28h-66zM10 96h140v24h-140zM10 124h140v24h-140zM170 64h42v28h-42zM219 64h42v28h-42zM268 64h42v28h-42zM170 96h140v24h-140zM170 124h140v24h-140z\" class=\"f\"/><text x=\"43\" y=\"50\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">app</text><text x=\"117\" y=\"50\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">app</text><text x=\"43\" y=\"82\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">system</text><text x=\"117\" y=\"82\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">system</text><text x=\"80\" y=\"112\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">manager</text><text x=\"80\" y=\"140\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">machine</text><text x=\"191\" y=\"82\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">app</text><text x=\"240\" y=\"82\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">app</text><text x=\"289\" y=\"82\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">app</text><text x=\"240\" y=\"112\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">one system</text><text x=\"240\" y=\"140\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">machine</text><text x=\"80\" y=\"168\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">larger, strong wall</text><text x=\"240\" y=\"168\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">smaller, starts quickly</text></svg>"
+   }
+  },
+  {
+   "title": "Build the cloud from a text file",
+   "goal": "After this lesson you can explain how code builds, changes and repeats a cloud.",
+   "minutes": 11,
+   "text": [
+    "You can click a server together by hand. But who remembers all the clicks after six months? So teams write down what they want in a file, and a tool builds it. This is called infrastructure as code. A well-known tool is Terraform.",
+    "git add main.tf\ngit commit -m \"Add storage for photos\"\nterraform init\nterraform plan\nterraform apply",
+    "Git remembers every version, so a colleague can check your change, and you can go back. Init loads what the tool needs. Plan only shows what would happen. Read slowly how many things will be added, changed or destroyed. Only apply really does it.",
+    "Programs go the same way. Somebody saves a change in Git, and a chain of steps starts by itself. It tests the program, builds it and puts it online. This chain is called a pipeline.",
+    "Automation also begins small. One line can pack a folder every night and write the date into the name. Try it in the steps."
+   ],
+   "steps": [
+    "Look at the file in the drawing. What does it build, and which name does it get?",
+    "On a Linux computer pack a folder and write the date into the name: tar -czf \"backup-$(date +%F).tar.gz\" documents",
+    "Look into the package: tar -tzf backup-*.tar.gz",
+    "Save the packing line in a file and start the file: bash backup.sh",
+    "Open the tool Cron times in code.html and find the line for every night at two: 0 2 * * *",
+    "Unpack the package in another folder and open one file. Only then it is a real backup."
+   ],
+   "safety": "Never write passwords or keys into these files, because Git remembers everything. And never apply a plan that you have not read.",
+   "words": [
+    [
+     "Automation",
+     "Kaam ka apne aap hona"
+    ],
+    [
+     "Plan",
+     "Kya badlega, uski list"
+    ],
+    [
+     "Pipeline",
+     "Apne aap chalne wale steps ki chain"
+    ],
+    [
+     "Script",
+     "File mein likhe hue commands"
+    ],
+    [
+     "Version",
+     "File ki ek purani ya nayi haalat"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the plan do?",
+     "a": [
+      "It shows what would change",
+      "It changes the cloud at once",
+      "It deletes the old servers"
+     ],
+     "why": "It is a look into the future. Nothing happens until you apply it."
+    },
+    {
+     "q": "Why is a file better than many clicks?",
+     "a": [
+      "You can repeat and check it",
+      "It needs no cloud account",
+      "It never contains a mistake"
+     ],
+     "why": "The same file builds the test system and the real one, and a colleague can read it."
+    },
+    {
+     "q": "The plan says that the database will be destroyed. What do you do?",
+     "a": [
+      "Stop and ask the team",
+      "Apply it and see",
+      "Close it and go home"
+     ],
+     "why": "A small change in the file can mean that a thing is built new. For a database that can mean lost data."
+    }
+   ],
+   "try": "Write down one task that you repeat every week. Which steps could a computer do for you?",
+   "drawing": {
+    "alt": "A short text file describes a storage for photos. The plan says that one thing will be added and nothing will be destroyed. After apply the storage exists in the cloud.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"10\" y=\"10\" width=\"300\" height=\"60\" rx=\"4\" class=\"f\"/><text x=\"20\" y=\"29\" class=\"t\" font-size=\"11\">resource \"aws_s3_bucket\" \"photos\" {</text><text x=\"32\" y=\"45\" class=\"t\" font-size=\"11\">bucket = \"shop-photos-2026\"</text><text x=\"20\" y=\"61\" class=\"t\" font-size=\"11\">}</text><path d=\"M160 72L160 90M156 85L160 90L164 85M160 120L160 138M156 133L160 138L164 133\" class=\"l\"/><text x=\"170\" y=\"85\" class=\"tb\" font-size=\"12\">plan</text><rect x=\"36\" y=\"92\" width=\"248\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1 to add, 0 to change, 0 to destroy</text><text x=\"170\" y=\"133\" class=\"tb\" font-size=\"12\">apply</text><rect x=\"84\" y=\"140\" width=\"152\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"157\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">storage in the cloud</text></svg>"
+   }
+  },
+  {
+   "title": "Keep it running and find your first job",
+   "goal": "After this lesson you can work out downtime, plan a backup and prepare your application.",
+   "minutes": 12,
+   "text": [
+    "A service promises 99.9 percent. That sounds like always. But a month with 30 days has 43,200 minutes, and a tenth of a percent of it is about 43 minutes without service.",
+    "print(round(30 * 24 * 60 * 0.001, 1))",
+    "If two parts stand in a row, both must work, so together they are weaker than one. If two servers stand side by side, one is enough. That is why important parts exist twice.",
+    "But a second copy of the database also copies a wrong command. So you need backups. Keep three copies on two kinds of storage, and one of them in another place.",
+    "Watch what the users feel. Does the page answer, how fast, and how many errors are there? And watch the costs.",
+    "First jobs are called cloud support, network technician or junior administrator. Show one small project with a drawing, the file that builds it, and its cost for a month."
+   ],
+   "steps": [
+    "Run the code in code.html with Python. The answer is 43.2.",
+    "Write 0.0001 instead of 0.001. Now only about four minutes are left.",
+    "Work out two parts in a row: print(0.999 * 0.999)",
+    "Work out two servers side by side that never fail for the same reason: print(1 - 0.001 * 0.001)",
+    "Write a backup plan for your own photos. Where are copy one, copy two and copy three?",
+    "Take the free course Networking Basics at the Cisco Networking Academy.",
+    "Read the work and visa rules of your target country on the official page."
+   ],
+   "safety": "Practise only in your own account and with a budget alarm. Never try things out on the running system of a customer.",
+   "words": [
+    [
+     "Availability",
+     "Service kitne samay chalti hai"
+    ],
+    [
+     "Redundancy",
+     "Ek ke badle do, taaki kaam na ruke"
+    ],
+    [
+     "Backup",
+     "Data ki alag copy"
+    ],
+    [
+     "Restore",
+     "Backup se data wapas laana"
+    ],
+    [
+     "Monitoring",
+     "Lagataar nazar rakhna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Two parts in a row reach 99.9 percent each. What do they reach together?",
+     "a": [
+      "A little less than that",
+      "Exactly the same value",
+      "A little more than that"
+     ],
+     "why": "Both must work at the same time. Every further part in the row can fail too."
+    },
+    {
+     "q": "When do you know that a backup works?",
+     "a": [
+      "After you have restored it",
+      "When the light is green",
+      "When it is one year old"
+     ],
+     "why": "Many people notice too late that a file is empty or that the password is missing."
+    },
+    {
+     "q": "Somebody deletes the list of customers by mistake. What helps?",
+     "a": [
+      "A tested backup",
+      "A second server",
+      "A faster line"
+     ],
+     "why": "The second server deletes the list as well. Only an older copy brings it back."
+    }
+   ],
+   "try": "Ask a shop or an office near you what they do when the internet fails. Write down their plan in three sentences.",
+   "drawing": {
+    "alt": "Above two parts in a row with 99.9 percent each. Together they reach 99.8 percent. Below two servers side by side. Together they reach 99.9999 percent.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M20 28h56v28h-56zM100 28h56v28h-56zM60 88h56v28h-56zM60 130h56v28h-56z\" class=\"f\"/><path d=\"M6 42H20M76 42H100M156 42H170M14 123H34V102H60M34 123V144H60M116 102H142V144H116M142 123H162\" class=\"l\"/><text x=\"48\" y=\"46\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">99.9 %</text><text x=\"128\" y=\"46\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">99.9 %</text><text x=\"88\" y=\"106\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">99.9 %</text><text x=\"88\" y=\"148\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">99.9 %</text><text x=\"182\" y=\"32\" class=\"tb\" font-size=\"12\">in a row</text><text x=\"182\" y=\"48\" class=\"t\" font-size=\"12\">99.8 %</text><text x=\"182\" y=\"64\" class=\"t\" font-size=\"12\">both must work</text><text x=\"182\" y=\"110\" class=\"tb\" font-size=\"12\">side by side</text><text x=\"182\" y=\"126\" class=\"t\" font-size=\"12\">99.9999 %</text><text x=\"182\" y=\"142\" class=\"t\" font-size=\"12\">one is enough</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "What happens after you type a web address and press Enter?",
+   "good": "Name, address, connection, key, question, answer. Keep the order, and do not get lost in details.",
+   "example": "First my device asks the name server for the address. Then it opens a connection to port 443, checks the certificate and agrees on a key. After that it asks for the page, and the server answers with a status and the content. If something fails, I test these steps one after the other."
+  },
+  {
+   "q": "How many devices fit into a network with the prefix 27, and what is the mask?",
+   "good": "Say the way and not only the result: the bits that are left, the addresses, and minus two.",
+   "example": "An address has 32 bits. With the prefix 27 five bits are left, and that makes 32 addresses. The first one names the network and the last one is the broadcast, so 30 devices fit. The mask is 255.255.255.224."
+  },
+  {
+   "q": "A customer says that the internet is down. What do you do?",
+   "good": "Stay friendly, ask three questions, test from near to far and write it down.",
+   "example": "I ask who is affected, since when, and what was changed. Then I test from near to far, from the address of the device to the router, the internet, the name and the page. When I find the place, I repair it or pass it on with my notes. At the end I ask the customer to test it too."
+  },
+  {
+   "q": "What is the difference between a virtual machine and a container?",
+   "good": "Own system or shared core, size and start time, strength of the wall, and one example for each.",
+   "example": "A virtual machine has its own operating system, so it is well separated but larger. A container shares the core of the system and brings only the program and its parts. I take containers for many small services. I take a virtual machine when I need another system or a stronger wall."
+  },
+  {
+   "q": "When do you use TCP, and when do you use UDP?",
+   "good": "TCP checks and orders, UDP is quick and does not wait. Give one example for each.",
+   "example": "TCP checks that everything arrives in the right order, so it fits for files and mail. UDP sends without waiting, which is good for calls, games and short questions to the name server. A program that uses UDP must deal with lost packets itself."
+  },
+  {
+   "q": "The website is slow and sometimes answers with 503. How do you begin?",
+   "good": "Say what 503 means, look at the time and the last change, then at the numbers. First bring the service back, then look for the cause.",
+   "example": "The status 503 tells me that the service cannot answer at the moment, often because it is overloaded. I look at when it began and what was changed. Then I check the servers, the memory, the disk and the database. First I bring the service back, for example with the last good version, and then I look for the cause."
+  },
+  {
+   "q": "Who is responsible for security in the cloud?",
+   "good": "Both sides, with a clear line between them, and one example of a mistake by the customer.",
+   "example": "Both sides are. The provider protects the buildings, the machines and the basic network. I protect the data, the accounts, the access rights and my settings. If I open a storage to everyone, that is my mistake and not the mistake of the provider."
+  },
+  {
+   "q": "You made a change, and now the service is down. What do you do?",
+   "good": "Say it at once, go back to the last good state, and learn from it without excuses.",
+   "example": "I say it at once, because every minute counts. I go back to the last good state and do not try more changes. When the service runs again, I write down what happened and why my test did not find it. Then I suggest a step that prevents it next time."
+  }
+ ]
+}

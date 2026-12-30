@@ -1,0 +1,198 @@
+# Wi-Fi and phones | The air belongs to everybody, so your words need a lock of their own
+## The open café | In a Wi-Fi without a password the whole room can listen. What do they really hear? | 3 | Beginner
+@ asha person 0 2.4 Asha
+@ wifi router 2 1.3 Café Wi-Fi
+@ eve attacker 2.1 3.8 Eve
+@ net cloud 4 1 Internet
+@ shop server 5.4 3 shop.example
+~ asha~wifi wifi-net net-shop wifi~eve
+= words | Can Eve read the words? | yes
+= site | Does Eve see the website? | yes
+* Asha sits in a café with open Wi-Fi. Radio waves go in all directions, also to Eve at the next table.
+  : words –
+  : site –
+  ^ asha eve
+* First an old page without https: her search travels like a postcard.
+  > asha wifi net shop : letter : Search: ring for Ravi [copy eve]
+  ! eve = A ring for Ravi? How sweet.
+  : words yes
+  : site yes
+* Today almost every page uses https. The words are locked inside the phone, before they go into the air.
+  > asha wifi net shop : locked : x9!k2#... [copy eve]
+  ! eve = Only nonsense.
+  : words no
+* But the name of the website can usually still be seen, like the address on a closed letter.
+  > asha wifi net : question : Where is shop.example? [copy eve]
+  ! eve = Aha, a shop.
+* With mobile data no neighbour sits in the same room. The lock is the same, but Eve hears nothing at all.
+  > asha net shop : locked : x9!k2#...
+  ! eve = Where has she gone?
+  : site no
+T In an open Wi-Fi there is no lock between your phone and the box on the wall. Everybody in the room can record the radio waves. For a long time this was dangerous, because most pages were open too.
+T Today the lock sits in the page itself (https) and in good apps. It protects you even when the Wi-Fi does not. What stays visible is which sites you visit, and when. So an open Wi-Fi is no disaster, but it is no place for a page without https.
+D Look for https, and type nothing into a page that your browser calls "not secure".
+D Switch off "connect automatically" for open networks.
+D For banking, mobile data is the simplest choice.
+W Open Wi-Fi | Bina password wala Wi-Fi, sab sun sakte hain
+W Radio waves | Hawa mein jaane wale signal
+Q Why can Eve not read the second search? | https locks the words inside the phone | The café has a good Wi-Fi | She sits too far away | The lock is closed before the words go into the air.
+Q What can she often still see? | The name of the website | The password | The search word | The name is like the address on a closed letter.
+S Are public Wi-Fi networks safe? (US Federal Trade Commission) | https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
+S HTTPS (Wikipedia) | https://en.wikipedia.org/wiki/HTTPS
+## The twin with the same name | Your phone knows a network by its name. Names can be copied. | 4 | Beginner
+@ ravi phone 0 2.4 Ravi's phone
+@ real router 2.2 1 Station Wi-Fi
+@ mal attacker 1.9 3.9 Mallory
+@ fake router 3.6 3.4 later "Station Wi-Fi"
+@ net cloud 5 1.4 Internet
+~ ravi~real real-net ravi~fake fake-net mal-fake
+= whose | Ravi's Wi-Fi belongs to | Mallory
+* Last week Ravi used the free Wi-Fi at the station. His phone remembers the name.
+  > ravi real net : packet : hello again
+  : whose the station
+* Mallory carries his own box in a bag. It has the same name and a stronger signal.
+  & fake
+  ! mal = Same name, stronger signal.
+* The phone only knows the name. It connects to the stronger one, all by itself.
+  > ravi fake : packet : Station Wi-Fi? Yes!
+  : whose Mallory
+* Now a page opens: "Log in with your e-mail and password for free internet." It is a trap.
+  > fake ravi : fake : Please log in
+  ! ravi = My e-mail password? Never!
+* Ravi closes the page, uses mobile data and deletes the old network from his phone.
+  x fake
+  + ravi shield
+  : whose nobody
+T This trick is called evil twin. The name of a network is no proof of anything: everybody can call his box "Airport Free". Networks with a password are harder to copy, because the twin would have to know the password too.
+T A Wi-Fi page may ask for your phone number or your room number. It never needs the password of your mail, your bank or your social network. With https the twin cannot read your pages either. That is why it wants you to type something in yourself.
+D Delete networks that you do not need any more, so that your phone does not look for them.
+D Never type an existing password into a Wi-Fi page.
+D If a page suddenly warns about its certificate, leave the network.
+W Evil twin | Asli naam wala nakli Wi-Fi
+W Auto-connect | Phone ka apne aap jud jaana
+Q How does a phone recognise a known open network? | By its name | By its owner | By its place on the map | And a name can be copied in a minute.
+Q What may a Wi-Fi page never ask for? | The password of your e-mail | A yes to the rules | Your room number | Nobody needs your mail password to give you internet.
+S Evil twin (Wikipedia) | https://en.wikipedia.org/wiki/Evil_twin_(wireless_networks)
+S Captive portal (Wikipedia) | https://en.wikipedia.org/wiki/Captive_portal
+## Your Wi-Fi at home | A weak password falls without one single try at your door. | 4 | Intermediate
+@ lap laptop 0 2.4 Laptop
+@ home router 2.1 1.3 Home Wi-Fi
+@ mal attacker 3 3.8 Mallory
+@ farm server 5.2 2 His computer
+~ lap~home home~mal mal-farm
+= pw | The Wi-Fi password | known
+= try | Guesses per second | millions
+* The laptop greets the Wi-Fi. Both prove that they know the password, without saying it.
+  > lap home : hash : proof
+  > home lap : hash : proof
+  : pw secret
+  : try –
+* Mallory stands in the street and records only this greeting.
+  > lap home : hash : proof [copy mal]
+  ! mal = That is enough for me.
+* At home his computer tries words against the recording. Your router notices nothing.
+  > mal farm : file : recording
+  > farm mal : question : ravi1234? sunshine?
+  : try millions
+* The password was "sunshine1". It stands in every list.
+  > farm mal : password : sunshine1
+  : pw known
+* With five random words the same computer would need far longer than the pyramids have stood.
+  + home key
+  : pw secret
+  ! mal = Still nothing...
+* The newer standard WPA3 ends this trick: every guess has to ask the router itself.
+  > mal home : question : tiger?
+  > home mal : answer : No. Please wait.
+  : try only a few
+T The older standard WPA2 has a weak spot: the greeting between device and router can be recorded, and afterwards passwords can be tried at home, as fast as the computer allows. Only a password that stands in no list and is really long helps against it.
+T A router has two passwords. One is for the Wi-Fi. The other one opens its settings, and there it is often still "admin". Whoever is in your Wi-Fi can walk in there and change everything.
+D Take at least five random words or 16 random signs for the Wi-Fi.
+D Change the password of the settings page too.
+D Switch on WPA3, or "WPA2/WPA3" if old devices still need it, and switch off WPS.
+D Guests and cheap smart devices belong in the guest network.
+W Handshake | Do devices ki pehli pehchaan
+W Guest network | Mehmaan ke liye alag Wi-Fi
+Q Why does the router not notice the guessing? | It happens at Mallory's home, against a recording | It is switched off | Mallory guesses slowly | Only the greeting was recorded at your door.
+Q What does WPA3 change? | Every guess has to ask the router | The password becomes longer | The Wi-Fi gets a new name | And the router can slow guessers down.
+S Wi-Fi Protected Access (Wikipedia) | https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access
+S Securing wireless networks (CISA) | https://www.cisa.gov/news-events/news/securing-wireless-networks
+## The tunnel with an owner | A VPN hides you from the café. Somebody else sees you instead. | 3 | Intermediate
+@ asha phone 0 2.6 Asha's phone
+@ cafe router 1.4 1.1 Café Wi-Fi
+@ isp tower 2.6 3.9 Provider
+@ vpn server 3.9 1.1 VPN company
+@ shop shop 5.4 3.2 shop.example
+~ asha~cafe cafe-isp isp-shop isp-vpn vpn-shop
+= see | Who sees which sites? | café and provider
+* Without a VPN the café and the provider see which sites Asha visits. Her words are locked by https.
+  > asha cafe isp shop : locked : to shop.example
+  : see café and provider
+* With a VPN her phone builds a locked tunnel to a company. The café sees only the tunnel.
+  > asha cafe isp vpn : locked : tunnel
+  ! cafe = Something goes to a VPN.
+  : see only the VPN company
+* At the end of the tunnel the company opens it and sends the wish on.
+  > vpn shop : locked : to shop.example
+  ! vpn = shop.example, 9:14 pm.
+  ^ vpn
+* The shop sees the address of the company, not hers. But when she logs in, it knows her name anyway.
+  > asha cafe isp vpn shop : password : login Asha
+  ! shop = Hello Asha!
+* Servers cost money. A free VPN has to live from something, and sometimes that is your data.
+  ! vpn = And who pays for all this?
+  ^ vpn
+T A VPN is a tunnel with an owner. It does not make visible things disappear, it moves them to another pair of eyes. This is useful in networks that you do not trust, and for the way into the network of your company.
+T It is no help against viruses, false pages or tricks on the phone. It does not make you nameless either, because you log in with your name. So the real question is: whom do I trust more, the café or the owner of the tunnel?
+D Ask before you choose: who runs this VPN, and how does it earn money?
+D Use the VPN of your company or university for their systems.
+D Against false pages only your own look at the address helps.
+W VPN | Ek band tunnel, jiska bhi ek maalik hota hai
+W Provider | Internet dene wali company
+Q Who can see your sites when the VPN is on? | The VPN company | The café | Nobody at all | The tunnel ends there, and there it is opened.
+Q Against what does a VPN not help? | A fake bank page | A curious café owner | An open Wi-Fi | A false page stays false, also through a tunnel.
+S Virtual private network (Wikipedia) | https://en.wikipedia.org/wiki/Virtual_private_network
+S Choosing a VPN (Electronic Frontier Foundation) | https://ssd.eff.org/module/choosing-vpn-thats-right-you
+## A torch that wants your contacts | Apps ask for rights. One of them opens every other door. | 3 | Beginner
+@ dadi person 0 2.4 Dadi
+@ phone phone 1.8 2.4 Dadi's phone
+@ app robot 3.4 0.9 Torch app
+@ mal attacker 5.2 2.4 Mallory
+@ bank bank 3.4 3.9 Bank
+~ dadi-phone phone-app app~mal phone~bank
+= right | Strangers in the phone may | read contacts/do everything
+= money | Dadi's money | in danger
+* Dadi wants a torch. The app asks: "May I read your contacts?" But a torch needs light, not names.
+  > app phone : question : Read contacts?
+  : right do nothing
+  : money safe
+* She taps "Allow" without reading. Names and numbers leave the phone.
+  > dadi phone : answer : Allow
+  > phone app mal : file : 214 contacts
+  : right read contacts
+* Another app comes by chat, not from the store. It wants the right called "accessibility".
+  > mal phone : virus : bank-update.apk
+  ! phone = Full control of the screen?
+* With this right it can read the screen and press buttons, in the bank app too.
+  > phone mal : password : PIN and OTP
+  > mal bank : question : Send ₹20,000
+  : right do everything
+  : money in danger
+* Dadi switches on flight mode, removes both apps and calls her bank from another phone.
+  > dadi bank : question : Please block!
+  ! bank = Nothing goes out now.
+  x app
+  : right do nothing
+  : money safe
+T Every app lives in a room of its own, and permissions are the doors. Most doors are useful: a map needs your place, a messenger needs the microphone. The question is always the same: does this app need it for its work, right now?
+T Two doors are special. "Accessibility" was made for people who cannot use the screen well. It may read and press everything, so thieves love it. And "install unknown apps" lets in programs that no store has looked at.
+D For place, camera and microphone choose "only while using the app".
+D Give the accessibility right only to an app that you know very well.
+D Never install an app from a message. Banks and offices do not send apps by chat.
+D Once a month open the permission list in the settings and take back what is not needed.
+W Permission | App ko di gayi ijaazat
+W APK file | Android app ki file, store ke bahar se aaye to khatra
+Q Which right makes a thief happiest? | Accessibility | Brightness | Vibration | With it a program can read the screen and press buttons.
+Q A "bank update" comes as a file in a chat. What do you do? | Delete it and ask the bank | Install it quickly | Send it to friends | Real updates come from the store.
+S Permissions on Android (Android Developers) | https://developer.android.com/guide/topics/permissions/overview
+S Change app permissions (Google help) | https://support.google.com/android/answer/9431959

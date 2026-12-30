@@ -1,0 +1,936 @@
+{
+ "id": "warehouse",
+ "name": "Warehouse and logistics worker",
+ "group": "Vehicles and goods",
+ "line": "You receive, store, pick, pack and load goods, so that the right thing leaves on time and without damage.",
+ "why": "The USA expects about 904,200 openings a year until 2035 for people who move goods by hand, most of them to replace people who leave [1]. The European shortage report for 2024 looks closely at transport and storage, because many countries cannot fill their jobs there [2]. Japan decided in January 2026 to open its visa for Specified Skilled Workers to warehouses, with a start in 2027 [3].",
+ "countries": [
+  "Italy",
+  "Japan"
+ ],
+ "start": "Many warehouses take beginners and train them at work. You should walk, lift and read numbers well, and some English or the language of the country helps every day. The forklift is different: you need training, a test and the order of your employer. In Germany you must also be 18. In Japan you need a skill training course for forklifts that lift 1 tonne or more. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "US Bureau of Labor Statistics: hand laborers and material movers, 2025 to 2035",
+   "https://www.bls.gov/ooh/transportation-and-material-moving/hand-laborers-and-material-movers.htm"
+  ],
+  [
+   "European Labour Authority: shortages and surpluses 2024",
+   "https://www.ela.europa.eu/sites/default/files/2025-06/EURES_Report_on_labour_shortages_and_surpluses_2024.pdf"
+  ],
+  [
+   "One Asia Lawyers: new fields of the Japanese visa, from 2027",
+   "https://oneasia.legal/en/7380"
+  ],
+  [
+   "Ministry of Land and Transport, Japan: warehouses and the visa (Japanese)",
+   "https://www.mlit.go.jp/seisakutokatsu/freight/warehousing_ssw.html"
+  ],
+  [
+   "HSE, Great Britain: filter for lifting (lesson 2)",
+   "https://www.hse.gov.uk/msd/manual-handling-risk-filters.htm"
+  ],
+  [
+   "WorkSafe New Zealand: screening tool for lifting (lesson 2)",
+   "https://www.worksafe.govt.nz/topic-and-industry/work-related-health/musculoskeletal-disorders/manual-tasks-screening-tools-and-risk-assessments/screening-tools-for-manual-tasks/lifting-and-lowering-screening-tool/"
+  ],
+  [
+   "EPAL: Euro pallet, size and load (lesson 3)",
+   "https://epal-pallets.org/eu-en/epal-euro-pallet-qr"
+  ],
+  [
+   "Mecalux: Euro pallet and US pallet (lesson 3)",
+   "https://www.mecalux.com/blog/euro-pallet-vs-us-pallet"
+  ],
+  [
+   "ISO 780: signs on packages (lesson 3)",
+   "https://www.iso.org/standard/59933.html"
+  ],
+  [
+   "World Health Organization: warehouse and stock management (lessons 4 and 5)",
+   "https://emanual.who.int/p17new/s09/Pages/9-3-4-Warehouse-and-Stock-Management.aspx"
+  ],
+  [
+   "World Health Organization: good storage practices, quarantine (lesson 4)",
+   "https://www.bsigroup.com/globalassets/localfiles/en-th/gdp-gsdp/who-trs908-annex9-guidegoodstoragepractices.pdf"
+  ],
+  [
+   "P&O Ferrymasters: trailer with 33 Euro pallets (lesson 7)",
+   "https://www.poferrymasters.com/transportation-solutions/operating-equipment/euroliners"
+  ],
+  [
+   "Recognition in Germany: licence for forklifts (lesson 8)",
+   "https://www.anerkennung-in-deutschland.de/html/en/11533.php"
+  ],
+  [
+   "Ministry of Health and Labour, Japan: forklift training (lesson 8)",
+   "https://www.mhlw.go.jp/content/11300000/forklift_01_English_210212.pdf"
+  ],
+  [
+   "OSHA, USA: stability of forklifts (lesson 8)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178AppA"
+  ],
+  [
+   "OSHA, USA: load and load centre (lesson 8)",
+   "https://www.osha.gov/etools/powered-industrial-trucks/load-handling/load-composition"
+  ],
+  [
+   "OSHA, USA: labels, what to do when it tips over (lesson 8)",
+   "https://www.osha.gov/etools/powered-industrial-trucks/types-fundamentals/parts/labels"
+  ],
+  [
+   "OSHA, USA: driving with a load and on ramps (lesson 9)",
+   "https://www.osha.gov/etools/powered-industrial-trucks/operating-forklift/traveling-maneuvering"
+  ],
+  [
+   "OSHA, USA: rule 1910.178 for forklifts, parking and batteries (lesson 9)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "How a warehouse works",
+   "goal": "After this lesson you can name the areas of a warehouse and follow one box from the truck to the customer.",
+   "minutes": 8,
+   "text": [
+    "A warehouse is like a river. Goods flow in at one side and out at the other. A truck comes to the dock, and goods in checks what has arrived. Then the goods get a place in the rack. An order comes, and a picker takes them out again. Packing puts them into a box, and dispatch loads the next truck.",
+    "Every step is written in the computer. The rule is simple: when the goods move, the computer moves with them. If you put a box on another shelf and do not scan it, it is lost, even if it stands 2 m away.",
+    "People and machines share the floor. Walk only on the marked ways, stop at every corner, and look the forklift driver in the eyes. Wear safety shoes and a bright vest, and take off rings and loose scarves.",
+    "Ask three things on your first day. Where are the walkways? Where is the emergency exit? Who is my team leader?"
+   ],
+   "steps": [
+    "Goods in: count and check what the truck brings.",
+    "Label: give the box a code that the scanner can read.",
+    "Put away: take it to its place, and scan the box and the place.",
+    "Pick: take it out when an order comes.",
+    "Pack: protect it, weigh it, label it.",
+    "Dispatch: load it in the right order and sign."
+   ],
+   "safety": "Never walk or stand under raised forks. Keep away from the edge of the dock. Never climb on a rack, not even for one small box.",
+   "words": [
+    [
+     "Goods in",
+     "Maal aane ki jagah"
+    ],
+    [
+     "Dispatch",
+     "Maal bhejne ki jagah"
+    ],
+    [
+     "Rack",
+     "Maal rakhne ka ooncha dhaancha"
+    ],
+    [
+     "Dock",
+     "Truck lagane ka platform"
+    ],
+    [
+     "Aisle",
+     "Do rack ke beech ka raasta"
+    ],
+    [
+     "Order",
+     "Graahak ka order"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You put a box on the next shelf and do not scan it. What happens?",
+     "a": [
+      "The computer looks in the wrong place",
+      "The computer sees the change itself",
+      "Nothing, because the shelf is so close"
+     ],
+     "why": "The computer only knows what you scan. For the next picker the box is lost."
+    },
+    {
+     "q": "The goods have been checked at goods in. What usually comes next?",
+     "a": [
+      "Put them away and scan the place",
+      "Pack them for the next customer",
+      "Count the whole warehouse again"
+     ],
+     "why": "Goods that stand around without a place get lost or get damaged."
+    },
+    {
+     "q": "A forklift comes to the same corner as you. What do you do?",
+     "a": [
+      "Stop and wait for a sign of the driver",
+      "Walk faster and pass in front of it",
+      "Walk close behind the raised forks"
+     ],
+     "why": "The driver may not see you. Move only when he has looked at you and lets you go."
+    }
+   ],
+   "try": "Give every shelf in your kitchen a letter and a number, like A 1 or B 2. Write down what stands where. Then ask somebody to find the salt only with your list.",
+   "drawing": {
+    "alt": "A simple warehouse from above. Goods come in on the left, get checked, stored, picked and packed, and leave on the right. The small boxes outside are the trucks. People have their own walkway.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M26 56V14H294V56M294 104V166H26V104\"/><rect class=\"l2\" x=\"3\" y=\"64\" width=\"22\" height=\"32\"/><rect class=\"l2\" x=\"295\" y=\"64\" width=\"22\" height=\"32\"/><rect class=\"f\" x=\"30\" y=\"58\" width=\"52\" height=\"44\"/><text class=\"t\" x=\"56\" y=\"77\" font-size=\"11\" text-anchor=\"middle\">goods</text><text class=\"t\" x=\"56\" y=\"91\" font-size=\"11\" text-anchor=\"middle\">in</text><rect class=\"f\" x=\"100\" y=\"36\" width=\"14\" height=\"94\"/><rect class=\"f\" x=\"123\" y=\"36\" width=\"14\" height=\"94\"/><rect class=\"f\" x=\"146\" y=\"36\" width=\"14\" height=\"94\"/><rect class=\"f\" x=\"178\" y=\"58\" width=\"47\" height=\"44\"/><text class=\"t\" x=\"201.5\" y=\"84\" font-size=\"11\" text-anchor=\"middle\">packing</text><rect class=\"f\" x=\"239\" y=\"58\" width=\"53\" height=\"44\"/><text class=\"t\" x=\"265.5\" y=\"84\" font-size=\"11\" text-anchor=\"middle\">dispatch</text><line class=\"a\" x1=\"83\" y1=\"80\" x2=\"92\" y2=\"80\"/><path class=\"a\" d=\"M98 80L90.5 76L90.5 84Z\"/><line class=\"a\" x1=\"161\" y1=\"80\" x2=\"170\" y2=\"80\"/><path class=\"a\" d=\"M176 80L168.5 76L168.5 84Z\"/><line class=\"a\" x1=\"226\" y1=\"80\" x2=\"232\" y2=\"80\"/><path class=\"a\" d=\"M238 80L230.5 76L230.5 84Z\"/><text class=\"tb\" x=\"56\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">1 check</text><text class=\"tb\" x=\"130\" y=\"28\" font-size=\"11\" text-anchor=\"middle\">2 store, 3 pick</text><text class=\"tb\" x=\"201.5\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">4 pack</text><text class=\"tb\" x=\"265.5\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">5 load</text><path class=\"d\" d=\"M32 142H288\"/><text class=\"t\" x=\"160\" y=\"158\" font-size=\"11\" text-anchor=\"middle\">walkway for people</text></svg>"
+   }
+  },
+  {
+   "title": "Lift without hurting your back",
+   "goal": "After this lesson you can lift a box the right way and know when you must not lift alone.",
+   "minutes": 9,
+   "text": [
+    "Your back is your most important tool, and nobody can sell you a new one. The weight is only one part of the problem. The distance counts as much. A box that you hold far from your body pulls much harder on your back than the same box at your belly.",
+    "Safety authorities give guide values for a quick check. Close to the body, between elbow and hand, the value is 25 kg for men and 16 kg for women. With stretched arms it is 15 kg and 10 kg. Above the shoulder and near the floor it is much less. These are not safe limits for everybody. They tell you when somebody must look at the work more closely.",
+    "So plan before you lift. Can a pallet truck do it? Is the way free? Then stand close, feet apart, knees bent, back straight. Lift with your legs and turn with your feet. Store heavy goods between knee and shoulder, never on the top shelf."
+   ],
+   "steps": [
+    "Look at the weight on the label, at sharp edges and at your way.",
+    "Lift one corner a little. Is the box heavier than you thought?",
+    "Stand close, feet apart, one foot a little in front.",
+    "Bend your knees and take a firm grip with the whole hand.",
+    "Lift smoothly with your legs, the box close to your belly.",
+    "Turn with your feet and not with your back. Put the box down first, then push it into place."
+   ],
+   "safety": "Too heavy, too big or no good grip? Get a second person or a machine. Pain in the back is not normal. Tell your team leader on the same day.",
+   "words": [
+    [
+     "Manual handling",
+     "Haath se saamaan uthana"
+    ],
+    [
+     "Grip",
+     "Pakad"
+    ],
+    [
+     "Waist height",
+     "Kamar ki oonchai"
+    ],
+    [
+     "To twist",
+     "Kamar se ghoomna"
+    ],
+    [
+     "Team lift",
+     "Do log milkar uthana"
+    ],
+    [
+     "Guide value",
+     "Andaaze ke liye tay ki gayi sankhya"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where should the heaviest boxes stand?",
+     "a": [
+      "Between knee and shoulder",
+      "On the top shelf",
+      "On the floor, far back"
+     ],
+     "why": "There you can lift them close to your body and with a straight back."
+    },
+    {
+     "q": "You hold a box of 10 kg with stretched arms. What is better?",
+     "a": [
+      "Pull it close to your body",
+      "Hold your breath for a while",
+      "Lean back to balance it"
+     ],
+     "why": "The shorter the distance, the smaller the pull on your back."
+    },
+    {
+     "q": "What do the guide values, for example 25 kg, tell you?",
+     "a": [
+      "When the work needs a closer look",
+      "What every man can lift all day",
+      "What you must lift in a test"
+     ],
+     "why": "They are only a first check. Many lifts in one hour, a bad grip or a twist make the work harder."
+    }
+   ],
+   "try": "Take a bag with 5 kg of rice. Hold it at your belly for ten seconds, then with half-stretched arms for ten seconds. Feel the difference. Put it on the floor and lift it with your legs.",
+   "drawing": {
+    "alt": "Guide values for a box close to the body. The best place is between elbow and hand: 25 kg for men and 16 kg for women. Above the shoulder and near the floor it is much less.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"f\" cx=\"48\" cy=\"30\" r=\"10\"/><path class=\"l\" d=\"M48 40V94L38 128V162M48 94L58 128V162M48 50L52 72L66 90\"/><rect class=\"a\" x=\"56\" y=\"76\" width=\"26\" height=\"25\"/><rect class=\"a\" x=\"172\" y=\"75\" width=\"140\" height=\"25\"/><text class=\"tb\" x=\"210\" y=\"37\" font-size=\"11\" text-anchor=\"middle\">10 kg</text><text class=\"tb\" x=\"278\" y=\"37\" font-size=\"11\" text-anchor=\"middle\">7 kg</text><text class=\"tb\" x=\"210\" y=\"64\" font-size=\"11\" text-anchor=\"middle\">20 kg</text><text class=\"tb\" x=\"278\" y=\"64\" font-size=\"11\" text-anchor=\"middle\">13 kg</text><text class=\"tb\" x=\"210\" y=\"91\" font-size=\"11\" text-anchor=\"middle\">25 kg</text><text class=\"tb\" x=\"278\" y=\"91\" font-size=\"11\" text-anchor=\"middle\">16 kg</text><text class=\"tb\" x=\"210\" y=\"120\" font-size=\"11\" text-anchor=\"middle\">20 kg</text><text class=\"tb\" x=\"278\" y=\"120\" font-size=\"11\" text-anchor=\"middle\">13 kg</text><text class=\"tb\" x=\"210\" y=\"151\" font-size=\"11\" text-anchor=\"middle\">10 kg</text><text class=\"tb\" x=\"278\" y=\"151\" font-size=\"11\" text-anchor=\"middle\">7 kg</text><text class=\"tb\" x=\"210\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">men</text><text class=\"tb\" x=\"278\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">women</text><path class=\"d\" d=\"M94 46H312M94 73H312M94 102H312M94 132H312\"/><path class=\"l\" d=\"M20 163H312\"/><text class=\"t\" x=\"96\" y=\"42\" font-size=\"11\">shoulder</text><text class=\"t\" x=\"96\" y=\"69\" font-size=\"11\">elbow</text><text class=\"t\" x=\"96\" y=\"98\" font-size=\"11\">hand</text><text class=\"t\" x=\"96\" y=\"128\" font-size=\"11\">lower leg</text><text class=\"t\" x=\"96\" y=\"158\" font-size=\"11\">floor</text></svg>"
+   }
+  },
+  {
+   "title": "Pallets, stacks and signs",
+   "goal": "After this lesson you can build a stable pallet and read the signs on a box.",
+   "minutes": 8,
+   "text": [
+    "The Euro pallet is 800 mm wide and 1,200 mm long. It weighs about 25 kg and may carry 1,500 kg. North America and many countries in Asia use other sizes, so ask first which pallet is meant.",
+    "There are two ways to stack boxes. Corner on corner is strong, because the corners of a carton carry the most. Like bricks in a wall is steadier, because every layer holds the one below. Your company tells you which way to use. In both cases nothing hangs over the edge, the heavy boxes stand at the bottom, and the labels look to the outside.",
+    "Then wrap the film around it. Begin at the foot of the pallet, so that the boxes and the pallet become one piece.",
+    "Signs on the box speak without words. Two arrows mean: this side up. A glass means: fragile. An umbrella means: keep dry. The barcode tells the scanner what is inside."
+   ],
+   "steps": [
+    "Check the pallet: dry, clean, no broken board, no nail that sticks out.",
+    "Put the heavy boxes down first, edge to edge with the pallet.",
+    "Build every layer in the pattern of your company.",
+    "Keep the arrows up and the labels outside.",
+    "Stop at the height that your company allows.",
+    "Wrap two rounds around the foot, then go up round by round."
+   ],
+   "safety": "Wear gloves, because old pallets have splinters and nails. Never stand on a pallet that a forklift lifts. When a stack falls, step back and let it fall.",
+   "words": [
+    [
+     "Pallet",
+     "Maal rakhne ka lakdi ka takht"
+    ],
+    [
+     "Layer",
+     "Parat"
+    ],
+    [
+     "Stretch film",
+     "Lapetne wali plastic"
+    ],
+    [
+     "Fragile",
+     "Naazuk, tootne wala"
+    ],
+    [
+     "To overhang",
+     "Kinaare se bahar nikalna"
+    ],
+    [
+     "Barcode",
+     "Scanner ke liye dhaariyan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Cartons measure 400 by 300 mm. How many stand in one layer on a Euro pallet?",
+     "a": [
+      "8 cartons",
+      "6 cartons",
+      "12 cartons"
+     ],
+     "why": "Two rows of four. 4 times 300 is 1,200, and 2 times 400 is 800."
+    },
+    {
+     "q": "What does the sign with the umbrella mean?",
+     "a": [
+      "Keep dry",
+      "Keep cold",
+      "Keep upright"
+     ],
+     "why": "Rain or a wet floor damages these goods. Store them inside and off the floor."
+    },
+    {
+     "q": "Why may no box hang over the edge of the pallet?",
+     "a": [
+      "It gets hit and the stack gets weak",
+      "The scanner cannot read the label",
+      "The pallet gets too heavy for it"
+     ],
+     "why": "The next pallet, the rack or the door hits the edge first. The box also stands on air and not on wood."
+    }
+   ],
+   "try": "Take matchboxes or books and build two towers, one corner on corner and one like bricks. Push both gently at the top. Which one falls first?",
+   "drawing": {
+    "alt": "Left: a Euro pallet from above with eight cartons of 400 by 300 mm in one layer. Right: the signs for this side up, fragile and keep dry.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"14\" y=\"46\" width=\"150\" height=\"100\"/><path class=\"l2\" d=\"M51.5 46V146M89 46V146M126.5 46V146M14 96H164\"/><path class=\"l2\" d=\"M14 36H164M14 32V40M164 32V40\"/><text class=\"tb\" x=\"89\" y=\"30\" font-size=\"11\" text-anchor=\"middle\">1,200 mm</text><path class=\"l2\" d=\"M172 46V146M168 46H176M168 146H176\"/><text class=\"tb\" x=\"179\" y=\"100\" font-size=\"11\">800</text><text class=\"t\" x=\"179\" y=\"113\" font-size=\"11\">mm</text><text class=\"t\" x=\"89\" y=\"165\" font-size=\"11\" text-anchor=\"middle\">8 cartons, 400 by 300</text><path class=\"l\" d=\"M232 46V24M227 30L232 23L237 30M247 46V24M242 30L247 23L252 30M225 51H254\"/><text class=\"t\" x=\"268\" y=\"34\" font-size=\"11\">this</text><text class=\"t\" x=\"268\" y=\"47\" font-size=\"11\">side up</text><path class=\"l\" d=\"M231 76H248L246 90Q239.5 97 233 90ZM239.5 95V106M232 107H247\"/><text class=\"t\" x=\"268\" y=\"97\" font-size=\"11\">fragile</text><path class=\"l\" d=\"M224 146Q239.5 124 255 146ZM239.5 146V159Q239.5 163 234 162\"/><path class=\"l2\" d=\"M228 124V129M239.5 120V125M251 124V129\"/><text class=\"t\" x=\"268\" y=\"150\" font-size=\"11\">keep dry</text></svg>"
+   }
+  },
+  {
+   "title": "Goods in: check before you sign",
+   "goal": "After this lesson you can receive a delivery, find mistakes and write them down before you sign.",
+   "minutes": 9,
+   "text": [
+    "A mistake at the door travels through the whole house. So goods in is the most important check. You compare three things: the order, the delivery note, and what really stands in front of you.",
+    "First secure the truck, so that it cannot roll away from the dock. Count the pallets, then the boxes. Look for wet corners, holes and torn film. With food and medicine you also check the date, the batch number and the temperature.",
+    "Here is an example. The note says 12 pallets with 40 boxes each, that is 480. You find 11 full pallets and one with 36 boxes. So 476 have arrived and 4 are missing. Write it on the note, take a photo and let the driver sign. Only then you sign.",
+    "Doubtful goods go to the quarantine area. This is a marked place where nobody may pick. The World Health Organization asks for it in its guide for medicine stores."
+   ],
+   "steps": [
+    "Check that the truck is secured before anybody goes in.",
+    "Compare the note with the order: name, number, quantity.",
+    "Count pallets and boxes yourself.",
+    "Check damage, date and batch.",
+    "Write every difference on the note, with a photo and both signatures.",
+    "Book the goods into the computer and print the labels.",
+    "Bring doubtful goods to the quarantine area."
+   ],
+   "safety": "Walk into a trailer only when it is secured against rolling. If it moves, a person or a forklift falls between truck and dock. Open the doors slowly, because goods may have moved on the way.",
+   "words": [
+    [
+     "Delivery note",
+     "Maal ke saath aane wali parchi"
+    ],
+    [
+     "Quantity",
+     "Maatra, ginti"
+    ],
+    [
+     "Damage",
+     "Nuksaan, toot-phoot"
+    ],
+    [
+     "Shortage",
+     "Kam nikla maal"
+    ],
+    [
+     "Batch number",
+     "Ek khep ka number"
+    ],
+    [
+     "Quarantine area",
+     "Shak wale maal ki alag jagah"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The note says 480 boxes and you count 476. What do you do?",
+     "a": [
+      "Write 4 missing, then sign",
+      "Sign 480 and search later",
+      "Send the whole truck back"
+     ],
+     "why": "Your signature says what has arrived. Without the note your company pays for 480."
+    },
+    {
+     "q": "Where do damaged goods go?",
+     "a": [
+      "To the quarantine area",
+      "To their normal shelf",
+      "To the dispatch area"
+     ],
+     "why": "There nobody picks them by mistake, and somebody can decide what happens with them."
+    },
+    {
+     "q": "What do you check before you walk into a trailer?",
+     "a": [
+      "That it cannot roll away",
+      "That the light is switched off",
+      "That the driver has gone home"
+     ],
+     "why": "Wheel chocks, a lock at the dock or the key in a box: every company has its own way."
+    }
+   ],
+   "try": "When the next shopping comes home, play goods in. Compare the bill with the bag, check the date on every food and write down each difference.",
+   "drawing": {
+    "alt": "A delivery note with a difference. 480 boxes are on the paper, 476 were counted, 4 are missing. The driver and the receiver sign after the difference is written down.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"52\" y=\"8\" width=\"216\" height=\"164\"/><text class=\"tb\" x=\"160\" y=\"28\" font-size=\"13\" text-anchor=\"middle\">Delivery note</text><path class=\"l2\" d=\"M64 36H256\"/><text class=\"t\" x=\"66\" y=\"54\" font-size=\"11\">boxes on the paper</text><text class=\"tb\" x=\"254\" y=\"54\" font-size=\"11\" text-anchor=\"end\">480</text><text class=\"t\" x=\"66\" y=\"74\" font-size=\"11\">boxes counted</text><text class=\"tb\" x=\"254\" y=\"74\" font-size=\"11\" text-anchor=\"end\">476</text><rect class=\"w\" x=\"60\" y=\"84\" width=\"200\" height=\"22\"/><text class=\"tb\" x=\"66\" y=\"99\" font-size=\"11\">missing</text><text class=\"tb\" x=\"254\" y=\"99\" font-size=\"11\" text-anchor=\"end\">4</text><text class=\"t\" x=\"66\" y=\"124\" font-size=\"11\">photo taken: yes</text><path class=\"l2\" d=\"M66 156H148M172 156H254\"/><path class=\"l2\" d=\"M72 152C78 134 84 136 86 151S96 140 102 150S114 142 120 151S130 146 136 149M180 152C184 136 192 136 190 150S204 138 208 151S220 142 226 150S236 146 244 148\"/><text class=\"t\" x=\"107\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">driver</text><text class=\"t\" x=\"213\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">receiver</text></svg>"
+   }
+  },
+  {
+   "title": "Storage places, FIFO and FEFO",
+   "goal": "After this lesson you can read a location code and decide which goods leave first.",
+   "minutes": 9,
+   "text": [
+    "Every place in the rack has an address. The label B 07 03 2 can mean aisle B, bay 7, level 3, place 2. Read it like the address of a house, from big to small.",
+    "Fast goods stand near the packing tables and at hand height. Slow goods stand further away and higher up. This saves many steps every day.",
+    "Which box leaves first? FIFO means first in, first out. What came first goes first. FEFO means first expired, first out. What ends first goes first. For goods with an end date, like food and medicine, FEFO is the right way.",
+    "Here is an example. Box 1 came on 1 March and is good until 30 September. Box 2 came on 10 March and is good until 31 July. FIFO takes box 1. FEFO takes box 2, because it ends earlier. With FIFO, box 2 could get too old on the shelf.",
+    "New goods go behind the old ones. Then the right box is always in front."
+   ],
+   "steps": [
+    "Scan the goods. The computer shows you the place.",
+    "Read the plate on the rack. Is this level strong enough?",
+    "Put the pallet in straight, on both beams, with the label to the front.",
+    "Put new goods behind the old ones.",
+    "Scan the place. Only now the goods are stored.",
+    "A bent post or a missing safety pin? Report it at once."
+   ],
+   "safety": "A bent post can bring down the whole row. Keep people away and report it. Only trained people repair a rack. Never climb on it.",
+   "words": [
+    [
+     "Location",
+     "Rack mein maal ka pata"
+    ],
+    [
+     "Bay",
+     "Do khambon ke beech ka khaana"
+    ],
+    [
+     "Level",
+     "Rack ki manzil"
+    ],
+    [
+     "Expiry date",
+     "Istemaal ki aakhri tareekh"
+    ],
+    [
+     "First in, first out",
+     "Jo pehle aaya, woh pehle jayega"
+    ],
+    [
+     "Beam",
+     "Rack ki aadi patti"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Milk A came on Monday and is good until the 20th. Milk B came on Tuesday and is good until the 15th. Which one do you pick?",
+     "a": [
+      "Milk B, it ends first",
+      "Milk A, it came first",
+      "The one that is closer"
+     ],
+     "why": "Food has an end date, so FEFO decides. The 15th comes before the 20th."
+    },
+    {
+     "q": "The label shows C 12 04 1. What do you look for first?",
+     "a": [
+      "Aisle C",
+      "Level 12",
+      "Place 4"
+     ],
+     "why": "Read from big to small: aisle, bay, level, place."
+    },
+    {
+     "q": "You see a bent post on a rack. What do you do?",
+     "a": [
+      "Keep people away and report it",
+      "Bend it back with a hammer",
+      "Put only light goods on it"
+     ],
+     "why": "Even a small bend makes the post much weaker. A trained person must check it."
+    }
+   ],
+   "try": "Open your kitchen cupboard. Put the food with the earliest end date in front and the new food behind it. This is FEFO.",
+   "drawing": {
+    "alt": "Two boxes of the same food. FIFO takes box 1, because it came first. FEFO takes box 2, because it ends first. For goods with an end date FEFO is right.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"14\" y=\"22\" width=\"124\" height=\"58\"/><text class=\"tb\" x=\"76\" y=\"39\" font-size=\"11\" text-anchor=\"middle\">box 1</text><text class=\"t\" x=\"76\" y=\"55\" font-size=\"11\" text-anchor=\"middle\">came 1 March</text><text class=\"t\" x=\"76\" y=\"70\" font-size=\"11\" text-anchor=\"middle\">good until 30 Sept</text><rect class=\"f\" x=\"14\" y=\"104\" width=\"124\" height=\"58\"/><text class=\"tb\" x=\"76\" y=\"121\" font-size=\"11\" text-anchor=\"middle\">box 2</text><text class=\"t\" x=\"76\" y=\"137\" font-size=\"11\" text-anchor=\"middle\">came 10 March</text><text class=\"t\" x=\"76\" y=\"152\" font-size=\"11\" text-anchor=\"middle\">good until 31 July</text><line class=\"w\" x1=\"190\" y1=\"51\" x2=\"151.2\" y2=\"51\"/><path class=\"w\" d=\"M144 51L153 46.2L153 55.8Z\"/><text class=\"tb\" x=\"198\" y=\"48\" font-size=\"11\">FIFO takes this</text><text class=\"t\" x=\"198\" y=\"62\" font-size=\"11\">it came first</text><line class=\"a\" x1=\"190\" y1=\"133\" x2=\"151.2\" y2=\"133\"/><path class=\"a\" d=\"M144 133L153 128.2L153 137.8Z\"/><text class=\"tb\" x=\"198\" y=\"130\" font-size=\"11\">FEFO takes this</text><text class=\"t\" x=\"198\" y=\"144\" font-size=\"11\">it ends first</text></svg>"
+   }
+  },
+  {
+   "title": "Picking: right first, then fast",
+   "goal": "After this lesson you can explain four ways to pick and calculate your error rate.",
+   "minutes": 9,
+   "text": [
+    "Picking means taking the goods for an order out of the shelf. There are four common ways. Single order means one order in one walk. Batch means that you collect several orders in one walk. Zone means that everybody stays in one area. Wave means that all orders for one truck start together.",
+    "The way through the aisles matters too. The simplest is the S route. You go in at one end, out at the other, and into the next aisle. So you do not walk back empty.",
+    "Right comes before fast. Every mistake costs twice, because the box comes back and somebody picks again. Here is an example. You pick 800 order lines and 4 are wrong. 4 divided by 800 is 0.5 percent. It sounds small. In a shop with 10,000 lines a day it means 50 mistakes every day.",
+    "The scanner helps you. Scan the place, scan the goods, type the number. A warning sound means: stop and look."
+   ],
+   "steps": [
+    "Read the order: place, article, quantity.",
+    "Go to the place and scan the label of the shelf.",
+    "Compare the article number, above all the last three digits.",
+    "Count, take, and scan the article.",
+    "The place is empty or the number is wrong? Report it and do not guess.",
+    "Put the goods into the right box on your trolley, the heavy ones at the bottom."
+   ],
+   "safety": "Do not run, and do not read the scanner while you walk. For high places use a safe step with a handle, never a box or a shelf.",
+   "words": [
+    [
+     "Picking",
+     "Order ka maal nikaalna"
+    ],
+    [
+     "Batch",
+     "Kai order ek saath"
+    ],
+    [
+     "Order line",
+     "Order ki ek line"
+    ],
+    [
+     "Error rate",
+     "Sau mein kitni galti"
+    ],
+    [
+     "Trolley",
+     "Pahiye wali gaadi"
+    ],
+    [
+     "Scanner",
+     "Barcode padhne wali machine"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You pick 500 lines and 2 are wrong. What is your error rate?",
+     "a": [
+      "0.4 percent",
+      "4 percent",
+      "2.5 percent"
+     ],
+     "why": "2 divided by 500 is 0.004. That is 0.4 percent."
+    },
+    {
+     "q": "What is batch picking?",
+     "a": [
+      "Several orders in one walk",
+      "One order in one long walk",
+      "One person for each aisle"
+     ],
+     "why": "You save walking, but you must sort the goods into the right boxes."
+    },
+    {
+     "q": "The scanner says that the article is wrong. What do you do?",
+     "a": [
+      "Stop and compare the numbers",
+      "Scan until it says yes",
+      "Type the number by hand"
+     ],
+     "why": "The scanner found a mistake before the customer did. Look at the place and at the last digits."
+    }
+   ],
+   "try": "Write a shopping list with ten things. Before you go, sort it by the way through the shop. How often did you have to turn back?",
+   "drawing": {
+    "alt": "The S route from above. You go up the first aisle, down the next one and up again, until you reach the packing table. The dots are the places where you pick.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"48\" y=\"34\" width=\"22\" height=\"104\"/><rect class=\"f\" x=\"100\" y=\"34\" width=\"22\" height=\"104\"/><rect class=\"f\" x=\"152\" y=\"34\" width=\"22\" height=\"104\"/><rect class=\"f\" x=\"204\" y=\"34\" width=\"22\" height=\"104\"/><rect class=\"f\" x=\"256\" y=\"34\" width=\"22\" height=\"104\"/><polyline class=\"a\" points=\"85,158 85,22 137,22 137,150 189,150 189,22 241,22 241,150\"/><path class=\"a\" d=\"M241 160L236.2 151L245.8 151Z\"/><circle class=\"w\" cx=\"64\" cy=\"62\" r=\"5\"/><circle class=\"w\" cx=\"106\" cy=\"100\" r=\"5\"/><circle class=\"w\" cx=\"116\" cy=\"54\" r=\"5\"/><circle class=\"w\" cx=\"158\" cy=\"112\" r=\"5\"/><circle class=\"w\" cx=\"168\" cy=\"78\" r=\"5\"/><circle class=\"w\" cx=\"210\" cy=\"46\" r=\"5\"/><circle class=\"w\" cx=\"220\" cy=\"92\" r=\"5\"/><circle class=\"w\" cx=\"262\" cy=\"120\" r=\"5\"/><text class=\"tb\" x=\"85\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">start</text><text class=\"tb\" x=\"241\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">packing</text><text class=\"t\" x=\"59\" y=\"28\" font-size=\"11\" text-anchor=\"middle\">rack</text></svg>"
+   }
+  },
+  {
+   "title": "Pack, label and load",
+   "goal": "After this lesson you can pack a box that survives the trip and plan the floor of a trailer.",
+   "minutes": 10,
+   "text": [
+    "A parcel falls, gets pressed and gets shaken. Take a box that is only a little bigger than the goods. Put soft filling on all sides, until nothing moves when you shake it. Close it with tape like the letter H, one strip over the middle and one over each open edge.",
+    "A long trailer of 13.6 m takes 33 Euro pallets. You can calculate this. Three pallets stand side by side, each 0.8 m wide. That is 2.4 m, and the trailer is about 2.45 m wide inside. Each row is 1.2 m deep, so 11 rows need 13.2 m.",
+    "Space is one limit, weight is the other. With 900 kg on each pallet, a truck that may load 25 tonnes is full after 27 pallets.",
+    "The goods for the first customer go in last. Then they stand at the door. Put the same weight on the left and on the right, and secure every row."
+   ],
+   "steps": [
+    "Compare order and label: name, address, number.",
+    "Fill the box, shake it and close it with the letter H.",
+    "Stick the label flat on the biggest side, not over an edge.",
+    "Put the pallets in front of the dock in loading order.",
+    "Check the trailer: dry, clean, no holes, secured against rolling.",
+    "Load, secure and count again. Then close the doors and write down the number of the seal."
+   ],
+   "safety": "Check that the truck cannot roll before the first pallet goes in. Only trained people move the bridge between dock and truck.",
+   "words": [
+    [
+     "Filling",
+     "Khaali jagah bharne ka saamaan"
+    ],
+    [
+     "Tape",
+     "Chipkane wali patti"
+    ],
+    [
+     "Seal",
+     "Darwaze ki number wali seal"
+    ],
+    [
+     "Loading plan",
+     "Maal laadne ka naksha"
+    ],
+    [
+     "Last in, first out",
+     "Jo aakhir mein gaya, woh pehle niklega"
+    ],
+    [
+     "Row",
+     "Qataar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How many Euro pallets stand on the floor of a 13.6 m trailer?",
+     "a": [
+      "33 pallets",
+      "26 pallets",
+      "40 pallets"
+     ],
+     "why": "11 rows with 3 pallets make 33."
+    },
+    {
+     "q": "Customer 1 is the first stop. When do you load his pallets?",
+     "a": [
+      "Last, so they stand at the door",
+      "First, so they stand at the front",
+      "In the middle, for the balance"
+     ],
+     "why": "What you unload first must stand at the door. If not, you unload everything twice."
+    },
+    {
+     "q": "30 pallets weigh 950 kg each. The truck may load 25 tonnes. Does it work?",
+     "a": [
+      "No, it is 28.5 tonnes",
+      "Yes, it is 24.5 tonnes",
+      "Yes, there is space for 33"
+     ],
+     "why": "30 times 950 kg is 28,500 kg. There is space, but it is too heavy."
+    }
+   ],
+   "try": "Pack a biscuit into a small box with paper around it. Let the box fall from the height of your hip. Is the biscuit still whole? Improve the packing and try again.",
+   "drawing": {
+    "alt": "The floor of a long trailer from above, 13.6 m by about 2.45 m. 11 rows with 3 Euro pallets each make 33. The goods for the first customer stand at the door.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M14 40H306M14 36V44M306 36V44\"/><text class=\"tb\" x=\"160\" y=\"33\" font-size=\"11\" text-anchor=\"middle\">13.6 m</text><rect class=\"l\" x=\"14\" y=\"52\" width=\"292\" height=\"52.6\"/><rect class=\"f\" x=\"15\" y=\"52.6\" width=\"283.4\" height=\"51.5\"/><path class=\"l2\" d=\"M40.8 52.6V104.1M66.5 52.6V104.1M92.3 52.6V104.1M118.1 52.6V104.1M143.8 52.6V104.1M169.6 52.6V104.1M195.4 52.6V104.1M221.1 52.6V104.1M246.9 52.6V104.1M272.6 52.6V104.1M15 69.8H298.4M15 87.0H298.4\"/><text class=\"tb\" x=\"160\" y=\"126\" font-size=\"11\" text-anchor=\"middle\">11 rows of 3 = 33 pallets</text><path class=\"l2\" d=\"M20 136V112\"/><path class=\"a\" d=\"M20 109L16.8 115L23.2 115Z\"/><text class=\"t\" x=\"14\" y=\"150\" font-size=\"11\">cab side: last customer</text><path class=\"l2\" d=\"M296 150V112\"/><path class=\"a\" d=\"M296 109L292.8 115L299.2 115Z\"/><text class=\"t\" x=\"306\" y=\"166\" font-size=\"11\" text-anchor=\"end\">door side: first customer</text></svg>"
+   }
+  },
+  {
+   "title": "Forklift 1: who may drive and why it tips over",
+   "goal": "After this lesson you can explain the stability triangle and read the capacity plate.",
+   "minutes": 11,
+   "text": [
+    "First the rule. Only a person who is trained, tested and named by the employer may drive a forklift. Germany also wants an age of 18 and a written order. The USA wants a new check at least every three years. This lesson does not replace the training. It helps you to understand it.",
+    "A forklift is a seesaw. The front wheels are the middle. The load pulls down on one side, and a heavy counterweight on the other. From above, the machine stands on a triangle: the two front wheels and the middle of the rear axle. As long as the common centre of gravity stays inside this triangle, the machine stands. When it moves out, the machine tips over.",
+    "Three things push it out: too much weight, a load too far from the mast, and a fast turn with raised forks. Read the capacity plate. Here is an example. It says 1,800 kg at 600 mm. The middle of your load is at 900 mm. Then a rough sum gives only 1,200 kg. One third is gone."
+   ],
+   "steps": [
+    "Find the plate: weight, distance of the load centre, lift height.",
+    "Read the weight of the load on the papers.",
+    "Measure from the back of the forks to the middle of the load.",
+    "Is it further than on the plate? Then you may lift less.",
+    "Calculate the rough value. 1,800 times 600, divided by 900, is 1,200.",
+    "You are not sure? Ask the maker or your instructor. Never lift just to try it."
+   ],
+   "safety": "Nobody rides on the forks. Wear the belt. When a sit-down forklift tips over, do not jump. Stay in the seat, hold the wheel, press your feet against the floor and lean away from the side of the fall.",
+   "words": [
+    [
+     "Forklift",
+     "Kaante wali uthaane ki machine"
+    ],
+    [
+     "Counterweight",
+     "Peeche ka bhaari wazan"
+    ],
+    [
+     "Centre of gravity",
+     "Wazan ka beech ka bindu"
+    ],
+    [
+     "Capacity plate",
+     "Machine kitna utha sakti hai, uski plate"
+    ],
+    [
+     "Load centre",
+     "Kaante ke jod se maal ke beech tak ki doori"
+    ],
+    [
+     "Mast",
+     "Kaante ko upar le jaane wala khamba"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Who may drive a forklift?",
+     "a": [
+      "A trained and tested person with an order",
+      "Every person with a licence for a car",
+      "Every person who has watched for a week"
+     ],
+     "why": "Training, a test and the order of the employer belong together."
+    },
+    {
+     "q": "The plate says 2,000 kg at 500 mm. The middle of your load is at 800 mm. What is the rough value?",
+     "a": [
+      "1,250 kg",
+      "2,000 kg",
+      "1,600 kg"
+     ],
+     "why": "2,000 times 500, divided by 800, is 1,250. The plate and the maker decide in the end."
+    },
+    {
+     "q": "A sit-down forklift begins to tip over. What does the driver do?",
+     "a": [
+      "Stays in the seat, holds on, leans away",
+      "Jumps out quickly on the lower side",
+      "Jumps out quickly on the upper side"
+     ],
+     "why": "People who jump are often crushed by the machine. The seat, the belt and the roof protect the driver."
+    }
+   ],
+   "try": "Hold a bottle of water close to your body, then with a stretched arm. Your arm is now the fork. Feel how the same weight pulls you forward.",
+   "drawing": {
+    "alt": "Left: a forklift is a seesaw on its front wheels, with the load on one side and the counterweight on the other. Right: from above, the common centre of gravity must stay inside the triangle.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M22 124V88H36L42 60H74L82 88V124Z\"/><rect class=\"a\" x=\"22\" y=\"90\" width=\"16\" height=\"34\"/><path class=\"l\" d=\"M90 44V126M90 124H128\"/><rect class=\"w\" x=\"94\" y=\"92\" width=\"32\" height=\"30\"/><circle class=\"f\" cx=\"78\" cy=\"126\" r=\"9\"/><circle class=\"f\" cx=\"36\" cy=\"128\" r=\"7\"/><path class=\"a\" d=\"M78 137L68 154H88Z\"/><path class=\"l2\" d=\"M8 155H146\"/><text class=\"t\" x=\"4\" y=\"44\" font-size=\"11\">counterweight</text><path class=\"l2\" d=\"M18 49L28 88\"/><text class=\"t\" x=\"110\" y=\"84\" font-size=\"11\" text-anchor=\"middle\">load</text><text class=\"t\" x=\"76\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">the middle: front wheels</text><path class=\"d\" d=\"M158 14V166\"/><path class=\"f\" d=\"M194 52H284L239 142Z\"/><rect class=\"l\" x=\"184\" y=\"42\" width=\"10\" height=\"22\"/><rect class=\"l\" x=\"284\" y=\"42\" width=\"10\" height=\"22\"/><rect class=\"l\" x=\"218\" y=\"136\" width=\"8\" height=\"16\"/><rect class=\"l\" x=\"252\" y=\"136\" width=\"8\" height=\"16\"/><text class=\"t\" x=\"239\" y=\"34\" font-size=\"11\" text-anchor=\"middle\">front wheels</text><text class=\"t\" x=\"239\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">rear axle</text><circle class=\"a\" cx=\"239\" cy=\"90\" r=\"6\"/><text class=\"t\" x=\"239\" y=\"78\" font-size=\"11\" text-anchor=\"middle\">stands</text><circle class=\"w\" cx=\"290\" cy=\"104\" r=\"6\"/><text class=\"tb\" x=\"290\" y=\"124\" font-size=\"11\" text-anchor=\"middle\">tips over</text></svg>"
+   }
+  },
+  {
+   "title": "Forklift 2: drive, lift, park",
+   "goal": "After this lesson you can say how a forklift moves with a load, on a ramp and at the rack.",
+   "minutes": 9,
+   "text": [
+    "Before the shift the driver checks the machine: forks, chains, tyres, brakes, horn, battery and leaks. A machine with a fault gets a sign and stays where it is.",
+    "With a load the forks stay low, about 10 to 15 cm above the floor, and the mast is tilted back a little. A high load blocks the view. Then the driver goes backwards and looks back, or somebody guides him. Before every corner he slows down, uses the horn and looks.",
+    "On a ramp one rule saves lives. With a load the forks always point up the hill. So the driver goes up forwards and down backwards. Without a load it is the other way round. And nobody turns on a ramp.",
+    "You will probably start with the pallet truck that you move by hand. It needs only a short introduction. Push it where you can, because then you see where you go. Slow down early, because a heavy pallet does not stop by itself."
+   ],
+   "steps": [
+    "The trained driver stops straight in front of the rack, forks low.",
+    "He raises the load to the height of the level, with the mast upright.",
+    "He drives in slowly until the pallet stands over both beams.",
+    "He lowers it until the forks are free.",
+    "He looks back and drives straight out.",
+    "He lowers the forks first. Only then he turns and drives away.",
+    "For parking: forks on the floor, brake on, key out."
+   ],
+   "safety": "This is work for trained drivers with the order of the employer. Nobody stands under raised forks. A lead battery gives off gas while it charges, and this gas can explode. So no flame, no smoking and fresh air.",
+   "words": [
+    [
+     "Fork",
+     "Machine ka kaanta"
+    ],
+    [
+     "To tilt",
+     "Jhukaana"
+    ],
+    [
+     "Ramp",
+     "Dhalaan"
+    ],
+    [
+     "Horn",
+     "Horn, bhonpu"
+    ],
+    [
+     "Pallet truck",
+     "Haath se chalne wali pallet gaadi"
+    ],
+    [
+     "To lower",
+     "Neeche karna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A loaded forklift goes down a ramp. How?",
+     "a": [
+      "Backwards, the load points uphill",
+      "Forwards, the load points downhill",
+      "Sideways, and as slowly as possible"
+     ],
+     "why": "Forwards the load could slide off, and the machine could tip over to the front."
+    },
+    {
+     "q": "How high are the forks when a forklift drives with a load?",
+     "a": [
+      "About 10 to 15 cm",
+      "About 60 to 70 cm",
+      "At the height of the eyes"
+     ],
+     "why": "Low forks keep the centre of gravity low, and the driver sees more."
+    },
+    {
+     "q": "How does a driver leave the forklift?",
+     "a": [
+      "Forks down, brake on, key out",
+      "Forks up, so that people can pass",
+      "Engine on, ready for the next one"
+     ],
+     "why": "Raised forks can fall or hit a head. A key in the machine invites people without training."
+    }
+   ],
+   "try": "Take a toy car and a piece of cardboard as a ramp. Show somebody which end must point up the hill with a load, and which end without one.",
+   "drawing": {
+    "alt": "The rule for a ramp. With a load the forks point up the hill, so the driver goes up forwards and down backwards. Without a load the forks point down the hill.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M8 138H150V88Z\"/><path class=\"f\" d=\"M170 138H312V88Z\"/><g transform=\"translate(80 112.6) rotate(-19.4)\"><path class=\"f\" d=\"M-24 -8V-28H8V-8Z\"/><path class=\"l\" d=\"M-20 -28V-44H0L7 -28M13 -50V-3H36\"/><circle class=\"f\" cx=\"-15\" cy=\"-6\" r=\"6\"/><circle class=\"f\" cx=\"4\" cy=\"-7\" r=\"7\"/><rect class=\"w\" x=\"15\" y=\"-29\" width=\"20\" height=\"23\"/></g><g transform=\"translate(244 112) rotate(-19.4) scale(-1 1)\"><path class=\"f\" d=\"M-24 -8V-28H8V-8Z\"/><path class=\"l\" d=\"M-20 -28V-44H0L7 -28M13 -50V-3H36\"/><circle class=\"f\" cx=\"-15\" cy=\"-6\" r=\"6\"/><circle class=\"f\" cx=\"4\" cy=\"-7\" r=\"7\"/></g><text class=\"tb\" x=\"79\" y=\"156\" font-size=\"11\" text-anchor=\"middle\">with a load</text><text class=\"t\" x=\"79\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">forks point uphill</text><text class=\"tb\" x=\"241\" y=\"156\" font-size=\"11\" text-anchor=\"middle\">without a load</text><text class=\"t\" x=\"241\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">forks point downhill</text><path class=\"d\" d=\"M160 14V170\"/></svg>"
+   }
+  },
+  {
+   "title": "Count, read the numbers, start the job",
+   "goal": "After this lesson you can count stock, understand the main numbers and start your first shift well.",
+   "minutes": 8,
+   "text": [
+    "The computer says 120 boxes and the shelf says 117. This happens in every warehouse, and that is why people count. Some count everything once a year. Others count a few places every day. This is called cycle counting.",
+    "A good count is a blind count. You do not see the number of the computer before you have counted. Then the team calculates the accuracy. You checked 200 places, and 194 were right. 194 divided by 200 is 97 percent. For the other 6 you look for the reason: wrong place, wrong unit, damage, or goods that nobody scanned.",
+    "Team leaders look at a few numbers: mistakes, orders per hour, trucks that leave on time, and accidents. Ask for your own numbers. Good workers want to know them.",
+    "On your first day come ten minutes early, with safety shoes and water. Ask when you do not understand. A question costs one minute. A wrong truck costs a day."
+   ],
+   "steps": [
+    "Take the list of places. It shows no quantities.",
+    "Count full pallets, full boxes and single pieces.",
+    "Multiply. 3 boxes with 24 pieces and 5 single pieces are 77.",
+    "Scan the place and type your number.",
+    "There is a difference? Count again, then let a second person count.",
+    "Look at the places next to it. Often the goods stand one place further.",
+    "Write down the reason and not only the number."
+   ],
+   "safety": "For high places use a checked platform or ladder. Nobody is lifted on the forks or on a pallet to count.",
+   "words": [
+    [
+     "Stock",
+     "Godown mein rakha maal"
+    ],
+    [
+     "Stocktaking",
+     "Poore maal ki ginti"
+    ],
+    [
+     "Cycle count",
+     "Roz thodi jagah ki ginti"
+    ],
+    [
+     "Accuracy",
+     "Sau mein kitna sahi"
+    ],
+    [
+     "Shift",
+     "Kaam ki paari"
+    ],
+    [
+     "Unit",
+     "Ginti ki ikaai: piece, box, pallet"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You find 4 boxes with 36 pieces and 7 single pieces. How many pieces are there?",
+     "a": [
+      "151 pieces",
+      "144 pieces",
+      "171 pieces"
+     ],
+     "why": "4 times 36 is 144. Plus 7 is 151."
+    },
+    {
+     "q": "You counted 250 places and 240 were right. What is the accuracy?",
+     "a": [
+      "96 percent",
+      "90 percent",
+      "94 percent"
+     ],
+     "why": "240 divided by 250 is 0.96."
+    },
+    {
+     "q": "What is a blind count?",
+     "a": [
+      "You count without seeing the old number",
+      "You count with somebody who is new",
+      "You count only the boxes on the top"
+     ],
+     "why": "When you know the number, your eyes find it. Without it you count what is really there."
+    }
+   ],
+   "try": "Write down how many plates, glasses and spoons you think you have at home. Then count them. How many of the three numbers were right?",
+   "drawing": {
+    "alt": "How to count: three full boxes with 24 pieces each and five single pieces are 77 pieces.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"16\" y=\"52\" width=\"52\" height=\"50\"/><path class=\"l2\" d=\"M16 66H68\"/><text class=\"tb\" x=\"42\" y=\"90\" font-size=\"14\" text-anchor=\"middle\">24</text><rect class=\"f\" x=\"74\" y=\"52\" width=\"52\" height=\"50\"/><path class=\"l2\" d=\"M74 66H126\"/><text class=\"tb\" x=\"100\" y=\"90\" font-size=\"14\" text-anchor=\"middle\">24</text><rect class=\"f\" x=\"132\" y=\"52\" width=\"52\" height=\"50\"/><path class=\"l2\" d=\"M132 66H184\"/><text class=\"tb\" x=\"158\" y=\"90\" font-size=\"14\" text-anchor=\"middle\">24</text><rect class=\"a\" x=\"200\" y=\"84\" width=\"18\" height=\"18\"/><rect class=\"a\" x=\"224\" y=\"84\" width=\"18\" height=\"18\"/><rect class=\"a\" x=\"248\" y=\"84\" width=\"18\" height=\"18\"/><rect class=\"a\" x=\"200\" y=\"62\" width=\"18\" height=\"18\"/><rect class=\"a\" x=\"224\" y=\"62\" width=\"18\" height=\"18\"/><path class=\"l\" d=\"M8 103H312\"/><path class=\"l\" d=\"M20 103V122M300 103V122\"/><text class=\"t\" x=\"100\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">3 full boxes</text><text class=\"t\" x=\"233\" y=\"48\" font-size=\"11\" text-anchor=\"middle\">5 single pieces</text><text class=\"tb\" x=\"160\" y=\"146\" font-size=\"13\" text-anchor=\"middle\">3 × 24 = 72</text><text class=\"tb\" x=\"160\" y=\"166\" font-size=\"13\" text-anchor=\"middle\">72 + 5 = 77</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Have you worked in a warehouse before?",
+   "good": "An honest answer, and what you can already do. No invented experience.",
+   "example": "Not yet in a big warehouse. I helped in a shop for one year, where I counted goods, filled shelves and checked end dates. I have learned FIFO, FEFO and safe lifting, and I learn a new scanner quickly."
+  },
+  {
+   "q": "What do FIFO and FEFO mean?",
+   "good": "Both in one sentence each, and when you use FEFO.",
+   "example": "FIFO means that what came first goes out first. FEFO means that what expires first goes out first. For food and medicine I use FEFO, because the date decides."
+  },
+  {
+   "q": "How do you make sure that you pick the right article?",
+   "good": "Scan the place, compare the number, count, scan the article, never guess.",
+   "example": "I scan the place and compare the last digits of the article number. Then I count and scan the article. If the scanner gives a warning, I stop and look. I do not scan until it says yes."
+  },
+  {
+   "q": "The delivery note says 20 pallets and you count 19. What do you do?",
+   "good": "Count again, write it on the note, photo, signature of the driver, tell the team leader.",
+   "example": "I count again with the driver. Then I write on the note that one pallet is missing, take a photo and let the driver sign. After that I sign and tell my team leader."
+  },
+  {
+   "q": "How do you lift a heavy box?",
+   "good": "Look for a machine first, then the right way: close, knees, no twist.",
+   "example": "First I ask if a pallet truck can do it. If not, I stand close, bend my knees and keep the box at my belly. I turn with my feet. If it is too heavy, I get a second person."
+  },
+  {
+   "q": "May you drive a forklift?",
+   "good": "The truth. Which certificate you have, for which machine, and that you need the order of the employer.",
+   "example": "I have no forklift training yet, so I do not drive one. I would like to do the course. I know the stability triangle and why the forks point uphill on a ramp with a load."
+  },
+  {
+   "q": "A colleague drives too fast with the forklift. What do you say?",
+   "good": "You speak to him calmly, and you tell the team leader when it does not stop.",
+   "example": "I wait until he stands and say that I was frightened at the corner. I ask him to slow down and to use the horn. If it happens again, I tell the team leader, because somebody could get hurt."
+  },
+  {
+   "q": "The truck leaves in ten minutes and one order is not ready. What do you do?",
+   "good": "You tell the team leader early, you help, and you do not skip the check.",
+   "example": "I tell the team leader at once, so that he can decide. Then I ask who can help me. I still scan every article, because a wrong box costs more time than a late one."
+  }
+ ]
+}

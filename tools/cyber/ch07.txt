@@ -1,0 +1,212 @@
+# Tricks on people | The lock is strong. So the thief asks you to open the door.
+## The letter in a hurry | A fake letter from the bank has one job: you must not think. | 3 | Beginner
+@ asha person 0 2.4 Asha
+@ mail cloud 2 1.1 Her mailbox
+@ mal attacker 2.4 3.9 Mallory
+@ trap laptop 4 2.8 Fake page
+@ bank bank 5.4 1 Real bank
+~ mail-asha mal-mail asha-trap mal-trap asha-bank
+= pass | Who knows the password? | Asha and Mallory
+= time | Time to think | 30 minutes
+* Mallory sends the same letter to a hundred thousand people. Some of them really have an account at this bank.
+  > mal mail : fake : Your account is locked!
+  : pass only Asha
+* Asha reads: act within thirty minutes, or your money is frozen. The hurry is the trick.
+  > mail asha : fake : Only 30 minutes left
+  ! asha = Oh no! Quick!
+  : time 30 minutes
+* The button opens a page that looks like the bank. What she types there goes straight to Mallory.
+  > asha trap mal : password : name and password
+  : pass Asha and Mallory
+* Once more from the start. Now Asha breathes out and reads the address: bank-login.example. That is not her bank.
+  > mail asha : fake : Only 30 minutes left
+  ! asha = I know this trick.
+  : pass only Asha
+  : time as long as she likes
+* She opens the app of her bank herself, not the button. Everything is fine there.
+  > asha bank : question : Is something wrong?
+  > bank asha : answer : No. All is fine.
+* She marks the letter as phishing. The mailbox learns, and stops it for other people too.
+  > asha mail : shield : This is phishing
+  x trap
+T This is phishing: fishing for passwords with a false letter. It works on clever people too, because it uses feelings. Fear, joy or hurry switch the thinking off for a moment.
+T Spelling mistakes are no longer a good sign to look for. Today a computer writes such letters without a mistake. The address of the page and the hurry still give the trick away. So does the question itself: a bank never needs your password by letter.
+D Never go to your bank through a button in a message. Open the app or type the address.
+D When a message makes you hurry, stop and ask somebody.
+D Did you type something in? Change the password at once, on the real page, and call the bank.
+W Phishing | Nakli message se password churana
+W Urgency | Jaldi machana, taaki aap soch na sako
+Q What is the safest way to check such a letter? | Open the bank's app yourself | Press the button and look | Answer the letter | The button belongs to the sender, the app belongs to your bank.
+Q Which sign works even when the letter is written without mistakes? | It makes you hurry | It has a picture | It is in English | Hurry is the tool that stops you from thinking.
+S How to recognise and avoid phishing scams (US Federal Trade Commission) | https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams
+S BE(A)WARE, a booklet on financial frauds (Reserve Bank of India) | https://website.rbi.org.in/documents/87730/39016390/BEAWARE07032022.pdf
+## The call from the bank | The voice is friendly, knows your name and wants six digits. | 3 | Beginner
+@ dadi person 0 2.6 Dadi
+@ phone phone 1.6 1.1 Her phone
+@ mal attacker 3.2 3.8 "Bank officer"
+@ bank bank 5.4 1.6 Real bank
+~ dadi-phone phone-mal mal-bank phone-bank
+= money | Dadi's money | on its way to Mallory
+= code | The code is known to | Dadi and Mallory
+* The phone rings. The screen shows the name of the bank. Such a name can be faked.
+  > mal phone dadi : fake : This is your bank
+  : money safe
+  : code nobody
+* The caller knows her name and the last digits of her card. These come from an old stolen list.
+  > mal phone dadi : file : Card ending 4417, right?
+  ! dadi = He knows me. It must be the bank.
+* Now Mallory types her card number into a shop. The bank sends Dadi a code, to be sure that it is her.
+  > mal bank : question : 9,000 rupees, please
+  > bank phone : code : 482913
+  : code Dadi
+* "Read me the code, so that I can stop the payment." The truth is the opposite: the code starts the payment.
+  > dadi phone mal : code : 482913
+  : code Dadi and Mallory
+  : money on its way to Mallory
+* Once more. Dadi says nothing and hangs up. Then she takes her card and dials the number on its back.
+  ! dadi = I will call you back.
+  x mal
+  : code Dadi
+  : money safe
+* Now she speaks with the real bank. It blocks the card and sends her a new one.
+  > dadi phone bank : question : Was that you?
+  > bank phone dadi : answer : No! Card is blocked.
+T A code proves to the bank that it is really you. Whoever has the code is you. That is why no real officer ever asks for it. The bank has made the code itself, so it has no reason to ask.
+T Callers often know a lot: name, address, card digits. Such lists are sold. Knowledge is no proof. The only proof is a call that you have started yourself, with a number from your card or from the app.
+D Give no code, no PIN and no password to anybody who calls you.
+D Hang up and call back with the number on your card.
+D In India, report a stolen payment at once on 1930. The first hours count.
+W OTP | Ek baar chalne wala code
+W Caller ID | Screen par dikhne wala naam, jo nakli ho sakta hai
+Q What does the code do? | It approves the payment | It stops the payment | It opens the phone | The bank sends it to ask you: do you really want this?
+Q Why is the name on the screen no proof? | It can be faked | Banks have no phones | It is too small | The caller can send any name with the call.
+S BE(A)WARE, a booklet on financial frauds (Reserve Bank of India) | https://website.rbi.org.in/documents/87730/39016390/BEAWARE07032022.pdf
+S National Cyber Crime Reporting Portal (India) | https://cybercrime.gov.in/
+## Arrested by video call | A uniform, a file with your name, and a door that you may not open. All of it is theatre. | 4 | Beginner
+@ ravi person 0 2.4 Ravi
+@ phone phone 1.7 1.1 Video call
+@ mal attacker 3.9 1.1 "Police officer"
+@ helper attacker 3.4 3.9 "Judge"
+@ family person 1.7 3.9 His sister
+@ help authority 5.4 2.5 Help line 1930
+~ ravi-phone phone-mal phone-helper ravi-family family-help
+= feel | Ravi feels | alone and afraid/like a prisoner
+= money | His savings | gone in one hour
+* A call: "A parcel with drugs was sent in your name." Then a man in uniform appears on the screen.
+  > mal phone ravi : fake : You are under arrest
+  : feel alone and afraid
+  : money safe
+* The uniform, the flag and the office are a stage. The paper with a stamp was made on a computer.
+  > mal phone ravi : file : Order with your name
+  ! mal = Stay in this call. Tell nobody!
+* Nobody may know, the camera must stay on. That keeps him away from everybody who would laugh about it.
+  > helper phone ravi : fake : Speak to nobody
+  : feel like a prisoner
+* Now comes the real aim: he shall send all his savings to an account, only to be checked.
+  > helper phone ravi : question : Send it to be checked
+  : money gone in one hour
+* Once more. Ravi does the forbidden thing: he tells his sister. She has heard of this trick.
+  > ravi family : question : Can this be true?
+  > family ravi : answer : No! Hang up!
+  : feel not alone
+  : money safe
+* They hang up and report the number. Police do not arrest anybody by video call, and they never ask for money.
+  > ravi family help : letter : Number and time
+  x mal helper
+  : feel free
+T In India this trick is called digital arrest. In May 2024 the Home Ministry warned everybody. Later the government reported that more than 83,000 accounts used for it had been blocked.
+T The trick has three parts: fear, a uniform and loneliness. The last one is the most important. As long as you may not ask anybody, the theatre goes on. One question to a friend usually ends it. A real officer has no problem when you hang up, come to the police station and bring somebody with you.
+D Hang up. You cannot be arrested through a phone.
+D Tell somebody at once, above all when the caller forbids it.
+D Report it on 1930 or on cybercrime.gov.in, also when no money was sent.
+W Digital arrest | Video call par nakli giraftari
+W Isolation | Aapko sabse alag karna, taaki koi rok na sake
+Q What is the most important part of this trick? | You may not tell anybody | The parcel | The colour of the uniform | Alone we believe what a friend would laugh about.
+Q What does real police never do? | Arrest by video call and ask for money | Write a letter | Work at night | An arrest needs a person in front of you, and it never costs a transfer.
+S Alert against digital arrest (Ministry of Home Affairs, May 2024) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570
+S Accounts blocked, awareness campaign (Ministry of Home Affairs) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2110809
+S National Cyber Crime Reporting Portal (India) | https://cybercrime.gov.in/
+## Let me help you | A friendly technician wants to see your screen. Then he sees everything. | 3 | Beginner
+@ carol person 0 2.4 Carol
+@ phone phone 2 2.4 Her phone
+@ mal attacker 4.2 3.8 "Technician"
+@ bank bank 5.2 1.2 Bank
+~ carol-phone phone~mal phone-bank
+= sees | Mallory sees | every key and every code
+= hand | Who moves the phone? | Mallory
+* Carol searches the internet for the number of a help line. The first result is an advertisement from Mallory.
+  > carol phone mal : question : My payment is stuck
+  : sees nothing
+  : hand Carol
+* "Please install this small app, then I can help you faster." The app is real and useful. Now it is misused.
+  > mal phone : file : Screen sharing app
+  ! mal = Just press Allow, madam.
+* From now on her screen goes to him, live. He also sees every message that arrives.
+  > phone mal : packet : live picture
+  : sees her whole screen
+* "Please send one rupee, as a test." Carol types her PIN. He watches her fingers.
+  > carol phone bank : code : PIN
+  &> phone mal : packet : PIN on the screen
+  : sees every key and every code
+* With some apps he can even press for her. A payment goes out, the code arrives, and he reads it first.
+  > mal phone bank : money : 40,000 rupees
+  : hand Mallory
+* Once more. Carol says no. She opens the bank's own app and takes the number of the help line from there.
+  > phone bank : question : Help, please
+  > bank phone : answer : We never need your screen
+  x mal
+  : sees nothing
+  : hand Carol
+T Apps that share the screen are good tools: a daughter can help her father from far away. The question is only who sits at the other end. Give this look to nobody whom you do not know in person.
+T Numbers from a search are dangerous, because everybody can buy a place at the top. Take help lines only from the app itself, from your card or from a bill.
+T Did somebody get in? Switch on flight mode at once. That cuts his line. Then delete the app, call the bank from another phone and change the passwords there.
+D Install no app because a caller asks for it.
+D Take the help line's number from the app or the card, never from a search.
+D In an emergency: flight mode first, then everything else.
+W Screen sharing | Apni screen doosre ko dikhana
+W Remote access | Door baithe phone chalana
+Q What is the fastest way to cut off a stranger on your phone? | Flight mode | Turning the screen off | Closing the browser | Without a connection he sees nothing and moves nothing.
+Q Where do you find the real number of a help line? | In the app or on the card | At the top of a search | In a chat group | Everybody can buy the first place in a search.
+S BE(A)WARE, a booklet on financial frauds (Reserve Bank of India) | https://website.rbi.org.in/documents/87730/39016390/BEAWARE07032022.pdf
+S How to spot, avoid and report tech support scams (US Federal Trade Commission) | https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams
+## Scan to receive | A square with dots can only do one thing with money: take it from you. | 3 | Beginner
+@ bob person 0 2.4 Bob
+@ phone phone 2 1.2 His phone
+@ mal attacker 2.4 3.8 "Buyer"
+@ bank bank 5.2 2.3 Bank
+~ bob-phone phone-bank bob-mal mal-phone
+= money | Bob's money | 5,000 rupees less
+= way | The money flows | from Bob to Mallory
+* Bob sells his old chair online. A buyer writes at once, asks no question and wants to pay in advance.
+  > mal bob : letter : I take it! Paying now.
+  : money unchanged
+  : way not at all
+* Instead of money comes a square code: scan this to receive five thousand rupees. It looks very normal.
+  > mal phone : question : Scan to receive 5,000
+* The phone asks for the PIN. Here everything is decided: a PIN is needed only when money leaves you.
+  > bob phone : code : PIN
+  ! bob = PIN to receive? Hm, fine.
+* The code said "pay", not "receive". The money goes the wrong way.
+  > phone bank mal : money : 5,000 rupees
+  : money 5,000 rupees less
+  : way from Bob to Mallory
+* Once more. Bob sees the PIN page and stops. To receive money he has to do nothing at all.
+  ! bob = No PIN for receiving!
+  : money unchanged
+  : way not at all
+* An honest buyer only needs Bob's payment address. The money arrives by itself, and the bank tells him.
+  > bank phone bob : money : 5,000 rupees
+  x mal
+  : money 5,000 rupees more
+  : way to Bob
+T A QR code is only a text written with dots: a name, an address, an amount. It cannot send you money. When you scan it in a payment app, you prepare a payment from you to somebody else.
+T The rule of the Reserve Bank of India is short: never scan a code to receive money, and a PIN always means that money leaves you.
+D Remember one sentence: a PIN is only for paying.
+D Read the line above the PIN field: it tells who gets the money and how much.
+D In a shop, check that the name on your screen fits the shop. Somebody may have glued his own code over the real one.
+W QR code | Bindiyon mein likha hua text
+W UPI PIN | Sirf paise bhejne ke liye, lene ke liye kabhi nahi
+Q When does a payment app ask for your PIN? | When money leaves your account | When money arrives | Every morning | Receiving needs nothing from you.
+Q What is a QR code? | A text written with dots | A small computer | A bank account | It only holds information, for example whom you pay.
+S UPI safety shield (National Payments Corporation of India) | https://npci.org.in/what-we-do/upi/upi-safety-shield
+S Fraud through UPI and QR codes (Reserve Bank of India) | https://website.rbi.org.in/web/rbi/rbi-kehta-hai/fraud-through-upi-qr

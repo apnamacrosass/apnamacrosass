@@ -1,0 +1,215 @@
+# Digital coins | Money without a bank. What holds it together, and where people lose it.
+## A notebook that everybody has | No bank keeps the list. So everybody keeps it. | 4 | Curious
+@ alice person 0 1.3 Alice
+@ a book 2.2 1 Alice's copy
+@ b book 4.2 1.3 Bob's copy
+@ c book 4.6 3.3 Carol's copy
+@ d book 2.4 3.8 Dadi's copy
+@ mal attacker 0 3.8 Mallory
+~ alice-a a-b b-c c-d a-d mal-d
+= list | All notebooks are | different
+= believe | Mallory's page is | believed
+* In a bank one computer knows who has how much. Here thousands of people have the same notebook instead.
+  ^ a b c d
+  : list the same
+  : believe –
+* Alice gives Bob two coins. She writes it on a page and signs it. Nobody else could have signed so.
+  > alice a : signature : 2 coins to Bob
+  + a file
+* The page goes from one notebook to the next. Everybody checks: is it her signature, and did she have two coins?
+  > a b c : signature : 2 coins to Bob
+  &> a d : signature : 2 coins to Bob
+  + b file
+  + c file
+  + d file
+* Every page also carries the fingerprint of the page before it. So the pages hang together like a chain.
+  > a b : hash : fingerprint 7f3a
+  &> d c : hash : fingerprint 7f3a
+  ^ a b c d
+* Mallory changes an old page in one notebook. Its fingerprint changes, and no later page fits any more.
+  > mal d : virus : 200 coins to me
+  : list different
+  ^ d
+* The others compare. One against thousands: his page is thrown away, and the right one comes back.
+  > c d : file : This is the right page
+  ! mal = They all have a copy!
+  : list the same
+  : believe not believed
+T Such a common notebook is called a blockchain: blocks of pages, tied together by their fingerprints. To change an old page, you would have to write all later pages again, and faster than all the others together write new ones.
+T It protects the list, and only the list. It cannot know whether a person was cheated before she signed. A wrong payment stays in the notebook for ever, and there is no bank that brings it back.
+D Read a transfer twice before you sign it. Nobody can undo it.
+D Do not believe that something is good only because the word blockchain is in it.
+W Blockchain | Sabke paas ek jaisi, judi hui hisaab ki kitaab
+W Ledger | Hisaab ki kitaab
+Q Why can Mallory not change an old page? | All the others have a copy | The book is made of paper | He has no pen | One changed copy stands against thousands.
+Q What can a blockchain not do? | Bring back a wrong payment | Keep a list | Check a signature | Nobody has the power to undo a page.
+S Bitcoin: a peer-to-peer electronic cash system (the first paper, 2008) | https://bitcoin.org/bitcoin.pdf
+S Blockchain (Wikipedia) | https://en.wikipedia.org/wiki/Blockchain
+## Your key is the coin | Twelve words on a piece of paper can be worth a house. | 3 | Beginner
+@ ravi person 0 1.3 Ravi
+@ wallet phone 1.8 1.3 His wallet
+@ paper book 0.3 3.7 Twelve words
+@ net cloud 4 1.2 The notebook
+@ mal attacker 3.6 3.8 "Support"
+~ ravi-wallet wallet-net ravi-paper mal-net wallet-mal
+= who | Who can spend the coins? | Mallory
+= back | Can a bank help? | no
+* The coins are not in the phone. They stand in the common notebook. In the phone there is only the key.
+  + wallet key
+  ^ net
+  : who Ravi
+  : back no
+* Who has the key can sign a payment. The notebook asks for nothing else, not even for a name.
+  > ravi wallet net : signature : 1 coin to Asha
+* The key also exists as twelve simple words. With them Ravi gets everything back when the phone breaks.
+  > wallet paper : key : tiger, lamp, river...
+  + paper key
+* Ravi has a question in a chat. "Support" answers at once and sends him a page to repair his wallet.
+  > mal wallet : fake : Type your 12 words here
+* He types the twelve words. Seconds later his coins are somewhere else, and nobody can bring them back.
+  > wallet mal : key : tiger, lamp, river...
+  > mal net : signature : everything to me
+  : who Mallory
+* Once more. Ravi knows: these words are for him alone. Nobody who really helps ever needs them.
+  ! ravi = My words? Never.
+  x mal
+  : who Ravi
+T With a bank account you have a number, a card, a PIN and people who help. With a coin you have only the key. That is freedom and burden at the same time. Lost words mean lost coins, stolen words mean stolen coins.
+T Some people leave their coins with a trading company instead. Then the company has the key, and you must trust it, as you trust a bank, but often without the protection that a bank account has.
+D Write the words on paper, by hand, and keep them where you keep important papers. Take no photo of them.
+D Type them only into a new wallet of your own, never into a page or a chat.
+D Try with a very small amount first.
+W Wallet | Chaabi rakhne wala app
+W Seed phrase | Woh 12 ya 24 shabd jo poori chaabi hain
+Q Where are the coins? | In the common notebook | In the phone | In a cellar | The phone only holds the key with which you sign.
+Q Who may ask for the twelve words? | Nobody | The support team | The police | They are the key itself, not a password that can be changed.
+S What to know about cryptocurrency and scams (US Federal Trade Commission) | https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams
+S Cryptocurrency wallet (Wikipedia) | https://en.wikipedia.org/wiki/Cryptocurrency_wallet
+## Spent twice | A file can be copied. Why not a coin? | 4 | Expert
+@ mal attacker 0 2.4 Mallory
+@ shop shop 2 1 Phone shop
+@ friend phone 2 3.9 His second phone
+@ m1 server 4 1.2 Writer one
+@ m2 server 4 3.7 Writer two
+@ book book 5.4 2.4 Notebook
+~ mal-shop mal-friend shop-m1 friend-m2 m1-book m2-book
+= coin | The coin belongs to | both
+= shop | The shop is | cheated
+* Mallory has one coin. He signs two letters with it at the same moment: one to the shop, one to himself.
+  > mal shop : signature : 1 coin to the shop
+  &> mal friend : signature : 1 coin to myself
+  : coin both
+  : shop waiting
+* Both signatures are real. Somebody must decide which letter came first. In a bank the bank does it.
+  > shop m1 : signature : to the shop
+  &> friend m2 : signature : to himself
+* Here writers compete for the next page. Each one searches for a number that is very hard to find.
+  ! m1 = 81 billion tries...
+  ! m2 = 79 billion tries...
+* Writer one finds it first and may write the page. The search costs electricity, so cheating is expensive.
+  > m1 book : hash : Page 812, with proof
+  : coin the shop
+* Everybody can check the number in a moment. The second letter no longer fits: this coin is already spent.
+  > book m2 : answer : Coin already spent
+  > m2 friend : answer : Refused
+  ! mal = Oh no.
+* The shop waits for some more pages on top. Then nobody can catch up any more, and the phone goes over the counter.
+  > m1 book : hash : Pages 813 to 818
+  : shop sure
+T This contest is called mining. The writer gets new coins for the page. The price is electricity: a large network of this kind uses as much as a whole country. Other networks choose the writer in another way: he has to deposit coins, and loses them when he cheats.
+T For everyday life the lesson is short. A payment that is not yet on a page is only a promise. The more pages lie on top, the surer it is.
+D When you sell something for coins, wait for the number of pages that your wallet recommends.
+D Believe no screenshot of a payment. Look into your own wallet.
+W Double spending | Ek hi sikka do baar kharch karna
+W Mining | Agla panna likhne ki mehngi daud
+Q Why does the shop wait? | Until more pages lie on top | Until the bank opens | Until Mallory calls | With every further page a change becomes harder.
+Q Who decides in this network which letter came first? | The writer who wins the contest | The shop | The police | His page becomes part of everybody's notebook.
+S Double-spending (Wikipedia) | https://en.wikipedia.org/wiki/Double-spending
+S Bitcoin: a peer-to-peer electronic cash system (the first paper, 2008) | https://bitcoin.org/bitcoin.pdf
+## A contract without a judge | A program holds the money and does exactly what is written. Exactly that. | 5 | Expert
+@ people person 0 1.2 Thousands
+@ box server 2.6 1.2 The program
+@ list book 2.6 3.7 Its account list
+@ mal attacker 5 1.2 Mallory
+@ net cloud 5 3.7 The community
+~ people-box box-list box-mal net-list
+= box | In the box are | 8 coins less/empty
+= note | The list says: Mallory has | 
+* A program on the blockchain collects money for a common fund. No bank, no judge, only the rules in the code.
+  > people box : money : 100 coins
+  : box 100 coins
+  : note 4
+* Mallory paid in four coins. Now he wants them back. The program looks: yes, four belong to him.
+  > mal box : question : My 4 coins, please
+  > box list : question : How many has he?
+  > list box : answer : 4
+* It sends the money first and wants to correct the list afterwards. This order is the mistake.
+  > box mal : money : 4 coins
+  : box 96 coins
+* Before the program can write, Mallory's program calls again: my four coins, please. The list still says four.
+  > mal box : question : My 4 coins, please
+  > list box : answer : 4
+  > box mal : money : 4 coins
+  : box 8 coins less
+* Again and again, until almost nothing is left. No rule was broken. The code did what was written.
+  > box mal : money : 4, 4, 4, 4 ...
+  ! mal = The code allows it!
+  : box empty
+* The cure is one line in another place: first correct the list, then send the money.
+  > mal box : question : My 4 coins, please
+  > box list : answer : first write 0
+  > list box : answer : 0
+  ! box = You have nothing left.
+  : note 0
+T This really happened. On 17 June 2016 about 3.6 million ether flowed out of a fund called The DAO in this way. A month later the community decided to change the notebook itself, so that the money came back. A part of the people did not agree and went on with the old one. Since then there have been two networks.
+T A program is only as fair as its writer was careful. And when money lies in it, everybody in the world may look for the mistake, day and night.
+D Give no program more access to your wallet than for this one payment.
+D Read the words "nobody can change it" also from the other side: nobody can repair it either.
+W Smart contract | Program jo apne aap paise aage bhejta hai
+W Audit | Doosre jaankaar se code ki jaanch
+Q What was the mistake in the program? | It paid first and wrote afterwards | It had no password | It was too slow | Between paying and writing there was a gap for a second call.
+Q Why did nobody stop the thief at first? | The code was followed exactly | Nobody was awake | He had a judge | The program had only its rules, and the rules allowed it.
+S Report on The DAO (US Securities and Exchange Commission) | https://www.sec.gov/files/litigation/investreport/34-81207.pdf
+S Critical update about The DAO (Ethereum, 17 June 2016) | https://blog.ethereum.org/2016/06/17/critical-update-re-dao-vulnerability
+## The profit you cannot touch | The number on the screen grows every day. It is only a number. | 4 | Beginner
+@ carol person 0 2.4 Carol
+@ mal attacker 2.4 1.1 "New friend"
+@ app phone 2.4 3.8 Trading app
+@ purse attacker 5 2.4 Mallory's purse
+@ help authority 0 4.2 later Help line
+~ carol-mal carol-app app-purse mal-purse
+= shows | The app shows | 9,00,000 rupees
+= real | Really left | nothing
+* A wrong number, a friendly talk. For weeks it is only about weather, food and life. Then about money.
+  > mal carol : letter : Good morning, dear
+  : shows –
+  : real 50,000 rupees
+* "My uncle has a system." Carol installs an app and sends a small amount. The app shows a profit at once.
+  > carol app purse : money : 5,000 rupees
+  > app carol : answer : Profit: 1,200 today!
+  : shows 6,200 rupees
+* She may even take a little out. That is bait. It costs Mallory little and makes her trust him.
+  > purse carol : money : 1,000 rupees
+  ! carol = It really works!
+* Now she sends everything. The number in the app grows, because somebody types a larger number.
+  > carol app purse : money : everything
+  : shows 9,00,000 rupees
+  : real nothing
+* She wants to take it out. First a tax, please. Then a fee. Then a deposit. Every payment is stolen again.
+  > carol app : question : My money, please
+  > app carol : fake : First pay 18 percent tax
+* Carol stops, pays nothing more, saves the chat and calls 1930. The sooner, the better the chance.
+  & help
+  > carol help : file : Chat and transfers
+  x mal
+T This trick combines two old ones: false friendship and a false investment. The app is a stage. There is no trade behind it, only a screen. That the first withdrawal works proves nothing.
+T Real taxes are never paid to an app in advance, so that you get your own money. And afterwards others often call, who want to bring the money back for a fee. That is usually the same gang once more.
+D Talk about every investment with somebody who does not earn anything from it.
+D In India look on the page of SEBI whether the firm is registered at all.
+D Pay nothing to get your own money out. Report it on 1930 or on cybercrime.gov.in.
+W Bait | Chaara, taaki aap aur paise daalo
+W Withdrawal | Apne paise bahar nikaalna
+Q What does a growing number in an app prove? | Nothing | That the system works | That the bank has agreed | Whoever writes the app writes the number.
+Q You are asked to pay a tax before you get your money. What is it? | The next step of the fraud | A normal rule | A sign that the money is there | Nobody pays a tax to an app to get at his own money.
+S What to know about cryptocurrency and scams (US Federal Trade Commission) | https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams
+S National Cyber Crime Reporting Portal (India) | https://cybercrime.gov.in/

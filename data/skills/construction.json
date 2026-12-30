@@ -1,0 +1,981 @@
+{
+ "id": "construction",
+ "name": "Building and construction worker",
+ "group": "Build and repair",
+ "line": "A building worker turns a plan into walls, floors and roofs: sets out, builds forms, pours concrete, lays bricks and keeps the site safe.",
+ "why": "The building firms of the United Kingdom need 41,200 extra workers a year from 2026 to 2030 [1]. Japan plans up to 199,500 foreign workers for building until spring 2029 [2], and Canada has to hire 306,200 people from 2026 to 2035 [3]. But learn a real trade: Germany has too few bricklayers, like 12 other countries of Europe, but more than enough simple helpers [4].",
+ "countries": [
+  "United Kingdom",
+  "Japan",
+  "Canada",
+  "Germany",
+  "Italy",
+  "Australia",
+  "United States"
+ ],
+ "start": "As a helper you can often start after a short safety course, for example the White Card in Australia. A work visa usually asks for a real trade such as bricklayer, carpenter, concrete worker or scaffolder, with a certificate or with proven years of work. For Japan you must be at least 18 and pass a skills test and a language test. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "CITB, United Kingdom: workers needed in building, 2026 to 2030",
+   "https://www.citb.co.uk/cwo/index.html"
+  ],
+  [
+   "Asia News Network: Japan plans places for foreign workers",
+   "https://asianews.network/japan-eyes-plan-to-accept-up-to-1-23-million-foreign-workers-by-end-of-fiscal-2028/"
+  ],
+  [
+   "BuildForce Canada: outlook for 2026 to 2035",
+   "https://www.buildforce.ca/en/press-release/buildforce-canadas-construction-and-maintenance-looking-forward-reports-for-2026-to-2035-project-renewed-residential-growth-and-sustained-high-levels-of-non-residential-activity/"
+  ],
+  [
+   "European Labour Authority: labour shortages 2025, annex by country",
+   "https://www.ela.europa.eu/sites/default/files/2026-06/annex-labour-shortages-report-ela-2025.pdf"
+  ],
+  [
+   "Bureau of Labor Statistics, USA: building workers and helpers",
+   "https://www.bls.gov/ooh/construction-and-extraction/construction-laborers-and-helpers.htm"
+  ],
+  [
+   "OSHA, USA: the four big dangers (lesson 1)",
+   "https://www.osha.gov/sites/default/files/falls_ig.pdf"
+  ],
+  [
+   "OSHA, USA: rule 1926.501, protection from falls (lesson 1)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.501"
+  ],
+  [
+   "Japan: safety ordinance, work at 2 m and higher (lesson 1)",
+   "https://www.japaneselawtranslation.go.jp/en/laws/view/3878/en"
+  ],
+  [
+   "Safe Work Australia: White Card (lesson 1)",
+   "https://www.safeworkaustralia.gov.au/safety-topic/industry-and-business/construction/working-construction-site"
+  ],
+  [
+   "OSHA, USA: trench safety (lesson 4)",
+   "https://obis.osha.gov/Publications/trench_excavation_fs.html"
+  ],
+  [
+   "OSHA, USA: dangers of digging, weight of earth (lesson 4)",
+   "https://www.osha.gov/sites/default/files/2020-06/Hazards%20of%20Excavations.pptx"
+  ],
+  [
+   "Bureau of Indian Standards: IS 456, concrete (lessons 5, 6 and 7)",
+   "https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf"
+  ],
+  [
+   "Infra Lens, India: mix for M20 (lesson 6)",
+   "https://infralens.in/thumbrules/concrete-nominal-mix-m20"
+  ],
+  [
+   "Wikipedia: slump test (lesson 6)",
+   "https://en.wikipedia.org/wiki/Concrete_slump_test"
+  ],
+  [
+   "For Construction Pros: how to use a concrete vibrator (lesson 6)",
+   "https://www.forconstructionpros.com/concrete/equipment-products/article/10726176/how-to-use-an-internal-concrete-vibrator"
+  ],
+  [
+   "JK Cement, India: when the forms come off (lesson 7)",
+   "https://www.jkcement.com/blog/construction-planning/deshuttering-time/"
+  ],
+  [
+   "Infra Lens, India: days of curing (lesson 7)",
+   "https://infralens.in/knowledge/curing-period-concrete-is-456"
+  ],
+  [
+   "Bureau of Indian Standards: IS 1077, size of bricks (lesson 8)",
+   "https://law.resource.org/pub/in/bis/S03/is.1077.1992.pdf"
+  ],
+  [
+   "CBRI, India: good building practice, brickwork (lesson 8)",
+   "https://cbri.res.in/wp-content/uploads/2017/09/Good-Contruction-Practice-book-CBRI-2017.pdf"
+  ],
+  [
+   "HSE, Great Britain: dust with silica (lessons 8 and 10)",
+   "https://www.hse.gov.uk/construction/healthrisks/cancer-and-construction/silica-dust.htm"
+  ],
+  [
+   "HSE, Great Britain: questions about dust (lessons 8 and 10)",
+   "https://www.hse.gov.uk/construction/faq-dust.htm"
+  ],
+  [
+   "United Kingdom: Work at Height Regulations, schedule 2, rails (lesson 9)",
+   "https://www.legislation.gov.uk/uksi/2005/735/schedule/2"
+  ],
+  [
+   "HSE, Great Britain: height and scaffold checks (lessons 1 and 9)",
+   "https://www.hse.gov.uk/construction/faq-height.htm"
+  ],
+  [
+   "HSE, Great Britain: safe use of ladders (lesson 9)",
+   "https://www.hse.gov.uk/work-at-height/ladders/when-how-to-use-ladders-safely.htm"
+  ],
+  [
+   "HSE, Great Britain: lifting by hand, 25 kg and 16 kg (lesson 10)",
+   "https://www.hse.gov.uk/pubns/indg143.htm"
+  ],
+  [
+   "Gulf News: midday break in the Emirates 2026 (lesson 10)",
+   "https://gulfnews.com/uae/government/midday-outdoor-work-ban-returns-across-uae-for-22nd-year-1.500567381"
+  ],
+  [
+   "JAC, Japan: skilled worker programme for building (lesson 10)",
+   "https://jac-skill.or.jp/en/system/"
+  ],
+  [
+   "European Union: emergency number 112 (lesson 10)",
+   "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Go home healthy",
+   "goal": "After this lesson you know the four big dangers on a site and the best protection against falls.",
+   "minutes": 8,
+   "text": [
+    "A building site has four big dangers. People fall. People are hit by something that falls or moves. People are caught between machines, walls or earth. And people touch electricity. The American authority OSHA teaches these four first. Look for them every morning, before you take a tool into your hand.",
+    "Falls come first. In the USA protection is needed from a height of 1.8 m, and in Japan from 2 m. In Britain there is no number at all. Every height that can hurt you counts.",
+    "There is a good order against falls. The best way is to work from the ground. The second best is a guardrail or a net, because it protects everybody. A harness comes last. It only helps if you hook it on, every single time.",
+    "In Australia you need the White Card before your first day on a site. You get it after a short safety course. Ask what your country wants before you travel."
+   ],
+   "steps": [
+    "Put on helmet, safety shoes, bright vest, gloves and glasses.",
+    "Find the way out, the first aid box and the meeting point.",
+    "Look up. Is somebody working above you? Then walk around.",
+    "Look down. Every hole needs a fixed cover or a rail.",
+    "Look at the cables. No cable is damaged, and no cable lies in water.",
+    "Ask what is new today, for example a crane, a delivery or an open trench.",
+    "If something is wrong, stop, warn the others and tell the foreman."
+   ],
+   "safety": "You may say no. If a rail is missing, a ladder is broken or a trench has no support, do not go there. Only trained people work with a harness, drive machines or repair cables. Say calmly what is missing and ask the foreman.",
+   "words": [
+    [
+     "Guardrail",
+     "Girne se rokne wali railing"
+    ],
+    [
+     "Harness",
+     "Poore sharir ki safety belt"
+    ],
+    [
+     "Safety helmet",
+     "Sar ki hifaazat ka helmet"
+    ],
+    [
+     "First aid box",
+     "Pehli madad ka dabba"
+    ],
+    [
+     "Meeting point",
+     "Khatre mein ikattha hone ki jagah"
+    ],
+    [
+     "Foreman",
+     "Kaam ka mukhiya"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What protects a whole team against a fall?",
+     "a": [
+      "A guardrail at the edge",
+      "A harness in the car",
+      "A warning on the wall"
+     ],
+     "why": "A rail protects everybody, also the person who is not thinking of the danger."
+    },
+    {
+     "q": "Which four dangers does OSHA teach first?",
+     "a": [
+      "Falling, being hit, being caught, electricity",
+      "Noise, dust, rain and long working hours",
+      "Cold, heat, hunger and very old tools"
+     ],
+     "why": "These four are the big dangers on every building site."
+    },
+    {
+     "q": "A loose board lies over a hole in the floor. What do you do?",
+     "a": [
+      "Stop, warn the others, have it covered",
+      "Step over it and go on with the work",
+      "Put a second loose board on top of it"
+     ],
+     "why": "A loose board can move. A cover must be fixed and marked."
+    }
+   ],
+   "try": "Walk through your home or your street and find one example for each danger: falling, being hit, being caught and electricity. Say in one sentence how you would make it safe.",
+   "drawing": {
+    "alt": "The order against falls. Best: work from the ground with a long tool. Second: a guardrail that protects everybody. Last: a harness that protects one person.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><text class=\"tb\" x=\"55\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">1 best</text><text class=\"tb\" x=\"160\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">2 good</text><text class=\"tb\" x=\"265\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">3 last</text><path class=\"l\" d=\"M10 132H310M92 40V132M52 106L82 40M76 40H90M126 106V132M194 106V132M286 106V132\"/><path class=\"l\" d=\"M42 92V114L35 132M42 114L49 132M32 105L42 98L52 105\"/><circle class=\"f\" cx=\"42\" cy=\"86\" r=\"6\"/><rect class=\"f\" x=\"120\" y=\"100\" width=\"80\" height=\"6\"/><rect class=\"f\" x=\"216\" y=\"100\" width=\"74\" height=\"6\"/><path class=\"l\" d=\"M122 64H198M122 82H198M122 64V100M198 64V100M224 100V36H256\"/><path class=\"l\" d=\"M160 60V82L153 100M160 82L167 100M150 73L160 66L170 73\"/><circle class=\"f\" cx=\"160\" cy=\"54\" r=\"6\"/><path class=\"l\" d=\"M270 60V82L263 100M270 82L277 100M260 73L270 66L280 73\"/><circle class=\"f\" cx=\"270\" cy=\"54\" r=\"6\"/><path class=\"d\" d=\"M246 38L269 68\"/><circle class=\"w\" cx=\"246\" cy=\"36\" r=\"4\"/><text class=\"t\" x=\"55\" y=\"150\" text-anchor=\"middle\">from the ground</text><text class=\"t\" x=\"160\" y=\"150\" text-anchor=\"middle\">rail for all</text><text class=\"t\" x=\"265\" y=\"150\" text-anchor=\"middle\">harness for one</text><text class=\"t\" x=\"160\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">If you can choose, choose the lowest number.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Read a plan",
+   "goal": "After this lesson you can find walls, doors and real sizes on a simple floor plan.",
+   "minutes": 10,
+   "text": [
+    "A floor plan shows a house as if somebody had cut it open about one metre above the floor. You look at it from above. Walls are thick double lines, and windows are thin lines in the wall. A door is a line with a quarter circle. It shows how the door opens.",
+    "The scale tells you how much smaller the drawing is. At a scale of 1 to 100, one centimetre on paper is one metre on the site. At 1 to 50, two centimetres are one metre. For example, a wall is 8 cm long on a plan of 1 to 50. 50 times 8 cm are 400 cm, so the real wall is 4 m long.",
+    "If a size is written there, never measure the paper. Copies change their size. Check the unit too. India, Britain and Japan mostly write millimetres. Germany writes metres and centimetres, and the USA writes feet and inches.",
+    "Heights begin at zero, usually the finished ground floor. And look at the date. Whoever builds after an old plan builds twice."
+   ],
+   "steps": [
+    "Read the title: which building, which floor, which scale, which date?",
+    "Turn the plan so that it looks like the place in front of you.",
+    "Find two points that you can see on the plan and on the site.",
+    "Read the written sizes. Do the parts together make the total?",
+    "Look for doors, windows and holes for pipes, and for their heights.",
+    "Mark what you will build today.",
+    "Something does not fit? Ask before you build."
+   ],
+   "safety": "Never change a wall, a column or a hole in a slab because you think that the plan is wrong. It can carry the whole house. Ask the foreman, and he asks the engineer.",
+   "words": [
+    [
+     "Floor plan",
+     "Upar se dekha gaya ghar ka naksha"
+    ],
+    [
+     "Scale",
+     "Naksha asli se kitna chhota hai"
+    ],
+    [
+     "Dimension",
+     "Naap"
+    ],
+    [
+     "Section",
+     "Ghar ko kaat kar side se dikhana"
+    ],
+    [
+     "Column",
+     "Khamba, pillar"
+    ],
+    [
+     "Ground floor",
+     "Zameen wali manzil"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "On a plan at a scale of 1 to 50 a wall is 6 cm long. How long is the real wall?",
+     "a": [
+      "3 m",
+      "6 m",
+      "12 m"
+     ],
+     "why": "50 times 6 cm are 300 cm, and that is 3 m."
+    },
+    {
+     "q": "The plan says 3.50 m, but your ruler gives 3.42 m. What counts?",
+     "a": [
+      "The written number",
+      "The ruler on the paper",
+      "The middle of both"
+     ],
+     "why": "Copies change their size. The written number stays the same."
+    },
+    {
+     "q": "What does a quarter circle on a floor plan show?",
+     "a": [
+      "How a door opens",
+      "Where a lamp hangs",
+      "How a stair turns"
+     ],
+     "why": "The straight line is the door. The quarter circle is its way."
+    }
+   ],
+   "try": "Measure your room and draw it at a scale of 1 to 50. Every metre becomes 2 cm on paper. Draw the door with its quarter circle and the window. Write the real sizes beside the walls.",
+   "drawing": {
+    "alt": "Floor plan of a kitchen at a scale of 1 to 50. The room is 4 m long and 3 m wide. The window is in the upper wall, and the door in the lower wall opens to the inside. 8 cm on paper are 4 m.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M76 26H252V162H232V154H244V34H84V154H196V162H76Z\"/><path class=\"l2\" d=\"M130 26V34M190 26V34M130 30H190M232 154A36 36 0 0 0 196 118\"/><path class=\"l\" d=\"M196 154V118\"/><path class=\"l2\" d=\"M84 15L244 15M240.5 17L244 15 240.5 13M87.5 13L84 15 87.5 17\"/><text class=\"t\" x=\"164\" y=\"11\" text-anchor=\"middle\">4.00 m</text><path class=\"l2\" d=\"M64 34L64 154M62 150.5L64 154 66 150.5M66 37.5L64 34 62 37.5\"/><text class=\"t\" x=\"58\" y=\"98\" text-anchor=\"end\">3.00 m</text><path class=\"l2\" d=\"M84 11V24M244 11V24M60 34H74M60 154H74\"/><text class=\"tb\" x=\"140\" y=\"86\" font-size=\"12\" text-anchor=\"middle\">Kitchen</text><text class=\"t\" x=\"140\" y=\"104\" text-anchor=\"middle\">±0.00</text><text class=\"t\" x=\"160\" y=\"58\" text-anchor=\"middle\">window</text><text class=\"t\" x=\"190\" y=\"142\" text-anchor=\"end\">door</text><text class=\"tb\" x=\"287\" y=\"62\" font-size=\"12\" text-anchor=\"middle\">1 : 50</text><text class=\"t\" x=\"287\" y=\"88\" text-anchor=\"middle\">8 cm</text><text class=\"t\" x=\"287\" y=\"102\" text-anchor=\"middle\">on paper</text><text class=\"t\" x=\"287\" y=\"116\" text-anchor=\"middle\">are 4 m</text></g></svg>"
+   }
+  },
+  {
+   "title": "Level, plumb and square",
+   "goal": "After this lesson you can make a right angle and a level line with simple tools.",
+   "minutes": 9,
+   "text": [
+    "Three words decide about every wall. Level means flat, like the surface of still water. Plumb means straight up, like a string with a weight. Square means that two walls meet at exactly 90 degrees. If the first corner is wrong, every tile and every door after it is wrong too.",
+    "For a right angle you only need a tape measure. Measure 3 m along the first wall and 4 m along the second one. If the distance between these two points is exactly 5 m, the corner is square. In a small room take 60, 80 and 100 cm. For a big house take bigger sides, because a small mistake grows with the length.",
+    "Check a rectangle with its two diagonals. If the opposite sides are equal and both diagonals are equal, all four corners are right.",
+    "For the same height in two places use a clear hose full of water. The water stands at the same height at both ends, even around a corner. But let every bubble out of the hose first."
+   ],
+   "steps": [
+    "Test your spirit level. Turn it around on the same spot. The bubble must stand in the same place.",
+    "Stretch a string for the first wall and mark the corner.",
+    "Measure 4 m from the corner along the string and make a mark.",
+    "Measure 3 m from the corner to the side and hold the tape there.",
+    "Move this point until it is exactly 5 m away from the mark.",
+    "Stretch the second string through this point. The corner is square.",
+    "Measure the other sides and compare both diagonals."
+   ],
+   "safety": "Steel bars and pegs that stick out of the ground can go through a shoe or a body. Put caps on them. Use a bright string, so that nobody falls over it.",
+   "words": [
+    [
+     "Level",
+     "Paani ki satah jaisa barabar"
+    ],
+    [
+     "Plumb line",
+     "Saahul, vazan wali dori"
+    ],
+    [
+     "Right angle",
+     "90 degree ka kona, gunia"
+    ],
+    [
+     "Diagonal",
+     "Ek kone se saamne wale kone tak"
+    ],
+    [
+     "Tape measure",
+     "Naapne ka feeta"
+    ],
+    [
+     "String line",
+     "Seedh dekhne ki dori"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Two sides are 60 cm and 80 cm long. How long is the third side in a square corner?",
+     "a": [
+      "100 cm",
+      "120 cm",
+      "140 cm"
+     ],
+     "why": "60, 80 and 100 have the same form as 3, 4 and 5."
+    },
+    {
+     "q": "Opposite sides are equal, but the diagonals are 5.00 m and 5.06 m long. What is wrong?",
+     "a": [
+      "The corners are not 90 degrees",
+      "The ground is not level enough",
+      "The strings are too thin for it"
+     ],
+     "why": "In a true rectangle both diagonals are equal."
+    },
+    {
+     "q": "How do you test a spirit level?",
+     "a": [
+      "Turn it around on the same spot",
+      "Lay it in water for one minute",
+      "Compare it with a longer ruler"
+     ],
+     "why": "If the bubble moves to another place after the turn, the level is wrong."
+    }
+   ],
+   "try": "Check three corners at home, for example a table, a door frame and a room. Mark 30 cm on one side and 40 cm on the other. Are the two marks 50 cm apart? Then the corner is square.",
+   "drawing": {
+    "alt": "Left: sides of 3 m and 4 m with a third side of exactly 5 m make a right angle. Right: water in a clear hose stands at the same height at both ends.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M40 122V50L136 122Z\"/><path class=\"l2\" d=\"M40 110H52V122\"/><text class=\"t\" x=\"34\" y=\"90\" text-anchor=\"end\">3 m</text><text class=\"t\" x=\"88\" y=\"137\" text-anchor=\"middle\">4 m</text><text class=\"tb\" x=\"96\" y=\"78\" font-size=\"12\">5 m</text><text class=\"t\" x=\"88\" y=\"160\" text-anchor=\"middle\">square corner</text><rect class=\"f\" x=\"182\" y=\"40\" width=\"8\" height=\"100\"/><rect class=\"f\" x=\"296\" y=\"40\" width=\"8\" height=\"100\"/><polyline class=\"a\" points=\"198,84 198,132 206,140 280,140 288,132 288,84\"/><path class=\"l2\" d=\"M194 60V134L204 144H282L292 134V60M202 60V130L208 136H278L284 130V60\"/><path class=\"d\" d=\"M176 84H310\"/><text class=\"t\" x=\"243\" y=\"78\" text-anchor=\"middle\">same height</text><text class=\"t\" x=\"243\" y=\"160\" text-anchor=\"middle\">hose with water</text></g></svg>"
+   }
+  },
+  {
+   "title": "Dig without being buried",
+   "goal": "After this lesson you know when a trench is safe and when nobody may go in.",
+   "minutes": 8,
+   "text": [
+    "Earth is heavy. One cubic metre can weigh about 1.8 tonnes, as much as a car. When the side of a trench falls in, there is no time to run away, and nobody can pull you out by hand.",
+    "So there are clear rules. In the USA the sides must be protected from a depth of 1.5 m, if the ground is not solid rock. The sides are cut back to a slope, or boards and struts hold them, or a steel box stands in the trench. From 1.2 m there must be a ladder, and nobody works more than 7.6 m away from it. Other countries have other numbers, so ask.",
+    "Weight at the edge pushes the side in. So the earth lies at least 60 cm away from the edge, and machines stay away too. A side that was safe yesterday can fall after one rain. So a trained person checks the trench every day and after every rain.",
+    "Before the first dig ask for the plan of all cables and pipes. Near them people dig by hand."
+   ],
+   "steps": [
+    "Ask for the plan of cables, gas pipes and water pipes.",
+    "Mark them with colour on the ground.",
+    "Dig by hand near the marks.",
+    "Put the earth at least 60 cm away from the edge.",
+    "Wait until trained people have put in the support, before anybody goes in.",
+    "Set a ladder that stands firm and reaches over the edge.",
+    "Ask every morning and after rain: has the trench been checked?"
+   ],
+   "safety": "Never go into a deep trench without support, not for one minute and not to fetch a tool. Only trained people put the support in and take it out. If somebody is buried, do not jump in, because more earth can follow. Call the fire service.",
+   "words": [
+    [
+     "Trench",
+     "Lambi khudai, khaai"
+    ],
+    [
+     "Shoring",
+     "Mitti rokne ke takhte"
+    ],
+    [
+     "Strut",
+     "Beech ka dabaane wala danda"
+    ],
+    [
+     "Edge",
+     "Kinaara"
+    ],
+    [
+     "Excavator",
+     "Khudai ki machine"
+    ],
+    [
+     "Cable plan",
+     "Zameen ke neeche ke cable ka naksha"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "From which depth must a trench in the USA be protected?",
+     "a": [
+      "From 1.5 m",
+      "From 3.5 m",
+      "From 5.5 m"
+     ],
+     "why": "OSHA says 5 feet, which is about 1.5 m. Only solid rock is an exception."
+    },
+    {
+     "q": "How far from the edge must the earth lie, at least?",
+     "a": [
+      "60 cm",
+      "10 cm",
+      "30 cm"
+     ],
+     "why": "OSHA says 2 feet, about 60 cm. Weight at the edge pushes the side in."
+    },
+    {
+     "q": "A colleague is buried in a trench. What do you do?",
+     "a": [
+      "Call the fire service and stay out",
+      "Jump in and dig with your hands",
+      "Pull him out with the excavator"
+     ],
+     "why": "More earth can fall on the helpers. Keep the others away from the edge."
+    }
+   ],
+   "try": "Fill a bucket with damp sand and dig a small trench with straight sides. Press a finger on the edge, and the side breaks. Now cut the sides back to a slope and press again.",
+   "drawing": {
+    "alt": "Trench of 1.5 m with boards and struts at the sides. The earth lies 60 cm away from the edge, and a ladder reaches over the edge.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M8 66H120V150H200V66H312V172H8Z\"/><path class=\"a\" d=\"M120 60H126V150H120ZM194 60H200V150H194ZM126 84H194V90H126ZM126 120H194V126H126Z\"/><path class=\"w\" d=\"M234 66Q262 30 300 66Z\"/><path class=\"l\" d=\"M134 150L150 10M146 150L162 10\"/><path class=\"l2\" d=\"M136 136H148M138 116H150M140 96H152M142 76H154M145 56H157M147 36H159M149 18H161\"/><path class=\"l2\" d=\"M104 66L104 150M102 146.5L104 150 106 146.5M106 69.5L104 66 102 69.5\"/><text class=\"t\" x=\"98\" y=\"112\" text-anchor=\"end\">1.5 m</text><path class=\"l2\" d=\"M200 54L234 54M230.5 56L234 54 230.5 52M203.5 52L200 54 203.5 56\"/><text class=\"t\" x=\"217\" y=\"48\" text-anchor=\"middle\">60 cm</text><text class=\"t\" x=\"140\" y=\"30\" text-anchor=\"end\">ladder</text><text class=\"t\" x=\"210\" y=\"104\">boards</text><text class=\"t\" x=\"210\" y=\"118\">and struts</text><text class=\"t\" x=\"268\" y=\"40\" text-anchor=\"middle\">earth</text><text class=\"t\" x=\"160\" y=\"166\" text-anchor=\"middle\">No support: nobody goes in.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Formwork, the mould for concrete",
+   "goal": "After this lesson you can explain what formwork must hold and in which order it is built.",
+   "minutes": 9,
+   "text": [
+    "Fresh concrete is like a thick and heavy liquid. It takes the shape of the box that you give it, with every mistake. This box is the formwork. In India people call it shuttering. It must be tight, straight, strong and easy to take off.",
+    "How strong must it be? Concrete weighs about 2.4 tonnes per cubic metre. While it is fresh, it presses to the side like water, but more than twice as hard. At the bottom of a wall of 2.5 m this can be about 6 tonnes on every square metre. That is why forms break at the bottom. Steel rods, the ties, hold the two sides together, and they stand closer at the bottom.",
+    "The steel bars inside need a cover of concrete, or they rust. Small blocks, the spacers, hold them away from the form. Usual covers are 20 to 50 mm. The plan says which one is right.",
+    "Put a thin layer of release oil on the boards before the steel comes in. Concrete does not hold on to oily steel."
+   ],
+   "steps": [
+    "Clean the boards and set the first side exactly on the line.",
+    "Brush a thin layer of release oil on the boards.",
+    "Put in the steel and the spacers. The foreman checks them.",
+    "Set the second side and connect both sides with the ties.",
+    "Support the form with props and check that it is plumb.",
+    "Close the gaps and mark the height of the concrete.",
+    "Watch the form during the pour. If it moves, call stop at once."
+   ],
+   "safety": "Only trained people decide how a form is supported. Props stand on firm ground, never on loose bricks. Nobody stands under a slab form while concrete comes in. Pull nails out of old boards at once.",
+   "words": [
+    [
+     "Formwork",
+     "Shuttering, concrete ka saancha"
+    ],
+    [
+     "Tie",
+     "Dono taraf ko jodne wali rod"
+    ],
+    [
+     "Prop",
+     "Neeche se sahaara dene wala danda"
+    ],
+    [
+     "Spacer",
+     "Cover block, sariya ki doori ke liye"
+    ],
+    [
+     "Release oil",
+     "Shuttering ka tel"
+    ],
+    [
+     "Steel bar",
+     "Sariya"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where does fresh concrete press hardest on a wall form?",
+     "a": [
+      "At the bottom",
+      "In the middle",
+      "At the top"
+     ],
+     "why": "The pressure grows with the depth, like in water."
+    },
+    {
+     "q": "What is the job of the spacers?",
+     "a": [
+      "They keep the steel away from the form",
+      "They make the concrete dry much faster",
+      "They hold the two boards of the form"
+     ],
+     "why": "The steel needs a cover of concrete all around, or it rusts."
+    },
+    {
+     "q": "When do you put the oil on the boards?",
+     "a": [
+      "Before the steel comes in",
+      "After the steel is in place",
+      "When the concrete is hard"
+     ],
+     "why": "Oil on the steel would weaken the hold of the concrete."
+    }
+   ],
+   "try": "Cut the top off an empty milk carton and fill it with wet sand. Where do the sides bulge? Empty it, put two rubber bands around the lower half and fill it again. These are your ties.",
+   "drawing": {
+    "alt": "Formwork for a wall of 2.5 m, cut open. Ties hold the two sides together and stand closer at the bottom. Spacers keep the steel bars away from the form. The pressure grows with the depth, to about 6 tonnes on each square metre.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><rect class=\"f\" x=\"127\" y=\"28\" width=\"66\" height=\"116\"/><path class=\"a\" d=\"M120 20H127V148H120ZM193 20H200V148H193Z\"/><path class=\"l2\" d=\"M144 34V140M176 34V140\"/><path class=\"l\" d=\"M108 56H212M108 90H212M108 114H212M108 134H212M108 50V62M108 84V96M108 108V120M108 129V140M212 50V62M212 84V96M212 108V120M212 129V140\"/><path class=\"w\" d=\"M127 70H143V76H127ZM177 70H193V76H177Z\"/><path class=\"l2\" d=\"M40 28L40 144M38 140.5L40 144 42 140.5M42 31.5L40 28 38 31.5\"/><text class=\"t\" x=\"34\" y=\"90\" text-anchor=\"end\">2.5 m</text><text class=\"t\" x=\"102\" y=\"60\" text-anchor=\"end\">tie</text><text class=\"t\" x=\"102\" y=\"77\" text-anchor=\"end\">spacer</text><path class=\"l2\" d=\"M104 73H127\"/><path class=\"l2\" d=\"M220 56L234 56M229.7 58.5L234 56 229.7 53.5\"/><path class=\"l2\" d=\"M220 80L246 80M241.7 82.5L246 80 241.7 77.5\"/><path class=\"l2\" d=\"M220 104L258 104M253.7 106.5L258 104 253.7 101.5\"/><path class=\"l2\" d=\"M220 124L268 124M263.7 126.5L268 124 263.7 121.5\"/><path class=\"l2\" d=\"M220 144L278 144M273.7 146.5L278 144 273.7 141.5\"/><path class=\"d\" d=\"M220 28L278 144\"/><text class=\"t\" x=\"248\" y=\"40\">pressure</text><text class=\"t\" x=\"264\" y=\"160\" text-anchor=\"middle\">about 6 t on 1 m²</text><text class=\"t\" x=\"110\" y=\"172\" text-anchor=\"middle\">Deeper means more pressure.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Mix, pour, compact",
+   "goal": "After this lesson you can explain a good mix, check it and fill a form without holes.",
+   "minutes": 10,
+   "text": [
+    "Concrete is cement, sand, stones and water. A common mix for small jobs in India is called M20. It has one part cement, one and a half parts sand and three parts stones.",
+    "The water decides how strong it gets. A usual value is half as much water as cement, by weight. For a bag of 50 kg that is 25 litres. Wet sand already brings water, so then you take less. More water makes the work easy and the concrete weak.",
+    "The slump test shows if the mix is right. You fill a steel cone of 30 cm, lift it and measure how far the concrete sinks. For many slabs, beams and walls the Indian standard IS 456 names 25 to 75 mm.",
+    "Pour the concrete in layers, and do not let it fall from more than 1.5 m, or the stones separate from the cement. Then the air must come out. Put the vibrator in quickly, hold it for 5 to 15 seconds and pull it out slowly. Let it go about 15 cm into the layer below."
+   ],
+   "steps": [
+    "Take dirt and water out of the form.",
+    "Mix sand and cement dry until the colour is even. Then add the stones.",
+    "Add the water slowly. Never add more later because the mix is stiff.",
+    "Do the slump test and write the value down.",
+    "Pour in layers and begin in a corner.",
+    "Use the vibrator on every layer. Do not touch the steel with it.",
+    "Make the top flat and smooth. Write down the time and the weather."
+   ],
+   "safety": "Wet cement burns the skin, slowly and deep, and often you feel it too late. Wear waterproof gloves, high boots and glasses. Is concrete in your boot? Take the boot off at once and rinse with clean water. Mixers and pumps are only for people who have learned to use them.",
+   "words": [
+    [
+     "Aggregate",
+     "Gitti, concrete ke patthar"
+    ],
+    [
+     "Slump test",
+     "Concrete kitna baithta hai, uski jaanch"
+    ],
+    [
+     "Vibrator",
+     "Concrete se hawa nikaalne ki machine"
+    ],
+    [
+     "To compact",
+     "Dabaakar bharna, hawa nikaalna"
+    ],
+    [
+     "Honeycomb",
+     "Concrete mein khaali chhed"
+    ],
+    [
+     "Concrete mixer",
+     "Concrete milaane ki machine"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You take half as much water as cement. How much water belongs to a bag of 50 kg?",
+     "a": [
+      "25 litres",
+      "50 litres",
+      "100 litres"
+     ],
+     "why": "Half of 50 kg is 25 kg, and 25 kg of water are 25 litres."
+    },
+    {
+     "q": "The concrete is stiff, and somebody pours in a bucket of water. What happens?",
+     "a": [
+      "It stays weaker for ever",
+      "It only dries more slowly",
+      "It gets stronger later on"
+     ],
+     "why": "The extra water leaves the concrete later, and small holes remain."
+    },
+    {
+     "q": "What does the vibrator do?",
+     "a": [
+      "It brings the air out",
+      "It mixes in more cement",
+      "It keeps the concrete cool"
+     ],
+     "why": "Air holes make concrete weak and let water reach the steel."
+    }
+   ],
+   "try": "Fill one paper cup with damp sand and one with very wet sand. Turn both over on a plate and lift the cups. How far does each heap sink? You have just done a slump test.",
+   "drawing": {
+    "alt": "Slump test. The steel cone is 30 cm high. After lifting it the concrete sinks, here by 75 mm.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M80 32H120L140 152H60Z\"/><path class=\"l2\" d=\"M44 32L44 152M42 148.5L44 152 46 148.5M46 35.5L44 32 42 35.5\"/><text class=\"t\" x=\"38\" y=\"96\" text-anchor=\"end\">30 cm</text><path class=\"l2\" d=\"M40 32H78M40 152H58\"/><path class=\"d\" d=\"M120 32H284\"/><path class=\"f\" d=\"M176 152Q186 92 206 68Q226 57 246 68Q266 92 276 152Z\"/><path class=\"l2\" d=\"M228 62H284\"/><path class=\"l2\" d=\"M268 32L268 62M266 58.5L268 62 270 58.5M270 35.5L268 32 266 35.5\"/><text class=\"tb\" x=\"274\" y=\"51\">75 mm</text><text class=\"t\" x=\"100\" y=\"170\" text-anchor=\"middle\">steel cone</text><text class=\"t\" x=\"226\" y=\"170\" text-anchor=\"middle\">after lifting</text><text class=\"t\" x=\"268\" y=\"24\" text-anchor=\"middle\">slump</text></g></svg>"
+   }
+  },
+  {
+   "title": "Keep it wet, then take the forms off",
+   "goal": "After this lesson you know how long concrete needs and in which order the props come out.",
+   "minutes": 9,
+   "text": [
+    "Concrete does not get strong because it dries. It gets strong because cement and water make new stone, and for this the water must stay inside. In sun and wind the surface dries too fast and cracks. So cover new concrete and keep it wet. This is called curing.",
+    "The Indian standard IS 456 wants at least 7 days of curing with normal cement. If the cement contains fly ash or slag, it is at least 10 days.",
+    "The forms do not all come off on the same day. The sides of a wall carry no load, so they can go after 16 to 24 hours. The props under a slab stay 7 days if the span is up to 4.5 m, and 14 days if it is longer. Under beams they stay 14 to 21 days. These Indian values are for normal cement and warm weather. In the cold it takes longer.",
+    "The engineer gives the order, never the calendar alone. Then the props are loosened little by little, from the middle of the span to the walls."
+   ],
+   "steps": [
+    "As soon as the surface is firm, lay wet cloth or plastic sheets on it.",
+    "Hold down the edges, so that the wind cannot get below.",
+    "Check it in the morning, at noon and in the evening. Is it still wet?",
+    "Write the date of the pour on the form with chalk.",
+    "Ask the engineer before anybody touches a prop.",
+    "Loosen the props a little, from the middle to the walls, and watch the slab.",
+    "Take the boards down, pull out the nails, clean them and stack them."
+   ],
+   "safety": "A slab that loses its props too early can come down without a warning. Only trained people take out props, and only on the order of the engineer. Block the area below before the first prop is loosened.",
+   "words": [
+    [
+     "Curing",
+     "Tarai, concrete ko geela rakhna"
+    ],
+    [
+     "Slab",
+     "Chhat ya farsh ki concrete plate"
+    ],
+    [
+     "Beam",
+     "Chhat ka vazan uthaane wala lamba hissa"
+    ],
+    [
+     "Span",
+     "Do sahaaron ke beech ki doori"
+    ],
+    [
+     "Strength",
+     "Majbooti"
+    ],
+    [
+     "Fly ash",
+     "Bijli ghar ki raakh"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why do you keep new concrete wet?",
+     "a": [
+      "It needs the water to get hard",
+      "It should stay soft for longer",
+      "It must not become too heavy"
+     ],
+     "why": "Cement and water together make the new stone. Without water this stops."
+    },
+    {
+     "q": "A slab has a span of 5 m. How long do the props stay after IS 456?",
+     "a": [
+      "14 days",
+      "3 days",
+      "7 days"
+     ],
+     "why": "Up to 4.5 m it is 7 days. A longer span needs 14 days."
+    },
+    {
+     "q": "Where is the first prop under a normal slab loosened?",
+     "a": [
+      "In the middle of the span",
+      "Close to the first wall",
+      "At the darkest corner"
+     ],
+     "why": "So the slab begins to carry its load slowly, from wall to wall."
+    }
+   ],
+   "try": "Look at a building site from the street. Is the new concrete covered or wet? Do props stand under the last floor, and also under the floor below? Do not go in. Only look and take notes.",
+   "drawing": {
+    "alt": "How many days concrete needs after the Indian standard IS 456. Blue is the shortest time. The light part is for longer spans or for cement with fly ash.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><text class=\"t\" x=\"101\" y=\"31\" text-anchor=\"end\">sides of a wall</text><rect class=\"f\" x=\"107\" y=\"18\" width=\"7.1\" height=\"18\"/><text class=\"t\" x=\"120.1\" y=\"31\">1 day</text><text class=\"t\" x=\"101\" y=\"61\" text-anchor=\"end\">keep it wet</text><rect class=\"f\" x=\"107\" y=\"48\" width=\"71\" height=\"18\"/><rect class=\"a\" x=\"107\" y=\"48\" width=\"49.7\" height=\"18\"/><text class=\"t\" x=\"184\" y=\"61\">7 to 10</text><text class=\"t\" x=\"101\" y=\"91\" text-anchor=\"end\">props of a slab</text><rect class=\"f\" x=\"107\" y=\"78\" width=\"99.4\" height=\"18\"/><rect class=\"a\" x=\"107\" y=\"78\" width=\"49.7\" height=\"18\"/><text class=\"t\" x=\"212.4\" y=\"91\">7 to 14</text><text class=\"t\" x=\"101\" y=\"121\" text-anchor=\"end\">props of a beam</text><rect class=\"f\" x=\"107\" y=\"108\" width=\"149.1\" height=\"18\"/><rect class=\"a\" x=\"107\" y=\"108\" width=\"99.4\" height=\"18\"/><text class=\"t\" x=\"262.1\" y=\"121\">14 to 21</text><path class=\"l2\" d=\"M107 140H305.8M107 140V146M156.7 140V146M206.4 140V146M256.1 140V146M305.8 140V146\"/><text class=\"t\" x=\"96\" y=\"158\" text-anchor=\"end\">days</text><text class=\"t\" x=\"107\" y=\"158\" text-anchor=\"middle\">0</text><text class=\"t\" x=\"156.7\" y=\"158\" text-anchor=\"middle\">7</text><text class=\"t\" x=\"206.4\" y=\"158\" text-anchor=\"middle\">14</text><text class=\"t\" x=\"256.1\" y=\"158\" text-anchor=\"middle\">21</text><text class=\"t\" x=\"305.8\" y=\"158\" text-anchor=\"middle\">28</text><text class=\"t\" x=\"160\" y=\"175\" font-size=\"11\" text-anchor=\"middle\">Normal cement, warm weather. The engineer decides.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Bricks and mortar",
+   "goal": "After this lesson you can calculate bricks and explain how a straight wall is built.",
+   "minutes": 10,
+   "text": [
+    "A standard brick in India is 190 mm long, 90 mm wide and 90 mm high. Together with a joint of 10 mm it takes 20 cm in length and 10 cm in height. So 5 bricks make one metre, and 10 rows make one metre of height. One square metre of a thin wall needs 50 bricks. British bricks are longer and flatter, but you calculate in the same way.",
+    "Never put a joint above a joint. Each row moves by half a brick. This is the bond. Without it the wall cracks along one line.",
+    "A usual mortar has one part cement and six parts sand. Mix only as much as you can use before it gets stiff, and never make it soft again with new water. In India clay bricks lie in water for at least one hour before you use them, or they drink the water out of the mortar.",
+    "Fresh mortar is soft. So the Indian institute CBRI lets a wall grow 1.2 m a day at most."
+   ],
+   "steps": [
+    "Lay the first row without mortar and share out the joints.",
+    "Build the two corners first, four rows high, level and plumb.",
+    "Stretch a string from corner to corner, along the top edge of the row.",
+    "Spread the mortar about 10 mm thick and put some on the end of the brick.",
+    "Press the brick in and take away what comes out.",
+    "Move each row by half a brick and check every third row with the spirit level.",
+    "Fill and smooth the joints, then protect the wall from rain and sun."
+   ],
+   "safety": "Cutting bricks and concrete makes a fine dust with silica. It scars the lungs and can cause cancer. Cut only after training, with water or suction, and wear a mask of the class FFP3 and glasses. Do not sweep the dust dry.",
+   "words": [
+    [
+     "Bond",
+     "Eenton ka jod, aadhi eent hatkar"
+    ],
+    [
+     "Mortar",
+     "Masala, cement aur ret"
+    ],
+    [
+     "Joint",
+     "Do eent ke beech ki jagah"
+    ],
+    [
+     "Trowel",
+     "Karni"
+    ],
+    [
+     "Row of bricks",
+     "Radda"
+    ],
+    [
+     "Bricklayer",
+     "Raj mistri"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How many Indian standard bricks make one row of 3 m?",
+     "a": [
+      "15 bricks",
+      "20 bricks",
+      "30 bricks"
+     ],
+     "why": "One brick and one joint take 20 cm. 5 bricks make one metre, and 3 times 5 is 15."
+    },
+    {
+     "q": "Why does each row move by half a brick?",
+     "a": [
+      "So that no joint stands above a joint",
+      "So that the wall needs fewer bricks",
+      "So that the wall looks a bit longer"
+     ],
+     "why": "The bond spreads the load over many bricks."
+    },
+    {
+     "q": "The mortar in your bucket is getting stiff. What is right?",
+     "a": [
+      "Throw it away and mix new mortar",
+      "Stir in water until it is soft",
+      "Mix in more sand and go on"
+     ],
+     "why": "Stiff mortar has begun to harden. New water breaks this and makes it weak."
+    }
+   ],
+   "try": "Take ten matchboxes or small books. Build one wall with joint above joint and one wall that moves by half. Push both with a finger. Which one falls first?",
+   "drawing": {
+    "alt": "Bond with half a brick. One brick and one joint take 20 cm in length and 10 cm in height, and no joint stands above a joint.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M50 40h57v27h-57zM110 40h57v27h-57zM170 40h57v27h-57zM230 40h57v27h-57zM50 70h27v27h-27zM80 70h57v27h-57zM140 70h57v27h-57zM200 70h57v27h-57zM260 70h27v27h-27zM50 100h57v27h-57zM110 100h57v27h-57zM170 100h57v27h-57zM230 100h57v27h-57zM50 130h27v27h-27zM80 130h57v27h-57zM140 130h57v27h-57zM200 130h57v27h-57zM260 130h27v27h-27z\"/><rect class=\"a\" x=\"140\" y=\"70\" width=\"57\" height=\"27\"/><path class=\"l2\" d=\"M50 30L110 30M106.5 32L110 30 106.5 28M53.5 28L50 30 53.5 32\"/><text class=\"t\" x=\"80\" y=\"24\" text-anchor=\"middle\">20 cm</text><path class=\"l2\" d=\"M40 40L40 70M38 66.5L40 70 42 66.5M42 43.5L40 40 38 43.5\"/><text class=\"t\" x=\"34\" y=\"59\" text-anchor=\"end\">10 cm</text><path class=\"l2\" d=\"M50 26V38M110 26V38\"/><text class=\"t\" x=\"200\" y=\"24\" text-anchor=\"middle\">each row moves by half a brick</text><text class=\"tb\" x=\"170\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">5 bricks make 1 m, 10 rows make 1 m</text></g></svg>"
+   }
+  },
+  {
+   "title": "Scaffold and ladder",
+   "goal": "After this lesson you can see if a scaffold or a ladder is safe before you climb.",
+   "minutes": 9,
+   "text": [
+    "Only trained people build, change or take down a scaffold. But you must be able to see if it is safe. First look for the tag at the entrance. No tag, or a red tag, means: stay off.",
+    "Then look at the edges. British rules ask for a rail at a height of at least 95 cm, and no open gap may be bigger than 47 cm. A board at the foot keeps tools from falling down. The floor of the scaffold has no holes. The feet stand on plates, not on loose bricks.",
+    "In Britain a trained person checks the scaffold before the first use, then every 7 days, and again after bad weather. You look at it every time before you climb.",
+    "A ladder is only for short work. Set its foot one metre out for every four metres of height. It reaches at least one metre above the edge where you step off. Keep two feet and one hand on the ladder, and do not stand on the top three steps."
+   ],
+   "steps": [
+    "Read the tag: date, load and signature.",
+    "Look at the feet. Are there plates on firm ground?",
+    "Look at the floor. Is it full, clean and not too heavy with material?",
+    "Look at the edges. Is there a rail, a middle rail and a board at the foot?",
+    "Climb only on the ladder or the stairs, never on the outside.",
+    "Set your own ladder: one metre out, four metres up, and tied at the top.",
+    "Something is missing? Go down, warn the others and tell the foreman."
+   ],
+   "safety": "Never take out a rail, a board or a tie because it is in your way. Do not climb in a storm or on ice. Keep ladders, scaffolds and long bars far away from power lines.",
+   "words": [
+    [
+     "Scaffold",
+     "Kaam ke liye paad, machaan"
+    ],
+    [
+     "Toe board",
+     "Paad ke kinaare ka takhta"
+    ],
+    [
+     "Base plate",
+     "Paad ke pair ke neeche ki plate"
+    ],
+    [
+     "Tag",
+     "Jaanch ka card"
+    ],
+    [
+     "Ladder step",
+     "Seedhi ka danda"
+    ],
+    [
+     "Load",
+     "Vazan, bojh"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A ladder touches the wall at a height of 4 m. How far out is its foot?",
+     "a": [
+      "1 m",
+      "2 m",
+      "4 m"
+     ],
+     "why": "One metre out for every four metres up. This makes an angle of about 75 degrees."
+    },
+    {
+     "q": "A scaffold has no tag. What do you do?",
+     "a": [
+      "Stay off and ask the foreman",
+      "Climb it, if it looks strong",
+      "Climb it with light tools only"
+     ],
+     "why": "No tag means that nobody has checked it, or that it is not finished."
+    },
+    {
+     "q": "How often is a scaffold checked in Britain?",
+     "a": [
+      "Before the first use and every 7 days",
+      "Every 7 months and before a holiday",
+      "Only when somebody has had a fall"
+     ],
+     "why": "After bad weather it is checked again."
+    }
+   ],
+   "try": "Lean a broom against a wall like a ladder. Measure the height where it touches and divide it by four. Put the foot at this distance. Look at the angle well, so that your eye remembers it.",
+   "drawing": {
+    "alt": "Left: a safe scaffold has a tag, a full floor, a board at the foot, a rail at 95 cm or more and plates under the feet. Right: a ladder stands 1 m out for 4 m of height.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"l\" d=\"M12 156H312M40 24V150M130 24V150M40 54H130M40 70H130\"/><path class=\"l2\" d=\"M40 150L130 100\"/><path class=\"f\" d=\"M36 92H134V99H36ZM31 150H49V156H31ZM121 150H139V156H121ZM296 12H306V156H296Z\"/><rect class=\"a\" x=\"40\" y=\"82\" width=\"90\" height=\"10\"/><rect class=\"w\" x=\"35\" y=\"112\" width=\"10\" height=\"14\"/><text class=\"t\" x=\"50\" y=\"123\">tag</text><path class=\"l2\" d=\"M146 54L146 92M144 88.5L146 92 148 88.5M148 57.5L146 54 144 57.5\"/><path class=\"l2\" d=\"M132 54H150M136 92H150\"/><text class=\"t\" x=\"152\" y=\"70\">95 cm</text><text class=\"t\" x=\"152\" y=\"84\">or more</text><text class=\"t\" x=\"84\" y=\"44\" text-anchor=\"middle\">rail</text><text class=\"t\" x=\"85\" y=\"172\" text-anchor=\"middle\">plates under the feet</text><path class=\"l\" d=\"M262 156L296 20M254 156L288 20\"/><path class=\"l2\" d=\"M257 144H265M261 126H269M266 108H274M270 90H278M275 72H283M279 54H287M284 36H292\"/><path class=\"l2\" d=\"M240 20L240 156M238 152.5L240 156 242 152.5M242 23.5L240 20 238 23.5\"/><text class=\"t\" x=\"234\" y=\"92\" text-anchor=\"end\">4 m</text><path class=\"l2\" d=\"M258 164L294 164M290.5 166L294 164 290.5 162M261.5 162L258 164 261.5 166\"/><text class=\"t\" x=\"276\" y=\"176\" text-anchor=\"middle\">1 m</text></g></svg>"
+   }
+  },
+  {
+   "title": "Lift, dust, heat and your first week",
+   "goal": "After this lesson you can protect your back and your lungs and make a good start in a new team.",
+   "minutes": 9,
+   "text": [
+    "Your back has to last for a whole working life. The British authority HSE gives a guide for lifting close to the body: 25 kg for a man and 16 kg for a woman. So a cement bag of 50 kg is a job for two people or for a trolley. Bend your knees, keep the load close and turn with your feet.",
+    "Dust from bricks and concrete goes deep into the lungs. Cut with water or suction, and wear a mask of the class FFP3.",
+    "Heat is a danger too. In the Emirates work in the open sun was forbidden in summer 2026 from half past twelve to three in the afternoon. Drink before you are thirsty, and watch your colleagues.",
+    "In your first week come early, repeat every order in your own words and write down your hours each evening. Take a photo of your contract. If you have not understood something, ask. On a building site a yes must mean: I have understood."
+   ],
+   "steps": [
+    "The evening before, pack shoes, helmet, vest, water, food and papers.",
+    "Come 15 minutes early and greet everybody.",
+    "Ask the foreman what is most important today.",
+    "Repeat the order: what, where, how many and until when.",
+    "Is it too heavy? Get a second person or a machine.",
+    "Clean your place before the break and before you go home.",
+    "Write down your hours, your tasks and new words every evening."
+   ],
+   "safety": "If somebody is very hot and confused, call an ambulance at once and cool him with water. This is heat stroke, and it can kill. In the European Union the emergency number is 112. Learn the number of your new country on the first day.",
+   "words": [
+    [
+     "Heavy load",
+     "Bhaari vazan"
+    ],
+    [
+     "Trolley",
+     "Saamaan ki chhoti gaadi"
+    ],
+    [
+     "Dust mask",
+     "Dhool se bachaane wala mask"
+    ],
+    [
+     "Heat stroke",
+     "Loo lagna"
+    ],
+    [
+     "Contract",
+     "Kaam ka samjhauta"
+    ],
+    [
+     "Working hours",
+     "Kaam ke ghante"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the guide of HSE for a man who lifts close to the body?",
+     "a": [
+      "About 25 kg",
+      "About 50 kg",
+      "About 75 kg"
+     ],
+     "why": "It counts only for good conditions. Far from the body it is much less."
+    },
+    {
+     "q": "You have not understood an order. What do you do?",
+     "a": [
+      "I repeat what I heard and ask",
+      "I say yes and watch the others",
+      "I do another job in that time"
+     ],
+     "why": "A question takes one minute. A wrong wall takes days."
+    },
+    {
+     "q": "A colleague in the sun is very hot and confused. What do you do?",
+     "a": [
+      "Call an ambulance and cool him",
+      "Let him sleep until the evening",
+      "Send him home alone by the bus"
+     ],
+     "why": "This is heat stroke. Every minute counts."
+    }
+   ],
+   "try": "Fill a bucket with 5 litres of water, that is 5 kg. Hold it close to your body, then hold it away from you for a moment. Feel the difference in your back. Stop if anything hurts."
+  }
+ ],
+ "interview": [
+  {
+   "q": "The guardrail is missing, and the foreman says: go on, it is only for one hour. What do you do?",
+   "good": "No work at an open edge, a calm no, and a way to solve it.",
+   "example": "I do not work at an open edge, not even for one hour. I say it calmly and offer to do another job until trained people have put up the rail. If nobody listens, I go to the person who is responsible for safety."
+  },
+  {
+   "q": "How do you mark a right angle without a big square?",
+   "good": "The sides 3, 4 and 5, bigger sides for a big house, and the check with both diagonals.",
+   "example": "I measure 3 m on one side and 4 m on the other. Then I move the second line until the distance between the two points is exactly 5 m. At the end I compare both diagonals."
+  },
+  {
+   "q": "The concrete is stiff, and a colleague wants to add water. What do you say?",
+   "good": "More water makes concrete weak. Stop, ask the foreman, check the slump.",
+   "example": "I say no, because more water makes the concrete weak for ever. I call the foreman, and we check the slump. He decides if this concrete can still be used."
+  },
+  {
+   "q": "When do the props under a slab come out?",
+   "good": "Only on the order of the engineer. A value as an example, and the order from the middle to the walls.",
+   "example": "Only when the engineer says so. The Indian standard gives 7 days for a span up to 4.5 m and 14 days for a longer one, with normal cement. We loosen the props little by little, from the middle to the walls."
+  },
+  {
+   "q": "Here is a floor plan. What do you see?",
+   "good": "First title, scale and date, then walls, doors, windows and sizes. Ask if it is the newest plan.",
+   "example": "First I read the title, the scale and the date. This is a kitchen at a scale of 1 to 50. It is 4 m long and 3 m wide, the window is in the upper wall, and the door opens to the inside. Is this the newest plan?"
+  },
+  {
+   "q": "Which work have you really done yourself?",
+   "good": "An honest list with years, and what you want to learn next. The first day shows the truth.",
+   "example": "I have laid bricks for two years, and I can build a straight wall alone. I have helped with formwork and with pouring slabs. I have never built a scaffold, and I would like to learn how to work with big blocks."
+  },
+  {
+   "q": "Can you work in heat, in the cold and at height?",
+   "good": "An honest answer, and how you protect yourself. Say it if height makes you dizzy.",
+   "example": "Yes. In the heat I drink often and use the breaks in the shade. In the cold I wear several layers. At height I work only behind a rail, or with a harness after training."
+  },
+  {
+   "q": "On our site people speak five languages. How do you make sure that you have understood?",
+   "good": "Repeat the order, show it on the plan or with the hands, learn new words, ask early.",
+   "example": "I repeat the order in my own words and show it on the plan. Every evening I write down new words. If I am not sure, I ask before I begin, not after."
+  }
+ ]
+}

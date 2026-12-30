@@ -1,0 +1,963 @@
+{
+ "id": "plumber",
+ "name": "Plumber and heating installer",
+ "group": "Build and repair",
+ "line": "A plumber brings clean water in, takes dirty water out and keeps homes warm, without a single leak.",
+ "why": "Germany, Austria and Ireland reported a lack of plumbers to the European Labour Authority in 2025, but Greece, Finland and Luxembourg had too many [1]. In Australia plumbers are missing in the whole country [2]. In the USA these jobs are expected to grow by 7 percent from 2025 to 2035, with about 42,000 openings a year [3].",
+ "countries": [
+  "Germany",
+  "Ireland",
+  "United Kingdom",
+  "Canada",
+  "Australia",
+  "United States",
+  "Japan",
+  "Saudi Arabia"
+ ],
+ "start": "Most plumbers begin as a helper and take a trade course, in India for example at an ITI. Then they work for some years beside an experienced plumber. In most countries gas work needs its own licence. Germany compares your certificate with its own training, and Saudi Arabia tests plumbers from India before the visa. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "European Labour Authority: labour shortages 2025, annex by country",
+   "https://www.ela.europa.eu/sites/default/files/2026-06/annex-labour-shortages-report-ela-2025.pdf"
+  ],
+  [
+   "Jobs and Skills Australia: building industry, October 2026",
+   "https://www.jobsandskills.gov.au/download/21603/construction-profile-industry-insights/4245/construction-profile-industry-insights-paper/pdf"
+  ],
+  [
+   "Bureau of Labor Statistics, USA: plumbers and pipe fitters",
+   "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm"
+  ],
+  [
+   "KOFA, Germany: lack of skilled workers in the trades, July 2026",
+   "https://www.kofa.de/media/Publikationen/KOFA_Kompakt/KOFA_Kompakt_07.2026_Handwerk.pdf"
+  ],
+  [
+   "Job Bank, Canada: outlook for plumbers",
+   "https://www.jobbank.gc.ca/marketreport/outlook-occupation/4747/ca"
+  ],
+  [
+   "Make it in Germany: trade workers",
+   "https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/craftspeople"
+  ],
+  [
+   "JAC, Japan: skilled worker programme for building",
+   "https://jac-skill.or.jp/en/system/"
+  ],
+  [
+   "NSDC, India: skill test for Saudi Arabia",
+   "https://nsdcindia.org/products/skill-verification-programme"
+  ],
+  [
+   "CPC: pipe thread types, white paper (lesson 2)",
+   "https://www.cpcworldwide.com/Portals/0/Downloadable-Content/COR/Literature/White-Papers/CPC-Pipe-Thread-Types-and-Designations-White-Paper.pdf"
+  ],
+  [
+   "Aquatherm: welding times for PP-R pipe (lesson 3)",
+   "https://www.aquatherm.de/en/aquatherm-knowhow/processing/aquatherm-green/welding-parameters/"
+  ],
+  [
+   "International Code Council, USA: slope of drains (lesson 4)",
+   "https://www.iccsafe.org/building-safety-journal/bsj-technical/plumbing-code-essentials-installation/"
+  ],
+  [
+   "Baunetz Wissen, Germany: size and slope of drains, in German (lesson 4)",
+   "https://www.baunetzwissen.de/wasserkreislauf/fachwissen/abwasser/abwasserleitungen-dimensionierung-und-nennweiten-8332436"
+  ],
+  [
+   "British government: Approved Document H, drains and traps (lessons 4 and 5)",
+   "https://assets.publishing.service.gov.uk/media/5a80cf9ded915d74e33fc8ae/BR_PDF_AD_H_2015.pdf"
+  ],
+  [
+   "International Code Council, USA: rules for traps (lesson 5)",
+   "https://www.iccsafe.org/building-safety-journal/bsj-technical/an-overview-of-plumbing-trap-requirements-under-the-international-plumbing-code/"
+  ],
+  [
+   "HSE, Great Britain: never mix bleach and acid (lesson 5)",
+   "https://www.hse.gov.uk/food/occupational-health/disinfectants.htm"
+  ],
+  [
+   "EPA, USA: find a leak in the toilet (lesson 6)",
+   "https://19january2021snapshot.epa.gov/sites/static/files/2017-02/documents/ws-ourwater-detect-and-chase-down-leaks-checklist.pdf"
+  ],
+  [
+   "Sacramento County, USA: air gap (lesson 6)",
+   "https://emd.saccounty.gov/EH/Documents/BACKFLOW%20PROTECTION%2012%2016%2008.pdf"
+  ],
+  [
+   "HSE, Great Britain: Legionella in hot and cold water (lesson 7)",
+   "https://www.hse.gov.uk/legionnaires/hot-and-cold.htm"
+  ],
+  [
+   "HSE, Great Britain: burns from hot water in care homes (lesson 7)",
+   "https://www.hse.gov.uk/healthServices/scalding-burning.htm"
+  ],
+  [
+   "Consumer Product Safety Commission, USA: burns from tap water (lesson 7)",
+   "https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf"
+  ],
+  [
+   "Wikipedia: density and heat of water (lessons 7 and 8)",
+   "https://en.wikipedia.org/wiki/Water_(data_page)"
+  ],
+  [
+   "Worcester Bosch: pressure of a heating system (lesson 8)",
+   "https://www.worcester-bosch.co.uk/professional/support/troubleshooting/faqs/home-heating-faqs/how-often-should-i-need-to-top-up-the-pressure-in-the-heating-system"
+  ],
+  [
+   "Water Regs UK: pressure test and EN 806 (lesson 9)",
+   "https://www.waterregsuk.co.uk/topics/all-faqs/is-the-pressure-testing-specified-in-bs-en-806-acceptable/"
+  ],
+  [
+   "Gas Safe Register, Great Britain: what to do when you smell gas (lesson 10)",
+   "https://www.gassaferegister.co.uk/gas-emergency/what-to-do-in-a-gas-emergency/"
+  ],
+  [
+   "OSHA, USA: rule 1910.146 for closed spaces (lesson 10)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146"
+  ],
+  [
+   "India Code: law of 2013 against dangerous cleaning of sewers (lesson 10)",
+   "https://www.indiacode.nic.in/handle/123456789/2119"
+  ],
+  [
+   "BankBazaar, India: number 1906 for leaking gas cylinders (lesson 10)",
+   "https://www.bankbazaar.com/gas-connection/lpg-emergency-helpline-number-for-all-lpg-leakage-complaints.html"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Water in, water out",
+   "goal": "After this lesson you can explain the two water systems of a house and find the main valve.",
+   "minutes": 8,
+   "text": [
+    "A house has two water systems, and they must never touch each other. The supply brings clean water under pressure, so the water can climb to the top floor. The drain takes dirty water away without pressure. Only its own weight moves it, so every drain pipe must run downhill.",
+    "Pressure comes from a pump or from height. Ten metres of water make about 1 bar. A tank on the roof, 10 m above the tap, gives about 1 bar. If the tap is only 5 m below the tank, you get half a bar, and the shower is weak.",
+    "Now follow the clean water. It comes through the main valve and the meter and goes to every tap and to the water heater. From there a second pipe brings hot water. Dirty water goes through a trap and a branch pipe into the stack, the tall pipe that runs up through the roof. It is open at the top, so that air can follow the falling water.",
+    "In every building look for the main valve first."
+   ],
+   "steps": [
+    "Find the main valve: near the water meter, under the kitchen sink or beside the roof tank.",
+    "Follow the cold pipe with your eyes to the kitchen and to the bathroom.",
+    "Find the water heater. Which pipe goes in cold, and which pipe comes out hot?",
+    "Look under a basin. You see two thin supply pipes and one thick drain pipe.",
+    "Find the place where the drain leaves the house.",
+    "Draw both systems on one sheet: cold in blue, hot in red, the drain in black."
+   ],
+   "safety": "Before you open any pipe, close the valve, open the lowest tap and wait until no water comes. Let hot systems cool down first. In a rented flat ask the owner before you touch anything.",
+   "words": [
+    [
+     "Main valve",
+     "Poore ghar ka paani band karne wala valve"
+    ],
+    [
+     "Water pressure",
+     "Paani ka dabaav"
+    ],
+    [
+     "Drain",
+     "Ganda paani le jaane wala pipe"
+    ],
+    [
+     "Stack",
+     "Chhat tak jaane wala khada pipe"
+    ],
+    [
+     "Tap",
+     "Nal"
+    ],
+    [
+     "Water heater",
+     "Paani garam karne ki machine"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The water in the tank stands 20 m above the tap. How much pressure do you get?",
+     "a": [
+      "About 2 bar",
+      "About 20 bar",
+      "About 0.2 bar"
+     ],
+     "why": "Ten metres of water make about 1 bar, so 20 m make about 2 bar."
+    },
+    {
+     "q": "What moves the water in a drain pipe?",
+     "a": [
+      "Its own weight on the slope",
+      "The pressure of the supply",
+      "The pump of the water heater"
+     ],
+     "why": "A drain has no pressure. Without slope the water stands still."
+    },
+    {
+     "q": "A pipe has burst and water sprays into the room. What do you do first?",
+     "a": [
+      "Close the main valve",
+      "Look for the wet place",
+      "Wrap tape around the pipe"
+     ],
+     "why": "Closing the valve stops the damage. After that you have time to look and to repair."
+    }
+   ],
+   "try": "Find the main valve of your home and show it to everybody in the family. Do not turn it by force, because old valves can break.",
+   "drawing": {
+    "alt": "House in section. A tank on the roof feeds a tap 10 metres below with 1 bar. The dirty water runs down a sloping pipe into the stack, which is open above the roof, and on to the sewer.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"l2\" d=\"M20 160H222M72 160V46H252V145\"/><rect class=\"f\" x=\"88\" y=\"16\" width=\"44\" height=\"26\"/><rect class=\"a\" x=\"90\" y=\"24\" width=\"40\" height=\"16\"/><path class=\"l\" d=\"M110 42V92H150V99\"/><path class=\"f\" d=\"M132 106H172Q170 124 156 124H148Q134 124 132 106Z\"/><path class=\"l\" d=\"M152 124V132A7 7 0 0 0 166 132V128L222 133\"/><path class=\"f\" d=\"M222 14V154L312 164V152L234 143V14\"/><path class=\"l2\" d=\"M58 24L58 99M56 95.5L58 99 60 95.5M60 27.5L58 24 56 27.5\"/><path class=\"d\" d=\"M54 24H88M54 99H146\"/><text class=\"t\" x=\"52\" y=\"58\" text-anchor=\"end\">10 m</text><text class=\"tb\" x=\"52\" y=\"73\" font-size=\"12\" text-anchor=\"end\">1 bar</text><text class=\"t\" x=\"138\" y=\"32\">tank</text><text class=\"t\" x=\"116\" y=\"74\">pressure</text><text class=\"t\" x=\"217\" y=\"92\" text-anchor=\"end\">stack</text><text class=\"t\" x=\"194\" y=\"150\" text-anchor=\"middle\">slope</text><path class=\"l2\" d=\"M228 1L228 13M225.5 8.7L228 13 230.5 8.7\"/><text class=\"t\" x=\"240\" y=\"14\">air</text><text class=\"t\" x=\"286\" y=\"177\" text-anchor=\"middle\">sewer</text></g></svg>"
+   }
+  },
+  {
+   "title": "Pipes, sizes and threads",
+   "goal": "After this lesson you can read the print on a pipe and choose the right pipe and thread.",
+   "minutes": 9,
+   "text": [
+    "Always read the print on the pipe first. It tells you the material, the size and the pressure. For plastic and copper the size is the outside. On a usual PP-R pipe you read 20 and 3.4. The pipe is 20 mm wide outside, and its wall is 3.4 mm thick. The wall is there two times, so 13.2 mm remain for the water.",
+    "Steel pipe is different. Half an inch is only a name there, and you do not find it with a ruler. The metric name for half an inch is DN 15. One inch is DN 25. Four inches are DN 100, the usual size for a toilet drain.",
+    "Choose the pipe by its job. PP-R, PEX and copper take cold and hot water. Ordinary PVC is for cold water and for drains. For drinking water the pipe needs an approval mark.",
+    "Threads are a trap for beginners. Most countries use BSP threads, North America uses NPT. They look alike, but the teeth have different angles, 55 and 60 degrees. If you mix them, the joint leaks."
+   ],
+   "steps": [
+    "Clean the pipe and read the print: material, outside size, wall.",
+    "No print? Measure the outside with a calliper.",
+    "Calculate the inside: outside minus two times the wall.",
+    "Ask what the pipe must carry: cold water, hot water or dirty water.",
+    "Look for the approval mark for drinking water.",
+    "Compare the thread with a thread gauge or with a part that you know.",
+    "Hold the new part next to the old one before you cut anything."
+   ],
+   "safety": "In old houses you can find lead pipes and pipe covers with asbestos. Do not cut, drill or break them. Stop, tell your boss and let a specialist do it. Gas pipes are only for licensed people.",
+   "words": [
+    [
+     "Calliper",
+     "Bareeki se naapne ka auzaar"
+    ],
+    [
+     "Wall thickness",
+     "Pipe ki deewar ki motaai"
+    ],
+    [
+     "Thread",
+     "Choodi"
+    ],
+    [
+     "Copper pipe",
+     "Taambe ka pipe"
+    ],
+    [
+     "Approval mark",
+     "Manzoori ka nishaan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A pipe is 25 mm wide outside, and its wall is 4.2 mm thick. How wide is it inside?",
+     "a": [
+      "16.6 mm",
+      "20.8 mm",
+      "29.2 mm"
+     ],
+     "why": "The wall is there two times, and that makes 8.4 mm. 25 minus 8.4 is 16.6."
+    },
+    {
+     "q": "Which metric name belongs to a steel pipe of half an inch?",
+     "a": [
+      "DN 15",
+      "DN 50",
+      "DN 100"
+     ],
+     "why": "DN 15 is half an inch, DN 25 is one inch, DN 100 is four inches."
+    },
+    {
+     "q": "You have a tap with BSP thread and a fitting with NPT thread. What do you do?",
+     "a": [
+      "Get a fitting with the same thread",
+      "Turn harder until the joint closes",
+      "Use more tape and screw it in"
+     ],
+     "why": "The teeth have different angles. Force and tape do not make them fit."
+    }
+   ],
+   "try": "Look under your kitchen sink and find the print on one pipe or hose. Write down everything that you can read, and look up one word or number that you do not know.",
+   "drawing": {
+    "alt": "Two pipes cut across. The PP-R pipe is 20 mm wide outside and 13.2 mm inside. The copper pipe is 15 mm wide outside and 13 mm inside.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"l2\" d=\"M35 82V146M135 82V146M197.5 82V146M272.5 82V146\"/><circle class=\"a\" cx=\"85\" cy=\"82\" r=\"50\"/><circle class=\"f\" cx=\"85\" cy=\"82\" r=\"33\"/><circle class=\"a\" cx=\"235\" cy=\"82\" r=\"37.5\"/><circle class=\"f\" cx=\"235\" cy=\"82\" r=\"32.5\"/><text class=\"t\" x=\"85\" y=\"86\" text-anchor=\"middle\">13.2 mm</text><text class=\"t\" x=\"235\" y=\"86\" text-anchor=\"middle\">13 mm</text><text class=\"tb\" x=\"85\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">PP-R 20 x 3.4</text><text class=\"tb\" x=\"235\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">Copper 15 x 1</text><path class=\"l2\" d=\"M35 142L135 142M131.5 144L135 142 131.5 140M38.5 140L35 142 38.5 144\"/><path class=\"l2\" d=\"M197.5 142L272.5 142M269 144L272.5 142 269 140M201 140L197.5 142 201 144\"/><text class=\"t\" x=\"85\" y=\"157\" text-anchor=\"middle\">20 mm outside</text><text class=\"t\" x=\"235\" y=\"157\" text-anchor=\"middle\">15 mm outside</text><text class=\"t\" x=\"160\" y=\"175\" font-size=\"11\" text-anchor=\"middle\">Other size outside, almost the same space inside</text></g></svg>"
+   }
+  },
+  {
+   "title": "Measure, cut and join",
+   "goal": "After this lesson you can calculate the length of a pipe and make a clean joint.",
+   "minutes": 10,
+   "text": [
+    "A drawing shows the distance from centre to centre, from the middle of one fitting to the middle of the next one. But the pipe does not go as far as the middle. Each fitting takes a piece of the length, and plumbers call this piece the z-dimension. You find it in the catalogue of the maker. For example, the drawing says 500 mm, and each elbow takes 11 mm. Then you cut 478 mm.",
+    "Plastic pipe of PP-R is melted together with a hot tool at 260 degrees Celsius. For a pipe of 20 mm one German maker says: heat pipe and fitting for 5 seconds, push them together straight and hold them still. Never turn them. After 2 minutes the joint is cold enough to go on.",
+    "Copper is soldered or pressed. Take the sharp edge off, clean the end and push the pipe in up to the stop. A press joint that nobody has pressed can look perfect. So mark every finished joint with a pen."
+   ],
+   "steps": [
+    "Measure from centre to centre and take away the z-dimension of both fittings.",
+    "Cut the pipe straight with a pipe cutter. A slanted cut leaks.",
+    "Take off the burr and wipe the end dry.",
+    "Mark how deep the pipe must go in. For the pipe of 20 mm it is 14.5 mm.",
+    "Heat pipe and fitting for 5 seconds, push them together and hold them still.",
+    "Wait 2 minutes. Look at the ring of melted plastic. It must be even all around.",
+    "Mark the joint as finished."
+   ],
+   "safety": "The hot tool has 260 degrees and burns the skin at once. Put it back into its stand after every joint, and learn with a trained person beside you. Soldering with a flame is only for trained people, with a fire extinguisher within reach.",
+   "words": [
+    [
+     "Fitting",
+     "Pipe jodne ka tukda"
+    ],
+    [
+     "Elbow",
+     "90 degree ka mod"
+    ],
+    [
+     "Pipe cutter",
+     "Pipe kaatne ka auzaar"
+    ],
+    [
+     "Burr",
+     "Kaatne ke baad ki tez kinaari"
+    ],
+    [
+     "Press fitting",
+     "Machine se dabaakar judne wala fitting"
+    ],
+    [
+     "To solder",
+     "Taanka lagaana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The drawing says 800 mm from centre to centre. Each elbow takes 15 mm. How long is the pipe?",
+     "a": [
+      "770 mm",
+      "785 mm",
+      "830 mm"
+     ],
+     "why": "Two elbows take 30 mm together. 800 minus 30 is 770."
+    },
+    {
+     "q": "You push two hot PP-R parts together. What must you not do?",
+     "a": [
+      "Turn them against each other",
+      "Hold them still for a moment",
+      "Push them in up to the mark"
+     ],
+     "why": "Turning breaks the melted layer, and the joint can leak."
+    },
+    {
+     "q": "Why do you mark every finished press joint?",
+     "a": [
+      "So that no joint stays unpressed",
+      "So that the pipe does not rust",
+      "So that the customer can count"
+     ],
+     "why": "A joint that is only pushed in can hold for a while and then open under pressure."
+    }
+   ],
+   "try": "Lay two bottle caps on paper, 120 mm from middle to middle. Cut a drinking straw so that it fits exactly between the caps. You have just worked with a z-dimension.",
+   "drawing": {
+    "alt": "A pipe between two elbows. From centre to centre it is 500 mm. Each elbow takes 11 mm, so the pipe is cut to 478 mm.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M46 40H74V66H92V94H60Q46 94 46 80ZM274 40H246V66H228V94H260Q274 94 274 80Z\"/><path class=\"a\" d=\"M82 72H238V88H82ZM52 10H68V58H52ZM252 10H268V58H252Z\"/><path class=\"d\" d=\"M60 6V146M260 6V146\"/><path class=\"l2\" d=\"M82 88V116M238 88V116\"/><path class=\"l2\" d=\"M60 112L82 112M78.5 114L82 112 78.5 110M63.5 110L60 112 63.5 114\"/><path class=\"l2\" d=\"M82 112L238 112M234.5 114L238 112 234.5 110M85.5 110L82 112 85.5 114\"/><path class=\"l2\" d=\"M238 112L260 112M256.5 114L260 112 256.5 110M241.5 110L238 112 241.5 114\"/><text class=\"t\" x=\"71\" y=\"126\" text-anchor=\"middle\">11</text><text class=\"t\" x=\"249\" y=\"126\" text-anchor=\"middle\">11</text><text class=\"tb\" x=\"160\" y=\"107\" font-size=\"12\" text-anchor=\"middle\">cut 478 mm</text><path class=\"l2\" d=\"M60 142L260 142M256.5 144L260 142 256.5 140M63.5 140L60 142 63.5 144\"/><text class=\"t\" x=\"160\" y=\"137\" text-anchor=\"middle\">500 mm from centre to centre</text><text class=\"t\" x=\"160\" y=\"166\" text-anchor=\"middle\">500 minus 2 times 11 is 478</text></g></svg>"
+   }
+  },
+  {
+   "title": "Slope and size of drains",
+   "goal": "After this lesson you can set the right slope and choose the right size for a drain.",
+   "minutes": 9,
+   "text": [
+    "A drain needs a small and even slope. Usual in the trade are 1 to 2 percent. This means that the pipe falls 1 to 2 cm on every metre. If it is too flat, the dirt stays in the pipe.",
+    "For example, the shower is 5 m away from the stack. With 2 percent the pipe must fall 5 times 2 cm, and that is 10 cm. Do you have 10 cm under the floor? Ask before the tiles are down.",
+    "The code of the country gives the smallest slope. An American model code asks for about 2 percent for drains up to 2.5 inches, and for about 1 percent for pipes from 3 to 6 inches. In Germany a drain of DN 100 outside the house falls at least 1 cm per metre.",
+    "The size matters too. British rules want at least 32 mm for a basin, 40 mm for a shower or a kitchen sink, and 100 mm for a normal toilet. In the direction of the water a drain never gets smaller."
+   ],
+   "steps": [
+    "Measure the way from the shower to the stack in metres.",
+    "Take 2 cm for each metre. So you know the fall at 2 percent.",
+    "Mark the start and the end on the wall and stretch a string between the marks.",
+    "Fix the pipe holders along the string, so that the pipe cannot sag.",
+    "Lay a spirit level of 1 m on the pipe, with a block of 2 cm under the end on the low side. The bubble must stand in the middle.",
+    "Push the pipes together. The wide end, the socket, looks uphill.",
+    "Let a bucket of water run through and feel every joint with dry paper."
+   ],
+   "safety": "Old drains carry germs. Wear gloves, keep your hands away from your face and wash them before you eat. Never reach into a pipe where you cannot see. There can be broken glass inside.",
+   "words": [
+    [
+     "Slope",
+     "Dhalaan"
+    ],
+    [
+     "Spirit level",
+     "Paani level, seedh dekhne ka auzaar"
+    ],
+    [
+     "Socket",
+     "Pipe ka chauda muh"
+    ],
+    [
+     "Branch pipe",
+     "Side se judne wala pipe"
+    ],
+    [
+     "Blockage",
+     "Naali ka jaam"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A drain is 4 m long and has a slope of 2 percent. How much lower is its end?",
+     "a": [
+      "8 cm",
+      "2 cm",
+      "40 cm"
+     ],
+     "why": "2 percent are 2 cm on each metre. 4 times 2 is 8."
+    },
+    {
+     "q": "What happens in a drain that is too flat?",
+     "a": [
+      "Dirt stays in the pipe and blocks it",
+      "The pressure rises and breaks the pipe",
+      "The water turns warm and smells sweet"
+     ],
+     "why": "The water is too slow to carry the dirt away."
+    },
+    {
+     "q": "A drain of 50 mm goes on with a new pipe. Which size is right?",
+     "a": [
+      "50 mm or bigger",
+      "40 mm to save space",
+      "32 mm to make it fast"
+     ],
+     "why": "Where a drain gets smaller, dirt gets stuck."
+    }
+   ],
+   "try": "Lay a board of 50 cm on the table and put something 1 cm thick under one end. This is a slope of 2 percent. Let a pen roll down. Then try half a centimetre. Your eye hardly sees the difference, and that is why a plumber measures.",
+   "drawing": {
+    "alt": "Above: a drain of 5 metres that ends 10 cm lower. Below: a spirit level of 1 metre lies on the pipe with a block of 2 cm under the low end. The bubble in the middle shows 2 percent.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M30 30L250 50V66L30 46Z\"/><path class=\"a\" d=\"M30 38L250 58V66L30 46Z\"/><path class=\"l2\" d=\"M30 18L250 18M246.5 20L250 18 246.5 16M33.5 16L30 18 33.5 20\"/><text class=\"t\" x=\"140\" y=\"13\" text-anchor=\"middle\">5 m</text><path class=\"d\" d=\"M30 30H276\"/><path class=\"l2\" d=\"M250 50H272\"/><path class=\"l2\" d=\"M266 30L266 50M264 46.5L266 50 268 46.5M268 33.5L266 30 264 33.5\"/><text class=\"t\" x=\"274\" y=\"44\">10 cm</text><path class=\"l2\" d=\"M60 61L122 67M117.4 69.1L122 67 117.9 64.1\"/><text class=\"t\" x=\"128\" y=\"74\">flow</text><path class=\"f\" d=\"M40 116.4L280 135.6V151.6L40 132.4Z\"/><rect class=\"f\" x=\"60\" y=\"104\" width=\"200\" height=\"14\"/><path class=\"w\" d=\"M244 118H260V134L244 132.7Z\"/><text class=\"t\" x=\"104\" y=\"115\" text-anchor=\"middle\">1 m level</text><rect class=\"f\" x=\"148\" y=\"107\" width=\"24\" height=\"8\" rx=\"4\"/><circle class=\"a\" cx=\"160\" cy=\"111\" r=\"2.6\"/><text class=\"t\" x=\"268\" y=\"128\">2 cm</text><text class=\"tb\" x=\"160\" y=\"172\" font-size=\"12\" text-anchor=\"middle\">Bubble in the middle: the slope is 2 percent</text></g></svg>"
+   }
+  },
+  {
+   "title": "The trap, a door made of water",
+   "goal": "After this lesson you can explain why a drain smells and find the cause.",
+   "minutes": 8,
+   "text": [
+    "Under every basin the pipe makes a bend, and some water always stays in it. This bend is the trap. The air in the sewer smells, makes people ill and can even burn. The water closes the way like a door.",
+    "The height of this water is called the seal. British rules ask for 75 mm under a basin and a kitchen sink, and for 50 mm in a toilet. The American model code asks for 2 to 4 inches. That is about 5 to 10 cm.",
+    "A trap can lose its water in three ways. It dries out, because nobody uses the drain for weeks. It is sucked empty, because a lot of water falls through the stack and no air can follow. Or it leaks.",
+    "So follow a simple order when a bathroom smells. First pour in water. Then look for a leak. Then listen. If the basin gurgles when somebody flushes, the pipe needs air from a vent. A trap in the form of an S empties itself easily, and the American model code forbids it."
+   ],
+   "steps": [
+    "Ask where it smells and since when.",
+    "Pour one litre of water into every drain that is seldom used. Do not forget the floor drain.",
+    "Put a bucket under the trap before you open it.",
+    "Open the nuts by hand, clean the bend and look at the rubber rings.",
+    "Put everything together again, with clean and straight rings.",
+    "Fill the basin, let all the water out at once and listen.",
+    "Wipe the joints with dry paper and look for a wet place."
+   ],
+   "safety": "Never look for sewer gas with a flame. Never mix two cleaners. Bleach with an acid makes poisonous chlorine gas. Ask what was poured into the drain before you open a trap, and wear gloves and glasses.",
+   "words": [
+    [
+     "Trap",
+     "Paani wala mod, badboo rokta hai"
+    ],
+    [
+     "Water seal",
+     "Trap mein ruka hua paani"
+    ],
+    [
+     "Vent",
+     "Hawa ka pipe"
+    ],
+    [
+     "Sewer gas",
+     "Naali ki gas"
+    ],
+    [
+     "Floor drain",
+     "Farsh ki jaali"
+    ],
+    [
+     "Rubber ring",
+     "Rubber ka chhalla"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the job of the trap?",
+     "a": [
+      "It keeps the sewer air out of the room",
+      "It makes the water run away faster",
+      "It keeps the hot water warm for longer"
+     ],
+     "why": "The water in the bend lets water pass, but no air."
+    },
+    {
+     "q": "A guest bathroom smells, and nobody has used it for six weeks. What do you try first?",
+     "a": [
+      "Pour water into every drain",
+      "Open the wall behind the basin",
+      "Put strong cleaner into the toilet"
+     ],
+     "why": "The water in the traps has dried up. New water closes the door again."
+    },
+    {
+     "q": "The basin gurgles when somebody flushes the toilet. What is missing?",
+     "a": [
+      "Air from a vent pipe",
+      "Hot water in the trap",
+      "Pressure in the supply"
+     ],
+     "why": "The falling water sucks air through the trap. A vent brings the air from above the roof."
+    }
+   ],
+   "try": "Look under your basin and find the trap. Then write down all drains of your home that are used less than once a month. Pour a glass of water into each of them.",
+   "drawing": {
+    "alt": "Trap under a basin. Water stands in the bend and closes the pipe, so that sewer gas from the stack stays out of the room. The height of the water seal is 50 to 75 mm.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"a\" d=\"M100 78V100A27 27 0 0 0 154 100V78H136V100A9 9 0 0 1 118 100V78Z\"/><path class=\"f\" d=\"M66 18H152C150 38 134 46 118 48H100C84 46 68 38 66 18Z\"/><path class=\"l\" d=\"M100 48V100A27 27 0 0 0 154 100V78H232V150M118 48V100A9 9 0 0 0 136 100V60H232V16M252 16V150\"/><path class=\"l2\" d=\"M84 78L84 109M82 105.5L84 109 86 105.5M86 81.5L84 78 82 81.5\"/><path class=\"d\" d=\"M80 78H100M80 109H127\"/><text class=\"t\" x=\"76\" y=\"90\" text-anchor=\"end\">water seal</text><text class=\"t\" x=\"76\" y=\"104\" text-anchor=\"end\">50 to 75 mm</text><text class=\"t\" x=\"193\" y=\"73\" text-anchor=\"middle\">sewer gas</text><path class=\"l2\" d=\"M242 50L242 24M244.5 28.3L242 24 239.5 28.3\"/><path class=\"l2\" d=\"M242 108L242 140M239.5 135.7L242 140 244.5 135.7\"/><text class=\"t\" x=\"260\" y=\"38\">air</text><text class=\"t\" x=\"260\" y=\"130\">sewer</text><text class=\"t\" x=\"160\" y=\"171\" text-anchor=\"middle\">The water closes the pipe like a door.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Tap, basin and toilet",
+   "goal": "After this lesson you can change a tap and find the reason why a toilet runs all the time.",
+   "minutes": 9,
+   "text": [
+    "Changing a tap is often the first job you do alone. Close the small valves under the basin, open the old tap and let the water run out. Usually hot is left and cold is right. Tighten with feeling, because too much force breaks the rubber ring or the basin.",
+    "A metal thread needs something that fills the small gaps. Wind PTFE tape around it, in the direction in which you will screw. A flat rubber ring needs no tape.",
+    "A toilet that runs day and night wastes a lot of water. Put some food colour into the tank and wait 10 minutes without flushing. Is there colour in the bowl? Then the rubber at the bottom of the tank leaks. If water runs into the open pipe inside the tank, set the float lower.",
+    "One rule protects the whole street. Dirty water must never be sucked back into the clean pipe. So there is always air between the tap and the edge of the basin, at least 25 mm, and for bigger taps twice the width of the opening."
+   ],
+   "steps": [
+    "Close the valves, open the tap and put a bucket under the pipes.",
+    "Take a photo of the old connections.",
+    "Loosen the two hoses, then the big nut under the basin.",
+    "Clean the place and set the new tap with its ring. Turn the nut by hand, then a little more with the tool.",
+    "Connect hot on the left and cold on the right. Do not twist the hoses.",
+    "Take the small sieve out of the tap, open the valves and let the water run for one minute.",
+    "Put the sieve back, dry everything and look for drops after 10 minutes."
+   ],
+   "safety": "Look for sockets and cables under the sink before water can reach them. A toilet bowl is heavy, and broken ceramic cuts like glass. Carry it with two people. Work inside a wall is for a trained plumber.",
+   "words": [
+    [
+     "Washer",
+     "Rubber ya metal ki chhoti ring"
+    ],
+    [
+     "PTFE tape",
+     "Choodi par lagne wala safed tape"
+    ],
+    [
+     "Float",
+     "Tank ke paani par tairne wala gola"
+    ],
+    [
+     "Air gap",
+     "Nal aur paani ke beech ki khaali jagah"
+    ],
+    [
+     "Hose",
+     "Mudne wala pipe"
+    ],
+    [
+     "To flush",
+     "Toilet mein paani chalaana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "On which side is the hot water of a tap in most places?",
+     "a": [
+      "On the left side",
+      "On the right side",
+      "It has no fixed side"
+     ],
+     "why": "Left is hot and right is cold. People burn themselves if you mix it up."
+    },
+    {
+     "q": "Food colour from the tank shows up in the bowl. What leaks?",
+     "a": [
+      "The rubber at the bottom of the tank",
+      "The float at the top of the tank",
+      "The main valve of the whole house"
+     ],
+     "why": "The colour can only come through the valve at the bottom of the tank."
+    },
+    {
+     "q": "A hose from the tap hangs in a bucket of dirty water. What is the danger?",
+     "a": [
+      "Dirty water can be sucked into the pipe",
+      "The water in the bucket gets too warm",
+      "The pressure in the pipe gets too high"
+     ],
+     "why": "If the pressure falls, the pipe sucks. Air between tap and water stops this."
+    }
+   ],
+   "try": "Do the colour test with the toilet at home. If you have no food colour, take a cup of strong cold tea. Wait 10 minutes without flushing, look into the bowl and then flush.",
+   "drawing": {
+    "alt": "Right: the tap ends at least 25 mm above the edge of the basin. Wrong: a hose hangs in the dirty water of a bucket and can suck it back into the pipe.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><text class=\"tb\" x=\"86\" y=\"16\" font-size=\"12\" text-anchor=\"middle\">right</text><text class=\"tb\" x=\"240\" y=\"16\" font-size=\"12\" text-anchor=\"middle\">wrong</text><path class=\"f\" d=\"M28 30H92V54H80V42H28ZM183 30H247V54H235V42H183Z\"/><path class=\"a\" d=\"M51 98H121V130H51ZM207 98H273L268 130H212Z\"/><path class=\"l\" d=\"M50 84V130H122V84M205 84L212 130H268L275 84M241 54C241 76 253 88 247 118\"/><path class=\"l2\" d=\"M92 54H112\"/><path class=\"l2\" d=\"M106 54L106 84M104 80.5L106 84 108 80.5M108 57.5L106 54 104 57.5\"/><text class=\"t\" x=\"114\" y=\"67\">25 mm</text><text class=\"t\" x=\"114\" y=\"80\">or more</text><path class=\"l2\" d=\"M228 36L192 36M196.3 33.5L192 36 196.3 38.5\"/><text class=\"t\" x=\"86\" y=\"147\" text-anchor=\"middle\">air between tap and water</text><text class=\"t\" x=\"240\" y=\"147\" text-anchor=\"middle\">hose in dirty water</text><text class=\"t\" x=\"160\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">If the pressure falls, the pipe sucks it back.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Hot water without burns and germs",
+   "goal": "After this lesson you can name safe temperatures for hot water and explain them.",
+   "minutes": 9,
+   "text": [
+    "Hot water has two dangers, and they pull in opposite directions. Water that is too hot burns the skin. Water that is only warm lets germs grow. One of them is Legionella. It grows between 20 and 45 degrees Celsius, and people breathe it in with the fine drops of a shower.",
+    "The British authority HSE gives clear values. Store hot water at 60 degrees or more. After one minute at least 50 degrees must reach the tap. Cold water stays below 20 degrees. Taps that nobody uses are flushed once a week.",
+    "But water of 60 degrees can burn the skin badly in about 6 seconds, says the American office for product safety. A mixing valve near the tap solves this, because it adds cold water. Where old or ill people take a bath, HSE wants 44 degrees at most.",
+    "Water also needs more space when it gets hot. From 10 to 60 degrees, 100 litres grow by almost 2 litres. An expansion vessel or the safety valve takes this water. So never close a safety valve."
+   ],
+   "steps": [
+    "Read the temperature on the tank. It should show 60 degrees or more.",
+    "Go to the tap that is farthest away and open the hot side.",
+    "After one minute measure with a thermometer, before the mixing valve.",
+    "Let the cold side run and measure again. It should be below 20 degrees.",
+    "Look at the pipe below the safety valve. It must be open and lead to a drain.",
+    "Search for pipe ends that nobody uses. Water stands still in them, and germs grow.",
+    "Write all values with date and name into the log book."
+   ],
+   "safety": "Test hot water with a thermometer, never with your hand. The electric part and the gas part of a water heater are only for licensed people. A tank with a blocked safety valve can burst like a bomb.",
+   "words": [
+    [
+     "Safety valve",
+     "Zyada dabaav nikaalne wala valve"
+    ],
+    [
+     "Expansion vessel",
+     "Badhte paani ko jagah dene wala tank"
+    ],
+    [
+     "Mixing valve",
+     "Garam aur thanda milaane wala valve"
+    ],
+    [
+     "Thermometer",
+     "Taapmaan naapne ka yantra"
+    ],
+    [
+     "Germs",
+     "Keetaanu"
+    ],
+    [
+     "Burn",
+     "Jalna, jalne ka ghaav"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why is hot water stored at 60 degrees or more?",
+     "a": [
+      "So that Legionella cannot grow",
+      "So that the water tastes better",
+      "So that the pipes stay clean"
+     ],
+     "why": "Legionella grows between 20 and 45 degrees. At 60 degrees it cannot."
+    },
+    {
+     "q": "How do you prevent burns and still store the water at 60 degrees?",
+     "a": [
+      "With a mixing valve near the tap",
+      "With a thinner pipe to the shower",
+      "With less pressure in the hot tank"
+     ],
+     "why": "The mixing valve adds cold water just before the tap."
+    },
+    {
+     "q": "A safety valve drips while the tank heats up. What do you do?",
+     "a": [
+      "Leave it open and check the vessel",
+      "Close it with a plug until it is dry",
+      "Turn the tank to a higher heat"
+     ],
+     "why": "The water grows and needs a way out. A closed safety valve can make the tank burst."
+    }
+   ],
+   "try": "How long does your hot tap run until the water is hot? Count the seconds. If you have a kitchen thermometer, measure the hot and the cold water and compare them with 50 and 20 degrees.",
+   "drawing": {
+    "alt": "Hot water tank at 60 degrees. Cold water comes in at the bottom, past the expansion vessel and the safety valve. Hot water leaves at the top, and a mixing valve adds cold water before the shower.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"l\" d=\"M10 128H236V82M150 128V112M150 30V16H236V58M44 128V114M96 128V138M96 150V157M88 160L93 169H99L104 160M248 70H286V82\"/><rect class=\"f\" x=\"120\" y=\"30\" width=\"60\" height=\"82\" rx=\"8\"/><text class=\"t\" x=\"150\" y=\"66\" text-anchor=\"middle\">tank</text><text class=\"tb\" x=\"150\" y=\"82\" font-size=\"12\" text-anchor=\"middle\">60 °C</text><text class=\"t\" x=\"196\" y=\"12\" text-anchor=\"middle\">hot</text><text class=\"t\" x=\"12\" y=\"142\">cold</text><circle class=\"f\" cx=\"236\" cy=\"70\" r=\"12\"/><text class=\"t\" x=\"236\" y=\"74\" text-anchor=\"middle\">mix</text><path class=\"f\" d=\"M276 92Q276 82 286 82Q296 82 296 92Z\"/><path class=\"l2\" d=\"M280 97V103M286 97V105M292 97V103\"/><text class=\"t\" x=\"286\" y=\"121\" text-anchor=\"middle\">44 °C</text><text class=\"t\" x=\"286\" y=\"135\" text-anchor=\"middle\">at most</text><circle class=\"f\" cx=\"44\" cy=\"100\" r=\"14\"/><path class=\"l2\" d=\"M30 100H58\"/><text class=\"t\" x=\"44\" y=\"66\" text-anchor=\"middle\">expansion</text><text class=\"t\" x=\"44\" y=\"79\" text-anchor=\"middle\">vessel</text><path class=\"w\" d=\"M88 138H104L96 150Z\"/><text class=\"t\" x=\"112\" y=\"152\">safety valve:</text><text class=\"t\" x=\"112\" y=\"166\">never close it</text></g></svg>"
+   }
+  },
+  {
+   "title": "Heating with water",
+   "goal": "After this lesson you can explain how a heating system works and how a radiator is bled.",
+   "minutes": 10,
+   "text": [
+    "In many European homes warm water brings the heat into the rooms. A boiler or a heat pump warms the water. A pump moves it in a circle. A radiator, or a long pipe in the floor, gives the heat to the room, and the cooler water flows back. The same water runs around again and again.",
+    "How much water does a radiator need? One litre that gets 10 degrees cooler gives about 11.6 watt-hours of heat. So a radiator with 1,000 W needs about 86 litres in one hour.",
+    "The circle is closed and under pressure. In a normal house the gauge shows about 1 to 1.5 bar when the system is cold. An expansion vessel takes the extra water when it gets hot.",
+    "You can read a radiator with your hand. Is it cold at the top and warm below? Then air is inside, and you let it out. Plumbers say: you bleed the radiator. Is it hot at the top and cold at the bottom? Then mud blocks the way, or too little water comes through."
+   ],
+   "steps": [
+    "Switch the pump off and wait until the radiator is only warm.",
+    "Read the gauge and write the pressure down.",
+    "Hold a cloth and a cup under the small air valve at the top.",
+    "Open it half a turn with the key. First you hear the air.",
+    "As soon as water comes without bubbles, close the valve.",
+    "Begin on the lowest floor and go up.",
+    "Read the gauge again. If it shows less than 1 bar, fill up the system in the way that the maker describes."
+   ],
+   "safety": "Heating water can be very hot, so wait until it has cooled down. Only a person with a gas licence opens the cover of a gas boiler. Burning gas or oil can make carbon monoxide. It has no smell and it kills, so never cover an air opening or a chimney.",
+   "words": [
+    [
+     "Radiator",
+     "Kamra garam karne ka panel"
+    ],
+    [
+     "Flow",
+     "Garam paani jaane wala pipe"
+    ],
+    [
+     "Return",
+     "Thanda paani lautne wala pipe"
+    ],
+    [
+     "To bleed",
+     "Hawa nikaalna"
+    ],
+    [
+     "Pressure gauge",
+     "Dabaav dikhaane wala meter"
+    ],
+    [
+     "Heat pump",
+     "Bahar ki garmi andar laane wali machine"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A radiator is warm at the bottom and cold at the top. What is inside?",
+     "a": [
+      "Air",
+      "Mud",
+      "Ice"
+     ],
+     "why": "Air is light and collects at the top. Bleed the radiator."
+    },
+    {
+     "q": "What does the gauge of a normal house show when the system is cold?",
+     "a": [
+      "About 1 to 1.5 bar",
+      "About 5 to 6 bar",
+      "About 10 to 12 bar"
+     ],
+     "why": "One maker gives 1 to 1.5 bar for a cold system."
+    },
+    {
+     "q": "Who may open the cover of a gas boiler?",
+     "a": [
+      "Only a person with a gas licence",
+      "Every plumber with good tools",
+      "The owner of the house or flat"
+     ],
+     "why": "A mistake at a gas boiler can cause an explosion or carbon monoxide."
+    }
+   ],
+   "try": "Fill a small plastic bottle to the very top with cold water and stand it open in a bowl of warm water. After some minutes a little water runs over. That is why a heating system needs an expansion vessel.",
+   "drawing": {
+    "alt": "Heating circle. A boiler or a heat pump warms the water, the pump moves it to the top of the radiator, and the cooler water flows back from the bottom. An expansion vessel sits on the return. The two temperatures are only an example.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"l\" d=\"M47 70V40H196V72H212M212 112H196V150H47V130M96 150V138M169.9 43.5L176 40 169.9 36.5M146.1 146.5L140 150 146.1 153.5\"/><rect class=\"f\" x=\"14\" y=\"70\" width=\"66\" height=\"60\" rx=\"4\"/><text class=\"t\" x=\"47\" y=\"97\" text-anchor=\"middle\">boiler or</text><text class=\"t\" x=\"47\" y=\"111\" text-anchor=\"middle\">heat pump</text><circle class=\"f\" cx=\"110\" cy=\"40\" r=\"11\"/><path class=\"a\" d=\"M105 34L118 40L105 46Z\"/><text class=\"t\" x=\"110\" y=\"22\" text-anchor=\"middle\">pump</text><circle class=\"f\" cx=\"100\" cy=\"126\" r=\"12\"/><text class=\"t\" x=\"118\" y=\"123\">expansion</text><text class=\"t\" x=\"118\" y=\"136\">vessel</text><rect class=\"f\" x=\"212\" y=\"62\" width=\"84\" height=\"60\" rx=\"4\"/><path class=\"l2\" d=\"M226 62V122M240 62V122M254 62V122M268 62V122M282 62V122M88 126H112\"/><circle class=\"a\" cx=\"301\" cy=\"69\" r=\"4\"/><text class=\"t\" x=\"304\" y=\"54\" text-anchor=\"end\">air valve</text><text class=\"t\" x=\"160\" y=\"32\" text-anchor=\"middle\">flow 55 °C</text><text class=\"t\" x=\"140\" y=\"167\" text-anchor=\"middle\">return 45 °C</text></g></svg>"
+   }
+  },
+  {
+   "title": "Test it before the wall is closed",
+   "goal": "After this lesson you can explain a pressure test and write down the result.",
+   "minutes": 8,
+   "text": [
+    "A leak behind tiles is expensive. First somebody opens the wall, then the pipe is repaired, then the wall is closed again. So every new pipe is tested while you can still see it. Fill it slowly from the lowest point and let the air out at the top. Then raise the pressure with a hand pump and watch the gauge.",
+    "How much pressure? The rules of the country decide. The European standard EN 806 takes the highest design pressure and adds one tenth. So a system made for 10 bar is tested with 11 bar. British water rules ask for one and a half times the working pressure.",
+    "Plastic pipe gets a little wider under pressure, so the needle falls at first. This is normal. Pump again, and then the real test begins. The maker of the pipe says how long it takes. If the needle stands still and every joint is dry, the pipe is good.",
+    "Use water, not air. Compressed air is like a spring. If a joint opens, the parts fly like bullets."
+   ],
+   "steps": [
+    "Close all ends with plugs. Take out parts that cannot take the test pressure.",
+    "Fill slowly from the lowest point and let the air out at the top.",
+    "Pump up to the test pressure and close the valve of the pump.",
+    "Wait, pump again, then write down the time and the pressure.",
+    "Go along the pipe and touch every joint with dry paper.",
+    "If the pressure falls, close one half and test the other one. So you find the leak fast.",
+    "Take photos of the open wall with a tape measure beside the pipe, and fill in the test sheet."
+   ],
+   "safety": "Never stand in front of a plug or a cap that is under pressure. Let the pressure out before you tighten a joint. A test with air has its own strict rules and is only for trained people.",
+   "words": [
+    [
+     "Pressure test",
+     "Dabaav se jaanch"
+    ],
+    [
+     "Hand pump",
+     "Haath ka pump"
+    ],
+    [
+     "Plug",
+     "Pipe ka muh band karne wala dhakkan"
+    ],
+    [
+     "Leak",
+     "Risaav"
+    ],
+    [
+     "Test sheet",
+     "Jaanch ka kaagaz"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "When do you test a new pipe?",
+     "a": [
+      "Before the wall is closed",
+      "After the tiles are fixed",
+      "After the family moves in"
+     ],
+     "why": "Now you can see every joint, and a repair is easy."
+    },
+    {
+     "q": "A system is made for 10 bar. Which test pressure follows from EN 806?",
+     "a": [
+      "11 bar",
+      "5 bar",
+      "20 bar"
+     ],
+     "why": "One tenth of 10 bar is 1 bar. 10 plus 1 is 11."
+    },
+    {
+     "q": "Why is a test with compressed air dangerous?",
+     "a": [
+      "Air stores energy, and parts can fly",
+      "Air makes the pipe wet from inside",
+      "Air is too heavy for plastic pipes"
+     ],
+     "why": "Air is pressed together like a spring. Water is not."
+    }
+   ],
+   "try": "Fill a plastic bottle to the top with water, close it and squeeze it. It is hard, because water cannot be pressed together. Now squeeze the same bottle full of air. It gives way like a spring.",
+   "drawing": {
+    "alt": "Pressure test of a new pipe in an open wall. A hand pump fills the pipe from below, the air leaves at the top, the ends are closed with plugs and the gauge shows 11 bar.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><rect class=\"d\" x=\"114\" y=\"14\" width=\"190\" height=\"138\"/><path class=\"l\" d=\"M72 134H136V40H276M136 96H276M92 134V120M24 118L54 92M136 40V32\"/><rect class=\"f\" x=\"14\" y=\"118\" width=\"58\" height=\"28\" rx=\"3\"/><text class=\"t\" x=\"43\" y=\"136\" text-anchor=\"middle\">pump</text><circle class=\"f\" cx=\"92\" cy=\"104\" r=\"16\"/><path class=\"l2\" d=\"M92 104L101 94\"/><text class=\"tb\" x=\"88\" y=\"82\" font-size=\"12\" text-anchor=\"middle\">11 bar</text><rect class=\"w\" x=\"276\" y=\"34\" width=\"12\" height=\"12\"/><rect class=\"w\" x=\"276\" y=\"90\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"282\" y=\"72\" text-anchor=\"middle\">plugs</text><circle class=\"a\" cx=\"136\" cy=\"40\" r=\"4\"/><circle class=\"a\" cx=\"136\" cy=\"96\" r=\"4\"/><path class=\"l2\" d=\"M136 32L136 19M138.5 23.3L136 19 133.5 23.3\"/><text class=\"t\" x=\"144\" y=\"28\">air out</text><text class=\"t\" x=\"206\" y=\"122\" text-anchor=\"middle\">Is every joint dry?</text><text class=\"t\" x=\"56\" y=\"164\" text-anchor=\"middle\">fill from below</text><text class=\"tb\" x=\"212\" y=\"171\" font-size=\"12\" text-anchor=\"middle\">Test first, then close the wall</text></g></svg>"
+   }
+  },
+  {
+   "title": "Gas, sewers and your first day",
+   "goal": "After this lesson you know which work you must refuse and how a good first day looks.",
+   "minutes": 9,
+   "text": [
+    "Some work is not for you, even if the boss is in a hurry. The first is gas. In Britain only engineers from the Gas Safe register may do it, and other countries have their own licences. If you smell gas, use no flame and no switch. Open the windows, close the gas valve if you can reach it safely, go out and call for help from outside.",
+    "The second is every closed space, for example a manhole, a septic tank or a deep pit. Bad air gives no warning. The American authority OSHA calls air with less than 19.5 percent oxygen dangerous. Trained people test the air before anybody goes in, and one person stays outside. If a colleague falls down inside, do not climb after him. The same air waits for you. Call the fire service.",
+    "On your first day come ten minutes early, with safety shoes and a notebook. Ask three questions. Where is the main valve? Who tells me what to do? Where is the first aid box?"
+   ],
+   "steps": [
+    "The evening before, pack safety shoes, gloves, glasses, tape measure, pencil and notebook.",
+    "Listen to the safety talk. Sign only what you have understood.",
+    "Find the main valve, the gas valve and the way out.",
+    "Repeat every order in your own words before you begin.",
+    "Show each joint that will disappear behind a wall.",
+    "Write down what you did and which parts you used.",
+    "Leave the place clean. The customer remembers a clean floor."
+   ],
+   "safety": "Refuse calmly and clearly. Say: I have no licence for gas, please send a licensed person. In India a law of 2013 forbids to send people into sewers and septic tanks without protection. The Indian number for a leaking gas cylinder is 1906. Learn the gas number of your new country on the first day.",
+   "words": [
+    [
+     "Gas leak",
+     "Gas ka risaav"
+    ],
+    [
+     "Manhole",
+     "Sewer ka gaddha, dhakkan wala"
+    ],
+    [
+     "Septic tank",
+     "Toilet ka zameen ke neeche wala tank"
+    ],
+    [
+     "Closed space",
+     "Band aur tang jagah"
+    ],
+    [
+     "Licence",
+     "Sarkari anumati"
+    ],
+    [
+     "Foreman",
+     "Kaam ka mukhiya"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You smell gas in a dark kitchen. What do you do with the light switch?",
+     "a": [
+      "I do not touch it at all",
+      "I switch it on to see more",
+      "I switch it off to be safe"
+     ],
+     "why": "A switch can make a small spark, on and off. Go out and call from outside."
+    },
+    {
+     "q": "A colleague lies at the bottom of a manhole and does not answer. What do you do?",
+     "a": [
+      "Call the fire service and stay out",
+      "Climb down quickly and lift him out",
+      "Wait ten minutes until he wakes up"
+     ],
+     "why": "The bad air takes the second person as fast as the first one."
+    },
+    {
+     "q": "Below which value does OSHA call air dangerous?",
+     "a": [
+      "Below 19.5 percent oxygen",
+      "Below 10.5 percent oxygen",
+      "Below 29.5 percent oxygen"
+     ],
+     "why": "Normal air has about 21 percent oxygen. A small loss is enough."
+    }
+   ],
+   "try": "Write the gas emergency number of your town on paper and hang it near the kitchen door. Then practise this sentence aloud: I have no licence for gas, please send a licensed person."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Water is coming through the ceiling. What do you do first?",
+   "good": "Stop the water, make the place safe, then search. A good answer names the wet lamps and sockets and the neighbours above.",
+   "example": "First I close the main valve. Then I keep everybody away from wet lamps and sockets and have the power of that room switched off. After that I look for the leak from the top down and show the customer what I have found."
+  },
+  {
+   "q": "Which slope do you give a drain pipe, and why?",
+   "good": "One to two percent, an example with numbers, and the remark that the code of the country decides.",
+   "example": "I give it 1 to 2 cm on every metre. So a pipe of 5 m falls 10 cm at 2 percent. With less slope the dirt stays in the pipe. Before I start I check the smallest value in the code of the country."
+  },
+  {
+   "q": "What is a trap for, and why can it be empty?",
+   "good": "Water closes the pipe against sewer gas. Three reasons: dried out, sucked empty, leaking.",
+   "example": "The trap holds water, and this water keeps the sewer gas out of the room. It can dry out when nobody uses the drain. It can also be sucked empty when a vent is missing, and it can leak. I pour in water first and then I look for the reason."
+  },
+  {
+   "q": "How do you test a new water pipe?",
+   "good": "Before the wall is closed, with water, air out at the top, pressure after the rules, every joint dry, a written sheet with photos.",
+   "example": "I fill the pipe slowly from below and let the air out at the top. Then I pump up to the test pressure that the rules ask for and watch the gauge. I touch every joint with dry paper. At the end I fill in the test sheet and take photos of the open wall."
+  },
+  {
+   "q": "Which temperatures do you want in a hot water system?",
+   "good": "Store at 60 degrees or more, 50 at the tap after one minute, cold below 20, and a mixing valve against burns.",
+   "example": "I store hot water at 60 degrees or more, because Legionella cannot grow there. After one minute at least 50 degrees should reach the tap, and cold water should stay below 20 degrees. Against burns I use a mixing valve."
+  },
+  {
+   "q": "Which pipe systems have you joined yourself?",
+   "good": "An honest list with material and sizes, and what you still want to learn. The trial day shows the truth.",
+   "example": "I have joined PP-R pipe with the hot tool for two years, mostly 20 and 25 mm, and PVC drains with rubber rings. Press fittings I know only from the course. I can make a joint for you now, if you like."
+  },
+  {
+   "q": "Your boss is away, and a customer asks you to connect a gas cooker. What do you say?",
+   "good": "A friendly and clear no, the reason, and a way to solve it.",
+   "example": "I say: I am sorry, I have no licence for gas, and a mistake can kill people. I will call my boss at once and ask for a licensed person. Until then the gas valve stays closed."
+  },
+  {
+   "q": "You come one hour late, and the customer is angry. How do you begin?",
+   "good": "Say sorry once, give a short reason, say what happens now. No quarrel, and call earlier next time.",
+   "example": "I say: I am sorry that you had to wait, the last job took longer. Then I look at the problem at once and tell the customer how long it will take. Next time I call before I am late."
+  }
+ ]
+}

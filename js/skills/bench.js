@@ -8,7 +8,9 @@ import { icon } from './icons.js';
 import { printSkill } from './sheet.js';
 import * as P from './progress.js';
 const TABS = [['lessons', 'Lessons'], ['interview', 'Interview practice'], ['why', 'Why this skill']];
-const seen = (node, soft) => node.scrollIntoView({ block: 'start', behavior: soft && !still ? 'smooth' : 'auto' });
+const soon = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
+// When the page opens with a lesson, the new content is drawn first and the page jumps one picture later; both at once would count as a page that shakes.
+const seen = (node, soft) => { const go = () => node.scrollIntoView({ block: 'start', behavior: soft && !still ? 'smooth' : 'auto' }); if (soft) go(); else soon(go); };
 
 export function bench({ go, wall, index }) {
   const root = $('#bench'), box = $('#skbench'), empty = [...box.childNodes]; let now = null;
@@ -68,6 +70,6 @@ export function bench({ go, wall, index }) {
     if (how === 'play') bar.start(); if (number) seen(now.sheet, how !== 'load'); else if (part) seen(now.tabs, how !== 'load');
     if (number && how === 'press') $('#sklt').focus({ preventScroll: true }); if (number && how !== 'press' && how !== 'load') tell(`Lesson ${n}: ${data.lessons[n - 1].title}`);
   }
-  function clear() { if (!now) return; const { id } = now, from = $('.sk-lie', box).getBoundingClientRect(), hung = $(`#${id} .sk-art`); leave(); now = null; wall.lift(null); box.replaceChildren(...empty); glide(hung, from, after(hung, $('#wall'), 64), [-9, 0]); seen($('#wall'), true); $(`#${id} a`).focus({ preventScroll: true }); }
+  function clear() { if (!now) return; const { id } = now, from = $('.sk-lie', box).getBoundingClientRect(), hung = $(`#${id} .sk-art`); leave(); now = null; wall.lift(null); root.classList.remove('soon'); box.replaceChildren(...empty); glide(hung, from, after(hung, $('#wall'), 64), [-9, 0]); seen($('#wall'), true); $(`#${id} a`).focus({ preventScroll: true }); }
   P.onChange(state); return { wait, open, fail, clear, get id() { return now?.id; } };
 }

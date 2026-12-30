@@ -1,0 +1,928 @@
+{
+ "id": "accounts",
+ "name": "Accounts and office assistant",
+ "group": "Computers and office",
+ "line": "You write down every payment, check bills, keep the papers in order and make the numbers of the month correct.",
+ "why": "The USA expects 6 % fewer bookkeeping clerks by 2035, because software does the typing, but still about 144,100 openings every year to replace people who leave [1]. For accountants and auditors it expects 5 % more jobs [2]. A study for the United Arab Emirates says that finance could need more than 40,000 extra workers by 2030 [3].",
+ "countries": [
+  "United Arab Emirates",
+  "Canada",
+  "Australia",
+  "Singapore",
+  "United Kingdom"
+ ],
+ "start": "You can begin after school with a course in bookkeeping, good spreadsheet skills and careful work. For the job of an accountant most employers ask for a degree in commerce or a professional exam. So learn to check, to explain and to use the software, not only to type. The tax rules of each country are different, and you learn them again when you move. Saudi Arabia keeps a growing part of these jobs for its own citizens, so ask the employer first. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "US Bureau of Labor Statistics: bookkeeping clerks, 2025 to 2035",
+   "https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm"
+  ],
+  [
+   "US Bureau of Labor Statistics: accountants and auditors, 2025 to 2035",
+   "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm"
+  ],
+  [
+   "Gulf News: study on workers in the United Arab Emirates to 2030",
+   "https://gulfnews.com/business/uae-needs-1-million-more-workers-by-2030-here-are-the-top-sectors-driving-the-hiring-surge-1.500382341"
+  ],
+  [
+   "Gulf News: accounting jobs for Saudi citizens",
+   "https://gulfnews.com/world/gulf/saudi/saudi-arabia-raises-saudization-rates-across-key-sectors-dentistry-pharmacy-accounting-and-engineering-1.500023438"
+  ],
+  [
+   "NIOS, India: the accounting equation (lesson 1)",
+   "https://www.nios.ac.in/media/documents/SrSec320NEW/320_Accountancy_Eng/320_Accountancy_Eng_Lesson4.pdf"
+  ],
+  [
+   "NCERT, India: rules for debit and credit (lesson 2)",
+   "https://ciet.nic.in/moocspdf/Accountancy01/keac_10303_e-contents.pdf"
+  ],
+  [
+   "CBIC, India: Rule 46, fields of a tax invoice (lesson 5)",
+   "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html"
+  ],
+  [
+   "European Commission: VAT invoices (lesson 5)",
+   "https://taxation-customs.ec.europa.eu/taxation/vat/vat-businesses/invoicing_en"
+  ],
+  [
+   "Interpol: false mails about payments (lessons 5 and 10)",
+   "https://www.interpol.int/en/Crimes/Financial-crime/Business-Email-Compromise-Fraud"
+  ],
+  [
+   "Government of India: GST rates from 22 September 2025 (lesson 6)",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555"
+  ],
+  [
+   "PwC: VAT rates of the countries (lesson 6)",
+   "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates"
+  ],
+  [
+   "GST portal, India: statement GSTR-2B (lesson 6)",
+   "https://tutorial.gst.gov.in/downloads/news/updated%20advisory_gstr_2b_12_10_2021.pdf"
+  ],
+  [
+   "GST portal, India: report of sales, GSTR-1 (lesson 6)",
+   "https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm"
+  ],
+  [
+   "GST portal, India: monthly tax, GSTR-3B (lesson 6)",
+   "https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm"
+  ],
+  [
+   "Nishith Desai Associates: provident fund and the wage limit of 2026 (lesson 9)",
+   "https://www.nishithdesai.com/research-and-articles/hotline/hr-law-hotline/raising-the-epfo-bar-central-government-increases-the-wage-ceiling-to-inr-25000-15634"
+  ],
+  [
+   "Tally: rates of the state insurance ESI in 2026 (lesson 9)",
+   "https://tallysolutions.com/business-guides/esi-contribution-rate-2026-current-percentage-for-employer-employee/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Every number has a paper",
+   "goal": "After this lesson you can say why a firm keeps books, and sort its papers by kind.",
+   "minutes": 8,
+   "text": [
+    "Accounts answer three questions. What do we own? What do we owe? Did we earn money or lose it? The owner, the bank and the tax office all want to know.",
+    "Every number starts with a paper or a file: an invoice, a receipt, a bank statement, a salary slip. We call it a voucher. No paper, no entry. This is the first rule of the trade.",
+    "One equation stands behind everything. What the firm owns is equal to what it owes plus the money of the owner. In the language of the trade: assets are equal to liabilities plus capital.",
+    "Here is an example. The owner puts 100,000 rupees into a new shop. Then the shop borrows 50,000 from the bank. Now it owns 150,000. It owes 50,000, and the capital is 100,000. Both sides are equal, always.",
+    "Keep the money of the firm and the private money of the owner apart. Vegetables for the family are not a cost of the firm."
+   ],
+   "steps": [
+    "Collect all papers of one week in one box.",
+    "Sort them by kind: sales, purchases, cash, bank, salary.",
+    "Sort each pile by date.",
+    "Give every paper a number and write it in the top right corner.",
+    "A paper is missing? Ask for a copy today, not at the end of the year.",
+    "File them or scan them. The same number stands on the paper and in the books."
+   ],
+   "safety": "Numbers are private. Do not tell anybody salaries, prices or bank details, and never send files of the firm to your own mail.",
+   "words": [
+    [
+     "Asset",
+     "Jo company ke paas hai"
+    ],
+    [
+     "Liability",
+     "Jo company ko chukana hai"
+    ],
+    [
+     "Capital",
+     "Maalik ka lagaya hua paisa"
+    ],
+    [
+     "Voucher",
+     "Hisaab ka kaagaz, saboot"
+    ],
+    [
+     "Expense",
+     "Kharcha"
+    ],
+    [
+     "Income",
+     "Aamdani"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A firm owns 200,000 and owes 80,000. How much is the capital?",
+     "a": [
+      "120,000",
+      "280,000",
+      "80,000"
+     ],
+     "why": "What it owns minus what it owes is the money of the owner. 200,000 minus 80,000 is 120,000."
+    },
+    {
+     "q": "What does the rule mean: no paper, no entry?",
+     "a": [
+      "Every entry needs a document",
+      "Entries are written only by hand",
+      "Small amounts need no document"
+     ],
+     "why": "With a document everybody can check later what happened. This is true for small amounts too."
+    },
+    {
+     "q": "The owner takes 5,000 from the cash box for a family dinner. What is it?",
+     "a": [
+      "Private money, no cost of the firm",
+      "A normal cost for food and drink",
+      "A discount for a good customer"
+     ],
+     "why": "It makes the capital of the owner smaller. It does not belong to the costs of the shop."
+    }
+   ],
+   "try": "Make the equation for your own life. Write on one side what you own. Write on the other side what you owe. What is left is your capital.",
+   "drawing": {
+    "alt": "The equation of the shop. On one side stands what it owns, 150,000. On the other side stand its debt of 50,000 and the money of the owner, 100,000. Both sides are equal.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M12 134H308\"/><path class=\"f\" d=\"M160 136L144 164H176Z\"/><rect class=\"f\" x=\"28\" y=\"48\" width=\"112\" height=\"84\"/><text class=\"t\" x=\"84\" y=\"80\" font-size=\"11\" text-anchor=\"middle\">the shop owns</text><text class=\"tb\" x=\"84\" y=\"102\" font-size=\"14\" text-anchor=\"middle\">150,000</text><rect class=\"f\" x=\"180\" y=\"48\" width=\"112\" height=\"55\"/><text class=\"t\" x=\"236\" y=\"71\" font-size=\"11\" text-anchor=\"middle\">money of the owner</text><text class=\"tb\" x=\"236\" y=\"91\" font-size=\"14\" text-anchor=\"middle\">100,000</text><rect class=\"w\" x=\"180\" y=\"104\" width=\"112\" height=\"28\"/><text class=\"tb\" x=\"236\" y=\"122\" font-size=\"11\" text-anchor=\"middle\">debt 50,000</text><text class=\"tb\" x=\"84\" y=\"36\" font-size=\"11\" text-anchor=\"middle\">assets</text><text class=\"tb\" x=\"236\" y=\"36\" font-size=\"11\" text-anchor=\"middle\">capital and liabilities</text><text class=\"tb\" x=\"160\" y=\"96\" font-size=\"18\" text-anchor=\"middle\">=</text></svg>"
+   }
+  },
+  {
+   "title": "Debit and credit without fear",
+   "goal": "After this lesson you can write simple entries and say why each side is debit or credit.",
+   "minutes": 10,
+   "text": [
+    "Every event in business touches at least two accounts. One gets a debit, the left side. One gets a credit, the right side. The two amounts are always equal. Debit and credit are not good and bad. They are only left and right.",
+    "Learn one rule by heart. Assets and expenses grow on the left, on debit. Debts, capital and income grow on the right, on credit.",
+    "Now we open a small bag shop. The owner puts in 100,000 in cash: debit cash, credit capital. The shop buys bags for 40,000 in cash: debit purchases, credit cash. It sells bags for 50,000 in cash: debit cash, credit sales. It sells bags for 15,000, and the customer pays later: debit customer, credit sales. It pays 10,000 rent in cash: debit rent, credit cash.",
+    "Look at cash. It is an asset, so it grows on the left and shrinks on the right. 150,000 came in and 50,000 went out. So 100,000 are in the box."
+   ],
+   "steps": [
+    "Read the paper. What has happened?",
+    "Name the two accounts, for example cash and rent.",
+    "What kind are they? Cash is an asset, rent is an expense.",
+    "Do they grow or shrink? Rent grows, cash shrinks.",
+    "Use the rule. Debit rent 10,000, credit cash 10,000.",
+    "Check that both sides are equal. Add the date, the number of the paper and a short text."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Debit",
+     "Khaate ki baayin taraf, naam"
+    ],
+    [
+     "Credit",
+     "Khaate ki daayin taraf, jama"
+    ],
+    [
+     "Entry",
+     "Hisaab mein likhi hui ek baat"
+    ],
+    [
+     "Account",
+     "Khaata"
+    ],
+    [
+     "Customer",
+     "Graahak"
+    ],
+    [
+     "Purchase",
+     "Khareed"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The shop pays 3,000 for electricity in cash. What is the entry?",
+     "a": [
+      "Debit electricity, credit cash",
+      "Debit cash, credit electricity",
+      "Debit sales, credit electricity"
+     ],
+     "why": "The expense grows on the left. Cash shrinks, so it stands on the right."
+    },
+    {
+     "q": "The customer pays his old bill of 15,000 in cash. What is the entry?",
+     "a": [
+      "Debit cash, credit customer",
+      "Debit customer, credit cash",
+      "Debit cash, credit sales"
+     ],
+     "why": "Cash grows. The debt of the customer goes away. The sale was already written on the day of the sale."
+    },
+    {
+     "q": "On which side does income grow?",
+     "a": [
+      "On credit, the right side",
+      "On debit, the left side",
+      "Always on both sides"
+     ],
+     "why": "Debts, capital and income grow on the right."
+    }
+   ],
+   "try": "Take your last five payments. Write each one as an entry with two accounts, for example food and cash. Which one grows, and which one shrinks?",
+   "drawing": {
+    "alt": "The account for cash of the bag shop. Money that comes in stands on the left, money that goes out stands on the right. 100,000 are left. Below is the rule for the two sides.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"160\" y=\"18\" font-size=\"13\" text-anchor=\"middle\">Cash</text><path class=\"l\" d=\"M24 40H296M160 26V104\"/><text class=\"t\" x=\"92\" y=\"35\" font-size=\"11\" text-anchor=\"middle\">debit, left</text><text class=\"t\" x=\"228\" y=\"35\" font-size=\"11\" text-anchor=\"middle\">credit, right</text><text class=\"t\" x=\"32\" y=\"58\" font-size=\"11\">owner<tspan x=\"150\" text-anchor=\"end\">100,000</tspan></text><text class=\"t\" x=\"32\" y=\"76\" font-size=\"11\">bags sold<tspan x=\"150\" text-anchor=\"end\">50,000</tspan></text><text class=\"t\" x=\"170\" y=\"58\" font-size=\"11\">bags bought<tspan x=\"288\" text-anchor=\"end\">40,000</tspan></text><text class=\"t\" x=\"170\" y=\"76\" font-size=\"11\">rent<tspan x=\"288\" text-anchor=\"end\">10,000</tspan></text><path class=\"l2\" d=\"M24 84H296\"/><text class=\"tb\" x=\"32\" y=\"99\" font-size=\"11\">in<tspan x=\"150\" text-anchor=\"end\">150,000</tspan></text><text class=\"tb\" x=\"170\" y=\"99\" font-size=\"11\">out<tspan x=\"288\" text-anchor=\"end\">50,000</tspan></text><rect class=\"f\" x=\"12\" y=\"116\" width=\"142\" height=\"54\"/><text class=\"tb\" x=\"83\" y=\"133\" font-size=\"11\" text-anchor=\"middle\">grow on the left</text><text class=\"t\" x=\"83\" y=\"148\" font-size=\"11\" text-anchor=\"middle\">assets</text><text class=\"t\" x=\"83\" y=\"162\" font-size=\"11\" text-anchor=\"middle\">expenses</text><rect class=\"f\" x=\"166\" y=\"116\" width=\"142\" height=\"54\"/><text class=\"tb\" x=\"237\" y=\"133\" font-size=\"11\" text-anchor=\"middle\">grow on the right</text><text class=\"t\" x=\"237\" y=\"148\" font-size=\"11\" text-anchor=\"middle\">debts, capital</text><text class=\"t\" x=\"237\" y=\"162\" font-size=\"11\" text-anchor=\"middle\">income</text></svg>"
+   }
+  },
+  {
+   "title": "From the journal to the trial balance",
+   "goal": "After this lesson you can bring entries into accounts and check them with a trial balance.",
+   "minutes": 10,
+   "text": [
+    "First you write all entries by date. This book is the journal. Then you carry every amount to its own account. All accounts together are the ledger. The software does this in one second, but you must understand it to find mistakes.",
+    "Our bag shop goes on. It buys a computer for 30,000 in cash. It buys more bags for 20,000 and will pay later. Then it pays 12,000 of this debt in cash.",
+    "Now add up each account. Into the cash box came 150,000, and 92,000 went out. So 58,000 are left. The shop still owes the supplier 8,000.",
+    "At the end of the month you write all accounts in one list, debit on the left and credit on the right. This is the trial balance. In our shop both sides are 173,000. When they are equal, the adding is right. But it does not show everything. Rent that somebody wrote as purchases stays hidden."
+   ],
+   "steps": [
+    "The two sides are not equal? Add both columns again.",
+    "Calculate the difference, for example 900.",
+    "Can you divide it by 9? Then two digits may have changed places: 5,400 instead of 4,500.",
+    "Divide it by 2. An amount of 450 may stand on the wrong side.",
+    "Look for an entry of exactly 900 that somebody forgot.",
+    "Correct the mistake with a new entry. Never delete the old one."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Journal",
+     "Roznaamcha, roz ka hisaab"
+    ],
+    [
+     "Ledger",
+     "Khaata bahi, sab khaate"
+    ],
+    [
+     "Balance",
+     "Baaki"
+    ],
+    [
+     "Trial balance",
+     "Sab khaaton ka milaan"
+    ],
+    [
+     "Supplier",
+     "Maal dene wala"
+    ],
+    [
+     "To post",
+     "Khaate mein chadhana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The two sides differ by 270. What do you look for first?",
+     "a": [
+      "Two digits that changed places",
+      "A wrong date on the statement",
+      "A customer who has not paid"
+     ],
+     "why": "270 can be divided by 9. Somebody may have written 630 instead of 360."
+    },
+    {
+     "q": "Both sides are equal. Is everything right now?",
+     "a": [
+      "Not always, an account may be wrong",
+      "Yes, equal sides prove every entry",
+      "No, the two sides must be different"
+     ],
+     "why": "Rent that stands under purchases does not change the sum. So look at the single accounts too."
+    },
+    {
+     "q": "80,000 came into the cash box and 52,000 went out. What is left?",
+     "a": [
+      "28,000",
+      "132,000",
+      "38,000"
+     ],
+     "why": "80,000 minus 52,000 is 28,000. Count the real money in the box and compare."
+    }
+   ],
+   "try": "Keep a cash book for one week. Write what comes in and what goes out. On the last evening count your purse. Does it fit?",
+   "drawing": {
+    "alt": "The trial balance of the bag shop. All accounts stand in one list. Debit and credit are both 173,000.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"34\" y=\"18\" font-size=\"11\">account<tspan x=\"200\" text-anchor=\"end\">debit</tspan><tspan x=\"284\" text-anchor=\"end\">credit</tspan></text><path class=\"l\" d=\"M24 24H296\"/><text class=\"t\" x=\"34\" y=\"39\" font-size=\"11\">Cash<tspan x=\"200\" text-anchor=\"end\">58,000</tspan></text><text class=\"t\" x=\"34\" y=\"54\" font-size=\"11\">Customer<tspan x=\"200\" text-anchor=\"end\">15,000</tspan></text><text class=\"t\" x=\"34\" y=\"69\" font-size=\"11\">Purchases<tspan x=\"200\" text-anchor=\"end\">60,000</tspan></text><text class=\"t\" x=\"34\" y=\"84\" font-size=\"11\">Rent<tspan x=\"200\" text-anchor=\"end\">10,000</tspan></text><text class=\"t\" x=\"34\" y=\"99\" font-size=\"11\">Computer<tspan x=\"200\" text-anchor=\"end\">30,000</tspan></text><text class=\"t\" x=\"34\" y=\"114\" font-size=\"11\">Capital<tspan x=\"284\" text-anchor=\"end\">100,000</tspan></text><text class=\"t\" x=\"34\" y=\"129\" font-size=\"11\">Sales<tspan x=\"284\" text-anchor=\"end\">65,000</tspan></text><text class=\"t\" x=\"34\" y=\"144\" font-size=\"11\">Supplier<tspan x=\"284\" text-anchor=\"end\">8,000</tspan></text><path class=\"l\" d=\"M124 10V170M210 10V170M24 150H296\"/><text class=\"tb\" x=\"34\" y=\"165\" font-size=\"11\">total<tspan x=\"200\" text-anchor=\"end\">173,000</tspan><tspan x=\"284\" text-anchor=\"end\">173,000</tspan></text><path class=\"l2\" d=\"M130 170H204M216 170H288\"/></svg>"
+   }
+  },
+  {
+   "title": "Profit and balance sheet",
+   "goal": "After this lesson you can read the profit and the balance sheet of a small shop.",
+   "minutes": 10,
+   "text": [
+    "The profit and loss account tells the story of a time, for example one month. The balance sheet is a photo of one day.",
+    "This is our bag shop after one month. It sold bags for 65,000. It bought bags for 60,000, but bags for 18,000 are still on the shelf. So the sold bags cost 42,000, and the gross profit is 23,000. Now take away the rent of 10,000. The computer cost 30,000 and works for five years, so one month costs 500. This is called depreciation. The net profit is 12,500.",
+    "Now the photo. On one side stands what the shop owns: the computer, the bags, the debt of the customer and the cash. Together this is 120,500. On the other side stand 8,000 for the supplier and 112,500 for the owner, his capital and the profit. Both sides are equal again.",
+    "Look closely. The shop made a profit, but the cash went down from 100,000 to 58,000. Profit and cash are two different things."
+   ],
+   "steps": [
+    "Read the date and the currency. Are the numbers in thousands?",
+    "Check that both sides are equal.",
+    "How much money is in cash and in the bank?",
+    "Compare what customers owe with what the firm owes.",
+    "Compare with last year. What changed the most? Ask why.",
+    "Look at the profit and at the cash together."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Gross profit",
+     "Bikri minus maal ki keemat"
+    ],
+    [
+     "Net profit",
+     "Sab kharche ke baad ka munaafa"
+    ],
+    [
+     "Depreciation",
+     "Cheez ki ghatti hui keemat"
+    ],
+    [
+     "Stock",
+     "Bacha hua maal"
+    ],
+    [
+     "Balance sheet",
+     "Ek din ki tasveer: kya hai, kya dena hai"
+    ],
+    [
+     "Loss",
+     "Ghaata"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Sales are 90,000. The sold goods cost 55,000, and the other costs are 20,000. What is the net profit?",
+     "a": [
+      "15,000",
+      "35,000",
+      "70,000"
+     ],
+     "why": "90,000 minus 55,000 is 35,000. Minus 20,000 is 15,000."
+    },
+    {
+     "q": "A machine costs 120,000 and works for ten years. How much is the depreciation in one year?",
+     "a": [
+      "12,000",
+      "120,000",
+      "1,200"
+     ],
+     "why": "120,000 divided by 10 years is 12,000."
+    },
+    {
+     "q": "What does the balance sheet show?",
+     "a": [
+      "What the firm owns and owes on one day",
+      "How much the firm sold in one year",
+      "How many hours each person worked"
+     ],
+     "why": "It is a photo of one day. The profit and loss account is the film."
+    }
+   ],
+   "try": "Guess the sales and the costs of a tea stall near you for one day: milk, tea, sugar, gas, cups, rent. How much could be left in the evening?",
+   "drawing": {
+    "alt": "The balance sheet of the bag shop on the last day of the month. Left what it owns, right where the money comes from. Both columns are 120,500.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"66\" y=\"17\" font-size=\"11\" text-anchor=\"middle\">it owns 120,500</text><text class=\"tb\" x=\"214\" y=\"17\" font-size=\"11\" text-anchor=\"middle\">it comes from</text><rect class=\"f\" x=\"12\" y=\"26\" width=\"108\" height=\"66.4\"/><text class=\"t\" x=\"66\" y=\"63.2\" font-size=\"11\" text-anchor=\"middle\">cash 58,000</text><rect class=\"f\" x=\"12\" y=\"92.4\" width=\"108\" height=\"17.2\"/><text class=\"t\" x=\"66\" y=\"105\" font-size=\"11\" text-anchor=\"middle\">customer 15,000</text><rect class=\"f\" x=\"12\" y=\"109.6\" width=\"108\" height=\"20.6\"/><text class=\"t\" x=\"66\" y=\"123.9\" font-size=\"11\" text-anchor=\"middle\">bags 18,000</text><rect class=\"f\" x=\"12\" y=\"130.2\" width=\"108\" height=\"33.8\"/><text class=\"t\" x=\"66\" y=\"151.1\" font-size=\"11\" text-anchor=\"middle\">computer 29,500</text><rect class=\"f\" x=\"160\" y=\"26\" width=\"62\" height=\"114.5\"/><text class=\"t\" x=\"191\" y=\"80\" font-size=\"11\" text-anchor=\"middle\">capital</text><text class=\"t\" x=\"191\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">100,000</text><rect class=\"a\" x=\"160\" y=\"140.5\" width=\"62\" height=\"14.3\"/><text class=\"t\" x=\"228\" y=\"151.7\" font-size=\"11\">profit 12,500</text><rect class=\"w\" x=\"160\" y=\"154.8\" width=\"62\" height=\"9.2\"/><text class=\"t\" x=\"228\" y=\"163.4\" font-size=\"11\">supplier 8,000</text><text class=\"tb\" x=\"140\" y=\"100\" font-size=\"18\" text-anchor=\"middle\">=</text></svg>"
+   }
+  },
+  {
+   "title": "The invoice: what must be on it",
+   "goal": "After this lesson you can write a correct invoice and check one that comes in.",
+   "minutes": 9,
+   "text": [
+    "An invoice asks for money, and it is a tax paper too. When a line is missing, the customer may not get his tax back, and then he does not want to pay you.",
+    "In India Rule 46 of the GST rules lists the fields. Name, address and GSTIN of the seller. A number that is used only once in the financial year, with at most 16 characters. The date. The buyer, and his GSTIN if he has one. What was sold, with HSN code, quantity and value. The tax rate and the amount of tax. And a signature, by hand or digital.",
+    "In the EU the list is similar. There the VAT number takes the place of the GSTIN.",
+    "When a bill comes in, you compare three papers: the order, the delivery note and the invoice. This is the three-way match. Only when all three agree, the money goes out."
+   ],
+   "steps": [
+    "Is it really for us? Look at the name, the address and the tax number.",
+    "Is it new? Search for the invoice number, so that nobody pays twice.",
+    "Compare order, delivery note and invoice: article, quantity, price.",
+    "Calculate again. 20 bags at 450 are 9,000. The tax of 18 percent is 1,620. Together this is 10,620.",
+    "Look at the bank account. Is it the same as last time?",
+    "Write the date on it, sign, and give it to the person who approves payments."
+   ],
+   "safety": "New bank details in a mail are a common fraud. The police organisation Interpol gives this advice: call the supplier on a number that you already know. Never answer the mail itself.",
+   "words": [
+    [
+     "Invoice",
+     "Bill, beejak"
+    ],
+    [
+     "Due date",
+     "Paisa dene ki aakhri tareekh"
+    ],
+    [
+     "Quantity",
+     "Maatra"
+    ],
+    [
+     "Tax number",
+     "Tax ka number, jaise GSTIN"
+    ],
+    [
+     "Approval",
+     "Manzoori"
+    ],
+    [
+     "Three-way match",
+     "Teen kaagazon ka milaan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is true for the number of an Indian invoice?",
+     "a": [
+      "Used once in the year, at most 16 characters",
+      "The same number for every order of a customer",
+      "Always exactly 20 characters, without letters"
+     ],
+     "why": "Rule 46 says so. The numbers follow each other, so a missing one is easy to see."
+    },
+    {
+     "q": "12 chairs cost 2,500 each, plus 18 percent tax. What is the total?",
+     "a": [
+      "35,400",
+      "30,000",
+      "30,540"
+     ],
+     "why": "12 times 2,500 is 30,000. The tax is 5,400. Together this is 35,400."
+    },
+    {
+     "q": "A mail says: our bank account has changed, please pay today. What do you do?",
+     "a": [
+      "Call the supplier on the known number",
+      "Pay at once, because it is very urgent",
+      "Answer the mail and ask if it is true"
+     ],
+     "why": "The mail may come from a thief. He would also answer your question in the mail."
+    }
+   ],
+   "try": "Find a bill with GST at home. Look for the seller, the GSTIN, the number, the date, the rate and the tax. Is anything missing?",
+   "drawing": {
+    "alt": "What must stand on an invoice: 1 seller with tax number, 2 number and date, 3 buyer, 4 goods with quantity and price, 5 tax rate and tax, 6 total, 7 signature.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"l\" x=\"8\" y=\"6\" width=\"196\" height=\"168\" rx=\"3\"/><text class=\"tb\" x=\"20\" y=\"23\" font-size=\"13\">Invoice</text><path class=\"l2\" d=\"M36 38H88M36 45H72M134 38H190M134 45H170M36 64H88M36 71H76M18 82H194M36 127H194M36 164Q42 150 48 163T62 160T84 163\"/><circle class=\"f\" cx=\"22\" cy=\"41\" r=\"8\"/><circle class=\"f\" cx=\"120\" cy=\"41\" r=\"8\"/><circle class=\"f\" cx=\"22\" cy=\"67\" r=\"8\"/><circle class=\"f\" cx=\"22\" cy=\"97\" r=\"8\"/><circle class=\"f\" cx=\"22\" cy=\"116\" r=\"8\"/><circle class=\"f\" cx=\"22\" cy=\"139\" r=\"8\"/><circle class=\"f\" cx=\"22\" cy=\"159\" r=\"8\"/><text class=\"tb\" x=\"22\" y=\"45\" font-size=\"11\" text-anchor=\"middle\">1<tspan x=\"120\">2</tspan><tspan x=\"22\" y=\"71\">3</tspan><tspan x=\"22\" y=\"101\">4</tspan><tspan x=\"22\" y=\"120\">5</tspan><tspan x=\"22\" y=\"143\">6</tspan><tspan x=\"22\" y=\"163\">7</tspan></text><text class=\"t\" x=\"36\" y=\"101\" font-size=\"11\">20 bags at 450<tspan x=\"194\" text-anchor=\"end\">9,000</tspan></text><text class=\"t\" x=\"36\" y=\"120\" font-size=\"11\">tax 18 percent<tspan x=\"194\" text-anchor=\"end\">1,620</tspan></text><text class=\"tb\" x=\"36\" y=\"143\" font-size=\"11\">total<tspan x=\"194\" text-anchor=\"end\">10,620</tspan></text><text class=\"t\" x=\"214\" y=\"34\" font-size=\"11\">1 seller, GSTIN</text><text class=\"t\" x=\"214\" y=\"54\" font-size=\"11\">2 number, date</text><text class=\"t\" x=\"214\" y=\"74\" font-size=\"11\">3 buyer</text><text class=\"t\" x=\"214\" y=\"94\" font-size=\"11\">4 goods, HSN</text><text class=\"t\" x=\"214\" y=\"114\" font-size=\"11\">5 rate and tax</text><text class=\"t\" x=\"214\" y=\"134\" font-size=\"11\">6 total</text><text class=\"t\" x=\"214\" y=\"154\" font-size=\"11\">7 signature</text></svg>"
+   }
+  },
+  {
+   "title": "GST and VAT: tax on the way",
+   "goal": "After this lesson you can explain input tax and calculate how much tax a firm really pays.",
+   "minutes": 9,
+   "text": [
+    "GST and VAT follow the same idea. Each firm adds tax to its price, and it takes away the tax that it has paid itself. So at the end the last customer carries the tax. In India this deduction is called input tax credit.",
+    "Here is an example with 18 percent. A maker sells a bag to a shop for 1,000 and adds 180 tax. The shop sells it for 1,500 and adds 270 tax. The shop does not pay 270 to the state. It takes away the 180 that it has already paid, and pays 90. The state gets 180 and 90, together 270. The customer pays 1,770.",
+    "Inside one Indian state the tax is split into two equal parts, CGST and SGST. Between two states it is one tax, IGST. Since 22 September 2025 most goods have 5 or 18 percent.",
+    "Other countries have their own rates. Germany takes 19 percent on most things, Singapore 9 percent and the United Arab Emirates 5 percent."
+   ],
+   "steps": [
+    "Add the tax on all sales of the month, for example 54,000.",
+    "Add the tax on all purchases with a correct invoice, for example 36,000.",
+    "Look into the statement GSTR-2B on the GST portal. Have your suppliers reported these invoices?",
+    "Take away. 54,000 minus 36,000 is 18,000. This is what the firm pays.",
+    "Send the reports in time. A firm that files every month normally has the 11th of the next month for its sales and the 20th for the tax.",
+    "Keep the proof of payment with the papers of the month."
+   ],
+   "safety": "This lesson explains the idea. Rates and dates change, so look at the GST portal or ask a tax adviser before you file. Never use a false invoice. This is a crime.",
+   "words": [
+    [
+     "Input tax credit",
+     "Khareed par diye tax ki katauti"
+    ],
+    [
+     "Tax rate",
+     "Tax ki dar"
+    ],
+    [
+     "Taxable value",
+     "Jis rakam par tax lagta hai"
+    ],
+    [
+     "Tax return",
+     "Sarkar ko tax ki report"
+    ],
+    [
+     "Refund",
+     "Paisa wapas milna"
+    ],
+    [
+     "Portal",
+     "Sarkari website"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A shop takes 900 tax on its sales and has paid 600 tax on its purchases. How much does it pay to the state?",
+     "a": [
+      "300",
+      "900",
+      "1,500"
+     ],
+     "why": "900 minus 600 is 300."
+    },
+    {
+     "q": "A shop in Delhi sells goods to a customer in Mumbai. Which tax is on the invoice?",
+     "a": [
+      "IGST",
+      "CGST and SGST",
+      "No GST at all"
+     ],
+     "why": "The goods go from one state to another. Then it is one tax with the name IGST."
+    },
+    {
+     "q": "Who carries the tax at the end?",
+     "a": [
+      "The last customer",
+      "The first maker",
+      "The shop alone"
+     ],
+     "why": "All firms before him take their input tax away. He cannot do this."
+    }
+   ],
+   "try": "Take a bill of 1,180 with 18 percent tax inside. How much is the price without tax? Solution: 1,180 divided by 1.18 is 1,000, so the tax is 180.",
+   "drawing": {
+    "alt": "GST from the maker to the customer at 18 percent. The maker pays 180. The shop pays 270 minus 180, that is 90. Together the state gets 270, and the customer has paid it.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"160\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">price and 18 percent tax</text><rect class=\"f\" x=\"8\" y=\"44\" width=\"66\" height=\"36\"/><text class=\"t\" x=\"41\" y=\"66\" font-size=\"11\" text-anchor=\"middle\">maker</text><rect class=\"f\" x=\"127\" y=\"44\" width=\"66\" height=\"36\"/><text class=\"t\" x=\"160\" y=\"66\" font-size=\"11\" text-anchor=\"middle\">shop</text><rect class=\"f\" x=\"246\" y=\"44\" width=\"66\" height=\"36\"/><text class=\"t\" x=\"279\" y=\"66\" font-size=\"11\" text-anchor=\"middle\">customer</text><line class=\"a\" x1=\"76\" y1=\"72\" x2=\"117.8\" y2=\"72\"/><path class=\"a\" d=\"M125 72L116 67.2L116 76.8Z\"/><line class=\"a\" x1=\"195\" y1=\"72\" x2=\"236.8\" y2=\"72\"/><path class=\"a\" d=\"M244 72L235 67.2L235 76.8Z\"/><text class=\"t\" x=\"100\" y=\"44\" font-size=\"11\" text-anchor=\"middle\">1,000</text><text class=\"tb\" x=\"100\" y=\"58\" font-size=\"11\" text-anchor=\"middle\">+ 180</text><text class=\"t\" x=\"219\" y=\"44\" font-size=\"11\" text-anchor=\"middle\">1,500</text><text class=\"tb\" x=\"219\" y=\"58\" font-size=\"11\" text-anchor=\"middle\">+ 270</text><line class=\"w\" x1=\"41\" y1=\"82\" x2=\"41\" y2=\"118.8\"/><path class=\"w\" d=\"M41 126L36.2 117L45.8 117Z\"/><line class=\"w\" x1=\"160\" y1=\"82\" x2=\"160\" y2=\"118.8\"/><path class=\"w\" d=\"M160 126L155.2 117L164.8 117Z\"/><text class=\"tb\" x=\"51\" y=\"108\" font-size=\"11\">180</text><text class=\"t\" x=\"170\" y=\"101\" font-size=\"11\">270 − 180</text><text class=\"tb\" x=\"170\" y=\"116\" font-size=\"11\">= 90</text><text class=\"t\" x=\"279\" y=\"98\" font-size=\"11\" text-anchor=\"middle\">pays 1,770</text><rect class=\"f\" x=\"8\" y=\"130\" width=\"304\" height=\"34\"/><text class=\"tb\" x=\"160\" y=\"151\" font-size=\"11\" text-anchor=\"middle\">the state gets 180 + 90 = 270</text></svg>"
+   }
+  },
+  {
+   "title": "Bank reconciliation: why two numbers differ",
+   "goal": "After this lesson you can explain the difference between your bank book and the bank statement, line by line.",
+   "minutes": 9,
+   "text": [
+    "Your book says 48,500. The bank says 52,250. Who is right? Often both. A cheque that you wrote yesterday has not reached the bank. A fee that the bank took today is not in your book.",
+    "So we bring both sides to the same number. Begin with the bank. A deposit of 2,400 is still on its way, so add it. A cheque of 6,000 has not been paid out yet, so take it away. The result is 48,650.",
+    "Now your book. The bank took a fee of 150, so take it away. It paid 300 interest, so add it. The result is 48,650 too. Both sides meet.",
+    "The differences on the side of the bank go away in a few days. The differences on the side of your book need an entry. And when a difference stays without a reason, it is a warning. Look for a wrong number, a double payment or a payment that nobody ordered."
+   ],
+   "steps": [
+    "Take the bank statement and your bank book of the same month.",
+    "Tick every amount that stands in both.",
+    "Write down what stands only in your book: cheques and deposits on their way.",
+    "Write down what stands only in the statement: fees, interest, direct payments.",
+    "Correct both balances. Now they must be equal.",
+    "Write the missing entries, sign the sheet and file it."
+   ],
+   "safety": "The person who pays the bills should not be the only one who checks the bank. Two pairs of eyes protect the firm, and they protect you.",
+   "words": [
+    [
+     "Bank statement",
+     "Bank ka hisaab"
+    ],
+    [
+     "Reconciliation",
+     "Dono hisaab ka milaan"
+    ],
+    [
+     "Cheque",
+     "Cheque"
+    ],
+    [
+     "Deposit",
+     "Jama kiya hua paisa"
+    ],
+    [
+     "Bank charges",
+     "Bank ki fees"
+    ],
+    [
+     "Interest",
+     "Byaaj"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Your cheque of 4,000 is in your book, but not on the statement yet. What do you do?",
+     "a": [
+      "Take it away from the bank balance",
+      "Take it away from your book again",
+      "Add it to the balance of the bank"
+     ],
+     "why": "The bank will still pay it out. In your book it has already gone."
+    },
+    {
+     "q": "The bank took a fee of 200, and it is not in your book. What do you do?",
+     "a": [
+      "Write an entry for the fee",
+      "Wait until the fee goes away",
+      "Change the bank statement"
+     ],
+     "why": "The money has really gone. So your book needs the entry: debit bank charges, credit bank."
+    },
+    {
+     "q": "5,000 stay without a reason. What do you do?",
+     "a": [
+      "Search and report it today",
+      "Write it as other costs",
+      "Round both numbers up"
+     ],
+     "why": "It can be a small mistake or a theft. A hidden difference gets bigger every month."
+    }
+   ],
+   "try": "Compare the messages of your bank for one week with what you remember. Is there an amount that you cannot explain at once?",
+   "drawing": {
+    "alt": "Bank reconciliation. The bank and the book of the firm begin with different numbers. After the corrections both show 48,650.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"82\" y=\"20\" font-size=\"13\" text-anchor=\"middle\">the bank</text><text class=\"tb\" x=\"238\" y=\"20\" font-size=\"13\" text-anchor=\"middle\">your book</text><path class=\"l\" d=\"M12 28H152M168 28H308\"/><text class=\"t\" x=\"16\" y=\"48\" font-size=\"11\">balance<tspan x=\"148\" text-anchor=\"end\">52,250</tspan></text><text class=\"t\" x=\"16\" y=\"70\" font-size=\"11\">deposit<tspan x=\"148\" text-anchor=\"end\">+ 2,400</tspan></text><text class=\"t\" x=\"16\" y=\"92\" font-size=\"11\">cheque<tspan x=\"148\" text-anchor=\"end\">− 6,000</tspan></text><text class=\"t\" x=\"172\" y=\"48\" font-size=\"11\">balance<tspan x=\"304\" text-anchor=\"end\">48,500</tspan></text><text class=\"t\" x=\"172\" y=\"70\" font-size=\"11\">bank fee<tspan x=\"304\" text-anchor=\"end\">− 150</tspan></text><text class=\"t\" x=\"172\" y=\"92\" font-size=\"11\">interest<tspan x=\"304\" text-anchor=\"end\">+ 300</tspan></text><path class=\"l2\" d=\"M12 102H152M168 102H308\"/><rect class=\"f\" x=\"12\" y=\"110\" width=\"140\" height=\"26\"/><rect class=\"f\" x=\"168\" y=\"110\" width=\"140\" height=\"26\"/><text class=\"tb\" x=\"144\" y=\"128\" font-size=\"13\" text-anchor=\"end\">48,650</text><text class=\"tb\" x=\"300\" y=\"128\" font-size=\"13\" text-anchor=\"end\">48,650</text><text class=\"tb\" x=\"160\" y=\"129\" font-size=\"16\" text-anchor=\"middle\">=</text><text class=\"t\" x=\"160\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">both sides meet</text></svg>"
+   }
+  },
+  {
+   "title": "A spreadsheet that works for you",
+   "goal": "After this lesson you can build a small cost list that adds, picks out and warns by itself.",
+   "minutes": 11,
+   "text": [
+    "A spreadsheet is a table that can calculate. Every cell has an address. The cell in column B and row 4 is B4. A formula begins with the equals sign. When you change a number, all results change with it.",
+    "A few formulas do most of the work in an office. SUM adds a column. SUMIF adds only the rows with one word, for example all rent. IF asks a question and gives one of two answers. ROUND rounds a result to two decimals. COUNTIF counts, and VLOOKUP finds a price in another list.",
+    "Two habits save you. First, never type a number into a formula when it can change. Put the tax rate into its own cell and point to it. Second, test every formula with a small example that you can do in your head. A wrong formula looks just as beautiful as a right one.",
+    "You can practise now with the Sheets tool on this website."
+   ],
+   "steps": [
+    "Open Sheets on this website. Write Date, Kind and Amount into the first row, one word in each cell.",
+    "Fill five rows. Rent 10,000, bags 40,000, power 3,000, bags 20,000 and rent 10,000.",
+    "Add everything with this formula in C7: =SUM(C$2:C$6). The result is 83,000.",
+    "Add only the rent with this formula in C8: =SUMIF(B$2:B$6,\"Rent\",C$2:C$6). The result is 20,000.",
+    "Write 18% into E1. Now the tax for row 3 with this formula in D3: =ROUND(C3*$E$1,2). The result is 7,200.",
+    "Let the sheet warn you with this formula in C9: =IF(C7>80000,\"too much\",\"ok\"). The cell shows the words: too much.",
+    "Change one amount and watch how all results change."
+   ],
+   "safety": "Save a copy before you change a file of the firm. A file with salaries needs a password.",
+   "words": [
+    [
+     "Cell",
+     "Table ka ek khaana"
+    ],
+    [
+     "Column",
+     "Khadi line"
+    ],
+    [
+     "Row",
+     "Aadi line"
+    ],
+    [
+     "Formula",
+     "Hisaab ka sutra"
+    ],
+    [
+     "Sheet",
+     "Table ka panna"
+    ],
+    [
+     "Decimal",
+     "Point ke baad ka ank"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The cells C2, C3 and C4 hold 100, 250 and 50. What does SUM give for them?",
+     "a": [
+      "400",
+      "350",
+      "3"
+     ],
+     "why": "100 plus 250 plus 50 is 400. COUNT would give 3."
+    },
+    {
+     "q": "Which formula adds only the rows with the word Rent?",
+     "a": [
+      "SUMIF",
+      "SUM",
+      "IF"
+     ],
+     "why": "SUMIF looks for the word first and adds only these rows."
+    },
+    {
+     "q": "The tax rate changes often. What is the best way?",
+     "a": [
+      "One cell with the rate, used by all",
+      "The new rate typed into each formula",
+      "A new file for every new tax rate"
+     ],
+     "why": "You change one cell, and every formula is right again. With ten formulas you would forget one."
+    }
+   ],
+   "try": "Make a list of your own costs for one week. Add everything with SUM and add only the food with SUMIF. Then check one result in your head.",
+   "drawing": {
+    "alt": "The small cost list in the sheet. The marked cells calculate: the tax in D3, the sum in C7, all rent in C8 and the warning in C9. The tax rate stands alone in E1.",
+    "svg": "<svg viewBox=\"0 -8 320 180\"><path class=\"f\" d=\"M224 48h52v16h-52zM148 112h76v48h-76zM276 16h36v16h-36z\"/><path class=\"l2\" d=\"M8 0V160M28 0V160M88 0V160M148 0V160M224 0V160M276 0V160M312 0V160M8 0H312M8 16H312M8 32H312M8 48H312M8 64H312M8 80H312M8 96H312M8 112H312M8 128H312M8 144H312M8 160H312\"/><text class=\"tb\" x=\"56\" y=\"12\" font-size=\"11\">A<tspan x=\"115\">B</tspan><tspan x=\"183\">C</tspan><tspan x=\"247\">D</tspan><tspan x=\"291\">E</tspan></text><text class=\"t\" x=\"15\" y=\"28\" font-size=\"11\">1<tspan x=\"34\">Date</tspan><tspan x=\"94\">Kind</tspan><tspan x=\"154\">Amount</tspan><tspan x=\"230\">Tax</tspan><tspan x=\"281\">18%</tspan></text><text class=\"t\" x=\"15\" y=\"44\" font-size=\"11\">2<tspan x=\"34\">1 May</tspan><tspan x=\"94\">Rent</tspan><tspan x=\"218\" text-anchor=\"end\">10,000</tspan></text><text class=\"t\" x=\"15\" y=\"60\" font-size=\"11\">3<tspan x=\"34\">2 May</tspan><tspan x=\"94\">Bags</tspan><tspan x=\"218\" text-anchor=\"end\">40,000</tspan><tspan x=\"236\">7,200</tspan></text><text class=\"t\" x=\"15\" y=\"76\" font-size=\"11\">4<tspan x=\"34\">5 May</tspan><tspan x=\"94\">Power</tspan><tspan x=\"218\" text-anchor=\"end\">3,000</tspan></text><text class=\"t\" x=\"15\" y=\"92\" font-size=\"11\">5<tspan x=\"34\">9 May</tspan><tspan x=\"94\">Bags</tspan><tspan x=\"218\" text-anchor=\"end\">20,000</tspan></text><text class=\"t\" x=\"15\" y=\"108\" font-size=\"11\">6<tspan x=\"34\">1 June</tspan><tspan x=\"94\">Rent</tspan><tspan x=\"218\" text-anchor=\"end\">10,000</tspan></text><text class=\"t\" x=\"15\" y=\"124\" font-size=\"11\">7<tspan x=\"94\">sum</tspan><tspan x=\"218\" text-anchor=\"end\">83,000</tspan></text><text class=\"t\" x=\"15\" y=\"140\" font-size=\"11\">8<tspan x=\"94\">rent</tspan><tspan x=\"218\" text-anchor=\"end\">20,000</tspan></text><text class=\"t\" x=\"15\" y=\"156\" font-size=\"11\">9<tspan x=\"94\">check</tspan><tspan x=\"218\" text-anchor=\"end\">too much</tspan></text></svg>"
+   }
+  },
+  {
+   "title": "Wages: from gross to net",
+   "goal": "After this lesson you can read a salary slip and explain why less money arrives than the contract says.",
+   "minutes": 10,
+   "text": [
+    "Gross is what the contract promises. Net is what arrives in the bank. Between them stand the deductions, for example pension, insurance and tax. The employer also pays a part on top, and the worker often does not see it.",
+    "Here is an example from India. Basic pay with dearness allowance is 22,000 rupees, house rent allowance is 5,000 and travel is 1,000. Gross is 28,000. The provident fund takes 12 percent of the 22,000, that is 2,640. If nothing else is due, 25,360 arrive in the bank.",
+    "The employer pays another 2,640 for the fund. So this worker costs the firm 30,640 rupees and some small charges.",
+    "With lower wages the state insurance ESI is added: 0.75 percent from the worker and 3.25 percent from the employer. Rates and limits change, so look at the official page every time. In other countries the names and the rates are different. So ask one question before you sign a contract: what is the net pay?"
+   ],
+   "steps": [
+    "Check the person: name, number, days worked, days without pay.",
+    "Add the gross pay: basic pay, allowances, overtime.",
+    "Calculate the deductions with the rates of today.",
+    "Gross minus deductions is net.",
+    "A second person checks the list before the money goes out.",
+    "Give every worker his own slip, in a closed envelope or by a safe mail.",
+    "Pay the deductions to the offices in time."
+   ],
+   "safety": "Salaries are private. Never leave a salary list on the printer or on the screen. And for your own job abroad: never leave your passport or your bank card with an employer.",
+   "words": [
+    [
+     "Gross pay",
+     "Katauti se pehle ki tankhwah"
+    ],
+    [
+     "Net pay",
+     "Haath mein aane wali tankhwah"
+    ],
+    [
+     "Deduction",
+     "Katauti"
+    ],
+    [
+     "Allowance",
+     "Bhatta"
+    ],
+    [
+     "Overtime",
+     "Tay samay se zyada kaam"
+    ],
+    [
+     "Salary slip",
+     "Tankhwah ki parchi"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Gross is 30,000 and the deductions are 3,400. What is the net pay?",
+     "a": [
+      "26,600",
+      "33,400",
+      "27,600"
+     ],
+     "why": "30,000 minus 3,400 is 26,600."
+    },
+    {
+     "q": "The basic pay is 15,000. The fund takes 12 percent. How much is it?",
+     "a": [
+      "1,800",
+      "180",
+      "1,200"
+     ],
+     "why": "15,000 times 0.12 is 1,800."
+    },
+    {
+     "q": "You have two job offers from other countries. What do you compare?",
+     "a": [
+      "The net pay after rent and deductions",
+      "Only the gross pay in the two contracts",
+      "Only the number of public holidays"
+     ],
+     "why": "A high gross pay can leave less in your hand, when tax, insurance and rent are high."
+    }
+   ],
+   "try": "Take a salary slip from your family, or invent one. Calculate it again, line by line. Can you explain every deduction in one sentence?",
+   "drawing": {
+    "alt": "What the worker costs and what he gets. The firm pays 30,640. 28,000 of it are the gross pay, and 25,360 arrive in the bank. Twice 2,640 go to the provident fund.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"12\" y=\"20\" font-size=\"11\">the firm pays 30,640</text><rect class=\"f\" x=\"12\" y=\"27\" width=\"263.2\" height=\"24\"/><rect class=\"w\" x=\"275.2\" y=\"27\" width=\"24.8\" height=\"24\"/><text class=\"t\" x=\"20\" y=\"43\" font-size=\"11\">gross 28,000</text><text class=\"tb\" x=\"12\" y=\"76\" font-size=\"11\">the worker gets 25,360</text><rect class=\"a\" x=\"12\" y=\"83\" width=\"238.4\" height=\"24\"/><rect class=\"w\" x=\"250.4\" y=\"83\" width=\"24.8\" height=\"24\"/><path class=\"l2\" d=\"M262.8 107V128M287.6 51V128\"/><text class=\"t\" x=\"20\" y=\"99\" font-size=\"11\">net pay</text><text class=\"tb\" x=\"308\" y=\"141\" font-size=\"11\" text-anchor=\"end\">2,640 and 2,640</text><text class=\"t\" x=\"308\" y=\"156\" font-size=\"11\" text-anchor=\"end\">to the provident fund</text></svg>"
+   }
+  },
+  {
+   "title": "Month end and your first day in the office",
+   "goal": "After this lesson you can close a simple month, remind a customer politely and start well in an office.",
+   "minutes": 9,
+   "text": [
+    "At the end of the month the books are closed. All papers are in, the bank is checked, the stock is counted, and the costs that belong to this month are written. Good offices have a list with names and dates for this.",
+    "Look at the open bills of your customers by age: up to 30 days late, up to 60 days, older. The older a bill, the harder it is to get the money. First comes a friendly reminder, then a call, then a letter with a date.",
+    "Write politely and exactly. For example: Our invoice 214 of 3 May was due on 2 June. Could you please check it? If you have already paid, thank you.",
+    "On your first day listen more than you speak. Ask where the papers are, who approves payments and which software is used. Lock your screen when you stand up. Never share your password, not even with a nice colleague."
+   ],
+   "steps": [
+    "List the missing papers and the people who must send them.",
+    "Check the bank and count the cash.",
+    "Write the depreciation, and the costs for which no bill has arrived yet.",
+    "Check the tax and write the due dates into the calendar.",
+    "Print the trial balance and compare it with last month. Explain every big change.",
+    "Send the report, close the month and save a copy."
+   ],
+   "safety": "Nobody may ask for your password. A boss who orders gift cards or a secret payment by mail is probably not your boss. Stop, call back on a known number and ask a second person.",
+   "words": [
+    [
+     "Month end",
+     "Mahine ka hisaab band karna"
+    ],
+    [
+     "Overdue",
+     "Jiski tareekh nikal chuki hai"
+    ],
+    [
+     "Reminder",
+     "Yaad dilane wala khat"
+    ],
+    [
+     "Receivables",
+     "Graahakon se milne wala paisa"
+    ],
+    [
+     "Backup",
+     "Surakshit doosri copy"
+    ],
+    [
+     "Deadline",
+     "Aakhri samay"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "An invoice of 5 April must be paid within 30 days. When is it due?",
+     "a": [
+      "On 5 May",
+      "On 30 April",
+      "On 5 June"
+     ],
+     "why": "April has 30 days, so 30 days after 5 April is 5 May."
+    },
+    {
+     "q": "Many bills are open. Which one do you follow up first?",
+     "a": [
+      "The oldest big one",
+      "The newest small one",
+      "The one of a new customer"
+     ],
+     "why": "Old and big bills are the greatest danger for the cash of the firm."
+    },
+    {
+     "q": "A mail from the boss says: buy gift cards, and tell nobody. What do you do?",
+     "a": [
+      "Call the boss and ask",
+      "Buy them very quickly",
+      "Answer the mail first"
+     ],
+     "why": "Secret and urgent are the two words of a thief. A call on a known number shows the truth."
+    }
+   ],
+   "try": "Write a friendly reminder for an open bill in five lines. Read it aloud. Would you like to get this mail yourself?",
+   "drawing": {
+    "alt": "The way of one open bill. It was written on 3 May and was due on 2 June. After that come a friendly reminder, a call, and a letter with a date.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M12 92H300\"/><path class=\"a\" d=\"M312 92L303 87.2L303 96.8Z\"/><circle class=\"f\" cx=\"34\" cy=\"92\" r=\"6\"/><circle class=\"w\" cx=\"134\" cy=\"92\" r=\"6\"/><circle class=\"a\" cx=\"176\" cy=\"92\" r=\"6\"/><circle class=\"a\" cx=\"226\" cy=\"92\" r=\"6\"/><circle class=\"a\" cx=\"280\" cy=\"92\" r=\"6\"/><path class=\"l2\" d=\"M34 68H134M34 64V72M134 64V72\"/><text class=\"t\" x=\"84\" y=\"61\" font-size=\"11\" text-anchor=\"middle\">30 days</text><text class=\"tb\" x=\"34\" y=\"116\" font-size=\"11\" text-anchor=\"middle\">3 May</text><text class=\"t\" x=\"34\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">bill</text><text class=\"tb\" x=\"134\" y=\"116\" font-size=\"11\" text-anchor=\"middle\">2 June</text><text class=\"t\" x=\"134\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">due</text><path class=\"l2\" d=\"M176 84V56M226 100V126M280 84V56\"/><text class=\"tb\" x=\"176\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">reminder</text><text class=\"tb\" x=\"226\" y=\"140\" font-size=\"11\" text-anchor=\"middle\">call</text><text class=\"tb\" x=\"280\" y=\"36\" font-size=\"11\" text-anchor=\"middle\">letter</text><text class=\"t\" x=\"280\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">with a date</text><text class=\"t\" x=\"160\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">the older the bill, the firmer the tone</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Explain debit and credit to me.",
+   "good": "Left and right, the rule for growing and shrinking, and one example.",
+   "example": "Every entry has two sides that are equal. Assets and expenses grow on the left, on debit. Debts, capital and income grow on the right, on credit. When we pay rent in cash, I debit rent and credit cash."
+  },
+  {
+   "q": "The trial balance does not match. What do you do?",
+   "good": "An order: add again, look at the difference, divide by 9 and by 2, look for a forgotten entry.",
+   "example": "First I add both sides again. Then I look at the difference. If I can divide it by 9, two digits may have changed places. If not, I look for half of the amount on the wrong side, or for a forgotten entry."
+  },
+  {
+   "q": "What do you check on an invoice that comes in?",
+   "good": "Name, number, double payment, the three papers, the sum, the bank account, the approval.",
+   "example": "I check that it is for our company and that we have not paid it before. Then I compare it with the order and the delivery note, and I calculate the tax again. At last I look at the bank account and give it to my boss for approval."
+  },
+  {
+   "q": "What is a bank reconciliation?",
+   "good": "Why the two numbers differ, and that you write the missing entries.",
+   "example": "I compare our bank book with the bank statement. Some cheques are still on their way, and some bank fees are not in our book. I list the differences and write the missing entries, until both sides are equal."
+  },
+  {
+   "q": "Which formulas do you use in a spreadsheet?",
+   "good": "Two or three that you really know, with a small example.",
+   "example": "I use SUM for columns, SUMIF for one kind of cost and VLOOKUP for prices from another list. I put the tax rate into its own cell. And I test each formula with a small number first."
+  },
+  {
+   "q": "A supplier sends new bank details by mail. What do you do?",
+   "good": "No payment, a call on the known number, tell the boss.",
+   "example": "I do not pay and I do not answer the mail. I call the supplier on the number from our old papers. I also tell my boss, because it could be a fraud."
+  },
+  {
+   "q": "You find your own mistake from last month. What do you do?",
+   "good": "Honest and quick: tell it, correct it with a new entry, say how you avoid it.",
+   "example": "I tell my boss on the same day and show him the entry. I correct it with a new entry and write the reason. Then I add this point to my check list, so that it does not happen again."
+  },
+  {
+   "q": "Ten things are urgent at the same time. How do you work?",
+   "good": "Dates and consequences, a short list, and a question to the boss when it does not fit.",
+   "example": "I write a list with the dates. Salaries and tax come first, because people and the law wait for them. If I see that I cannot do everything, I tell my boss in the morning and not in the evening."
+  }
+ ]
+}

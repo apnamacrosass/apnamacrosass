@@ -1,0 +1,955 @@
+{
+ "id": "welder",
+ "name": "Welder",
+ "group": "Build and repair",
+ "line": "A welder joins metal with heat so strongly that the joint can carry a bridge, a ship or a pipeline.",
+ "why": "More than 20 countries of Europe reported a lack of welders to the European Labour Authority in 2025 [1]. The American Welding Society expects that the USA will need 320,500 new welders by 2029 [2]. The number of these jobs in the USA grows slowly, by 2 percent until 2035, but about 40,300 jobs become free every year [3].",
+ "countries": [
+  "Germany",
+  "Italy",
+  "Ireland",
+  "United Kingdom",
+  "Canada",
+  "United States",
+  "Japan",
+  "Saudi Arabia"
+ ],
+ "start": "You learn welding in a workshop, with a trained teacher and a lot of steel. In India the trade course for welders at an ITI is a common way. Then you pass a practical test for one process and one position, for example after ISO 9606 in Europe, AWS in America or CWB in Canada. The certificate covers only what you have shown. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "European Labour Authority: labour shortages 2025, annex by country",
+   "https://www.ela.europa.eu/sites/default/files/2026-06/annex-labour-shortages-report-ela-2025.pdf"
+  ],
+  [
+   "American Welding Society: where are the welders, October 2025",
+   "https://www.aws.org/magazines-and-media/welding-digest/wd-oct-2025-where-are-the-welders/"
+  ],
+  [
+   "Bureau of Labor Statistics, USA: welders",
+   "https://www.bls.gov/ooh/production/welders-cutters-solderers-and-brazers.htm"
+  ],
+  [
+   "Job Bank, Canada: outlook for welders",
+   "https://www.jobbank.gc.ca/marketreport/outlook-occupation/23242/ca"
+  ],
+  [
+   "Asia News Network: Japan plans places for foreign workers",
+   "https://asianews.network/japan-eyes-plan-to-accept-up-to-1-23-million-foreign-workers-by-end-of-fiscal-2028/"
+  ],
+  [
+   "NSDC, India: skill test for Saudi Arabia",
+   "https://nsdcindia.org/products/skill-verification-programme"
+  ],
+  [
+   "OSHA, USA: rule 1926.102, dark glass for welding (lesson 1)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.102"
+  ],
+  [
+   "HSE, Great Britain: smoke from welding (lesson 1)",
+   "https://www.hse.gov.uk/safetybulletins/mild-steel-welding-fume.htm"
+  ],
+  [
+   "OSHA, USA: rule 1910.254, voltage of welding machines (lesson 1)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.254"
+  ],
+  [
+   "OSHA, USA: rule 1910.252, fire and closed drums (lessons 1 and 9)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252"
+  ],
+  [
+   "Wikipedia: list of welding processes with their numbers (lesson 2)",
+   "https://en.wikipedia.org/wiki/List_of_welding_processes"
+  ],
+  [
+   "Wikipedia: stick welding, electrodes and mistakes (lessons 3 and 8)",
+   "https://en.wikipedia.org/wiki/Shielded_metal_arc_welding"
+  ],
+  [
+   "ESAB: data for electrodes of the type E6013 (lesson 3)",
+   "https://esab.com/ca/nam_en/products-solutions/filler-metals-pdf/?filename=mdm-productfamily-10687&siteid=nam_en&countryname=CAN&countrylocale=en-us"
+  ],
+  [
+   "Hobart: catalogue with the current for each electrode (lesson 3)",
+   "https://www.hobartbrothers.com/downloads/hobart_catalog_nAXt.pdf"
+  ],
+  [
+   "TWI, Great Britain: weld symbols (lesson 5)",
+   "https://www.twi-global.com/technical-knowledge/job-knowledge/weld-symbols"
+  ],
+  [
+   "Fronius: poster of the welding positions (lesson 6)",
+   "https://fronius.com/~/downloads/Perfect%20Welding/Posters/PW_POS_welding-positions-poster_EN.pdf"
+  ],
+  [
+   "Weldnote: positions after ISO, ASME and AWS (lesson 6)",
+   "https://weldnote.com/en/2016/06/15/welding-positions-iso-asme-aws.html"
+  ],
+  [
+   "TWI, Great Britain: preparation of butt welds (lesson 7)",
+   "https://www.twi-global.com/technical-knowledge/job-knowledge/design-part-3-092"
+  ],
+  [
+   "eCFR, USA: part 1910, subpart Q, gas bottles (lesson 9)",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Q"
+  ],
+  [
+   "TWI, Great Britain: how to become a certified welder (lesson 10)",
+   "https://www.twi-global.com/technical-knowledge/faqs/how-to-become-a-certified-welder"
+  ],
+  [
+   "TWI, Great Britain: welder test after ISO 9606 (lesson 10)",
+   "https://www.twi-global.com/technical-knowledge/job-knowledge/a-comparison-of-bs-en-287-part-12011-with-bs-en-iso-9606-part-1-130"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Protect eyes, lungs, skin and the room",
+   "goal": "After this lesson you can protect yourself and other people before the first arc.",
+   "minutes": 9,
+   "text": [
+    "The arc sends out a light that can burn the eye even in a short moment. You feel it only hours later, like sand in the eyes. So the helmet goes down first, and then the arc starts. For stick electrodes from 1.6 to 4 mm the American authority OSHA asks for a dark glass with shade 10.",
+    "The smoke is dangerous too. Cancer researchers of the World Health Organization put welding smoke into the highest group: it causes cancer in people. An open door is not enough. The British authority HSE wants the smoke sucked away close to the arc when you weld indoors. Keep your head beside the smoke, never in it.",
+    "Then there is the current. Even without an arc a hand welding machine can have up to 80 V alternating current or 100 V direct current. That can kill a person with wet clothes. Wear dry leather gloves and stand on something dry.",
+    "The last danger is fire. Everything that can burn moves 10.7 m away, or it gets a cover that does not burn."
+   ],
+   "steps": [
+    "Put on leather gloves, a jacket that does not burn, closed leather shoes, and glasses under the helmet.",
+    "Empty your pockets. No lighter, no paper.",
+    "Move everything that burns 10.7 m away. Put a fire extinguisher next to you.",
+    "Put a welding curtain around the place, so that nobody looks into the arc.",
+    "Set the suction close to the arc and switch it on.",
+    "Check cable, holder and clamp for broken insulation.",
+    "Call out loud: Eyes! Wait until everybody looks away. Then close the helmet and start."
+   ],
+   "safety": "Welding is never an experiment for home. At home you read and practise the movements without current. Your first arc starts in a workshop, with a trained teacher beside you. If you have a pacemaker, ask your doctor first.",
+   "words": [
+    [
+     "Arc",
+     "Bijli ki tez chamak jo metal pighlaati hai"
+    ],
+    [
+     "Welding helmet",
+     "Welding ka mukhauta"
+    ],
+    [
+     "Shade number",
+     "Kaala sheesha kitna gehra hai"
+    ],
+    [
+     "Welding smoke",
+     "Welding ka dhuaan"
+    ],
+    [
+     "Suction",
+     "Dhuaan kheenchne wali machine"
+    ],
+    [
+     "Leather gloves",
+     "Chamde ke dastaane"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which dark glass does OSHA ask for with a stick electrode of 3.2 mm?",
+     "a": [
+      "Shade 10",
+      "Shade 3",
+      "Shade 5"
+     ],
+     "why": "Shade 10 is for electrodes from 1.6 to 4 mm. Sunglasses are much too light."
+    },
+    {
+     "q": "Where do you hold your head?",
+     "a": [
+      "Beside the smoke",
+      "Right above the arc",
+      "Inside the smoke"
+     ],
+     "why": "The smoke rises from the arc. Whoever leans over it breathes it in."
+    },
+    {
+     "q": "You weld indoors, and the door is open. Is this enough against the smoke?",
+     "a": [
+      "No, suck the smoke away at the arc",
+      "Yes, fresh air is always enough",
+      "Yes, if the weld is only short"
+     ],
+     "why": "HSE says that general ventilation is not enough. The suction belongs close to the arc."
+    }
+   ],
+   "try": "Put a lamp on the table. It plays the arc. Now set up a piece of cardboard, so that nobody in the room can look into the lamp. How big must it be? This is the job of a welding curtain.",
+   "drawing": {
+    "alt": "The head stays beside the smoke. The suction pulls the smoke away close to the arc, and the dark glass has shade 10.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M54 40Q54 22 74 22Q96 22 98 44L94 66Q86 76 74 76Q60 72 54 40Z\"/><rect class=\"a\" x=\"78\" y=\"40\" width=\"18\" height=\"11\"/><path class=\"l\" d=\"M34 134Q38 92 64 82Q84 84 96 98L126 86\"/><path class=\"f\" d=\"M70 146H306V153H70Z\"/><rect class=\"f\" x=\"130\" y=\"136\" width=\"110\" height=\"10\"/><path class=\"l\" d=\"M146 92L181 132\"/><path class=\"a\" d=\"M128 74L150 96L144 102L122 80Z\"/><circle class=\"w\" cx=\"184\" cy=\"133\" r=\"5\"/><path class=\"d\" d=\"M187 126C190 108 202 92 230 84M191 129C198 114 208 104 232 96M193 132C204 121 214 114 234 108\"/><path class=\"f\" d=\"M234 72L252 83H312V109H252L234 120Z\"/><path class=\"l2\" d=\"M258 96L304 96M299.7 98.5L304 96 299.7 93.5\"/><text class=\"t\" x=\"284\" y=\"77\" text-anchor=\"middle\">suction</text><text class=\"t\" x=\"204\" y=\"74\" text-anchor=\"middle\">smoke</text><text class=\"t\" x=\"104\" y=\"47\">shade 10</text><text class=\"tb\" x=\"82\" y=\"14\" font-size=\"12\" text-anchor=\"middle\">head beside the smoke</text><text class=\"t\" x=\"188\" y=\"171\" text-anchor=\"middle\">10.7 m around: nothing that burns</text></g></svg>"
+   }
+  },
+  {
+   "title": "What happens in the arc",
+   "goal": "After this lesson you can explain the arc and name the common welding processes.",
+   "minutes": 9,
+   "text": [
+    "The welding machine sends a strong current through a small gap of air. The air becomes so hot that it glows, and this is the arc. Steel melts at about 1,500 degrees Celsius. Under the arc the two edges and the new metal melt into one small pool. When the pool gets hard, the two parts are one piece.",
+    "Hot steel does not like air. Air makes the weld brittle and full of holes. So every process needs a shield. A stick electrode has a coating. It burns to gas and leaves a hard cover, the slag. MAG welding, in India often called CO2 welding, uses gas from a bottle, and a thin wire runs out of the gun. TIG welding uses the gas argon and a needle of tungsten that does not melt.",
+    "On paper every process has a number. Stick welding is 111, MAG welding is 135, TIG welding is 141.",
+    "Stick welding works outside, also in the wind. MAG is fast and common in workshops. TIG is slow and clean, for thin metal and pipes."
+   ],
+   "steps": [
+    "Look at the place. Is it outside in the wind, or inside a hall?",
+    "Look at the metal. Is it normal steel, stainless steel or aluminium? How thick is it?",
+    "Read the drawing. Which process number stands there?",
+    "Check the shield: dry electrodes, or the right gas and no wind.",
+    "Fix the clamp on clean metal, close to the weld.",
+    "Weld a test piece of the same metal and look at it with your teacher."
+   ],
+   "safety": "You cannot smell shielding gas, but it pushes away the air that you breathe. In a tank, a pit or a small room you can faint without any warning. Only trained people weld there, with fresh air, a gas meter and a person outside.",
+   "words": [
+    [
+     "Weld pool",
+     "Pighla hua metal"
+    ],
+    [
+     "Electrode",
+     "Welding ki rod"
+    ],
+    [
+     "Coating",
+     "Rod ke upar ki parat"
+    ],
+    [
+     "Slag",
+     "Welding ke upar ki sakht parat"
+    ],
+    [
+     "Shielding gas",
+     "Hawa ko door rakhne wali gas"
+    ],
+    [
+     "Filler metal",
+     "Jodne ke liye milaya gaya metal"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What protects the liquid metal in stick welding?",
+     "a": [
+      "Gas and slag from the coating",
+      "Cold water from a small hose",
+      "The dark glass of the helmet"
+     ],
+     "why": "The coating burns to gas and leaves slag. Both keep the air away."
+    },
+    {
+     "q": "Which process works best outside in the wind?",
+     "a": [
+      "Stick welding",
+      "TIG welding",
+      "MAG welding"
+     ],
+     "why": "Wind blows the gas from a bottle away. The stick makes its shield right at the arc."
+    },
+    {
+     "q": "Which process has the number 135?",
+     "a": [
+      "MAG welding with a wire",
+      "Stick welding by hand",
+      "TIG welding with argon"
+     ],
+     "why": "Stick welding is 111, and TIG welding is 141."
+    }
+   ],
+   "try": "Look for three welds in your street, for example on a gate, a window grille or a bicycle. Draw them. Can you see the ripples? At each ripple the pool stood for a moment and became hard.",
+   "drawing": {
+    "alt": "Cut through a stick weld. The core wire melts in the arc and drips into the liquid pool. The coating makes a gas shield and leaves slag on top of the finished weld.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M14 118H136Q162 144 190 118H306V162H14Z\"/><path class=\"f\" d=\"M14 131V110Q80 102 136 118Q149 131 162.5 131Z\"/><path class=\"w\" d=\"M136 118Q162 144 190 118Q162 111 136 118Z\"/><path class=\"a\" d=\"M14 110V102Q84 94 133 110L136 118Q80 102 14 110Z\"/><g transform=\"rotate(15 168 100)\"><rect class=\"a\" x=\"155\" y=\"8\" width=\"26\" height=\"84\"/><rect class=\"f\" x=\"162\" y=\"8\" width=\"12\" height=\"92\"/></g><path class=\"l2\" d=\"M162 101L153 113M168 102L166 113M175 103L180 113\"/><path class=\"d\" d=\"M146 90Q134 102 129 111M190 100Q200 107 205 115\"/><path class=\"l2\" d=\"M218 27L191 24M218 47L191 54M163 147V134\"/><text class=\"t\" x=\"222\" y=\"31\">core wire</text><text class=\"t\" x=\"222\" y=\"51\">coating</text><text class=\"t\" x=\"212\" y=\"109\">gas shield</text><text class=\"t\" x=\"46\" y=\"91\" text-anchor=\"middle\">slag</text><text class=\"t\" x=\"60\" y=\"124\" text-anchor=\"middle\">weld</text><text class=\"t\" x=\"163\" y=\"156\" text-anchor=\"middle\">liquid pool</text><text class=\"t\" x=\"262\" y=\"144\" text-anchor=\"middle\">base metal</text><path class=\"l2\" d=\"M238 86L300 86M295.7 88.5L300 86 295.7 83.5\"/><text class=\"t\" x=\"268\" y=\"80\" text-anchor=\"middle\">travel</text></g></svg>"
+   }
+  },
+  {
+   "title": "Electrode, current and sound",
+   "goal": "After this lesson you can choose the electrode and a first value for the current.",
+   "minutes": 10,
+   "text": [
+    "The name of an electrode tells you a lot. Take E6013, which many beginners use. The 60 stands for the strength of the weld: 60,000 pounds on every square inch. The 1 means that it works in all positions. The last two digits together stand for the coating and the current. E7018 is stronger, and it must stay dry.",
+    "A usual trade value for the current is 30 to 40 A for each millimetre of thickness. So an electrode of 3.2 mm starts at about 100 to 130 A. The maker prints the exact range on the box, and that range counts.",
+    "Your ears help you. Keep the arc short, about as long as the electrode is thick. Then it sounds like food in a hot pan. With too much current the weld gets flat and wide, and drops fly around. With too little current the electrode sticks, and the weld lies on the metal like a rope.",
+    "Let the electrode lean a little in the direction in which you move. Look at the pool, not at the bright arc."
+   ],
+   "steps": [
+    "Read the box: type, thickness and range of the current.",
+    "Clean the steel until it shines.",
+    "Set the middle of the range.",
+    "Strike the arc like a match, then lift the electrode a little.",
+    "Weld a straight line of 10 cm and count the seconds.",
+    "Let it cool, put on glasses, knock off the slag and brush the weld.",
+    "Compare it with the picture, change the current by 5 to 10 A and weld again."
+   ],
+   "safety": "Weld only in a workshop with a trained teacher. Steel stays hot for a long time without looking hot, so write the word hot on it with chalk. Knock off slag only with glasses, because the pieces fly into the eyes.",
+   "words": [
+    [
+     "Current",
+     "Bijli ka bahaav, ampere mein"
+    ],
+    [
+     "Electrode holder",
+     "Rod pakadne wala handle"
+    ],
+    [
+     "Arc length",
+     "Rod aur metal ke beech ki doori"
+    ],
+    [
+     "To strike the arc",
+     "Arc shuru karna"
+    ],
+    [
+     "Spatter",
+     "Udne wali garam boondein"
+    ],
+    [
+     "Bead",
+     "Welding ki line"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the 1 in E6013 mean?",
+     "a": [
+      "It works in all positions",
+      "It is used only one time",
+      "It is one millimetre thick"
+     ],
+     "why": "A 2 at this place would mean: only for flat and horizontal welds."
+    },
+    {
+     "q": "Which first value fits an electrode E6013 of 3.2 mm?",
+     "a": [
+      "About 110 A",
+      "About 30 A",
+      "About 250 A"
+     ],
+     "why": "30 to 40 A for each millimetre make about 100 to 130 A. Then look at the box."
+    },
+    {
+     "q": "The electrode sticks, and the weld looks like a rope. What is wrong?",
+     "a": [
+      "The current is too low",
+      "The current is too high",
+      "The steel is too clean"
+     ],
+     "why": "There is too little heat to melt the metal below. Go up by 5 to 10 A."
+    }
+   ],
+   "try": "Draw a line of 15 cm on paper. Hold the tip of a pencil 3 mm above it and follow it for one minute without touching the paper. This calm hand is half of welding.",
+   "drawing": {
+    "alt": "Three welds with an electrode E6013 of 3.2 mm, cut across. With 60 A the weld lies on the metal like a rope. With 110 A it is melted in. With 170 A it is flat and wide, and drops fly around.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><text class=\"tb\" x=\"57\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">too little</text><text class=\"t\" x=\"57\" y=\"36\" text-anchor=\"middle\">60 A</text><rect class=\"f\" x=\"13\" y=\"92\" width=\"88\" height=\"28\"/><path class=\"a\" d=\"M45 92C37 84 43 70 57 70C71 70 77 84 69 92Z\"/><text class=\"t\" x=\"57\" y=\"138\" text-anchor=\"middle\">like a rope</text><text class=\"tb\" x=\"160\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">right</text><text class=\"t\" x=\"160\" y=\"36\" text-anchor=\"middle\">110 A</text><rect class=\"f\" x=\"116\" y=\"92\" width=\"88\" height=\"28\"/><path class=\"a\" d=\"M140 92Q160 74 180 92Q160 118 140 92Z\"/><text class=\"t\" x=\"160\" y=\"138\" text-anchor=\"middle\">melted in</text><text class=\"tb\" x=\"263\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">too much</text><text class=\"t\" x=\"263\" y=\"36\" text-anchor=\"middle\">170 A</text><rect class=\"f\" x=\"219\" y=\"92\" width=\"88\" height=\"28\"/><path class=\"a\" d=\"M231 92Q263 85 295 92Q263 126 231 92Z\"/><text class=\"t\" x=\"263\" y=\"138\" text-anchor=\"middle\">flat and wide</text><circle class=\"a\" cx=\"228\" cy=\"82\" r=\"2\"/><circle class=\"a\" cx=\"300\" cy=\"84\" r=\"2\"/><circle class=\"a\" cx=\"291\" cy=\"76\" r=\"2\"/><text class=\"t\" x=\"160\" y=\"167\" text-anchor=\"middle\">E6013, 3.2 mm, cut across the weld</text></g></svg>"
+   }
+  },
+  {
+   "title": "Five joints and two welds",
+   "goal": "After this lesson you can name every joint and say which weld it gets.",
+   "minutes": 8,
+   "text": [
+    "There are only five ways to put two pieces of metal together. In a butt joint they lie in one line. In a lap joint one lies on the other. In a T-joint one stands on the other. In a corner joint they meet like the sides of a box. In an edge joint they lie together like the pages of a book, and you weld along the edge.",
+    "You mostly need two kinds of weld. The fillet weld is a triangle in a corner. You use it for T-joints and lap joints, and the parts need little preparation. The butt weld fills the gap between two pieces. In America it is called a groove weld.",
+    "How do you choose? Think of the force. A fillet weld is cheap and fast, but the force has to go around a corner. A butt weld through the full thickness carries the force in a straight line. That is why pipes have butt welds. Thick plates get a sloping edge for this, the bevel, so that the arc reaches the bottom."
+   ],
+   "steps": [
+    "Cut ten strips of thick cardboard, 10 cm long and 4 cm wide.",
+    "Build the five joints with two strips each.",
+    "Write the English name on each model.",
+    "Draw a red line where the weld would be.",
+    "Pull and bend each joint a little. Where would it break first?",
+    "Keep the models and explain them to a friend in English."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Butt joint",
+     "Do plate ek seedh mein"
+    ],
+    [
+     "Lap joint",
+     "Ek plate doosri ke upar"
+    ],
+    [
+     "Fillet weld",
+     "Kone mein tikoni welding"
+    ],
+    [
+     "Bevel",
+     "Plate ki tirchhi kinaari"
+    ],
+    [
+     "Force",
+     "Taaqat, zor"
+    ],
+    [
+     "Thickness",
+     "Motaai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Two plates lie in one line, end to end. Which joint is this?",
+     "a": [
+      "Butt joint",
+      "Lap joint",
+      "T-joint"
+     ],
+     "why": "Butt means end to end. In a lap joint one plate lies on the other."
+    },
+    {
+     "q": "What does a fillet weld look like when you cut it?",
+     "a": [
+      "Like a triangle",
+      "Like a circle",
+      "Like a square"
+     ],
+     "why": "It fills the corner between two parts, and that makes a triangle."
+    },
+    {
+     "q": "Why does a thick plate get a bevel?",
+     "a": [
+      "So that the arc reaches the bottom",
+      "So that the plate becomes lighter",
+      "So that the slag stays in the weld"
+     ],
+     "why": "Without a bevel only the top would melt, and the weld would be weak."
+    }
+   ],
+   "try": "Walk through your street and find an example for at least three of the five joints. Look at gates, window grilles, bicycles and shelves. Say the English names aloud.",
+   "drawing": {
+    "alt": "The five joints with their welds: butt joint, lap joint, T-joint, corner joint and edge joint.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M15 36H44L52 52H15ZM95 36H66L58 52H95ZM120 46H180V58H120ZM140 34H200V46H140ZM230 50H300V62H230ZM259 14H271V50H259ZM80 96H92V136H80ZM92 136H132V148H92ZM200 98H212V148H200ZM213 98H225V148H213Z\"/><path class=\"a\" d=\"M44 36Q55 29 66 36L58 52H52ZM140 34V46H128ZM180 46H192L180 58ZM259 38V50H247ZM271 38V50H283ZM80 136H92V148Q80 148 80 136ZM200 98Q212.5 83 225 98Z\"/><text class=\"t\" x=\"55\" y=\"79\" text-anchor=\"middle\">butt joint</text><text class=\"t\" x=\"160\" y=\"79\" text-anchor=\"middle\">lap joint</text><text class=\"t\" x=\"265\" y=\"79\" text-anchor=\"middle\">T-joint</text><text class=\"t\" x=\"107\" y=\"167\" text-anchor=\"middle\">corner joint</text><text class=\"t\" x=\"213\" y=\"167\" text-anchor=\"middle\">edge joint</text></g></svg>"
+   }
+  },
+  {
+   "title": "Size and symbols",
+   "goal": "After this lesson you can read the size and the side of a weld on a drawing.",
+   "minutes": 10,
+   "text": [
+    "A fillet weld is a triangle, and there are two ways to measure it. The leg is the side along the metal. Its letter is z. The throat is the height of the triangle, from the corner to the outside. Its letter is a. The throat is always the smaller number, about 0.7 times the leg. So a leg of 7 mm has a throat of about 5 mm.",
+    "If you mix up the two letters, the weld gets about 30 percent too small, and nobody sees it until something breaks. If there is no letter, ask.",
+    "A weld symbol is a line with an arrow. The arrow touches the joint. Many drawings after the standard ISO 2553 have a second line, and it is dashed. A sign on the full line means: weld on the side of the arrow. A sign on the dashed line means: weld on the other side. American drawings have only one line. There a sign below the line belongs to the side of the arrow.",
+    "A circle at the bend means: weld all around."
+   ],
+   "steps": [
+    "Find the arrow. Which joint does it touch?",
+    "Read the letter, a or z, and the number behind it.",
+    "Look for the dashed line. On which line does the sign stand?",
+    "Look for a circle at the bend. It means all around.",
+    "Read the number behind the sign. It is the length of the weld.",
+    "Say the whole symbol aloud to your foreman before you weld.",
+    "After welding measure the throat with a weld gauge."
+   ],
+   "safety": "If a symbol is not clear, do not guess. A weld that is too small can bring down a stair or a crane, even years later. Welds that carry people or loads are made only by tested welders.",
+   "words": [
+    [
+     "Leg",
+     "Trikon ki bhuja"
+    ],
+    [
+     "Throat",
+     "Trikon ki oonchai"
+    ],
+    [
+     "Weld symbol",
+     "Drawing mein welding ka nishaan"
+    ],
+    [
+     "Arrow side",
+     "Teer wali taraf"
+    ],
+    [
+     "All around",
+     "Chaaron taraf"
+    ],
+    [
+     "Weld gauge",
+     "Welding naapne ka auzaar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The drawing asks for a leg of 10 mm. How big is the throat?",
+     "a": [
+      "About 7 mm",
+      "About 10 mm",
+      "About 14 mm"
+     ],
+     "why": "The throat is about 0.7 times the leg. 0.7 times 10 is 7."
+    },
+    {
+     "q": "A drawing after ISO has the sign on the dashed line. Where do you weld?",
+     "a": [
+      "On the side away from the arrow",
+      "On the side where the arrow is",
+      "On both sides at the same time"
+     ],
+     "why": "The full line is the arrow side. The dashed line is the other side."
+    },
+    {
+     "q": "What does a circle at the bend of the symbol mean?",
+     "a": [
+      "Weld all around",
+      "Weld a round pipe",
+      "Weld only a point"
+     ],
+     "why": "The weld goes around the whole part, without a stop at a corner."
+    }
+   ],
+   "try": "Draw a corner with two sides of 7 cm and join their ends. Now measure from the corner straight to the long side. You get about 5 cm. This is the throat.",
+   "drawing": {
+    "alt": "Left: a fillet weld with a leg of 7 mm has a throat of about 5 mm. Right: the symbol a5 and 100 on the full line means a throat of 5 mm and a length of 100 mm on the side of the arrow.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M14 118H138V134H14ZM20 26H44V118H20ZM170 128H270V140H170ZM196 88H208V128H196Z\"/><path class=\"a\" d=\"M44 58V118H104ZM208 112V128H224Z\"/><path class=\"l2\" d=\"M44 118L74 88M44 120V150M104 120V150\"/><text class=\"t\" x=\"80\" y=\"86\">throat a: 5</text><path class=\"l2\" d=\"M44 146L104 146M100.5 148L104 146 100.5 144M47.5 144L44 146 47.5 148\"/><text class=\"t\" x=\"74\" y=\"162\" text-anchor=\"middle\">leg z: 7</text><path class=\"l2\" d=\"M240 58L219 116M218.1 111.1L219 116 222.8 112.8\"/><path class=\"l\" d=\"M240 58H314M268 58V44L282 58Z\"/><path class=\"d\" d=\"M240 65H314\"/><text class=\"t\" x=\"264\" y=\"54\" text-anchor=\"end\">a5</text><text class=\"t\" x=\"287\" y=\"54\">100</text><text class=\"tb\" x=\"277\" y=\"32\" font-size=\"12\" text-anchor=\"middle\">ISO 2553</text><text class=\"t\" x=\"230\" y=\"108\">arrow side</text><text class=\"t\" x=\"224\" y=\"159\" text-anchor=\"middle\">throat 5 mm,</text><text class=\"t\" x=\"224\" y=\"173\" text-anchor=\"middle\">100 mm long</text></g></svg>"
+   }
+  },
+  {
+   "title": "Welding positions",
+   "goal": "After this lesson you know the names of the positions and what is hard about each one.",
+   "minutes": 8,
+   "text": [
+    "Steel does not always lie flat in front of you. This changes everything, because the pool is liquid and wants to fall. So every certificate says in which positions you have been tested.",
+    "The easiest position is flat. Europe calls it PA, America calls it 1G. Next comes a horizontal line on a wall. It is called PC or 2G, and the pool hangs to one side. A vertical line is welded upwards, which is PF, or downwards, which is PG. America calls both 3G. Overhead is PE or 4G, and there the sparks fall on you.",
+    "The letter G stands for groove, so for the butt weld. The letter F stands for fillet. The common fillet weld in a T-joint is PB or 2F. And 6G is a pipe that is fixed at 45 degrees. It is a well-known test for pipe welders.",
+    "For every hard position the trick is the same. Keep the arc short and the pool small. A usual trade value is 10 percent less current than for flat welding."
+   ],
+   "steps": [
+    "Learn the flat position first, until ten lines in a row look the same.",
+    "Then weld fillets in a T-joint, position PB.",
+    "Then weld upwards, with small movements from side to side.",
+    "Then overhead, only with a leather hood, a closed collar and protection for the ears.",
+    "Lean on something, so that your arm is calm. Follow the whole way once without current.",
+    "Weld, cut the piece and look at the inside.",
+    "Write the position on every test piece."
+   ],
+   "safety": "Practise only in a workshop with a trained teacher. Overhead and vertical welding send hot drops down to you and to everybody below. Close the collar, protect your ears and block the area under you.",
+   "words": [
+    [
+     "Flat",
+     "Zameen par leta hua, seedha"
+    ],
+    [
+     "Horizontal",
+     "Deewar par aadi line"
+    ],
+    [
+     "Vertical",
+     "Khadi line"
+    ],
+    [
+     "Overhead",
+     "Sir ke upar"
+    ],
+    [
+     "Groove",
+     "Do plate ke beech ki naali"
+    ],
+    [
+     "Position",
+     "Welding karne ki sthiti"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is position PA?",
+     "a": [
+      "Flat, the easiest position",
+      "Overhead, the pool hangs",
+      "Vertical, from bottom to top"
+     ],
+     "why": "PA is the same as 1G for a butt weld."
+    },
+    {
+     "q": "Which position is 4G?",
+     "a": [
+      "Overhead",
+      "Flat",
+      "Vertical"
+     ],
+     "why": "Europe calls it PE. The sparks fall down on you."
+    },
+    {
+     "q": "What helps in every hard position?",
+     "a": [
+      "A short arc and a small pool",
+      "A long arc and a large pool",
+      "More current and more speed"
+     ],
+     "why": "A small pool gets hard before it can fall."
+    }
+   ],
+   "try": "Draw slow and straight lines with a pen. Begin on the table. Then draw on a paper on the wall, from left to right and from bottom to top. At the end draw one line under the table. Where does your arm shake? Support it and try again.",
+   "drawing": {
+    "alt": "Four positions for a butt weld. PA or 1G is flat, PC or 2G is a horizontal line on a wall, PF or 3G goes up, and PE or 4G is overhead.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M8 78H34L39 92H8ZM72 78H46L41 92H72ZM112 44H126V74L112 83ZM112 87L126 96V126H112ZM172 44H198V124H172ZM202 44H228V124H202ZM248 62H279L274 76H248ZM312 62H281L286 76H312Z\"/><path class=\"a\" d=\"M34 78Q40 73 46 78L41 92H39ZM126 74Q132 85 126 96L112 87V83ZM198 80H202V124H198ZM279 62H281L286 76Q280 82 274 76Z\"/><path class=\"l\" d=\"M54 40L43 72M158 74L133 84M293 122L282 85\"/><path class=\"l2\" d=\"M215 112L215 66M217.5 70.3L215 66 212.5 70.3\"/><text class=\"tb\" x=\"40\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">PA</text><text class=\"t\" x=\"40\" y=\"33\" text-anchor=\"middle\">1G</text><text class=\"t\" x=\"40\" y=\"146\" text-anchor=\"middle\">flat</text><text class=\"tb\" x=\"120\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">PC</text><text class=\"t\" x=\"120\" y=\"33\" text-anchor=\"middle\">2G</text><text class=\"t\" x=\"120\" y=\"146\" text-anchor=\"middle\">horizontal</text><text class=\"tb\" x=\"200\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">PF</text><text class=\"t\" x=\"200\" y=\"33\" text-anchor=\"middle\">3G</text><text class=\"t\" x=\"200\" y=\"146\" text-anchor=\"middle\">going up</text><text class=\"tb\" x=\"280\" y=\"18\" font-size=\"12\" text-anchor=\"middle\">PE</text><text class=\"t\" x=\"280\" y=\"33\" text-anchor=\"middle\">4G</text><text class=\"t\" x=\"280\" y=\"146\" text-anchor=\"middle\">overhead</text><text class=\"t\" x=\"160\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">Blue is the weld, the line is the electrode.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Prepare, tack and keep it straight",
+   "goal": "After this lesson you can explain how two plates are prepared so that they stay straight.",
+   "minutes": 10,
+   "text": [
+    "A good weld is made before the arc starts. Paint, rust, oil and zinc make holes in the weld and poison in the smoke. So clean the steel until it shines, 2 to 3 cm on each side. This is a usual width.",
+    "For a butt weld in thicker plates each edge is cut at 30 degrees, so the V opens to 60 degrees. Between the plates stays a gap of about 2 mm, and at the bottom a straight face of about 1.5 mm. These are usual values. The company has a written instruction for the weld, the WPS, and that one counts.",
+    "Now hold the parts with tacks. These are short welds, usually 1 to 2 cm long. A tack must be as good as the real weld, because it stays inside.",
+    "Steel shrinks when it cools, and it pulls the plates with it. A V-weld lifts them like wings. So you clamp the plates, or you set them a few degrees in the other direction before you begin. How many degrees? Make a test piece and measure."
+   ],
+   "steps": [
+    "Read the WPS: angle, gap, straight face and electrode.",
+    "Cut or grind the edge and check the angle with a gauge.",
+    "Clean the steel on both sides, 2 to 3 cm wide.",
+    "Set the gap with a bent wire of the right thickness.",
+    "Tack both ends, then the middle. Check that everything is flat and straight.",
+    "Clamp the plates, or set them a little in the other direction.",
+    "Weld in short pieces and let the heat spread."
+   ],
+   "safety": "Use a grinder only after training, with guard, face shield, ear protection and both hands. Never grind with the side of a cutting disc. Never weld on zinc or paint without cleaning and suction, because the smoke makes you ill.",
+   "words": [
+    [
+     "Grinder",
+     "Ghisne ki machine"
+    ],
+    [
+     "Gap",
+     "Do plate ke beech ki jagah"
+    ],
+    [
+     "Root",
+     "Welding ka sabse neeche ka hissa"
+    ],
+    [
+     "Tack weld",
+     "Chhota taanka"
+    ],
+    [
+     "To shrink",
+     "Thanda hokar sikudna"
+    ],
+    [
+     "Clamp",
+     "Shikanja"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Each plate is cut at 30 degrees. How wide does the V open?",
+     "a": [
+      "60 degrees",
+      "30 degrees",
+      "90 degrees"
+     ],
+     "why": "Two times 30 is 60."
+    },
+    {
+     "q": "Why do you set the plates a little in the other direction?",
+     "a": [
+      "The weld pulls them straight when it cools",
+      "The electrode is easier to hold like this",
+      "The slag runs out of the weld like this"
+     ],
+     "why": "Steel shrinks when it cools. If you know the direction, you can use it."
+    },
+    {
+     "q": "Paint and rust sit beside the seam. What do you do?",
+     "a": [
+      "Clean off 2 to 3 cm on each side",
+      "Weld over it with more current",
+      "Put a second coat of paint on it"
+     ],
+     "why": "Dirt makes pores in the weld and poison in the smoke."
+    }
+   ],
+   "try": "Lay two strips of cardboard side by side. Join them with sticky tape on the top only, and pull the tape tight while you press it on. The strips lift like wings. A weld that cools does the same.",
+   "drawing": {
+    "alt": "Two plates of 10 mm, prepared for a V-weld: each edge is cut at 30 degrees, the gap is 2 mm, the straight face is 1.5 mm. Below: plates set like a low roof become straight when the weld cools.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M20 44H130.5L155 86.5V94H20ZM300 44H189.5L165 86.5V94H300Z\"/><path class=\"l2\" d=\"M130.5 44L122 29.3M189.5 44L198 29.3M124 32.8A72 72 0 0 1 196 32.8M155 94V112M165 94V112M168 90L204 84\"/><text class=\"tb\" x=\"160\" y=\"42\" font-size=\"12\" text-anchor=\"middle\">60°</text><path class=\"l2\" d=\"M36 44L36 94M34 90.5L36 94 38 90.5M38 47.5L36 44 34 47.5\"/><text class=\"t\" x=\"42\" y=\"73\">10 mm</text><path class=\"l2\" d=\"M136 107L155 107M150.7 109.5L155 107 150.7 104.5\"/><path class=\"l2\" d=\"M184 107L165 107M169.3 104.5L165 107 169.3 109.5\"/><text class=\"t\" x=\"189\" y=\"111\">gap 2 mm</text><text class=\"t\" x=\"208\" y=\"86\">face 1.5 mm</text><path class=\"l\" d=\"M24 156L80 146L136 156M184 151H296\"/><circle class=\"a\" cx=\"80\" cy=\"145\" r=\"3.5\"/><circle class=\"a\" cx=\"240\" cy=\"150\" r=\"3.5\"/><path class=\"l2\" d=\"M146 151L172 151M167.7 153.5L172 151 167.7 148.5\"/><text class=\"t\" x=\"80\" y=\"172\" text-anchor=\"middle\">set like a roof</text><text class=\"t\" x=\"240\" y=\"172\" text-anchor=\"middle\">straight when it is cold</text></g></svg>"
+   }
+  },
+  {
+   "title": "See the mistakes",
+   "goal": "After this lesson you can find common mistakes in a weld and say where they come from.",
+   "minutes": 9,
+   "text": [
+    "The first test costs nothing. You need good light, a clean weld and your eyes. Look along the whole line. Is it even? Do you see holes, notches or cracks?",
+    "Small round holes are called pores. The gas could not get out, because the steel was dirty, the electrode was damp or the wind was too strong. A notch beside the weld is called undercut. Usual reasons are too much current, a long arc or a fast hand. Sometimes the weld only lies on the metal and has not melted into it. This is lack of fusion, and it often comes from too little current. It is dangerous, because the weld can look good from outside.",
+    "A crack is never allowed, because it grows. It can come from steel with a lot of carbon, from parts that cannot move, or from hydrogen out of damp electrodes.",
+    "What the eye cannot see, special tests find, for example coloured liquid, ultrasound or X-rays. Never hide a mistake under paint or under a new weld."
+   ],
+   "steps": [
+    "Let the piece cool slowly, never in water.",
+    "Take off slag and drops and brush the weld.",
+    "Hold a lamp to the side and look from both directions.",
+    "Measure the throat and the depth of every notch.",
+    "Mark each mistake with chalk and write it down.",
+    "Tell the foreman. He decides if the place is ground out and welded again.",
+    "Find the reason before you go on: dirt, damp, wind, current or speed."
+   ],
+   "safety": "X-ray tests are only for licensed people, behind a barrier. If the warning light or the sign is on, stay outside, even if your work waits. Repair a weld only as the WPS or the foreman says.",
+   "words": [
+    [
+     "Pore",
+     "Chhota chhed, hawa ka bulbula"
+    ],
+    [
+     "Undercut",
+     "Welding ke kinaare ka kataav"
+    ],
+    [
+     "Crack",
+     "Daraar"
+    ],
+    [
+     "Lack of fusion",
+     "Metal theek se juda nahi"
+    ],
+    [
+     "Damp",
+     "Seela, thoda geela"
+    ],
+    [
+     "To grind out",
+     "Ghis kar nikaalna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You find many small round holes in a weld. What is a typical reason?",
+     "a": [
+      "Dirty steel or a damp electrode",
+      "A plate that is much too long",
+      "A helmet with the wrong glass"
+     ],
+     "why": "Dirt and damp make gas, and the gas stays in the metal."
+    },
+    {
+     "q": "How long may a crack be at most?",
+     "a": [
+      "No crack is allowed",
+      "Up to 5 mm is fine",
+      "Up to 10 mm is fine"
+     ],
+     "why": "A crack grows under load, so it must come out."
+    },
+    {
+     "q": "What is undercut?",
+     "a": [
+      "A notch in the plate beside the weld",
+      "A weld on the wrong side of the plate",
+      "A gap that you cut before you weld"
+     ],
+     "why": "The arc has melted the edge away, and no metal has filled it."
+    }
+   ],
+   "try": "Take a photo of a weld that you can reach, for example on a gate. Make it big on your phone. Look for holes, notches and drops, and write down what you see.",
+   "drawing": {
+    "alt": "Four mistakes, cut across the weld: pores, undercut, a side that has not melted, and a crack. A crack is never allowed.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><path class=\"f\" d=\"M20 24H62L78 50H20ZM144 24H102L86 50H144ZM176 24H218L234 50H176ZM300 24H258L242 50H300ZM20 104H62L78 130H20ZM144 104H102L86 130H144ZM176 104H218L234 130H176ZM300 104H258L242 130H300Z\"/><path class=\"a\" d=\"M62 24Q82 14 102 24L86 50H78ZM218 24Q238 14 258 24L242 50H234ZM62 104Q82 94 102 104L86 130H78ZM218 104Q238 94 258 104L242 130H234Z\"/><circle class=\"f\" cx=\"75\" cy=\"28\" r=\"2.6\"/><circle class=\"f\" cx=\"88\" cy=\"31\" r=\"2.4\"/><circle class=\"f\" cx=\"80\" cy=\"38\" r=\"2.2\"/><circle class=\"f\" cx=\"84\" cy=\"45\" r=\"1.8\"/><path class=\"w\" d=\"M208 24Q217 35 222 23ZM254 23Q259 35 268 24Z\"/><path class=\"w\" d=\"M57 104L62 104L78 130H73Z\"/><path class=\"l\" d=\"M238 99L234 107L241 113L236 120L239 128\"/><text class=\"t\" x=\"82\" y=\"68\" text-anchor=\"middle\">pores</text><text class=\"t\" x=\"238\" y=\"68\" text-anchor=\"middle\">undercut</text><text class=\"t\" x=\"82\" y=\"148\" text-anchor=\"middle\">side not melted</text><text class=\"t\" x=\"238\" y=\"148\" text-anchor=\"middle\">crack</text><text class=\"t\" x=\"160\" y=\"173\" font-size=\"11\" text-anchor=\"middle\">Find it, mark it, tell it. Never paint over it.</text></g></svg>"
+   }
+  },
+  {
+   "title": "Gas bottles and fire",
+   "goal": "After this lesson you can explain how gas bottles are stored and how a place is made safe for hot work.",
+   "minutes": 9,
+   "text": [
+    "A gas bottle stands upright, held by a chain. When nobody uses it, it wears its cap. If the valve breaks off, the bottle can fly like a rocket. Move it on a trolley and never drag it.",
+    "Oxygen makes everything burn better. Oil or grease on an oxygen valve can catch fire by itself. So no oily gloves and no grease at this valve.",
+    "Acetylene is a gas for cutting and heating. OSHA allows about 1 bar at most, because under more pressure it can explode even without air. In the store oxygen stands at least 6.1 m away from acetylene and other fuel gas, or a wall of 1.5 m stands between them. The wall must hold back a fire for half an hour.",
+    "Welding and cutting outside the workshop is called hot work. It needs a permit. Everything that burns goes 10.7 m away, and somebody watches the place for at least half an hour after the last spark. A small fire can hide and come out later."
+   ],
+   "steps": [
+    "Ask for the permit for hot work and read it.",
+    "Clear or cover everything that burns, 10.7 m around, also behind the wall and below the floor.",
+    "Stand the bottles upright, chain them and check the hoses.",
+    "Look for leaks with soapy water, never with a flame.",
+    "Put the extinguisher within reach and choose the person who watches.",
+    "After work close the bottles and let the pressure out of the hoses.",
+    "Watch the place for at least 30 minutes. Then sign the permit."
+   ],
+   "safety": "Only trained people connect gas bottles and cut with a flame. Never weld or cut a closed drum or an old tank, even if it looks empty. A little petrol or oil becomes gas, and the drum explodes. Specialists clean and test it first.",
+   "words": [
+    [
+     "Gas bottle",
+     "Gas ka cylinder"
+    ],
+    [
+     "Regulator",
+     "Gas ka dabaav kam karne wala"
+    ],
+    [
+     "Hot work permit",
+     "Aag wale kaam ki likhit anumati"
+    ],
+    [
+     "Fire watch",
+     "Aag par nazar rakhne wala"
+    ],
+    [
+     "Fire extinguisher",
+     "Aag bujhaane ka yantra"
+    ],
+    [
+     "Hose",
+     "Gas ka pipe"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How do you look for a leak at a gas hose?",
+     "a": [
+      "With soapy water",
+      "With a small flame",
+      "With a little oil"
+     ],
+     "why": "Bubbles show the leak. A flame could light the gas."
+    },
+    {
+     "q": "How long does somebody watch the place after hot work, at least?",
+     "a": [
+      "30 minutes",
+      "3 minutes",
+      "10 minutes"
+     ],
+     "why": "OSHA asks for at least half an hour. Many companies ask for more."
+    },
+    {
+     "q": "An empty oil drum must be cut open. What do you do?",
+     "a": [
+      "I refuse until specialists have cleaned it",
+      "I open the lid and begin from the top",
+      "I cut quickly, so that it stays cold"
+     ],
+     "why": "The rest of the oil becomes gas, and the drum can explode."
+    }
+   ],
+   "try": "Look at the cooking gas at home. Does the bottle stand upright? Is the hose without cracks? Put soapy water on the connection. If you see bubbles, close the valve and call the gas company.",
+   "drawing": {
+    "alt": "Gas store: oxygen stands at least 6.1 metres away from fuel gas, or a wall of 1.5 metres that holds back fire for 30 minutes stands between them.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><text class=\"tb\" x=\"160\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">In the store: oxygen away from fuel gas</text><path class=\"l\" d=\"M10 140H150M172 140H312\"/><path class=\"f\" d=\"M19 140V92Q19 84 28 84Q37 84 37 92V140ZM183 140V92Q183 84 192 84Q201 84 201 92V140ZM24 76H32V84H24ZM188 76H196V84H188ZM130 76H138V84H130ZM284 76H292V84H284ZM232 74H246V140H232Z\"/><path class=\"a\" d=\"M125 140V92Q125 84 134 84Q143 84 143 92V140ZM279 140V92Q279 84 288 84Q297 84 297 92V140Z\"/><path class=\"l2\" d=\"M14 104H42M120 104H148M178 104H206M274 104H302\"/><path class=\"l2\" d=\"M44 118L118 118M114.5 120L118 118 114.5 116M47.5 116L44 118 47.5 120\"/><text class=\"tb\" x=\"81\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">6.1 m</text><text class=\"tb\" x=\"161\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">or</text><text class=\"t\" x=\"239\" y=\"50\" text-anchor=\"middle\">wall of 1.5 m,</text><text class=\"t\" x=\"239\" y=\"64\" text-anchor=\"middle\">holds fire 30 min</text><text class=\"t\" x=\"30\" y=\"156\" text-anchor=\"middle\">oxygen</text><text class=\"t\" x=\"130\" y=\"156\" text-anchor=\"middle\">fuel gas</text><text class=\"t\" x=\"192\" y=\"156\" text-anchor=\"middle\">oxygen</text><text class=\"t\" x=\"286\" y=\"156\" text-anchor=\"middle\">fuel gas</text><text class=\"t\" x=\"160\" y=\"176\" text-anchor=\"middle\">Upright, on a chain, with the cap on</text></g></svg>"
+   }
+  },
+  {
+   "title": "The welder test and your first job",
+   "goal": "After this lesson you know what a test asks from you and how to read a certificate.",
+   "minutes": 9,
+   "text": [
+    "An employer wants to see your hands, not only your papers. Often you weld a test piece before you get the job. In Europe the test for steel follows the standard ISO 9606. American companies use the rules of AWS or ASME. Saudi Arabia tests welders from India before the visa.",
+    "The certificate says exactly what you have shown. Look at the picture. The number 135 means MAG welding. The letter P means plate, and FW means fillet weld. The plate is 10 mm thick, and PB is the position. With this paper you may not weld overhead.",
+    "After ISO 9606 your company confirms every 6 months that you still do this work. After 3 years you need a new test, or the company shows tested welds every 2 years.",
+    "In the test a calm hand is worth more than speed. First read the WPS. It tells you the process, the electrode, the current and the position. Ask if something is not clear. Make a trial piece, if they let you."
+   ],
+   "steps": [
+    "Pack helmet, gloves, jacket, safety shoes, glasses, hammer, brush and your papers.",
+    "Read the WPS twice and repeat it in your own words.",
+    "Check the machine, plus and minus, the clamp and the electrodes.",
+    "Prepare with care: angle, gap, clean metal, good tacks.",
+    "Weld a trial piece and correct the current.",
+    "Weld the test piece without hurry. Clean it after every layer.",
+    "Look at it yourself and say honestly what is good and what is not."
+   ],
+   "safety": "A test is no reason to forget your protection. If the suction is missing, a cable is broken or gas is leaking, say so before you begin. Weld only what your certificate covers.",
+   "words": [
+    [
+     "WPS",
+     "Welding ka likhit tareeka"
+    ],
+    [
+     "Test piece",
+     "Jaanch ke liye welding ka tukda"
+    ],
+    [
+     "Certificate",
+     "Pramaan patra"
+    ],
+    [
+     "Inspector",
+     "Jaanch karne wala"
+    ],
+    [
+     "Layer",
+     "Parat, ek ke upar ek"
+    ],
+    [
+     "To confirm",
+     "Pakka karna, sign karna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Your certificate says fillet weld on plate, position PB. May you weld overhead with it?",
+     "a": [
+      "No, it covers only what was tested",
+      "Yes, one certificate covers all work",
+      "Yes, if the plate is not too thick"
+     ],
+     "why": "Overhead is another position and needs its own test."
+    },
+    {
+     "q": "How often does the company confirm a certificate after ISO 9606?",
+     "a": [
+      "Every 6 months",
+      "Every 6 weeks",
+      "Every 6 years"
+     ],
+     "why": "Without this signature the certificate is not valid any more."
+    },
+    {
+     "q": "What is a WPS?",
+     "a": [
+      "The written instruction for a weld",
+      "The name of a welding machine",
+      "A mask against welding smoke"
+     ],
+     "why": "It is like a recipe: process, metal, electrode, current and position."
+    }
+   ],
+   "try": "Write a list for the test day: the processes, metals and positions that you have really welded. If you are new, write which one you want to learn first. This list is your answer when an employer asks what you can do.",
+   "drawing": {
+    "alt": "The code of a welder certificate: 135 is MAG welding, P is plate, FW is fillet weld, t10 is 10 mm thick, PB is the position.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><g font-size=\"11\"><text class=\"tb\" x=\"160\" y=\"28\" font-size=\"13\" text-anchor=\"middle\">The code on a certificate</text><path class=\"f\" d=\"M14 48h52v32h-52zM74 48h52v32h-52zM134 48h52v32h-52zM194 48h52v32h-52zM254 48h52v32h-52z\"/><text class=\"tb\" x=\"40\" y=\"69\" font-size=\"13\" text-anchor=\"middle\">135</text><text class=\"t\" x=\"40\" y=\"106\" text-anchor=\"middle\">MAG</text><text class=\"t\" x=\"40\" y=\"120\" text-anchor=\"middle\">welding</text><text class=\"tb\" x=\"100\" y=\"69\" font-size=\"13\" text-anchor=\"middle\">P</text><text class=\"t\" x=\"100\" y=\"106\" text-anchor=\"middle\">plate</text><text class=\"tb\" x=\"160\" y=\"69\" font-size=\"13\" text-anchor=\"middle\">FW</text><text class=\"t\" x=\"160\" y=\"106\" text-anchor=\"middle\">fillet</text><text class=\"t\" x=\"160\" y=\"120\" text-anchor=\"middle\">weld</text><text class=\"tb\" x=\"220\" y=\"69\" font-size=\"13\" text-anchor=\"middle\">t10</text><text class=\"t\" x=\"220\" y=\"106\" text-anchor=\"middle\">10 mm</text><text class=\"t\" x=\"220\" y=\"120\" text-anchor=\"middle\">thick</text><text class=\"tb\" x=\"280\" y=\"69\" font-size=\"13\" text-anchor=\"middle\">PB</text><text class=\"t\" x=\"280\" y=\"106\" text-anchor=\"middle\">position</text><path class=\"l2\" d=\"M40 80V94M100 80V94M160 80V94M220 80V94M280 80V94\"/><text class=\"t\" x=\"160\" y=\"150\" text-anchor=\"middle\">The company confirms it every 6 months.</text><text class=\"t\" x=\"160\" y=\"166\" text-anchor=\"middle\">After 3 years comes a new test.</text></g></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Which processes and positions have you welded?",
+   "good": "Process, metal, thickness, position and the certificate with its date. Honest about what is missing.",
+   "example": "I have welded with stick electrodes for three years, mostly normal steel from 5 to 12 mm, flat and going up. With MAG I have six months of practice on T-joints. Overhead I have only trained, so I would like to make a test piece first."
+  },
+  {
+   "q": "Which current do you set for an electrode of 3.2 mm?",
+   "good": "A first value, the range on the box, a short test weld, and what you change after it.",
+   "example": "For E6013 I start at about 110 A and check the range on the box. Then I make a short test weld. If the electrode sticks, I go up a little. If the weld gets flat and drops fly around, I go down."
+  },
+  {
+   "q": "You find pores in your own weld. What do you do?",
+   "good": "Stop, find the reason, tell the foreman, repair it properly. Never weld over it.",
+   "example": "I stop and look for the reason: dirty steel, a damp electrode, wind or missing gas. I tell the foreman, because other pieces can have the same mistake. If he agrees, I grind the weld out down to clean metal and weld it again."
+  },
+  {
+   "q": "What is the difference between a5 and z7 on a drawing?",
+   "good": "Throat and leg, the factor 0.7, and why a mix-up is dangerous.",
+   "example": "The letter a is the throat, and the letter z is the leg. A leg of 7 mm has a throat of about 5 mm, so these two welds are nearly the same. But a leg of 5 mm in place of a throat of 5 mm makes the weld about 30 percent too small."
+  },
+  {
+   "q": "You see a crack in the weld of a colleague. What do you do?",
+   "good": "Show it, mark the piece, tell the foreman. Nobody hides it, and nobody is laughed at.",
+   "example": "I show it to him, and we tell the foreman together. I mark the piece, so that nobody paints it or sends it away. A crack is never allowed, because it grows under load."
+  },
+  {
+   "q": "What do you check before you weld on a building site?",
+   "good": "Permit, 10.7 m without things that burn, extinguisher, a person who watches for at least half an hour after work.",
+   "example": "I ask for the permit for hot work. I clear everything that burns for about 11 m, also behind the wall, and put the extinguisher beside me. One person watches the place while I weld and for at least half an hour after it."
+  },
+  {
+   "q": "How do you protect your lungs?",
+   "good": "Suction close to the arc, head beside the smoke, clean steel, and a mask if this is not enough.",
+   "example": "I put the suction close to the arc and keep my head beside the smoke. Before I start I clean off paint, oil and zinc, because they make the smoke worse. If there is still smoke, I ask for a mask."
+  },
+  {
+   "q": "Are you ready to weld a test piece today?",
+   "good": "A calm yes, own protection with you, first the WPS, then a trial piece.",
+   "example": "Yes. I have my helmet, gloves and shoes with me. First I would like to read the WPS and make one trial piece, so that I find the right current on your machine. Then I weld the test piece without hurry."
+  }
+ ]
+}

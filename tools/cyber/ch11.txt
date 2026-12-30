@@ -1,0 +1,216 @@
+# Big machines | When a computer opens valves, switches and doors
+## The night without light | Somebody moves the mouse in the control room. But nobody is sitting there. | 5 | Curious
+@ mal attacker 0 1.2 Attackers
+@ office office 2 1.2 Office network
+@ control laptop 3.8 2.6 Control room
+@ sub factory 5.4 1.1 Substations
+@ city hospital 5.4 4 The town
+@ op person 2.2 3.8 Operator
+~ mal-office office-control control-sub sub-city op-control op-sub
+= light | The light is | off
+= hand | The mouse is moved by | strangers
+* Spring 2015. A letter with an attachment reaches an office of a power company in Ukraine. Somebody opens it.
+  > mal office : virus : Please read
+  : light on
+  : hand the operator
+* For half a year nothing happens. The strangers read, learn, and collect the passwords for access from outside.
+  > office mal : password : access from outside
+* 23 December, afternoon. They log in like employees. A second step at the login would have stopped them.
+  > mal office control : password : name and password
+  : hand strangers
+* The operator sees his mouse move by itself. One switch after the other opens.
+  > control sub : code : Switch off
+  ! op = I am not touching it!
+  : light off
+* Around 225,000 customers have no light. The strangers also delete programs, so that nobody can switch on from afar.
+  > mal office control : virus : deletes the programs
+* So people get into cars, drive to the substations and turn the light on by hand. After one to six hours it is back.
+  > op sub : key : by hand
+  > sub city : answer : electricity
+  : light on
+  : hand people on the spot
+T Three power companies were hit within half an hour. It was the first power cut in the world that is publicly known to have been caused by an attack through a network.
+T Two things stand out in the reports. The access from outside had no second step. And the rescue was old and simple: switches that a person can turn by hand. Whoever builds a clever machine should keep a way to run it without cleverness.
+D Every access from outside needs a second step, at work and at home.
+D Practise once a year: how do we go on when the computer is dark?
+D Keep a torch, water and a charged power bank at home.
+W Substation | Bijli baantne wala station
+W Remote access | Bahar se andar ki machine chalana
+Q What would have stopped the login from outside? | A second step | A larger screen | A longer cable | The stolen passwords alone would not have been enough.
+Q How did the light come back so quickly? | People switched by hand | The attackers gave up | A new program was written | The machines could still be used without the computer.
+S Attack on Ukraine's power companies (US cyber agency CISA) | https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01
+S Report on the electricity sector (US government, PDF) | https://www.cisa.gov/sites/default/files/publications/EO13800-electricity-subsector-report.pdf
+## Password: 1111 | A small box controls the water pressure. It hangs on the open internet. | 3 | Beginner
+@ mal attacker 0 1.2 Strangers
+@ net cloud 1.8 2.4 Internet
+@ plc laptop 3.7 2.4 Control box
+@ pump factory 5.4 1.2 Pump
+@ op person 5.2 3.9 Water worker
+~ mal-net net-plc plc-pump op-plc op-pump
+= pump | The pump is run by | nobody
+= open | The box can be reached | by everybody
+* In every water works small computers switch pumps on and off. They were built to work for twenty years.
+  > plc pump : code : a little more pressure
+  : pump the box
+  : open only from inside
+* One day somebody connects the box to the internet, so that it can be looked after from home. Very practical.
+  > op net plc : question : Everything all right?
+  : open by everybody
+* The first password is still there: 1111. It stands in the manual, and the manual is on the internet.
+  ^ plc
+  > mal net plc : password : 1111
+* In November 2023 strangers opened many such boxes. On the screen there was suddenly a political message.
+  + plc virus
+  ! plc = You have been hacked
+  : pump nobody
+* One water works noticed it at once and switched over to working by hand. No danger for the drinking water is known.
+  > op pump : key : by hand
+  : pump a person
+* Afterwards: new password, no direct way from the internet, access only through a locked tunnel.
+  - plc virus
+  + plc shield
+  > mal net plc : password : 1111
+  ! plc = Wrong password.
+  : pump the box
+  : open only through a tunnel
+T According to the authorities at least 75 such devices were taken over, and not only in water works. No clever trick was needed. The boxes stood in the open, with the password of the first day.
+T Such boxes are found by programs that knock at every address of the internet. That takes minutes, not years. So nothing is too small to be found.
+D Change the first password of every device before it goes to the internet.
+D Things that move something real do not belong on the open internet at all.
+D Can your heating, gate or camera be reached from outside? Look into the settings today.
+W Controller | Pump ya valve chalane wala chhota computer
+W Default password | Company ka pehla password, jo sab jaante hain
+Q Why was this attack so easy? | The first password was never changed | The pump was old | It was night | Everybody can read it in the manual.
+Q What helped the water works? | It could go on by hand | It paid a ransom | It had a second internet line | A machine that people can run themselves does not fall with its computer.
+S Attacks on control boxes in water works (US cyber agency CISA, November 2023) | https://www.cisa.gov/news-events/alerts/2023/11/28/exploitation-unitronics-plcs-used-water-and-wastewater-systems
+S Joint advisory AA23-335A | https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a
+## The gate between desk and machine | A letter in the office must never move a robot in the hall. | 4 | Curious
+@ mal attacker 0 1.2 Mallory
+@ office office 1.8 2.4 Office
+@ gate authority 3.4 1.2 Gate
+@ hall factory 5.2 1.4 Factory hall
+@ arm robot 5.2 3.8 Robot arm
+@ asha person 1.8 4.2 Asha
+~ mal-office office-gate gate-hall hall-arm asha-office
+= arm | The robot obeys | Mallory
+= way | From the office to the hall | open
+* At first everything hangs on one network: desks, printers, robots. That is cheap and practical.
+  > office hall arm : packet : Hello, robot
+  : arm the hall
+  : way open
+* Asha opens a false bill. In a second the program is in the office, and nothing stands between office and hall.
+  > mal office : virus : Bill 88
+  > office hall arm : virus : no wall, no door
+  : arm Mallory
+* Whoever wants to stop now must stop everything. A stopped factory costs more than any computer.
+  ! arm = Emergency stop
+  x arm
+* So a wall is built, with one gate. The office may ask how many parts are ready. It may give no orders.
+  - office virus
+  ^ gate
+  > office gate hall : question : How many parts?
+  > hall gate office : answer : 412
+  : arm the hall
+  : way only questions
+* The next false bill comes. The office is ill, but the program stands in front of the gate.
+  > mal office : virus : Bill 89
+  > office gate : virus : Let me in
+  ! gate = Orders? Not from there.
+* For very important places there is even a gate in which light can only go one way: out, never in.
+  > hall gate office : answer : Temperature: fine
+  : way out only
+T A wall inside the network is called segmentation. Ships have been built like that for a long time: many chambers, so that one hole does not sink the ship.
+T It is the same idea at home. Your guests, your television and your camera do not need the same network as the computer with your papers. Most routers offer a guest network. That is a wall for free.
+D Put guests, television and cameras into the guest network of your router.
+D Ask at work: what stops when the office network is ill?
+W Segmentation | Network ko alag-alag kamron mein baantna
+W Data diode | Ek hi disha mein jaane wala raasta
+Q What does the gate let through? | Questions, but no orders | Everything from the office | Only pictures | Reading is harmless, moving a robot is not.
+Q What has a ship to do with it? | One hole must not sink everything | Ships have computers | Water is dangerous | Many chambers limit the damage.
+S Basic goals for security, with separated networks (US cyber agency CISA) | https://www.cisa.gov/cybersecurity-performance-goals-2-0-cpg-2-0
+S Network segmentation (Wikipedia) | https://en.wikipedia.org/wiki/Network_segmentation
+## A hospital must go on | Locks alone are not enough. It needs a plan for the day when they fail. | 4 | Curious
+@ mal attacker 0 1.1 Mallory
+@ net server 2 1.1 Hospital network
+@ data database 4 1.1 Patient files
+@ ward hospital 5.4 2.6 Ward
+@ doc person 3.4 3.9 Doctor
+@ paper book 1.2 3.8 later Paper folder
+~ mal-net net-data data-ward doc-ward doc-paper
+= care | Patients are treated | hardly
+= data | The files are | locked
+* In a hospital everything asks the computer: who are you, what may you take, which blood is yours?
+  > ward data : question : Which medicine?
+  > data ward : answer : 5 mg, morning
+  : care normally
+  : data open
+* One stolen password is enough. In the night the files are locked, and the screens are dark.
+  > mal net data : virus : a stolen password
+  > net data : locked : all files
+  : data locked
+* Without a plan, doctors have to guess. Operations are moved, ambulances drive to other places.
+  > doc ward : question : Which allergy?
+  ! ward = I cannot see it.
+  : care hardly
+* With a plan: in every ward lies a folder, printed fresh each morning. Medicine, allergies, telephone numbers.
+  & paper
+  > paper doc ward : file : Printed this morning
+  : care slowly, but safely
+* The machines at the bed have their own network. They go on, because nothing leads from the office to them.
+  ^ ward
+  + ward shield
+* The files come back from a copy that was not connected. After that the lessons are written down.
+  > net data : file : copy from yesterday
+  : data back
+  : care normally
+T The head of the World Health Organization called such attacks a question of life and death, before the Security Council of the United Nations in November 2024. After an attack in that year nurses in many hospitals had to search through paper to find out which medicine a patient gets.
+T Security has two halves. The first is to keep the thief out. The second is to go on when he is in. The second half is often forgotten, and it can be practised.
+D Carry a card with your allergies, medicines and blood group in your purse. It works without electricity.
+D At work, print the ten most important telephone numbers.
+D Practise the bad day once, in peace.
+W Continuity plan | Computer band ho to bhi kaam chalane ka plan
+W Restore | Copy se sab wapas laana
+Q What is the second half of security? | To go on when the thief is inside | To buy more locks | To switch everything off | No lock holds for ever, so you need a plan for that day.
+Q Why is there a paper folder in the ward? | It works without a computer | It looks nicer | It is a rule for doctors | Paper can be read when all screens are dark.
+S Speech on ransomware before the UN Security Council (World Health Organization, November 2024) | https://www.who.int/news-room/speeches/item/who-director-general-s-remarks-at-meeting-of-the-un-security-council-on-threats-posed-by-ransomware-attacks
+S Stop ransomware (US cyber agency CISA) | https://www.cisa.gov/stopransomware
+## A wrong place in the sky | Planes, ships and banks listen to very quiet satellites. Somebody can shout louder. | 4 | Curious
+@ s1 satellite 1 1 Satellite
+@ s2 satellite 3 1 Satellite
+@ s3 satellite 5 1 Satellite
+@ mal attacker 0.6 4 Strong sender
+@ plane plane 2.8 3 Plane
+@ mast tower 5.2 3.9 Radio on ground
+~ s1~plane s2~plane s3~plane mal~plane mast~plane
+= place | The plane believes it is | nowhere/over another country
+* Every satellite calls all the time: I am here, and it is exactly this moment. The plane compares the calls.
+  > s1 plane : packet : 12:00:00.0710
+  &> s2 plane : packet : 12:00:00.0702
+  &> s3 plane : packet : 12:00:00.0715
+  : place exactly right
+* From the small differences it calculates its place. But the calls come from 20,000 kilometres away and are very quiet.
+  ^ s1 s2 s3
+* A strong sender on the ground makes noise. The plane hears nothing any more. This is called jamming.
+  > mal plane : virus : noise noise noise
+  : place nowhere
+* Worse: the sender copies the calls and sends them a little shifted. This is called spoofing.
+  > mal plane : fake : 12:00:00.0733
+  ! plane = I am over another country?
+  : place over another country
+* The pilots compare. The old radio on the ground, the gyroscope on board and the map all say something else.
+  > mast plane : answer : You are 40 km from me
+  ! plane = The satellite is lying.
+* They switch the wrong source off, report it, and fly on with the others.
+  x mal
+  > plane mast : letter : False signals here
+  : place exactly right
+T This happens. Airlines counted 220 percent more cases of lost signals in 2024 than in 2021, above all in Eastern Europe and the Middle East. The European and the international aviation authorities have agreed on a plan: report cases, train crews and keep enough of the old radio masts.
+T Power networks, phone masts and banks take their exact time from the same satellites. The rule is the same for all of them: never trust only one source.
+D If the map on your phone suddenly jumps, look at the street signs.
+D Load a map for use without the internet before a long trip.
+W Jamming | Shor karke asli signal dabana
+W Spoofing | Nakli signal bhejkar galat jagah dikhana
+Q Why is it possible to drown out a satellite? | Its signal is very quiet when it arrives | It flies too low | It has no battery | After 20,000 kilometres only a whisper is left.
+Q What protects the plane? | Several independent sources | A larger antenna only | Flying faster | When one source lies, the others show it.
+S Plan against disturbed satellite navigation (EASA and IATA, June 2025) | https://www.easa.europa.eu/en/newsroom-and-events/press-releases/easa-and-iata-publish-comprehensive-plan-mitigate-risks-gnss
+S The same plan with figures (IATA) | https://www.iata.org/en/pressroom/2025-releases/2025-06-18-01/

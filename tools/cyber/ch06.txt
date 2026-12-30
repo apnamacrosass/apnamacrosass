@@ -1,0 +1,205 @@
+# Logins | A password is a secret that you have to say. The newest logins never say it
+## How a shop should remember you | The best shop does not know your password itself. | 4 | Intermediate
+@ asha person 0 2.4 Asha
+@ shop server 2.2 2.4 shop.example
+@ db database 4.4 1.1 Member list
+@ mal attacker 4.6 3.7 Mallory
+~ asha-shop shop-db db~mal
+= list | In the list stand | readable passwords/equal prints
+= hurt | A stolen list is | a disaster/soon open
+* A careless shop writes the passwords down as they are.
+  > asha shop db : password : neem42
+  [ Member list | asha: neem42 | ravi: neem42
+  : list readable passwords
+  : hurt –
+* One night the list is stolen. All doors are open at once.
+  > db mal : file : member list
+  ! mal = How practical!
+  : hurt a disaster
+* Better: the shop keeps only a fingerprint of each password. Nobody can calculate back from it.
+  > shop db : hash : 7f3a 91c0...
+  [ Member list | asha: 7f3a 91c0... | ravi: 7f3a 91c0...
+  : list equal prints
+* But equal passwords have equal prints, and the prints of usual words are known.
+  ! mal = Two with one stone.
+  : hurt soon open
+* So the shop mixes a different random number into every password before it makes the print: the salt.
+  [ Member list | asha: salt 5512, c81e... | ravi: salt 0937, 44ab...
+  + db shield
+  : list salted prints
+* And it takes a print that is slow on purpose. One login does not feel it, a billion guesses do.
+  ! mal = This will take years.
+  : hurt hardly useful
+T When you log in, the shop makes the fingerprint again, with your salt, and compares. It never needs the password itself. That is why an honest shop cannot tell you your old password. It can only let you set a new one.
+T The usual slow functions are called Argon2, scrypt and bcrypt. They can be made slower every few years, while computers become faster. Weak passwords still fall, because a thief tries the usual ones first.
+D If a site can send you your old password, it stores it badly. Use a password there that you use nowhere else.
+D After a theft change the password, even if the shop says that the list was "hashed".
+D If you build sites: take a ready library with Argon2id or bcrypt, never an idea of your own.
+W Hash | Password ka fingerprint, ulta nahi khulta
+W Salt | Har password mein milaya gaya alag number
+Q Why does every password get its own salt? | So that equal passwords look different | So that it is easier to remember | So that the list is shorter | Otherwise one guess would open many accounts.
+Q A site can tell you your old password. What does that mean? | It stores it readable | It is especially careful | It guessed well | A good list contains only fingerprints.
+S Password Storage Cheat Sheet (OWASP) | https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+S Salt (Wikipedia) | https://en.wikipedia.org/wiki/Salt_(cryptography)
+## One key for every door | Your bank was careful. An old game site was not, and that is enough. | 3 | Beginner
+@ ravi person 0 2.4 Ravi
+@ game server 2 1 Old game site
+@ mal attacker 2 3.8 Mallory
+@ mail cloud 3.8 2.4 His e-mail
+@ bank bank 5.4 1 Bank
+@ shop shop 5.4 3.8 Shop
+~ ravi-game game~mal mal-mail mail-bank mail-shop
+= open | Open for Mallory | the old game/the e-mail too/almost everything
+* Ravi uses the same password everywhere. It is easy to remember.
+  > ravi game : password : tiger2019
+  + mail key
+  + bank key
+  + shop key
+  : open nothing
+* The old game site loses its list. Ravi has not played there for five years.
+  > game mal : file : mail and password
+  : open the old game
+* A program tries this pair on hundreds of other sites within minutes.
+  > mal mail : password : tiger2019
+  ! mail = Welcome, Ravi!
+  : open the e-mail too
+* Now Mallory presses "Forgot password" at the bank and in the shop. The letters come to him.
+  > mal mail bank : question : Forgot password
+  &> mal mail shop : question : Forgot password
+  : open almost everything
+* The same story with a different key for every door: the game site is robbed, and that is all.
+  - mail key
+  - shop key
+  > mal mail : password : tiger2019
+  ! mail = Wrong password.
+  : open only an old game
+T This is called credential stuffing. Nobody guesses your password, it simply arrives from another place. Lists with billions of such pairs are traded, and programs try them day and night.
+T Your e-mail is the master key, because every other account can be reset through it. So it deserves the best password and a second step. A small change does not help: programs also try tiger2020 and Tiger2019.
+D Start today with two accounts: e-mail and bank. Give each of them a password of its own.
+D On haveibeenpwned.com you can look whether your address stands in a known stolen list.
+D Let a password manager invent all the others.
+W Credential stuffing | Churaaye hue password ko har site par try karna
+W Master key | Woh chaabi jo saare taale khole
+Q Why is the e-mail account the most important one? | Other passwords can be reset through it | It contains many photos | It is the oldest one | Whoever reads your mail gets the reset links.
+Q What limits the damage of a stolen list? | A different password for every site | A long user name | Closing the browser | Then one stolen key opens one door.
+S Credential stuffing (OWASP) | https://owasp.org/www-community/attacks/Credential_stuffing
+S Have I Been Pwned | https://haveibeenpwned.com/
+## The second step | Something you know, and something you have in your hand. | 4 | Beginner
+@ asha person 0 2.2 Asha
+@ phone phone 1.4 3.8 Her phone
+@ fake server 2.4 0.9 later Fake page
+@ mal attacker 3.4 3.7 Mallory
+@ bank bank 5 1.6 Bank
+~ asha-fake fake-bank asha-bank phone-bank mal-bank
+= in | Mallory is in the account | yes
+* Mallory has Asha's password from a stolen list. Without a second step this is enough.
+  > mal bank : password : neem42
+  ! bank = Welcome, Asha!
+  : in yes
+* With a second step the bank also wants a code from something that Asha holds in her hand.
+  > bank phone : code : OTP 640 118
+  ! bank = And the code, please?
+  : in no
+* Mallory has no phone of hers. So he calls: "I am from the bank, please read me the code."
+  > mal asha : fake : Please read me the code
+  ! asha = Why would the bank need it?
+* Or he builds a page like that of the bank, which passes on everything at once, the code too.
+  & fake
+  > asha fake bank : code : 640 118
+  : in yes
+* A code protects you only on the right address, and only for something that you started yourself.
+  x fake
+  > asha bank : code : 640 118
+  ! bank = Now it is really you.
+  : in no
+T A password is something you know. It can be copied without you noticing it. A phone, an app or a small key is something you have. A thief needs both at the same moment, so a second step stops most attacks with stolen lists.
+T The weakest kind is the code by SMS: it can be read out on the phone, typed into a fake page, or arrive on a swapped SIM card. An app with codes is better, a passkey is best. But any second step is much better than none.
+D Switch on the second step today for your e-mail, then for everything with money.
+D Read the whole SMS, not only the number: it says what the code is for.
+D Tell nobody a code. No bank, no police and no support needs it.
+W Two-factor | Do taale: ek yaad rakho, ek haath mein rakho
+W OTP | Ek baar chalne wala code
+Q Which second step is the weakest? | A code by SMS | A passkey | An app with codes | An SMS can be read out, typed into a fake page or arrive on another SIM.
+Q "The bank" calls and asks for the code. What is true? | It is not the bank | It is urgent | Half of the code is harmless | Nobody honest needs your code.
+S Multifactor Authentication Cheat Sheet (OWASP) | https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
+S More than a password (CISA) | https://www.cisa.gov/MFA
+## The key that cannot be fooled | A passkey signs only for the right address. A fake page gets nothing. | 4 | Intermediate
+@ ravi phone 0 2.4 Ravi's phone
+@ bank server 4.8 1.2 mybank.example
+@ fake server 4.9 3.6 my-bank.example
+@ mal attacker 2.8 3.8 Mallory
+~ ravi-bank ravi-fake mal-fake
+= got | What can be stolen? | a password
+* Ravi sets up a passkey. His phone makes two keys that belong together, a golden and a blue one.
+  + ravi key
+  + ravi publickey
+  : got –
+* The golden key never leaves the phone. The bank gets only the blue one, and everybody may know that one.
+  > ravi bank : publickey : blue key
+  - ravi publickey
+  + bank publickey
+  : got nothing useful
+* At the login the bank sends a random number. The phone asks for finger or face, and signs it.
+  > bank ravi : question : Sign 88 214 907
+  > ravi bank : signature : signed
+  ! bank = It fits. Welcome!
+* Now the trap: a page with almost the same name asks for the login.
+  > fake ravi : question : Sign 51 002 336
+  ! ravi = No key for my-bank.example.
+* The phone compares every letter of the address. A tired person can be fooled, the phone cannot.
+  ! mal = It does not even ask him!
+  ^ ravi
+* And if the bank itself is robbed? The thief finds only blue keys, and they open nothing.
+  > bank mal : publickey : stolen list
+  ! mal = What can I do with this?
+T A password has to be told to somebody, and that is its weakness: you can tell it to the wrong one. A passkey is never told. It only answers a question, every time a different one, and only to the address for which it was made.
+T Your finger or your face stays in the phone as well. It only opens the drawer with the golden key. No website ever gets a picture of it.
+D When your mail or your shop offers a passkey, say yes.
+D Set up two, for example phone and laptop, so that a lost phone does not lock you out.
+D Keep a strong screen lock: it guards the golden keys.
+W Passkey | Phone mein band chaabi, sirf asli site ke liye khulti hai
+W Challenge | Login par bheja gaya naya random number
+Q Why does the fake page get nothing? | The passkey belongs to another address | The page is too slow | Ravi notices the hyphen | The phone compares the address, not the person.
+Q What lies at the bank? | Only the public key | The golden key | A picture of Ravi's finger | Nothing there can be used for a login.
+S Passkeys (FIDO Alliance) | https://fidoalliance.org/passkeys/
+S Web Authentication (MDN) | https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API
+## One phrase for a hundred keys | Nobody can remember thirty strong passwords. You need only one. | 3 | Beginner
+@ asha person 0 2.4 Asha
+@ safe book 1.9 2.4 Her key book
+@ mail cloud 3.8 0.9 E-mail
+@ bank bank 5.4 2.4 Bank
+@ shop shop 3.8 3.9 Shop
+@ fake server 1.9 0.7 later Fake bank
+~ asha-safe safe-mail safe-bank safe-shop fake-safe
+= mem | Asha has to remember | 30 passwords
+= same | One password twice? | yes
+* Asha has thirty accounts. She cannot remember thirty strong passwords, so she takes one for all.
+  ! asha = neem42, neem42, neem42...
+  : mem 30 passwords
+  : same yes
+* A password manager is a locked book. It invents a long random password for every account.
+  > safe mail : password : kT9#vq...
+  &> safe bank : password : 4Wz!m2...
+  &> safe shop : password : Lp8?xc...
+  : same no
+* One single phrase opens the book. She takes six random words and makes a small story of them.
+  > asha safe : key : copper lantern river...
+  : mem one phrase
+* The book also knows the address of every site. For a fake page it stays closed.
+  & fake
+  > fake safe : question : Password, please?
+  ! safe = I do not know this page.
+* She writes the phrase and the recovery codes on paper and puts them with her documents.
+  [ In the drawer | phrase: copper lantern river... | recovery codes: 8 pieces
+  x fake
+T "Everything in one place?" That is a fair question. A good manager locks the book on your device, before it is saved anywhere. A thief who steals the locked book still needs your phrase. One very strong phrase is safer than thirty weak ones.
+T Paper is no shame. An attacker on the internet cannot open your drawer. Only the yellow note on the screen is a bad idea.
+D Choose a well-known manager. The one in your phone or browser is a good start.
+D Let chance choose the words: dice, or the tool in the sandbox. Not a line from a song.
+D Print the recovery codes and keep them with your documents.
+W Password manager | Taale wali diary, jo saare password yaad rakhti hai
+W Recovery code | Phone kho jaye to kaam aane wala code
+Q Why does the manager stay closed on a fake page? | The address does not fit | The page has no padlock | It needs the internet | It compares the address letter by letter.
+Q Where may the phrase be written down? | On paper with your documents | On a note at the screen | In a message to yourself | Attackers on the internet cannot open a drawer.
+S Authentication Cheat Sheet (OWASP) | https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+S Password manager (Wikipedia) | https://en.wikipedia.org/wiki/Password_manager

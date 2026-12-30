@@ -35,7 +35,7 @@ def lesson(cid, n, head, lines, where):
             for p in r.split():
                 a, b = re.split('[-~]', p); known(a, b); d['links'].append([a, b, 'air'] if '~' in p else [a, b])
         elif k == '=':
-            i, text, wrong = [x.strip() for x in r.split('|')]; boxes.add(i); d['status'].append({'id': i, 'text': text, 'bad': [x.strip() for x in wrong.split('/')]})
+            i, text, wrong = [x.strip() for x in r.split('|')]; boxes.add(i); d['status'].append({'id': i, 'text': text, 'bad': [x.strip() for x in wrong.split('/') if x.strip()]})
         elif k == '*': d['steps'].append({'say': r}); st = d['steps'][-1]
         elif k in ('>', '&>'):
             c = re.search(r'\[copy (\w+)\]$', r); r = re.sub(r'\s*\[copy \w+\]$', '', r); p = [x.strip() for x in r.split(':', 2)]; path = p[0].split(); known(*path); m = {'path': path, 'what': p[1]}

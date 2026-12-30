@@ -1,0 +1,214 @@
+# Money | Every payment is a message. Who may write it?
+## What your PIN really says | Six digits that mean: yes, I want this. | 3 | Beginner
+@ asha person 0 2.4 Asha
+@ phone phone 1.7 2.4 Her phone
+@ net cloud 3.4 1.1 Payment network
+@ a bank 3.5 3.8 Asha's bank
+@ b bank 5.4 1.2 Shop's bank
+@ shop shop 5.4 3.4 Tea shop
+~ asha-phone phone-net net-a net-b b-shop
+= sure | Asha has said yes | 
+= money | 20 rupees are with | 
+* Asha buys tea. Her phone reads the shop's address from the code on the counter.
+  > shop phone : question : Tea shop, 20 rupees
+  : sure not yet
+  : money Asha
+* She compares the name, the amount and then types her PIN. That is her signature.
+  > asha phone : code : PIN
+  : sure yes, for 20 rupees
+* The phone locks the PIN at once. Neither the shop nor the app can read it, only Asha's bank.
+  > phone net a : locked : PIN and order
+  ^ phone a
+* Her bank opens the lock, checks the PIN and takes the money from her account.
+  > a net : answer : Checked and paid
+  : money on the way
+* The network tells the other bank. Seconds later the box in the shop says: twenty rupees received.
+  > net b shop : money : 20 rupees
+  : money the tea shop
+* Nobody could change the order on the way: it was closed together with the PIN.
+  > shop asha : answer : Thank you!
+T Two things together make a payment: something you have, your phone with your SIM, and something you know, the PIN. A thief needs both.
+T For a long time somebody could also send you a request: please pay me. Many people pressed yes by mistake. Since 1 October 2025 such requests between private people are no longer possible on UPI in India. Shops can still send them. So the rule stays: read who gets the money, and only then type the PIN.
+D Read the name and the amount before every PIN.
+D Use a PIN that is not your birthday and not the PIN of your card.
+D Cover the screen in a crowd, as you do at a cash machine.
+W Authorisation | Haan, yeh payment main hi kar raha hun
+W UPI | Phone se turant bank se bank paise bhejna
+Q Who can read your PIN after you have typed it? | Only your bank | The shop | Everybody in the network | The phone locks it before it leaves.
+Q What does typing a PIN mean? | I approve this payment | I open the app | I want to receive money | It is your signature under exactly this order.
+S UPI safety shield (National Payments Corporation of India) | https://npci.org.in/what-we-do/upi/upi-safety-shield
+S Requests between private people end on UPI (Business Today) | https://www.businesstoday.in/personal-finance/banking/story/npci-to-tighten-upi-rules-peer-to-peer-collect-feature-to-end-in-october-489244-2025-08-13
+## The chip that answers | A magnetic stripe always says the same. A chip says something new every time. | 4 | Curious
+@ ravi card 0 1.2 Stripe
+@ chip card 0 3.9 Chip
+@ shop shop 2 1.9 Card reader
+@ mal attacker 2.9 4.1 Mallory
+@ bank bank 5.2 1.2 Bank
+@ copy card 4.7 3.6 later Copied card
+~ ravi-shop chip-shop shop-bank mal-shop mal-copy
+= stripe | Copy of the stripe | works
+= chip | Copy of the chip's answer |  works
+* The old way: the stripe on the card holds a number, and every reader reads the same number.
+  > ravi shop : code : 4417 0000 0000 1234
+  : stripe not tried
+  : chip not tried
+* If a thief hides a second reader, he hears the number too, and writes it on an empty card.
+  > ravi shop : code : same number [copy mal]
+  & copy
+  > mal copy : code : same number
+* The bank cannot see any difference. The copy works.
+  > copy shop bank : code : same number
+  > bank shop : answer : Fine, paid.
+  : stripe works
+* Now the chip. It is a tiny computer with a secret key that never leaves the card.
+  > shop chip : question : Sign: 300 rupees, no. 58
+  ! chip = I calculate...
+* The chip signs exactly this payment. Next time the answer will be a different one.
+  > chip shop : signature : answer for no. 58 [copy mal]
+  > shop bank : signature : answer for no. 58
+  > bank shop : answer : Correct. Paid.
+* Mallory plays the old answer once more. But the bank now waits for number fifty-nine.
+  > mal shop bank : signature : answer for no. 58
+  > bank shop : answer : No. Already used.
+  : chip useless
+T This idea returns everywhere in security: do not show the secret, only prove that you have it. The question changes every time, so an old answer is worth nothing.
+T Paying without touching works in the same way. The card answers over a few centimetres, with a new answer for every payment. For larger sums the reader also wants the PIN.
+D Put the card in or hold it to the reader. Let nobody pull it through a stripe reader without a reason.
+D Never let the card out of your sight.
+D Switch off payments abroad and online in the bank's app as long as you do not need them.
+W Chip | Card ke andar chhota computer
+W Challenge and response | Har baar naya sawaal, har baar naya jawaab
+Q Why can a chip not be copied by listening? | Its answer is new every time | It is made of gold | It speaks too fast | The listener only gets an answer that is already used up.
+Q What never leaves the card? | The secret key | The name | The colour | The chip only shows results that it has calculated with it.
+S EMV, the standard for chip cards (Wikipedia) | https://en.wikipedia.org/wiki/EMV
+S Challenge–response authentication (Wikipedia) | https://en.wikipedia.org/wiki/Challenge%E2%80%93response_authentication
+## A token instead of your card | The shop remembers something that is worthless in every other shop. | 3 | Curious
+@ alice person 0 2.4 Alice
+@ shop shop 2 1.1 Online shop
+@ net authority 3.8 2.4 Card network
+@ bank bank 5.4 1.1 Her bank
+@ mal attacker 2 3.9 Mallory
+@ other shop 5.4 3.9 Other shop
+~ alice-shop shop-net net-bank mal-shop mal-other net-other
+= saved | The shop has saved | the card number
+= use | Mallory can shop with it | everywhere
+* Earlier, shops saved the real card number, so that the next purchase went faster.
+  > alice shop : code : 4417 ... 1234
+  : saved the card number
+* If such a shop is robbed, the thief has a list of cards that work everywhere.
+  > shop mal : file : 50,000 cards
+  > mal other net : code : 4417 ... 1234
+  : use everywhere
+* The new way: the shop asks the card network, and the bank asks Alice whether she agrees.
+  > shop net bank : question : May I remember her?
+  > bank alice : code : Do you agree?
+  : saved nothing
+  : use nowhere
+* The network makes a token: a number that stands for this card, but only in this one shop.
+  > net shop : key : Token 9903 ... 7
+  : saved only a token
+* When Alice buys, the shop sends the token. Only the network knows which card belongs to it.
+  > shop net bank : key : Token 9903 ... 7
+  > bank net shop : answer : Paid
+* Mallory robs the shop again. In every other shop his token is only a strange number.
+  > shop mal : file : 50,000 tokens
+  > mal other net : key : Token 9903 ... 7
+  > net other : answer : Not from this shop!
+T In India this has been a rule since 1 October 2022: only the bank that gave you the card and the card network may keep the real number. Shops and payment services may only keep a token.
+T A token fits one card, one shop and one device or service together. You can delete it in the bank's app without needing a new card. The best way to protect a secret is not to keep it in ten places.
+D Look into your bank's app: there is a list of the shops that hold a token. Delete the old ones.
+D A shop that wants a photo of your card does not need it. Say no.
+W Token | Card number ki jagah ek alag number
+W Tokenisation | Asli number chhupakar token dena
+Q Why is a stolen token nearly worthless? | It works in one shop only | It is too long | It is written in secret code | The network refuses it everywhere else.
+Q Who may keep your real card number in India? | Your bank and the card network | Every shop | The parcel service | That is the rule of the Reserve Bank since October 2022.
+S Card data and tokens, the rule (Reserve Bank of India) | https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12363&Mode=0
+S Questions and answers about tokens (Reserve Bank of India) | https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2917
+## The machine in the wall | Somebody has added two small parts to the cash machine. | 3 | Beginner
+@ bob person 0 2.4 Bob
+@ atm atm 2.4 2.4 Cash machine
+@ cam camera 2.4 4 later Hidden camera
+@ mal attacker 4.4 3.8 Mallory
+@ bank bank 5.2 1.2 Bank
+~ bob-atm atm-bank cam~mal
+= card | Mallory has the card data | yes
+= pin | Mallory has the PIN | yes
+* In the evening Mallory glues a thin frame over the card slot, and a tiny camera above the keys.
+  & cam
+  ^ atm cam
+  : card no
+  : pin no
+* Bob puts his card in. The frame reads the magnetic stripe on the way.
+  > bob atm : code : the stripe is read [copy mal]
+  : card yes
+* The camera looks at his fingers. Card and PIN together are enough to make a copy.
+  > bob atm : code : PIN
+  &> cam mal : packet : film of the keys
+  : pin yes
+* Once more. This time Bob covers the keys with his other hand. The camera sees only the back of a hand.
+  > bob atm : code : PIN
+  &> cam mal : packet : film of a hand
+  ! mal = I see nothing!
+  : pin no
+* He also pulls lightly at the slot. The frame comes off. He takes no money here and calls the bank.
+  > bob bank : question : Something is loose here!
+  x cam
+  : card no
+* A message for every payment helps too: if a copy is ever used, Bob knows it within a minute.
+  > bank bob : letter : 10,000 rupees taken out
+  ! bob = Not me! Block it!
+T This is called skimming. It lives from the old magnetic stripe, because a stripe can be copied and a chip cannot. That is why cash machines that read only the chip are safer.
+T The hand over the keys costs nothing and works against every camera and every look over the shoulder. Most machines inside a bank are watched better than one at a lonely corner.
+D Cover the keys with your other hand, always.
+D Pull at the slot. If something is loose, go away and tell the bank.
+D Switch on messages for every payment, and set a low daily limit.
+W Skimming | Card ki patti chupke se copy karna
+W Daily limit | Ek din mein nikalne ki seema
+Q What helps against every hidden camera? | A hand over the keys | A new card | Typing faster | The camera needs to see the keys.
+Q What does the frame copy? | The magnetic stripe | The chip's secret key | The bank notes | The chip never shows its key, the stripe always tells the same.
+S BE(A)WARE, a booklet on financial frauds (Reserve Bank of India) | https://website.rbi.org.in/documents/87730/39016390/BEAWARE07032022.pdf
+S Card skimming (Wikipedia) | https://en.wikipedia.org/wiki/Credit_card_fraud
+## The stolen phone number | Suddenly your phone has no network. Somebody else is now you. | 4 | Curious
+@ asha person 0 1.2 Asha
+@ phone phone 0 3.6 Her phone
+@ tower tower 2.2 1.5 Phone company
+@ mal attacker 4 3.9 Mallory
+@ sim phone 2.4 4.2 later Mallory's SIM
+@ bank bank 5.2 1.2 Bank
+~ asha-phone phone~tower tower~sim mal-sim mal-tower bank-tower
+= number | Asha's number rings at | Mallory
+= codes | The bank's codes go to | Mallory
+* A SIM card is a small key. The phone company knows: this key belongs to Asha's number.
+  > tower phone : key : This is Asha's SIM
+  : number Asha
+  : codes Asha
+* Mallory goes to a shop with a false paper: I am Asha, my phone was stolen, I need a new SIM.
+  > mal tower : fake : False identity card
+* The company believes him. Her number moves to his card. Asha's phone goes silent.
+  & sim
+  > tower sim : key : Asha's number
+  ! phone = No service
+  : number Mallory
+* The bank sends its codes to the number as always. It cannot see who holds the phone.
+  > bank tower sim mal : code : 771 034
+  : codes Mallory
+* Asha notices: no network, although her neighbour has one. She calls the company from another phone at once.
+  > asha tower : question : Why is my SIM dead?
+  > tower sim : shield : blocked
+  x sim
+  : number Asha
+  : codes nobody
+* She also tells the bank. From now on she uses an app or a passkey instead of codes by text message.
+  > asha bank : key : passkey
+  : codes no longer needed
+T This is called SIM swap. The attack is not on the phone but on the shop that gives out new cards. The number was never made to be a key to your bank. It only became one, because it was so practical.
+T India has added a brake: since 1 July 2024 a number whose SIM was replaced cannot be moved to another company for seven days. So a stolen number cannot disappear so quickly.
+D No network for a long time, and nobody else has the problem? Call your phone company from another phone.
+D Set a PIN for your SIM card, and use an app or a passkey where you can.
+D Do not write your number and birthday where everybody can read them.
+W SIM swap | Aapke number ka naya SIM kisi aur ko milna
+W Porting | Number wahi, company nayi
+Q What is the first sign of a SIM swap? | Your phone has no network | The battery is empty | You get many calls | The number now lives in another card.
+Q Why is a passkey better than a code by text message? | It does not depend on the phone number | It is shorter | It is free | A stolen number does not help the thief any more.
+S Rule for moving numbers after a SIM swap (Telecom Regulatory Authority of India) | https://trai.gov.in/sites/default/files/PR_No.35of2024.pdf
+S SIM swap scam (Wikipedia) | https://en.wikipedia.org/wiki/SIM_swap_scam

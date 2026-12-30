@@ -1,0 +1,885 @@
+{
+ "id": "security",
+ "name": "Cyber security",
+ "group": "Computers and data",
+ "line": "A security analyst watches computers and accounts, checks every alarm and stops attacks before they do damage.",
+ "why": "In the USA jobs for information security analysts are expected to grow by 21 percent from 2025 to 2035, while all jobs together grow by about 3 percent [1]. In a worldwide study 95 percent of the security workers say that their team lacks at least one skill [2]. The same study also gives an honest warning: 69 percent say that first jobs now ask for more advanced skills than before [2].",
+ "countries": [
+  "Germany",
+  "Canada",
+  "New Zealand"
+ ],
+ "start": "You need no licence, but people must be able to trust you, so expect questions about your past. Many begin in IT support, with networks or as a trainee in a security team. Each country has its own visa rules. Germany names IT security as a field with high demand [3]. New Zealand has ICT security specialists on its Green List [4]. Canada has a special selection that includes cybersecurity specialists, but it asks for 12 months of work experience within the last three years [5].",
+ "sources": [
+  [
+   "US Bureau of Labor Statistics: information security analysts",
+   "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"
+  ],
+  [
+   "ISC2: Cybersecurity Workforce Study, December 2026",
+   "https://www.isc2.org/Insights/2026/12/2026-ISC2-Cybersecurity-Workforce-Study"
+  ],
+  [
+   "Make it in Germany: IT specialists",
+   "https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/it-specialists"
+  ],
+  [
+   "Immigration New Zealand: Green List",
+   "https://www.immigration.govt.nz/opsmanual/89117.htm"
+  ],
+  [
+   "Government of Canada: Express Entry, category-based selection",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html"
+  ],
+  [
+   "India: Information Technology Act, sections 43 and 66",
+   "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
+  ],
+  [
+   "CERT-In: directions on reporting incidents",
+   "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
+  ],
+  [
+   "OWASP Top 10, 2025",
+   "https://owasp.org/Top10/2025/0x00_2025-Introduction/"
+  ],
+  [
+   "NIST: password rules, SP 800-63B-4",
+   "https://pages.nist.gov/800-63-4/sp800-63b.html"
+  ],
+  [
+   "NIST: incident response, SP 800-61 Revision 3",
+   "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r3.pdf"
+  ],
+  [
+   "ISC2: end of the free entry programme",
+   "https://www.isc2.org/Insights/2026/04/one-million-certified-cyber-conclusion"
+  ],
+  [
+   "Learn free: Cisco Networking Academy, cybersecurity",
+   "https://www.netacad.com/catalogs/learn/cybersecurity"
+  ],
+  [
+   "Learn free: OWASP Juice Shop",
+   "https://owasp.org/www-project-juice-shop/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "One shift in a security team",
+   "goal": "After this lesson you can describe the daily work and name the legal limit.",
+   "minutes": 9,
+   "text": [
+    "In a security operations team people watch the computers of a company day and night. Your shift begins with the handover. What happened, and what is still open? Then the alerts come in. You check each one, close the harmless ones with a note and pass on the serious ones.",
+    "Four words help you to think clearly. The asset is what you protect, for example the customer list. The threat is what could happen, such as a thief with a stolen password. The vulnerability is the gap, for example a login without a second step. The risk puts both together. How likely is it, and how bad would it be?",
+    "One rule stands above all tools. You only test systems that belong to you, or for which you have written permission. In India the Information Technology Act makes you liable for access without permission, and with dishonest intent you can go to prison.",
+    "How attacks work and how you stop them, you learn in our course at cybersecurity.html. This playlist shows you the job."
+   ],
+   "steps": [
+    "Do the lesson Think like a guard in the first chapter of cybersecurity.html.",
+    "Take a small online shop. Write down three things that it must protect.",
+    "For each one write a threat and a gap.",
+    "Give every risk two numbers from one to three, one for how likely it is and one for how bad it is. Multiply them.",
+    "Begin with the highest result and write one protection next to it.",
+    "Say the rule aloud: I only test what is mine, or what I have written permission for."
+   ],
+   "safety": "Testing the systems of other people without written permission can bring you before a court. It can end a career before it begins.",
+   "words": [
+    [
+     "Asset",
+     "Jo cheez bachani hai"
+    ],
+    [
+     "Threat",
+     "Khatra, jo ho sakta hai"
+    ],
+    [
+     "Vulnerability",
+     "Kamzori, jahan se hamla ho sakta hai"
+    ],
+    [
+     "Risk",
+     "Kitna sambhav aur kitna bura"
+    ],
+    [
+     "Alert",
+     "System ki chetavni"
+    ],
+    [
+     "Handover",
+     "Shift ka kaam agle ko samjhana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A login has no second step. What is this?",
+     "a": [
+      "A vulnerability",
+      "A threat",
+      "An asset"
+     ],
+     "why": "It is a gap. The threat would be a thief who uses it, and the asset is what lies behind the login."
+    },
+    {
+     "q": "When may you test a system that is not yours?",
+     "a": [
+      "With written permission",
+      "When it is for learning",
+      "When nobody notices it"
+     ],
+     "why": "Only the owner can allow it, and in writing, so that both sides know what was agreed."
+    },
+    {
+     "q": "What does a good shift begin with?",
+     "a": [
+      "With the handover",
+      "With new passwords",
+      "With a long scan"
+     ],
+     "why": "You need to know what happened and what is still open before you look at new alerts."
+    }
+   ],
+   "try": "Choose one thing you own, for example your phone. Name the asset, one threat, one gap and one protection.",
+   "drawing": {
+    "alt": "A table of risks. Upwards the damage grows, to the right the chance. The three fields with the numbers six, nine and six are framed. They come first.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"62\" y=\"34\" width=\"156\" height=\"108\" class=\"f\"/><path d=\"M114 34V142M166 34V142M62 70H218M62 106H218\" class=\"l2\"/><text x=\"88\" y=\"57\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">3</text><text x=\"140\" y=\"57\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">6</text><text x=\"192\" y=\"57\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">9</text><text x=\"88\" y=\"93\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">2</text><text x=\"140\" y=\"93\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">4</text><text x=\"192\" y=\"93\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">6</text><text x=\"88\" y=\"129\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"129\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">2</text><text x=\"192\" y=\"129\" class=\"tb\" font-size=\"14\" text-anchor=\"middle\">3</text><polyline points=\"114,34 218,34 218,106 166,106 166,70 114,70 114,34\" class=\"w\"/><text x=\"56\" y=\"20\" class=\"tb\" font-size=\"12\" text-anchor=\"end\">damage</text><text x=\"56\" y=\"56\" class=\"t\" font-size=\"12\" text-anchor=\"end\">high</text><text x=\"56\" y=\"92\" class=\"t\" font-size=\"12\" text-anchor=\"end\">medium</text><text x=\"56\" y=\"128\" class=\"t\" font-size=\"12\" text-anchor=\"end\">low</text><text x=\"88\" y=\"158\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">rare</text><text x=\"140\" y=\"158\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">possible</text><text x=\"192\" y=\"158\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">likely</text><text x=\"140\" y=\"175\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">chance</text><text x=\"228\" y=\"66\" class=\"tb\" font-size=\"12\">these first</text></svg>"
+   }
+  },
+  {
+   "title": "Doors, traffic and what is normal",
+   "goal": "After this lesson you can see which doors of a computer are open and ask the right question about each.",
+   "minutes": 10,
+   "text": [
+    "Every service on a computer waits behind a numbered door, called a port. The drawing shows six doors that you will meet every week. The web with encryption, for example, uses port 443.",
+    "An open door is not bad in itself. A shop needs 443, or nobody can buy anything. But why should an office laptop offer remote control to the whole internet? So at work you always ask: who needs this door, and from where?",
+    "Attackers knock on many doors in a short time to see which one answers. This is called a port scan. In the log you see one address that tries many ports, or one port on many computers. From the internet this is everyday noise. From inside your own network it is serious, because a computer there may already be under the control of someone else.",
+    "The most valuable thing you can know is what is normal in your company. Only then do you see what is strange."
+   ],
+   "steps": [
+    "Open a terminal. On Linux type ss -tuln, on Windows type netstat -ano.",
+    "Look at the local address. The number after the last colon is the port.",
+    "An address that begins with 127 can only be reached from the same computer. 0.0.0.0 means that the service listens on every network of this computer.",
+    "Pick one port that you do not know and find the program behind it. On Linux sudo ss -tulnp shows the name. On Windows the last column is the process number in the Task Manager.",
+    "Write your own list of what is normal: port, program, reason.",
+    "You only have a phone? Then learn the six doors from the drawing and let a friend test you."
+   ],
+   "safety": "Look only at your own devices. Never scan other computers or networks without written permission, not even in a café or at school.",
+   "words": [
+    [
+     "Port",
+     "Computer ka number wala darwaza"
+    ],
+    [
+     "Service",
+     "Program jo request ka intezaar karta hai"
+    ],
+    [
+     "Firewall",
+     "Network ka chowkidar"
+    ],
+    [
+     "Port scan",
+     "Ek ke baad ek darwaza khatkhatana"
+    ],
+    [
+     "Baseline",
+     "Roz ka normal, tulna ke liye"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A web shop uses encryption. Which door must be open to everyone?",
+     "a": [
+      "Port 443",
+      "Port 22",
+      "Port 3389"
+     ],
+     "why": "Encrypted web pages use 443. The other two are for remote control and belong to the team only."
+    },
+    {
+     "q": "A computer in your office tries hundreds of ports on other computers. What now?",
+     "a": [
+      "A serious sign, look at once",
+      "Everyday noise, ignore it",
+      "A normal software update"
+     ],
+     "why": "A scan from inside means that this computer may already be controlled by somebody else."
+    },
+    {
+     "q": "Why do you keep a list of what is normal?",
+     "a": [
+      "To notice what is strange",
+      "To open more ports",
+      "To use less electricity"
+     ],
+     "why": "Only someone who knows the everyday picture sees the one thing that does not fit."
+    }
+   ],
+   "try": "Count all devices in your Wi-Fi at home. Does the app of your router show one that you do not know?",
+   "drawing": {
+    "alt": "Six numbered doors. Remote control, shared files and name service should be reachable only inside the company. The two web doors 80 and 443 are open to everyone.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"7\" y=\"14\" width=\"46\" height=\"78\" rx=\"3\" class=\"f\"/><circle cx=\"46\" cy=\"60\" r=\"2\" class=\"l2\"/><text x=\"30\" y=\"46\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">22</text><text x=\"30\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Linux</text><text x=\"30\" y=\"123\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">remote</text><rect x=\"59\" y=\"14\" width=\"46\" height=\"78\" rx=\"3\" class=\"f\"/><circle cx=\"98\" cy=\"60\" r=\"2\" class=\"l2\"/><text x=\"82\" y=\"46\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">3389</text><text x=\"82\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Windows</text><text x=\"82\" y=\"123\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">remote</text><rect x=\"111\" y=\"14\" width=\"46\" height=\"78\" rx=\"3\" class=\"f\"/><circle cx=\"150\" cy=\"60\" r=\"2\" class=\"l2\"/><text x=\"134\" y=\"46\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">445</text><text x=\"134\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">shared</text><text x=\"134\" y=\"123\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">files</text><rect x=\"163\" y=\"14\" width=\"46\" height=\"78\" rx=\"3\" class=\"f\"/><circle cx=\"202\" cy=\"60\" r=\"2\" class=\"l2\"/><text x=\"186\" y=\"46\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">53</text><text x=\"186\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">names</text><text x=\"186\" y=\"123\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">DNS</text><rect x=\"215\" y=\"14\" width=\"46\" height=\"78\" rx=\"3\" class=\"f\"/><circle cx=\"254\" cy=\"60\" r=\"2\" class=\"l2\"/><text x=\"238\" y=\"46\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">80</text><text x=\"238\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">web</text><text x=\"238\" y=\"123\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">open</text><rect x=\"267\" y=\"14\" width=\"46\" height=\"78\" rx=\"3\" class=\"f\"/><circle cx=\"306\" cy=\"60\" r=\"2\" class=\"l2\"/><text x=\"290\" y=\"46\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">443</text><text x=\"290\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">web</text><text x=\"290\" y=\"123\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">locked</text><polyline points=\"7,138 209,138\" class=\"w\"/><polyline points=\"215,138 313,138\" class=\"a\"/><text x=\"108\" y=\"158\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">only inside the company</text><text x=\"264\" y=\"158\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">for everyone</text></svg>"
+   }
+  },
+  {
+   "title": "Search a log file",
+   "goal": "After this lesson you can find the busiest address in a log file.",
+   "minutes": 11,
+   "text": [
+    "Every server keeps a diary, the log. A busy one writes many thousands of lines a day, and nobody reads them from top to bottom. You let small programs do the work.",
+    "from collections import Counter\nlog = [\"Failed password for root from 203.0.113.9 port 50122 ssh2\",\n  \"Failed password for asha from 203.0.113.9 port 50124 ssh2\",\n  \"Failed password for root from 198.51.100.7 port 40022 ssh2\"]\nprint(Counter(line.split()[-4] for line in log).most_common())",
+    "The code splits every line into words, takes the fourth word from the end, which is the address, and counts. The first address tried it twice, the other one once.",
+    "The count is only the beginning. One address with a thousand failures against one account is guessing. One password tried at a thousand accounts is called spraying, and it hides well, because each account has only one failure. The most important question comes last: was there a successful login afterwards?"
+   ],
+   "steps": [
+    "Run the code in code.html with Python. Then add a line with a third address and run it again.",
+    "On a Linux computer small commands do the same. Keep only the failed logins: sudo grep \"Failed password\" /var/log/auth.log",
+    "Take the address out of each line. Add this at the end: | awk '{print $(NF-3)}'",
+    "Count equal addresses. Add: | sort | uniq -c",
+    "Put the largest number on top. Add: | sort -nr | head",
+    "Some newer systems do not have this file. Then ask the journal: sudo journalctl -u ssh"
+   ],
+   "safety": "Logs contain names and addresses of real people. Never paste them into a chatbot or a public forum.",
+   "words": [
+    [
+     "Log",
+     "Computer ki diary"
+    ],
+    [
+     "Pattern",
+     "Jo cheez baar baar dikhti hai"
+    ],
+    [
+     "Pipe",
+     "Ek command ka result agle ko dena"
+    ],
+    [
+     "Brute force",
+     "Baar baar password guess karna"
+    ],
+    [
+     "Spraying",
+     "Ek password, bahut saare accounts"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does uniq -c do after sort?",
+     "a": [
+      "It counts equal lines",
+      "It deletes the log file",
+      "It sorts by size"
+     ],
+     "why": "Equal lines now stand together. So uniq can put them into one line and write the number in front."
+    },
+    {
+     "q": "A thousand accounts have one failed login each, all from one address. What is likely?",
+     "a": [
+      "Password spraying",
+      "A broken keyboard",
+      "A normal Monday"
+     ],
+     "why": "One common password is tried at many accounts, so that no single account gets locked."
+    },
+    {
+     "q": "You find many failed logins. What do you look for next?",
+     "a": [
+      "A login that worked",
+      "A faster computer",
+      "A new log file"
+     ],
+     "why": "If one attempt was successful, an observation becomes an incident."
+    }
+   ],
+   "try": "Look at the login history of your own mail account. Do you know every device and every place?",
+   "drawing": {
+    "alt": "Five commands in a row. Grep keeps the failed logins, awk cuts out the address, sort arranges, uniq counts, and the last sort puts the largest number first.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"5\" y=\"22\" width=\"54\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"32\" y=\"39\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">grep</text><text x=\"32\" y=\"70\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Failed .9</text><text x=\"32\" y=\"87\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Failed .7</text><text x=\"32\" y=\"104\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Failed .9</text><text x=\"32\" y=\"134\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">keep</text><path d=\"M60 35L68 35M64 38.2L68 35L64 31.8\" class=\"l\"/><rect x=\"69\" y=\"22\" width=\"54\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"96\" y=\"39\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">awk</text><text x=\"96\" y=\"70\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">.9</text><text x=\"96\" y=\"87\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">.7</text><text x=\"96\" y=\"104\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">.9</text><text x=\"96\" y=\"134\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">cut out</text><path d=\"M124 35L132 35M128 38.2L132 35L128 31.8\" class=\"l\"/><rect x=\"133\" y=\"22\" width=\"54\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"39\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">sort</text><text x=\"160\" y=\"70\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">.7</text><text x=\"160\" y=\"87\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">.9</text><text x=\"160\" y=\"104\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">.9</text><text x=\"160\" y=\"134\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">arrange</text><path d=\"M188 35L196 35M192 38.2L196 35L192 31.8\" class=\"l\"/><rect x=\"197\" y=\"22\" width=\"54\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"224\" y=\"39\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">uniq -c</text><text x=\"224\" y=\"70\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1 .7</text><text x=\"224\" y=\"87\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">2 .9</text><text x=\"224\" y=\"134\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">count</text><path d=\"M252 35L260 35M256 38.2L260 35L256 31.8\" class=\"l\"/><rect x=\"261\" y=\"22\" width=\"54\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"288\" y=\"39\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">sort -nr</text><text x=\"288\" y=\"70\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">2 .9</text><text x=\"288\" y=\"87\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">1 .7</text><text x=\"288\" y=\"134\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">rank</text><path d=\"M8 116H312\" class=\"l2\"/><text x=\"160\" y=\"164\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">Each result flows into the next command.</text></svg>"
+   }
+  },
+  {
+   "title": "Accounts and access",
+   "goal": "After this lesson you can give people exactly the access they need.",
+   "minutes": 9,
+   "text": [
+    "A large part of security is tidy work with accounts. Somebody starts, somebody changes the team, somebody leaves. When Ravi moves from sales to support, he gets new rights. Just as important, he loses the old ones. And on the last working day every access must end, also the mail on the phone.",
+    "The most important idea is called least privilege. Everyone gets what the work needs, and nothing more. An administrator has two accounts, a normal one for mail and a special one for changes. Once or twice a year the owner of a system reads the list and removes what nobody needs.",
+    "Passwords alone are weak, so switch on a second step everywhere. The American standards office NIST asks for at least 15 characters when a password is the only protection. It also says that nobody should have to change a password on a fixed date without a reason.",
+    "How logins work inside, you learn in the chapter Logins at cybersecurity.html."
+   ],
+   "steps": [
+    "Draw a table with four columns: person, system, right, reason.",
+    "Fill it in for a small clinic with a doctor, a receptionist and a cleaning company.",
+    "Cross out every right without a reason.",
+    "Ravi moves from sales to support. Write down what he gets and what he loses.",
+    "Meera leaves on Friday. Write the list for her last hour: block the account, end all open sessions, take back the laptop, hand over the files.",
+    "Open the security page of your own mail account and remove old devices and apps."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Access",
+     "Andar aane ka adhikaar"
+    ],
+    [
+     "Least privilege",
+     "Sirf utna adhikaar jitna kaam ko chahiye"
+    ],
+    [
+     "Account",
+     "Login ka khata"
+    ],
+    [
+     "Second step",
+     "Password ke baad doosri jaanch"
+    ],
+    [
+     "Access review",
+     "Adhikaaron ki niyamit jaanch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Ravi changes the team and keeps all his old rights. What is wrong?",
+     "a": [
+      "He has more rights than he needs",
+      "He has too few rights to work",
+      "Nothing, old rights do no harm"
+     ],
+     "why": "If his account is stolen, the thief also gets the old rights."
+    },
+    {
+     "q": "Why does an administrator have two accounts?",
+     "a": [
+      "Mail and power stay apart",
+      "One is for the weekend",
+      "Two names look important"
+     ],
+     "why": "If the mail account falls into a trap, the thief does not get the powerful one."
+    },
+    {
+     "q": "When must somebody change a password at once?",
+     "a": [
+      "When it may have been stolen",
+      "On the first of each month",
+      "When it is very long"
+     ],
+     "why": "A forced change without a reason only leads to weak patterns, such as one more number at the end."
+    }
+   ],
+   "try": "Write down everyone who knows your Wi-Fi password or a password for films and music. Who still needs it?",
+   "drawing": {
+    "alt": "Three bars from the first to the last day. Mail runs all the time. Support begins with the new team. The sales data should end there, but a forgotten right goes on.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"92\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">starts</text><text x=\"192\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">new team</text><text x=\"292\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">leaves</text><path d=\"M92 30V142M192 30V142M292 30V142\" class=\"d\"/><text x=\"82\" y=\"56\" class=\"t\" font-size=\"12\" text-anchor=\"end\">mail</text><text x=\"82\" y=\"90\" class=\"t\" font-size=\"12\" text-anchor=\"end\">sales data</text><text x=\"82\" y=\"128\" class=\"t\" font-size=\"12\" text-anchor=\"end\">support</text><rect x=\"92\" y=\"44\" width=\"200\" height=\"16\" class=\"a\"/><rect x=\"92\" y=\"78\" width=\"100\" height=\"16\" class=\"a\"/><rect x=\"192\" y=\"78\" width=\"100\" height=\"16\" class=\"w\"/><rect x=\"192\" y=\"116\" width=\"100\" height=\"16\" class=\"a\"/><text x=\"242\" y=\"109\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">forgotten right</text><text x=\"160\" y=\"166\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">A forgotten right is an open door.</text></svg>"
+   }
+  },
+  {
+   "title": "A colleague reports a strange mail",
+   "goal": "After this lesson you can check a suspicious mail and act in the right order.",
+   "minutes": 10,
+   "text": [
+    "A colleague forwards a mail. Your parcel is waiting, please log in. First say thank you, because people who report are your best alarm system. Never scold somebody who clicked. Otherwise the next one stays silent.",
+    "Now look at it calmly and without clicking. Who is the real sender behind the name? Where does the link lead? Read the address from the right. The drawing shows how. The mail also carries hidden lines, the header. There the receiving server notes whether three checks were passed, called SPF, DKIM and DMARC. A pass only proves that the mail really comes from this domain. A thief can own a real domain too.",
+    "If it is a trap, search all mailboxes. Who else got it, who clicked, who typed in a password? Remove the mail everywhere, block the address, change the affected passwords and end the open sessions. Then write it down."
+   ],
+   "steps": [
+    "Open an advert in your own mailbox on a computer and choose Show original or View source.",
+    "Find the line Authentication-Results and look for spf, dkim and dmarc.",
+    "Compare the name that is shown with the address behind it.",
+    "Take one link without clicking it. Look only at the part before the first single slash and read it from the right.",
+    "Write an answer to the colleague in three sentences: thank you, it was a trap, please do this now.",
+    "Go on with the lesson The padlock of a thief at cybersecurity.html."
+   ],
+   "safety": "Never open a suspicious link or attachment on your normal computer. Companies have a separate test machine for this.",
+   "words": [
+    [
+     "Phishing",
+     "Nakli mail se password churana"
+    ],
+    [
+     "Sender",
+     "Bhejne wala"
+    ],
+    [
+     "Header",
+     "Mail ki chhupi hui jaankari"
+    ],
+    [
+     "Domain",
+     "Website ka asli naam aur malik"
+    ],
+    [
+     "Attachment",
+     "Mail ke saath judi file"
+    ],
+    [
+     "Session",
+     "Khula hua login"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Who owns the page bank.example.login.test?",
+     "a": [
+      "The owner of login.test",
+      "The bank in the name",
+      "Nobody, it is not real"
+     ],
+     "why": "The name is read from the right. Everything before login.test can be chosen freely."
+    },
+    {
+     "q": "A mail passes SPF, DKIM and DMARC. What do you know?",
+     "a": [
+      "It really comes from this domain",
+      "Its content is honest",
+      "Its attachment is clean"
+     ],
+     "why": "The checks prove the origin, not the good intention."
+    },
+    {
+     "q": "Ravi has clicked and typed in his password. What do you do first?",
+     "a": [
+      "Change it and end all sessions",
+      "Explain his mistake to him",
+      "Wait for the first damage"
+     ],
+     "why": "The password is known now. A thief who is already inside is only thrown out when the sessions end."
+    }
+   ],
+   "try": "Look at the last three text messages with a link on your phone. Read the address from the right, without opening it. Who owns it?",
+   "drawing": {
+    "alt": "A web address in four parts. Read from the right, before the first single slash stands login.test, the real owner. The part account.example.com in front of it is only bait.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"227\" y=\"34\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">read from the right</text><path d=\"M262 46L194 46M199 42L194 46L199 50\" class=\"l\"/><rect x=\"6\" y=\"60\" width=\"50\" height=\"30\" rx=\"4\" class=\"f\"/><rect x=\"58\" y=\"60\" width=\"132\" height=\"30\" rx=\"4\" class=\"f\"/><rect x=\"192\" y=\"60\" width=\"70\" height=\"30\" rx=\"4\" class=\"f\"/><rect x=\"264\" y=\"60\" width=\"50\" height=\"30\" rx=\"4\" class=\"f\"/><text x=\"31\" y=\"79\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">https://</text><text x=\"124\" y=\"79\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">account.example.com.</text><text x=\"227\" y=\"79\" class=\"tb\" font-size=\"11\" text-anchor=\"middle\">login.test</text><text x=\"289\" y=\"79\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">/parcel</text><polyline points=\"192,97 262,97\" class=\"a\"/><path d=\"M58 97H190\" class=\"d\"/><text x=\"124\" y=\"116\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">only bait</text><text x=\"227\" y=\"116\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">the real owner</text><text x=\"160\" y=\"152\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">Everything in front of the owner can be invented.</text></svg>"
+   }
+  },
+  {
+   "title": "Read a log line like a sentence",
+   "goal": "After this lesson you can say who did what, when and with which result.",
+   "minutes": 10,
+   "text": [
+    "A log line looks like noise, but it is a sentence. It says who, when, what, and how it ended.",
+    "def read(line):\n    p = line.split()\n    return p[0], p[5][1:], p[6], p[8]\nprint(read('203.0.113.9 - - [25/Dec/2026:06:12:01 +0530] \"POST /login HTTP/1.1\" 401 512'))",
+    "An address sent something to the login page, and the server answered 401, not allowed. One such line is a typing mistake. Five hundred in a minute are an attack. If one of the next answers is a success, somebody may be inside.",
+    "Windows writes numbers for events. 4625 is a failed login, 4624 is a successful one. And 1102 means that somebody has cleared the security log. That is hardly ever an accident.",
+    "Watch the time zone. Twelve minutes past six in the morning in India is forty-two minutes past midnight in UTC. Teams in several countries write everything down in UTC, so that all clocks tell the same story."
+   ],
+   "steps": [
+    "Run the code in code.html with Python. It prints the address, the method, the page and the answer.",
+    "Change 401 to 200 in the line. Which story does it tell now?",
+    "Open the tool HTTP codes on the same page and look up 403, 404 and 500.",
+    "Open the tool Timestamp and compare your local time with UTC.",
+    "On a Windows computer start the Event Viewer as administrator, open Windows Logs and then Security. Look for the number 4624.",
+    "Write one sentence about the line: who, when, what and with which result."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Event",
+     "Jo hua, uska ek record"
+    ],
+    [
+     "Status code",
+     "Server ke jawab ka number"
+    ],
+    [
+     "Time zone",
+     "Jagah ke hisaab se samay"
+    ],
+    [
+     "UTC",
+     "Duniya ka ek saajha samay"
+    ],
+    [
+     "Source address",
+     "Request kahan se aayi"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the answer 401 mean at a login?",
+     "a": [
+      "Name or password was not accepted",
+      "The page does not exist",
+      "The server has crashed"
+     ],
+     "why": "A missing page would be 404, and a fault on the server begins with a 5."
+    },
+    {
+     "q": "Windows shows event 1102. Why do you look at once?",
+     "a": [
+      "Somebody cleared the security log",
+      "Somebody logged in normally",
+      "The computer was restarted"
+     ],
+     "why": "People who delete the log often want to hide what they did before."
+    },
+    {
+     "q": "Your log is in Indian time, the log from Dublin in UTC. What do you do?",
+     "a": [
+      "Bring both to the same time zone",
+      "Compare them as they are",
+      "Use only the Indian one"
+     ],
+     "why": "Otherwise events that belong together lie five and a half hours apart."
+    }
+   ],
+   "try": "Take three things that happened today and write each one as a log line: time, who, what, result.",
+   "drawing": {
+    "alt": "One log line taken apart. Who: the address 203.0.113.9. When: 25 December 2026, 06:12 Indian time. What: the login form was sent. Result: 401, refused.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"12\" y=\"35\" class=\"tb\" font-size=\"12\">who</text><rect x=\"56\" y=\"18\" width=\"176\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"144\" y=\"35\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">203.0.113.9</text><text x=\"240\" y=\"35\" class=\"t\" font-size=\"11\">an address</text><text x=\"12\" y=\"75\" class=\"tb\" font-size=\"12\">when</text><rect x=\"56\" y=\"58\" width=\"176\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"144\" y=\"75\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">25/Dec/2026:06:12:01 +0530</text><text x=\"240\" y=\"75\" class=\"t\" font-size=\"11\">Indian time</text><text x=\"12\" y=\"115\" class=\"tb\" font-size=\"12\">what</text><rect x=\"56\" y=\"98\" width=\"176\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"144\" y=\"115\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">POST /login</text><text x=\"240\" y=\"115\" class=\"t\" font-size=\"11\">login form</text><text x=\"12\" y=\"155\" class=\"tb\" font-size=\"12\">result</text><rect x=\"56\" y=\"138\" width=\"176\" height=\"26\" rx=\"4\" class=\"f\"/><text x=\"144\" y=\"155\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">401</text><text x=\"240\" y=\"155\" class=\"t\" font-size=\"11\">refused</text></svg>"
+   }
+  },
+  {
+   "title": "Real alarm or false alarm?",
+   "goal": "After this lesson you can judge an alert and note your decision.",
+   "minutes": 11,
+   "text": [
+    "The main work in your first job is called triage. An alert comes in, and you decide within minutes: harmless, unclear or serious.",
+    "Why are so many alerts false? Imagine ten thousand logins, and only ten of them are attacks. A good detector finds nine of these ten. But it also raises a false alarm for one percent of the harmless logins, and that makes about a hundred. So you see 109 alerts, and only nine are real. The detector is not bad. Attacks are simply rare.",
+    "Ask the same questions every time. Who or what is affected? Is this normal for this person, at this hour, from this place? What happened before and after? Is there a second sign? Then decide, and write down why. Without a note the next shift starts again from zero.",
+    "If the same false alarm comes back every day, do not just close it. Suggest a better rule."
+   ],
+   "steps": [
+    "Read this case: Meera logs in at three in the morning from another country.",
+    "Write down four questions that you would ask.",
+    "Look for a harmless reason, for example a business trip or a VPN.",
+    "Look for a second sign, for example a new rule that forwards her mail.",
+    "Call Meera on the number you already have. Do not write a mail, because a thief might read it.",
+    "Decide: close, watch or pass on.",
+    "Write your note in three sentences: what I saw, what I checked, what I decided."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Triage",
+     "Alert ko jaldi chhaantna"
+    ],
+    [
+     "False positive",
+     "Galat alarm"
+    ],
+    [
+     "False negative",
+     "Asli hamla jo pakda nahi gaya"
+    ],
+    [
+     "Escalate",
+     "Case agle level ko dena"
+    ],
+    [
+     "Rule",
+     "Niyam jo alert banata hai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A detector raises 109 alerts, and nine are real. Why is it still useful?",
+     "a": [
+      "It found nine of ten attacks",
+      "It never makes a mistake",
+      "It keeps the team awake"
+     ],
+     "why": "Without it you would have to look through ten thousand logins to find them."
+    },
+    {
+     "q": "Why do you call Meera instead of writing a mail?",
+     "a": [
+      "A thief may read her mail",
+      "A call is always cheaper",
+      "Mails are not allowed"
+     ],
+     "why": "If the account is stolen, the answer to your mail could come from the thief."
+    },
+    {
+     "q": "The same harmless alert comes forty times a day. What do you do?",
+     "a": [
+      "Suggest a better rule",
+      "Close it without looking",
+      "Switch off all alerts"
+     ],
+     "why": "Too many false alarms make people tired, and tired people miss the real one."
+    }
+   ],
+   "try": "Think of the last alarm you ignored, perhaps a car alarm or a warning on the phone. What would have made you believe it?",
+   "drawing": {
+    "alt": "Of ten thousand logins ten are attacks. The detector raises 109 alerts. A long bar shows about 100 false alarms, a short bar shows the nine real ones.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"160\" y=\"22\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">10,000 logins, 10 of them are attacks</text><path d=\"M160 30L160 46M156 41L160 46L164 41\" class=\"l\"/><text x=\"160\" y=\"62\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">the detector raises 109 alerts</text><rect x=\"36\" y=\"76\" width=\"250\" height=\"22\" class=\"w\"/><text x=\"36\" y=\"114\" class=\"t\" font-size=\"12\">about 100 false alarms</text><rect x=\"36\" y=\"128\" width=\"22.5\" height=\"22\" class=\"a\"/><text x=\"68\" y=\"143\" class=\"t\" font-size=\"12\">9 real attacks, and one is missed</text></svg>"
+   }
+  },
+  {
+   "title": "Which gap do you close first?",
+   "goal": "After this lesson you can put security gaps into a sensible order.",
+   "minutes": 10,
+   "text": [
+    "New gaps in software are found every day. No company can close them all at once, so the order matters.",
+    "Ask three questions. Do attackers already use the gap? Can it be reached from the internet? And how important is the system behind it? A medium gap in the public shop that is already used comes before a terrible gap on a test computer without a network.",
+    "An update can also break something. So test it first, plan the time, keep a way back and tell people in advance. If there is no update yet, make the gap harder to reach, for example with a firewall rule.",
+    "The organisation OWASP lists the most important weaknesses of web applications. In the list of 2025 broken access control stands at the top. That means people can see or change what is not meant for them. No protection is perfect. That is why there are several layers. If one fails, the next one holds."
+   ],
+   "steps": [
+    "List all devices at home. You can only protect what you know.",
+    "Check for each one whether updates are switched on and when the last one came.",
+    "Put these in order: an office printer that can only be reached inside, a shop server with a gap that is already used, an old laptop without a network.",
+    "Compare: the server comes first, then the printer, then the laptop. Can you say why?",
+    "Write a plan for the first one: who does it, when, and how do you go back?",
+    "After an update check that the new version is really running."
+   ],
+   "safety": "A scanner that looks for gaps may only run on systems for which you have written permission, and only at the agreed time.",
+   "words": [
+    [
+     "Patch",
+     "Kamzori band karne wala update"
+    ],
+    [
+     "Priority",
+     "Pehle kya karna hai"
+    ],
+    [
+     "Exposed",
+     "Internet se pahunchne layak"
+    ],
+    [
+     "Rollback",
+     "Purane version par wapas jaana"
+    ],
+    [
+     "Defence in depth",
+     "Suraksha ki kai parten"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which gap comes first?",
+     "a": [
+      "One that attackers already use",
+      "One with the longest name",
+      "One on a computer without network"
+     ],
+     "why": "Where attackers are already active, every hour counts."
+    },
+    {
+     "q": "There is no update yet. What helps for the moment?",
+     "a": [
+      "Make the gap harder to reach",
+      "Wait until the update comes",
+      "Tell all customers the details"
+     ],
+     "why": "A firewall rule or switching off the function buys time."
+    },
+    {
+     "q": "Why do you test an update first?",
+     "a": [
+      "It could break something",
+      "It looks more professional",
+      "Updates are always wrong"
+     ],
+     "why": "A shop that stands still after an update loses money too. With a test and a way back the risk is small."
+    }
+   ],
+   "try": "Check your phone, your browser and your router at home for updates. Install what is missing.",
+   "drawing": {
+    "alt": "Four walls, each with one hole. The attack gets through the holes in updates and second step. The third wall, few rights, stops it.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"160\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">No wall is perfect. Together they hold.</text><rect x=\"48\" y=\"38\" width=\"12\" height=\"32\" class=\"f\"/><rect x=\"48\" y=\"88\" width=\"12\" height=\"50\" class=\"f\"/><rect x=\"120\" y=\"38\" width=\"12\" height=\"32\" class=\"f\"/><rect x=\"120\" y=\"88\" width=\"12\" height=\"50\" class=\"f\"/><rect x=\"192\" y=\"38\" width=\"12\" height=\"64\" class=\"f\"/><rect x=\"192\" y=\"120\" width=\"12\" height=\"18\" class=\"f\"/><rect x=\"264\" y=\"38\" width=\"12\" height=\"12\" class=\"f\"/><rect x=\"264\" y=\"68\" width=\"12\" height=\"70\" class=\"f\"/><path d=\"M8 79L186 79M181 83L186 79L181 75\" class=\"l\"/><text x=\"6\" y=\"68\" class=\"t\" font-size=\"11\">attack</text><polyline points=\"178,70 188,88\" class=\"w\"/><polyline points=\"188,70 178,88\" class=\"w\"/><text x=\"54\" y=\"156\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">updates</text><text x=\"126\" y=\"156\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">second step</text><text x=\"198\" y=\"156\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">few rights</text><text x=\"270\" y=\"156\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">watching</text></svg>"
+   }
+  },
+  {
+   "title": "An incident, step by step",
+   "goal": "After this lesson you can keep calm and do the first steps in the right order.",
+   "minutes": 11,
+   "text": [
+    "Files suddenly have strange names, and a note demands money. This is ransomware. Now nobody needs a hero. The team needs people who follow the plan.",
+    "First confirm what is affected. Then contain it. Take the computer off the network, but leave it switched on, because traces in its memory are lost without power. Only if you cannot disconnect it, switch it off.",
+    "Write down every step with the time. Make a copy of the evidence and note its hash value, a kind of fingerprint. If only one letter is changed later, the fingerprint no longer fits.",
+    "Then the way in is closed, the malware is removed, passwords are changed and clean backups are restored. Watch closely for some weeks. At the end the team asks without blame what it can do better.",
+    "The law has a clock too. In India many kinds of incidents must be reported to CERT-In within six hours. A manager decides that, but your notes make it possible."
+   ],
+   "steps": [
+    "Play it through: Ravi calls at nine o'clock and cannot open his files.",
+    "Write the first line of the timeline: time, who called, what he sees.",
+    "Tell him: pull the cable, switch off the Wi-Fi, leave the computer on, touch nothing else.",
+    "Write down whom you inform next, with the phone number.",
+    "Open the tool Hash in code.html. Take the fingerprint of a sentence, change one letter and compare.",
+    "Write two sentences for the review: what went well, and what will we change?"
+   ],
+   "safety": "Do not write to the blackmailers, do not pay, and delete nothing on your own. The responsible people decide this together with the police and a lawyer.",
+   "words": [
+    [
+     "Incident",
+     "Suraksha ki ghatna"
+    ],
+    [
+     "Contain",
+     "Phailne se rokna"
+    ],
+    [
+     "Evidence",
+     "Saboot"
+    ],
+    [
+     "Timeline",
+     "Kab kya hua, uska kram"
+    ],
+    [
+     "Backup",
+     "Data ki alag copy"
+    ],
+    [
+     "Hash value",
+     "File ka fingerprint"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A computer shows a ransom note. What comes first?",
+     "a": [
+      "Take it off the network",
+      "Pull the power plug",
+      "Delete the strange files"
+     ],
+     "why": "So the malware cannot spread, and the traces in the memory stay."
+    },
+    {
+     "q": "What does a hash value prove?",
+     "a": [
+      "That a file was not changed",
+      "That a file is harmless",
+      "Who has made the file"
+     ],
+     "why": "If the file changes, its fingerprint changes. It says nothing about good or bad."
+    },
+    {
+     "q": "Why does the team talk about it again at the end?",
+     "a": [
+      "To be better next time",
+      "To find a guilty person",
+      "To fill the meeting"
+     ],
+     "why": "People who fear blame hide mistakes, and then nobody learns from them."
+    }
+   ],
+   "try": "Where are your photos and papers if your phone breaks today? Make one backup and test whether you can open it.",
+   "drawing": {
+    "alt": "Six steps in a circle: confirm, contain, remove, recover, watch, learn. A dashed arrow leads back to the beginning, better prepared.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"160\" y=\"22\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Calm, one step after the other</text><rect x=\"14\" y=\"38\" width=\"84\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"56\" y=\"59\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">1 confirm</text><rect x=\"118\" y=\"38\" width=\"84\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"59\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">2 contain</text><rect x=\"222\" y=\"38\" width=\"84\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"264\" y=\"59\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">3 remove</text><rect x=\"222\" y=\"118\" width=\"84\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"264\" y=\"139\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">4 recover</text><rect x=\"118\" y=\"118\" width=\"84\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"139\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">5 watch</text><rect x=\"14\" y=\"118\" width=\"84\" height=\"34\" rx=\"4\" class=\"f\"/><text x=\"56\" y=\"139\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">6 learn</text><path d=\"M99 55L116 55M111 59L116 55L111 51\" class=\"l\"/><path d=\"M203 55L220 55M215 59L220 55L215 51\" class=\"l\"/><path d=\"M264 74L264 115M260 110L264 115L268 110\" class=\"l\"/><path d=\"M221 135L204 135M209 131L204 135L209 139\" class=\"l\"/><path d=\"M117 135L100 135M105 131L100 135L105 139\" class=\"l\"/><path d=\"M56 117L56 75M60 80L56 75L52 80\" class=\"d\"/><text x=\"68\" y=\"99\" class=\"t\" font-size=\"12\">better prepared</text></svg>"
+   }
+  },
+  {
+   "title": "Your way into the team",
+   "goal": "After this lesson you can plan your first months and show what you can do.",
+   "minutes": 10,
+   "text": [
+    "Many teams work in levels. On level one you check alerts. Level two examines the difficult cases. Level three searches for attackers who have not set off any alarm, and improves the rules. Many people start in IT support or with networks. That is a good school.",
+    "Build a small home lab. Two virtual machines are enough, one that writes logs and one that reads them. OWASP Juice Shop is a practice shop full of mistakes. It belongs on your own computer and never on the internet.",
+    "Write one page about each exercise: what I saw, how I checked it, what I decided. Such reports say more than a long list of tools.",
+    "The Cisco Networking Academy has free courses, for example Junior Cybersecurity Analyst. The free entry course with exam from ISC2, which many videos still praise, has been closed to new people since May 2026. The exam now costs money."
+   ],
+   "steps": [
+    "Finish the course at cybersecurity.html. Explain three things from it to your family.",
+    "Take the free course Introduction to Cybersecurity at Cisco.",
+    "Write three short reports about your exercises, without real names and addresses.",
+    "Practise the handover. Tell a friend in one minute what is open, what is urgent and who knows more.",
+    "Search for these job titles: SOC analyst, security analyst, IT support.",
+    "Read the work and visa rules of your target country on the official page."
+   ],
+   "safety": "Practise only on your own computers and on pages made for practice. Never test a company to impress it.",
+   "words": [
+    [
+     "SOC",
+     "Suraksha par nazar rakhne wali team"
+    ],
+    [
+     "Level one",
+     "Pehli jaanch karne wale log"
+    ],
+    [
+     "Threat hunting",
+     "Chhupe hue hamlavar ko dhoondhna"
+    ],
+    [
+     "Home lab",
+     "Ghar par practice ka setup"
+    ],
+    [
+     "Report",
+     "Kaam ka likhit hisaab"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What do you mainly do on level one?",
+     "a": [
+      "Check alerts and pass on serious ones",
+      "Break into the systems of others",
+      "Write new programs for customers"
+     ],
+     "why": "The first check decides what is harmless and what the next level must see."
+    },
+    {
+     "q": "Where may Juice Shop run?",
+     "a": [
+      "On your own computer",
+      "On a public server",
+      "On the school website"
+     ],
+     "why": "It is full of mistakes on purpose. On the internet it would be an open door."
+    },
+    {
+     "q": "What convinces an employer most?",
+     "a": [
+      "Short reports about your exercises",
+      "A long list of thirty tools",
+      "An unasked test of their website"
+     ],
+     "why": "Reports show how you think and write. A test without permission is a reason not to hire you."
+    }
+   ],
+   "try": "Write the first lines of a report about one lesson: what did I see, how did I check it, what did I decide?",
+   "drawing": {
+    "alt": "Alerts go to level one, the difficult ones to level two and three. From there better rules lead back to the alerts.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"160\" y=\"26\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">fewer and fewer cases, harder and harder</text><rect x=\"6\" y=\"46\" width=\"62\" height=\"44\" rx=\"4\" class=\"f\"/><text x=\"37\" y=\"65\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Alerts</text><text x=\"37\" y=\"81\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">come in</text><path d=\"M70 68L85 68M80 72L85 68L80 64\" class=\"l\"/><rect x=\"88\" y=\"46\" width=\"62\" height=\"44\" rx=\"4\" class=\"f\"/><text x=\"119\" y=\"65\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Level 1</text><text x=\"119\" y=\"81\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">checks</text><path d=\"M152 68L167 68M162 72L167 68L162 64\" class=\"l\"/><rect x=\"170\" y=\"46\" width=\"62\" height=\"44\" rx=\"4\" class=\"f\"/><text x=\"201\" y=\"65\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Level 2</text><text x=\"201\" y=\"81\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">examines</text><path d=\"M234 68L249 68M244 72L249 68L244 64\" class=\"l\"/><rect x=\"252\" y=\"46\" width=\"62\" height=\"44\" rx=\"4\" class=\"f\"/><text x=\"283\" y=\"65\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">Level 3</text><text x=\"283\" y=\"81\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">hunts</text><path d=\"M283 92V126H37V95M32.5 99.5L37 94L41.5 99.5\" class=\"l\"/><text x=\"160\" y=\"146\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">better rules, fewer false alarms</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is the difference between a threat, a vulnerability and a risk?",
+   "good": "One everyday picture for all three words, then one example from a company.",
+   "example": "Imagine a house. The open window is the vulnerability, the thief is the threat, and the risk is how likely he is to come and how much he can take. In a company the window could be a login without a second step. I begin with the risks that are likely and expensive."
+  },
+  {
+   "q": "You see 500 failed logins for one account, and then one that works. What do you do?",
+   "good": "Treat it as serious, secure the account, look at what happened after the login, inform the next level and note the times.",
+   "example": "I treat it as serious until the opposite is proven. I block the account, end its sessions and call the person on a number I already have. Then I look at what happened after the login and whether the same address tried other accounts. I write down everything with times and pass the case on."
+  },
+  {
+   "q": "What is an open port, and when is it a problem?",
+   "good": "A service that waits for connections. It is a problem when nobody needs it or when it can be reached from too many places.",
+   "example": "An open port means that a program is waiting for connections, for example a web server on port 443. That is fine if someone needs it. Remote control that can be reached from the whole internet is a problem. I would close it or allow it only through the company VPN."
+  },
+  {
+   "q": "A colleague forwards a strange mail. What are your first steps?",
+   "good": "Thank the person, look without clicking, check sender, link and header, then search for others who got it.",
+   "example": "First I thank her, because reports help us. I check the real sender, the link and the header without opening anything. If it is a trap, I look for everyone who got it, remove it from the mailboxes and ask who clicked. Whoever typed in a password gets a new one at once."
+  },
+  {
+   "q": "What is the difference between encryption, hashing and encoding?",
+   "good": "Encryption can be undone with a key, hashing cannot be undone, and encoding is no protection at all.",
+   "example": "Encryption makes a text unreadable, and with the right key I get it back. A hash is a fingerprint that cannot be turned back. It is good for checking files and, with a special slow method, for storing passwords. Encoding, such as Base64, only changes the form, and everyone can read it."
+  },
+  {
+   "q": "An alert turned out to be a false alarm. Is your work done?",
+   "good": "Write the note, look for a pattern and suggest a better rule, without making the team blind.",
+   "example": "Not quite. I note what I checked and why it was harmless. If the same alarm comes often, I suggest a more exact rule and test it with old cases, so that we do not miss a real attack."
+  },
+  {
+   "q": "A friend asks you to test the website of a competitor. What do you say?",
+   "good": "A clear no, the legal reason and a legal alternative.",
+   "example": "I say no, because without written permission from the owner this is not allowed. It could bring both of us before a court. I offer to check my friend's own website, with a written agreement about what, when and how."
+  },
+  {
+   "q": "How do you stay careful at four in the morning, and how do you keep learning?",
+   "good": "Concrete habits: checklists, short breaks, a second opinion, notes at once, and official sources.",
+   "example": "At night I work with a checklist, take short breaks and ask a colleague when I am not sure. I write my notes at once, not at the end of the shift. Every week I read the warnings of CERT-In and repeat one exercise in my home lab."
+  }
+ ]
+}

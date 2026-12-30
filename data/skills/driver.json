@@ -1,0 +1,970 @@
+{
+ "id": "driver",
+ "name": "Truck and bus driver",
+ "group": "Vehicles and goods",
+ "line": "You bring goods or people safely and on time, and you look after the vehicle, the load and the papers.",
+ "why": "The International Road Transport Union counts about 2.9 million empty jobs for truck drivers in 18 markets [1]. The European shortage report for 2025 names truck drivers and bus drivers among the jobs that many countries cannot fill [2], and about 660,000 drivers in Europe may retire by 2030 [3]. Canada expects 148,900 job openings for truck drivers from 2024 to 2033, and fewer people who look for this work [4].",
+ "countries": [
+  "Germany",
+  "Poland",
+  "Italy",
+  "Canada",
+  "Japan",
+  "Singapore"
+ ],
+ "start": "You need the licence for the heavy vehicle and a medical check. In the EU the usual minimum age is 21 for trucks and 24 for buses, or 18 and 21 with the full professional qualification. India lets you drive a transport vehicle from the age of 20. In Germany you may not drive for work before you have the EU licence. Japan asks for Japanese at level N4 for trucks and N3 for buses, and for the Japanese licence. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "International Road Transport Union: driver shortage report 2025",
+   "https://www.iru.org/sites/default/files/2026-06/IRU%20Intelligence%20Briefing%20preview%20-%20Global%20Driver%20Shortage%20Report%202025.pdf"
+  ],
+  [
+   "European Labour Authority: shortages and surpluses 2025",
+   "https://www.ela.europa.eu/sites/default/files/2026-06/labour-shortages-report-ela-2025.pdf"
+  ],
+  [
+   "Trans.info: empty driver jobs in Europe",
+   "https://trans.info/en/europe-driver-vacancies-487252"
+  ],
+  [
+   "Government of Canada: outlook for truck drivers",
+   "https://occupations.esdc.gc.ca/sppc-cops/occupationsummarydetail.jsp?tid=395&lang=eng"
+  ],
+  [
+   "EU directive on driving licences, minimum ages (lesson 1)",
+   "https://eur-lex.europa.eu/legal-content/en/ALL/?uri=CELEX%3A32025L2205"
+  ],
+  [
+   "EU directive on the training of drivers, code 95 (lesson 1)",
+   "https://eur-lex.europa.eu/legal-content/en/LSU/?uri=oj%3AJOL_2022_330_R_0002"
+  ],
+  [
+   "Make it in Germany: professional drivers",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/professional-drivers"
+  ],
+  [
+   "Motor Vehicles Act of India, section 4: age",
+   "https://www.advocatekhoj.com/library/bareacts/motor/4.php"
+  ],
+  [
+   "Immigration Services Agency of Japan: truck, bus and taxi drivers",
+   "https://www.moj.go.jp/isa/policies/ssw/automobiletransportation.html"
+  ],
+  [
+   "EU directive 96/53: sizes, weights, axle loads (lesson 2)",
+   "https://eur-lex.europa.eu/eli/dir/1996/53/2019-08-14/eng"
+  ],
+  [
+   "GOV.UK: daily walk-around check (lesson 3)",
+   "https://www.gov.uk/guidance/carry-out-daily-heavy-goods-vehicle-hgv-walkaround-checks"
+  ],
+  [
+   "GOV.UK: tyres of trucks and buses, 1 mm (lesson 3)",
+   "https://www.gov.uk/government/publications/tyre-defects-and-damage-hgvs-buses-and-trailers/tyre-defects-and-damage-hgvs-buses-and-trailers"
+  ],
+  [
+   "German vehicle regulation, section 36: tyres, 1.6 mm (lesson 3)",
+   "https://www.gesetze-im-internet.de/stvzo_2012/__36.html"
+  ],
+  [
+   "New York State driver manual: air brakes (lesson 4)",
+   "https://dmv.ny.gov/brochure/cdl10sec05.pdf"
+  ],
+  [
+   "Georgia driver manual: mountain driving (lesson 4)",
+   "https://dds.georgia.gov/section-216"
+  ],
+  [
+   "Truck Smart, Utah: blind spots (lesson 5)",
+   "https://trucksmart.udot.utah.gov/know-the-no-zones/"
+  ],
+  [
+   "HSE, Great Britain: reversing (lesson 5)",
+   "https://www.hse.gov.uk/workplacetransport/information/reversing.htm"
+  ],
+  [
+   "UN Regulation 13: braking of heavy vehicles (lesson 6)",
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:42010X0930(01)"
+  ],
+  [
+   "German road traffic rules, section 4: distance (lesson 6)",
+   "https://www.gesetze-im-internet.de/stvo_2013/__4.html"
+  ],
+  [
+   "European Commission: driving time and rest periods (lesson 7)",
+   "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en"
+  ],
+  [
+   "FMCSA, USA: hours of service (lesson 7)",
+   "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations"
+  ],
+  [
+   "EU directive 2014/47, annex III: forces on the load (lesson 8)",
+   "https://eur-lex.europa.eu/eli/dir/2014/47/2022-09-27/eng"
+  ],
+  [
+   "University of Turku: formulas for lashing (lesson 8)",
+   "https://sites.utu.fi/cargosecuring/wp-content/uploads/sites/1302/2019/04/Cargo-Calculator-Formulas_EN.pdf"
+  ],
+  [
+   "Transport for London: injuries on buses (lesson 9)",
+   "https://content.tfl.gov.uk/analysis-of-bus-collisions-and-identification-of-countermeasures.pdf"
+  ],
+  [
+   "CMR convention, article 5: consignment note (lesson 10)",
+   "https://www.legislation.gov.uk/ukpga/1965/37/schedule/part/3/crossheading/article-5/data.html"
+  ],
+  [
+   "European Commission: emergency number 112 (lesson 10)",
+   "https://digital-strategy.ec.europa.eu/en/policies/112"
+  ],
+  [
+   "Ministry of Home Affairs, India: emergency number 112 (lesson 10)",
+   "https://www.mha.gov.in/en/commoncontent/nirbhayaerss-section"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "The job, the licence and the papers",
+   "goal": "After this lesson you can name the licence classes and the papers that a professional driver carries.",
+   "minutes": 8,
+   "text": [
+    "A professional driver does more than drive. You plan the route, check the vehicle, secure the load, talk to customers and keep the records. A truck that arrives a little late but whole is a good day. A truck that arrives early with a broken load is not.",
+    "In Europe a licence has letters. B is a car. C is a truck over 3.5 tonnes, and CE is a truck with a heavy trailer. D is a bus. North America has its own classes, and Japan has a second-class licence for everybody who carries passengers for money.",
+    "In the EU the licence alone is not enough. You also need the professional qualification, and it stands on the licence as code 95. After that you take 35 hours of training every five years. At a roadside check the officer wants to see your licence, your driver card, the vehicle papers and the papers of the load. Keep them in one folder, always in the same place."
+   ],
+   "steps": [
+    "Find out which class your vehicle needs: weight, trailer, number of seats.",
+    "Look at your licence. Is this class on it, and when does it end?",
+    "Check the date of your medical certificate and of your qualification.",
+    "Put the papers into one folder: licence, driver card, passport with visa, vehicle papers, load papers.",
+    "Take a photo of every paper and keep it in a safe place.",
+    "Write every end date into your calendar, three months early."
+   ],
+   "safety": "Drive a truck or a bus only with the right licence, the training and the order of your employer. This is also true in the yard.",
+   "words": [
+    [
+     "Driving licence",
+     "Gaadi chalane ka licence"
+    ],
+    [
+     "Tonne",
+     "1,000 kilo"
+    ],
+    [
+     "Trailer",
+     "Truck ke peeche judne wali gaadi"
+    ],
+    [
+     "Driver card",
+     "Driver ka apna chip wala card"
+    ],
+    [
+     "Medical certificate",
+     "Doctor ki jaanch ka kaagaz"
+    ],
+    [
+     "Roadside check",
+     "Sadak par hone wali jaanch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which licence do you need in Europe for a truck with a heavy trailer?",
+     "a": [
+      "Class CE",
+      "Class C",
+      "Class DE"
+     ],
+     "why": "C is the truck alone. The E stands for the heavy trailer behind it."
+    },
+    {
+     "q": "What does code 95 on an EU licence show?",
+     "a": [
+      "The professional qualification",
+      "The highest speed of the truck",
+      "The years you have the licence"
+     ],
+     "why": "It shows that the driver has the qualification for professional driving."
+    },
+    {
+     "q": "How much training keeps the qualification in the EU?",
+     "a": [
+      "35 hours every five years",
+      "35 days every single year",
+      "One exam every ten years"
+     ],
+     "why": "That is five days of seven hours in five years."
+    }
+   ],
+   "try": "Look at your own driving licence, or at one in your family. Write down the classes and the date when it ends. Then find out what the class for trucks is called in the country where you want to work.",
+   "drawing": {
+    "alt": "Four licence classes in Europe. B is a car, C a truck over 3.5 tonnes, CE a truck with a heavy trailer and D a bus for more than eight passengers.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M34 62V50L50 47L62 34H92L106 47L124 50V62Z\"/><path class=\"l2\" d=\"M66 46L70 39H78V46ZM83 46V39H90L96 46Z\"/><circle class=\"f\" cx=\"54\" cy=\"63\" r=\"7\"/><circle class=\"a\" cx=\"54\" cy=\"63\" r=\"2.45\"/><circle class=\"f\" cx=\"106\" cy=\"63\" r=\"7\"/><circle class=\"a\" cx=\"106\" cy=\"63\" r=\"2.45\"/><path class=\"f\" d=\"M186 60V24H246V60ZM250 60V34H264L276 47V60Z\"/><circle class=\"f\" cx=\"204\" cy=\"62\" r=\"7\"/><circle class=\"a\" cx=\"204\" cy=\"62\" r=\"2.45\"/><circle class=\"f\" cx=\"262\" cy=\"62\" r=\"7\"/><circle class=\"a\" cx=\"262\" cy=\"62\" r=\"2.45\"/><path class=\"f\" d=\"M14 138V100H106V138ZM112 138V108H128L140 122V138Z\"/><line class=\"l\" x1=\"106\" y1=\"134\" x2=\"112\" y2=\"134\"/><circle class=\"f\" cx=\"28\" cy=\"141\" r=\"6\"/><circle class=\"a\" cx=\"28\" cy=\"141\" r=\"2.1\"/><circle class=\"f\" cx=\"44\" cy=\"141\" r=\"6\"/><circle class=\"a\" cx=\"44\" cy=\"141\" r=\"2.1\"/><circle class=\"f\" cx=\"126\" cy=\"141\" r=\"6\"/><circle class=\"a\" cx=\"126\" cy=\"141\" r=\"2.1\"/><rect class=\"f\" x=\"182\" y=\"100\" width=\"104\" height=\"38\" rx=\"5\"/><path class=\"l2\" d=\"M188 106H280V119H188ZM211 106V119M234 106V119M257 106V119\"/><circle class=\"f\" cx=\"204\" cy=\"139\" r=\"7\"/><circle class=\"a\" cx=\"204\" cy=\"139\" r=\"2.45\"/><circle class=\"f\" cx=\"264\" cy=\"139\" r=\"7\"/><circle class=\"a\" cx=\"264\" cy=\"139\" r=\"2.45\"/><path class=\"l2\" d=\"M10 71H150M170 71H310M10 149H150M170 149H310\"/><text class=\"tb\" x=\"80\" y=\"86\" font-size=\"11\" text-anchor=\"middle\">B: car</text><text class=\"tb\" x=\"240\" y=\"86\" font-size=\"11\" text-anchor=\"middle\">C: truck over 3.5 t</text><text class=\"tb\" x=\"80\" y=\"165\" font-size=\"11\" text-anchor=\"middle\">CE: with heavy trailer</text><text class=\"tb\" x=\"240\" y=\"165\" font-size=\"11\" text-anchor=\"middle\">D: over 8 passengers</text></svg>"
+   }
+  },
+  {
+   "title": "Big and heavy: size, weight and axle load",
+   "goal": "After this lesson you can say how much you may load, and why it matters where the load stands.",
+   "minutes": 9,
+   "text": [
+    "Learn four numbers of your vehicle: height, width, length and weight. In the EU a truck may be 4 m high and 2.55 m wide. A truck with a semi-trailer may be 16.5 m long, and it may weigh 40 tonnes. Other countries have other limits, so read the plate in the cab and the signs on the road.",
+    "Here is an example. The limit is 40 tonnes. The truck with trailer, fuel and driver weighs 15 tonnes. So 25 tonnes are left for the goods, the pallets and the packing.",
+    "The total can be right while one axle is still too heavy. In the EU the driving axle may carry 11.5 tonnes. Goods far in front press on this axle. Goods at the very back lift it, the wheels lose their grip and the steering gets light. So put the middle of the weight where the loading plan shows it, close to the centre line, with the heavy goods at the bottom."
+   ],
+   "steps": [
+    "Read the plate in the cab: total weight, axle loads, height.",
+    "Write the height and the weight on a card. Fix it where you see it from your seat.",
+    "Add up the weights in the load papers, with pallets and packing.",
+    "Compare the sum with what you may load. One tonne too much is too much.",
+    "Show the loader on the plan where the heavy pallets go.",
+    "You are not sure? Drive to a weighbridge before you go on the road."
+   ],
+   "safety": "An overloaded truck brakes badly, its tyres get hot and it turns over more easily. Say no politely and call your office. In many countries the driver is punished too, not only the company.",
+   "words": [
+    [
+     "Payload",
+     "Kitna maal laad sakte hain"
+    ],
+    [
+     "Axle",
+     "Pahiyon ko jodne wala dhura"
+    ],
+    [
+     "Axle load",
+     "Ek dhure par padne wala wazan"
+    ],
+    [
+     "Overload",
+     "Had se zyada wazan"
+    ],
+    [
+     "Weighbridge",
+     "Gaadi tolne ka dharam kaanta"
+    ],
+    [
+     "Semi-trailer",
+     "Truck ke upar tika hua trailer"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The limit is 40 tonnes. Truck and trailer weigh 14.5 tonnes. How much may you load?",
+     "a": [
+      "25.5 tonnes",
+      "26.5 tonnes",
+      "54.5 tonnes"
+     ],
+     "why": "40 minus 14.5 is 25.5. Goods, pallets and packing together must stay under it."
+    },
+    {
+     "q": "All heavy pallets stand at the very back of a semi-trailer. What happens?",
+     "a": [
+      "The driving wheels lose their grip",
+      "The front axle carries far too much",
+      "Nothing, the total is the same"
+     ],
+     "why": "Weight behind the trailer axles lifts the front of the trailer. The driving axle gets light."
+    },
+    {
+     "q": "A sign at a bridge shows 3.8 m. Your trailer is 4.0 m high. What do you do?",
+     "a": [
+      "Stop and look for another way",
+      "Drive slowly through the middle",
+      "Let some air out of the tyres"
+     ],
+     "why": "You are 20 cm too high. Stop in front of the bridge, put on the hazard lights and call your office."
+    }
+   ],
+   "try": "One litre of water weighs 1 kg. Imagine tanks with 1,000 litres each. How many full tanks may a truck with 25 tonnes of payload carry? Solution: each one weighs 1 tonne, so 25, and a few less because the empty tanks have a weight too.",
+   "drawing": {
+    "alt": "A truck with a semi-trailer in the EU: up to 4 m high, 16.5 m long and 40 tonnes in all. The driving axle may carry 11.5 tonnes.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"35\" y=\"69\" width=\"206\" height=\"43\"/><rect class=\"f\" x=\"210\" y=\"114\" width=\"44\" height=\"6\"/><path class=\"f\" d=\"M250 122V76H274L285 96V122Z\"/><path class=\"l2\" d=\"M264 82H272L279 96H264Z\"/><circle class=\"f\" cx=\"72\" cy=\"122.5\" r=\"7\"/><circle class=\"a\" cx=\"72\" cy=\"122.5\" r=\"2.45\"/><circle class=\"f\" cx=\"91\" cy=\"122.5\" r=\"7\"/><circle class=\"a\" cx=\"91\" cy=\"122.5\" r=\"2.45\"/><circle class=\"f\" cx=\"110\" cy=\"122.5\" r=\"7\"/><circle class=\"a\" cx=\"110\" cy=\"122.5\" r=\"2.45\"/><circle class=\"f\" cx=\"236\" cy=\"122.5\" r=\"7\"/><circle class=\"a\" cx=\"236\" cy=\"122.5\" r=\"2.45\"/><circle class=\"f\" cx=\"272\" cy=\"122.5\" r=\"7\"/><circle class=\"a\" cx=\"272\" cy=\"122.5\" r=\"2.45\"/><path class=\"l2\" d=\"M10 130H310\"/><path class=\"l2\" d=\"M35 50H285M35 46V54M285 46V54\"/><text class=\"tb\" x=\"160\" y=\"44\" font-size=\"11\" text-anchor=\"middle\">16.5 m</text><path class=\"l2\" d=\"M27 69V130M23 69H31M23 130H31\"/><text class=\"tb\" x=\"20\" y=\"103\" font-size=\"11\" text-anchor=\"end\">4 m</text><text class=\"tb\" x=\"138\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">40 tonnes in all</text><line class=\"a\" x1=\"236\" y1=\"156\" x2=\"236\" y2=\"141.2\"/><path class=\"a\" d=\"M236 134L231.2 143L240.8 143Z\"/><text class=\"t\" x=\"236\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">driving axle: 11.5 t</text><text class=\"t\" x=\"91\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">trailer axles</text></svg>"
+   }
+  },
+  {
+   "title": "The walk around the vehicle",
+   "goal": "After this lesson you can check a truck or a bus in the same order every morning and find what is dangerous.",
+   "minutes": 8,
+   "text": [
+    "Before the first trip you walk once around the vehicle, always the same way. Start in the cab, look at the front, go along one side, around the back and forward again on the other side. The same way every day means that you forget nothing.",
+    "In the cab you check mirrors, glass, warning lamps, seat belt and brake pressure. Outside you check lights, tyres, wheel nuts, the coupling, the doors and the load. Look under the vehicle too. Oil, fuel or water on the ground tells you a story.",
+    "Tyres carry everything. Measure the depth of the tread with a small gauge. Great Britain wants at least 1 mm on trucks and buses, Germany wants 1.6 mm. Look for cuts, for nails and for a stone between twin tyres.",
+    "You find a fault? Write it down and report it. A vehicle with bad brakes, tyres, steering or lights stays where it is until it is repaired."
+   ],
+   "steps": [
+    "Cab: seat belt, mirrors, glass, horn, wipers, warning lamps, brake pressure.",
+    "Front: lights, number plate, and the ground under the engine.",
+    "Coupling: locked, no line that rubs, no sound of air.",
+    "Side: every tyre, every wheel nut, fuel cap, side guards.",
+    "Back: lights, doors, number plate, load.",
+    "Other side: the same again. Then test the brakes at walking speed.",
+    "Sign the check list, also when nothing is wrong."
+   ],
+   "safety": "Engine off, parking brake on and wheels chocked before you look under a vehicle. Never go under a cab or an axle that only a jack holds up. Brakes and steering are repaired by a trained mechanic.",
+   "words": [
+    [
+     "Tread depth",
+     "Tyre ki dhaariyon ki gehraai"
+    ],
+    [
+     "Wheel nut",
+     "Pahiya kasne ka nut"
+    ],
+    [
+     "Coupling",
+     "Truck aur trailer ka jod"
+    ],
+    [
+     "Leak",
+     "Risaav, tapakna"
+    ],
+    [
+     "Wheel chock",
+     "Pahiye ke neeche lagane ka gutka"
+    ],
+    [
+     "Fault report",
+     "Kharaabi ki likhi hui report"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The tread of a truck tyre is 1.2 mm deep in Germany. May you drive?",
+     "a": [
+      "No, Germany wants 1.6 mm",
+      "Yes, 1 mm is enough there",
+      "Yes, if the road is dry"
+     ],
+     "why": "Germany wants at least 1.6 mm. The limit of 1 mm is the British rule for heavy vehicles."
+    },
+    {
+     "q": "You hear air at the coupling. What do you do?",
+     "a": [
+      "Stay and report the leak",
+      "Drive and watch the gauge",
+      "Close the line to the trailer"
+     ],
+     "why": "Air means brakes. A small leak can become a big one on the road."
+    },
+    {
+     "q": "Why do you walk around always in the same order?",
+     "a": [
+      "So that you forget nothing",
+      "So that the police sees it",
+      "So that the engine gets warm"
+     ],
+     "why": "A fixed order works like a check list in your head."
+    }
+   ],
+   "try": "Do the walk around a car, a scooter or a bicycle. Write a list with six points and check them in the same order on three days.",
+   "drawing": {
+    "alt": "The walk around a truck, seen from above: 1 cab, 2 front, 3 coupling, 4 side, 5 back, 6 other side. The small picture shows the depth of the tread of a tyre.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"54\" y=\"66\" width=\"30\" height=\"48\" rx=\"5\"/><path class=\"l2\" d=\"M60 72V108\"/><rect class=\"f\" x=\"92\" y=\"62\" width=\"124\" height=\"56\"/><path class=\"l\" d=\"M84 90H92\"/><text class=\"t\" x=\"154\" y=\"94\" font-size=\"11\" text-anchor=\"middle\">load</text><path class=\"d\" d=\"M70 130H50Q30 130 30 110V70Q30 46 54 46H216Q236 46 236 66V114Q236 134 216 134H112\"/><path class=\"a\" d=\"M106 134L113.5 130L113.5 138Z\"/><circle class=\"a\" cx=\"70\" cy=\"130\" r=\"9\"/><text class=\"tb\" x=\"70\" y=\"134\" font-size=\"11\" text-anchor=\"middle\">1</text><circle class=\"a\" cx=\"30\" cy=\"90\" r=\"9\"/><text class=\"tb\" x=\"30\" y=\"94\" font-size=\"11\" text-anchor=\"middle\">2</text><circle class=\"a\" cx=\"88\" cy=\"46\" r=\"9\"/><text class=\"tb\" x=\"88\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">3</text><circle class=\"a\" cx=\"160\" cy=\"46\" r=\"9\"/><text class=\"tb\" x=\"160\" y=\"50\" font-size=\"11\" text-anchor=\"middle\">4</text><circle class=\"a\" cx=\"236\" cy=\"90\" r=\"9\"/><text class=\"tb\" x=\"236\" y=\"94\" font-size=\"11\" text-anchor=\"middle\">5</text><circle class=\"a\" cx=\"170\" cy=\"134\" r=\"9\"/><text class=\"tb\" x=\"170\" y=\"138\" font-size=\"11\" text-anchor=\"middle\">6</text><path class=\"f\" d=\"M256 120V84H263V104H281V84H290V104H299V84H314V120Z\"/><path class=\"l2\" d=\"M272 84V104M268 84H276M268 104H276\"/><text class=\"t\" x=\"285\" y=\"74\" font-size=\"11\" text-anchor=\"middle\">tread</text><text class=\"t\" x=\"285\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">measure</text><text class=\"t\" x=\"285\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">the depth</text><text class=\"tb\" x=\"133\" y=\"24\" font-size=\"11\" text-anchor=\"middle\">the same way every day</text><text class=\"t\" x=\"133\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">start and end at the cab</text></svg>"
+   }
+  },
+  {
+   "title": "Air brakes, gears and long hills",
+   "goal": "After this lesson you can explain how air brakes work and how you go down a long hill without hot brakes.",
+   "minutes": 10,
+   "text": [
+    "A truck brakes with air. A compressor fills the tanks, and your foot only opens a valve. Then the air pushes the brakes on. The parking brake works the other way round. A strong spring holds the wheel, and air is needed to open it. So when all the air is gone, the springs hold the vehicle.",
+    "Look at the gauge before you drive. The handbook tells you the normal pressure. When the warning lamp or the buzzer comes, stop at the next safe place and do not drive on.",
+    "The long hill is the hardest test. Brakes turn speed into heat. If you press them all the time, they get so hot that they lose their power. This is called brake fade. So choose a low gear before the hill begins, and let the engine brake hold the truck. Use the foot brake only in short, firm presses. American driver manuals say: slow down to about 8 km/h under your safe speed, let go, and brake again when you are back at it."
+   ],
+   "steps": [
+    "Read the sign at the top: how steep is it, and how long?",
+    "Check the brake pressure. A lamp is on? Do not go down.",
+    "Shift to a low gear before the hill begins.",
+    "Switch on the engine brake or the retarder, but not on ice. The driving wheels can slip.",
+    "Brake firmly until you are a little under your safe speed, then let go.",
+    "You smell the brakes, or you must press harder? Stop at the next safe place.",
+    "The brakes do not work at all: steer into the escape lane."
+   ],
+   "safety": "Only trained mechanics work on air brakes. The big spring in the brake cylinder can kill a person when somebody opens it without the right tool.",
+   "words": [
+    [
+     "Air brake",
+     "Hawa ke dabaav wala brake"
+    ],
+    [
+     "Pressure gauge",
+     "Dabaav dikhane wala meter"
+    ],
+    [
+     "Engine brake",
+     "Engine se gaadi dheemi karna"
+    ],
+    [
+     "Brake fade",
+     "Garam hokar brake ka kamzor padna"
+    ],
+    [
+     "Low gear",
+     "Chhota gear"
+    ],
+    [
+     "Downhill",
+     "Dhalaan par neeche ki taraf"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The lamp for low air pressure comes on while you drive. What do you do?",
+     "a": [
+      "Stop at the next safe place",
+      "Drive on to the customer",
+      "Pump the pedal many times"
+     ],
+     "why": "Without pressure the foot brake does not work. Pumping uses up the rest of the air."
+    },
+    {
+     "q": "When do you choose the gear for a long hill?",
+     "a": [
+      "Before the hill begins",
+      "In the middle of the hill",
+      "When the brakes smell"
+     ],
+     "why": "On the hill the engine turns too fast to shift down. You could lose the gear and the engine brake."
+    },
+    {
+     "q": "What holds the wheel when the parking brake is on?",
+     "a": [
+      "A strong spring",
+      "The air in the tank",
+      "The weight of the load"
+     ],
+     "why": "The spring pushes the brake on. Air is needed to open it again."
+    }
+   ],
+   "try": "Rub your hands together hard for ten seconds. Do you feel the heat? This is friction. Now explain to somebody why a truck with 40 tonnes must not brake all the way down a mountain.",
+   "drawing": {
+    "alt": "Two brake cylinders. Foot brake: air pushes the brake against the wheel. Parking brake: a strong spring pushes, and air is needed to open it.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"16\" y=\"48\" width=\"62\" height=\"44\"/><path class=\"l\" d=\"M46 50V90\"/><path class=\"l\" d=\"M46 70H98\"/><rect class=\"w\" x=\"98\" y=\"52\" width=\"9\" height=\"36\"/><path class=\"f\" d=\"M150 34Q108 46 108 70Q108 94 150 106Z\"/><text class=\"t\" x=\"130\" y=\"74\" font-size=\"11\" text-anchor=\"middle\">wheel</text><line class=\"a\" x1=\"8\" y1=\"70\" x2=\"34.8\" y2=\"70\"/><path class=\"a\" d=\"M42 70L33 65.2L33 74.8Z\"/><rect class=\"f\" x=\"176\" y=\"48\" width=\"62\" height=\"44\"/><path class=\"l\" d=\"M206 50V90\"/><path class=\"l\" d=\"M206 70H258\"/><rect class=\"w\" x=\"258\" y=\"52\" width=\"9\" height=\"36\"/><path class=\"f\" d=\"M310 34Q268 46 268 70Q268 94 310 106Z\"/><text class=\"t\" x=\"290\" y=\"74\" font-size=\"11\" text-anchor=\"middle\">wheel</text><path class=\"l\" d=\"M179 70L183 56L188 84L193 56L198 84L203 70\"/><text class=\"tb\" x=\"80\" y=\"24\" font-size=\"11\" text-anchor=\"middle\">foot brake</text><text class=\"tb\" x=\"240\" y=\"24\" font-size=\"11\" text-anchor=\"middle\">parking brake</text><text class=\"t\" x=\"80\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">air pushes</text><text class=\"t\" x=\"240\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">the spring pushes</text><text class=\"t\" x=\"80\" y=\"144\" font-size=\"11\" text-anchor=\"middle\">no air: no foot brake</text><text class=\"t\" x=\"240\" y=\"144\" font-size=\"11\" text-anchor=\"middle\">air opens the brake</text><path class=\"d\" d=\"M160 14V166\"/></svg>"
+   }
+  },
+  {
+   "title": "Mirrors, blind spots, turning and reversing",
+   "goal": "After this lesson you can name the places that you do not see, and turn and reverse without hurting anybody.",
+   "minutes": 9,
+   "text": [
+    "You sit high and you see far. But close to the truck there are four big blind spots. A safety campaign in the USA counts about 6 m in front of the cab and about 60 m behind the trailer. Along both sides you lose a part too, and it is bigger on the side where you do not sit.",
+    "People on bicycles do not know this. Look into the mirrors every few seconds. Lean forward before you move, because then the hidden part changes.",
+    "In a turn the back wheels of the trailer take a shorter way than the front wheels. So begin the turn late, drive slowly, and watch the inside mirror until the last axle is around the corner.",
+    "Reverse only when you must. In Great Britain nearly a quarter of all deaths with vehicles at work happen while reversing. Get out and look first. Use a helper who stands where you can see him. When you lose sight of him, stop at once."
+   ],
+   "steps": [
+    "Get out and look: people, height, ground, posts.",
+    "Agree on the hand signals with your helper before you start.",
+    "Put on the hazard lights, open the window, switch off the radio.",
+    "Go back at walking speed. Look into both mirrors, again and again.",
+    "You do not see the helper any more? Stop at once.",
+    "Get out again when you are not sure. This costs one minute."
+   ],
+   "safety": "Nobody stands between the truck and a ramp, a wall or another vehicle while you reverse. The helper stays at the side and never walks behind the truck.",
+   "words": [
+    [
+     "Blind spot",
+     "Jo jagah driver ko nahin dikhti"
+    ],
+    [
+     "Mirror",
+     "Sheesha"
+    ],
+    [
+     "To reverse",
+     "Gaadi peeche lena"
+    ],
+    [
+     "Banksman, spotter",
+     "Ishaara dene wala saathi"
+    ],
+    [
+     "Hand signal",
+     "Haath ka ishaara"
+    ],
+    [
+     "Hazard lights",
+     "Chaaron indicator ek saath"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A cyclist was next to you at the traffic light. Now the mirror is empty. You want to turn. What do you do?",
+     "a": [
+      "Wait and look again",
+      "Turn, the way is free",
+      "Sound the horn and turn"
+     ],
+     "why": "An empty mirror does not mean an empty place. The cyclist may be in the blind spot."
+    },
+    {
+     "q": "Your helper disappears from the mirror while you reverse. What now?",
+     "a": [
+      "Stop at once",
+      "Go on more slowly",
+      "Use only the camera"
+     ],
+     "why": "You do not know where he is. He could stand behind the truck."
+    },
+    {
+     "q": "Which way do the back wheels of a trailer take in a turn?",
+     "a": [
+      "A shorter way, closer to the corner",
+      "The same way as the front wheels",
+      "A longer way, far from the corner"
+     ],
+     "why": "That is why you begin the turn late and keep the inside corner free."
+    }
+   ],
+   "try": "Sit on a chair with a small mirror in your hand. Ask somebody to walk around you slowly. Draw on paper where you cannot see the person.",
+   "drawing": {
+    "alt": "Blind spots of a truck from above, not to scale: about 6 m in front of the cab, about 60 m behind the trailer, and both sides. The dot in the cab is the driver.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"w\" d=\"M66 70L30 58V126L66 114Z\"/><path class=\"w\" d=\"M206 68L312 54V130L206 116Z\"/><path class=\"w\" d=\"M72 64L58 22H190L130 64Z\"/><path class=\"w\" d=\"M76 120L70 148H134L112 120Z\"/><rect class=\"f\" x=\"70\" y=\"70\" width=\"30\" height=\"44\" rx=\"5\"/><rect class=\"f\" x=\"106\" y=\"68\" width=\"96\" height=\"48\"/><path class=\"l\" d=\"M100 92H106\"/><circle class=\"a\" cx=\"82\" cy=\"103\" r=\"4\"/><path class=\"l2\" d=\"M76 76V108\"/><text class=\"tb\" x=\"48\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">6 m</text><text class=\"tb\" x=\"262\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">60 m</text><text class=\"t\" x=\"120\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">hidden side</text><circle class=\"l2\" cx=\"100\" cy=\"54\" r=\"5\"/><circle class=\"l2\" cx=\"114\" cy=\"54\" r=\"5\"/><path class=\"l2\" d=\"M100 54L105 47H112L114 54M105 47L108 54H100\"/><text class=\"t\" x=\"154\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">trailer</text><text class=\"t\" x=\"160\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">marked: the driver cannot see you</text></svg>"
+   }
+  },
+  {
+   "title": "How long is the way to stop?",
+   "goal": "After this lesson you can calculate the way to stop and keep the right distance.",
+   "minutes": 10,
+   "text": [
+    "The way to stop has two parts. First you see the danger and your foot moves to the brake. Count one second for this. The truck rolls on at full speed. Only then the brakes begin to work.",
+    "Take 80 km/h. That is 22 m in every second, so 22 m are gone before the brakes start. A loaded truck on a dry road then needs about 49 m more. Together this is almost 72 m, longer than four trucks with trailers in a row. We calculated with the weakest braking that the UN rule accepts for a new heavy vehicle.",
+    "Rain, worn tyres and ice make it much longer. A look at the phone does too. In two seconds at 80 km/h you drive 44 m blind.",
+    "So keep your distance. In Germany trucks over 3.5 tonnes and buses keep at least 50 m on the motorway when they drive faster than 50 km/h. Choose a bridge and count. At 80 km/h you reach it a little more than two seconds after the vehicle in front."
+   ],
+   "steps": [
+    "Take 72 km/h and divide by 3.6. That is 20 m in every second.",
+    "Write down the first second, before the brakes work: 20 m.",
+    "Now the braking. 20 times 20 is 400. Divide by 10. That is 40 m.",
+    "Why by 10? The braking is 5 m/s², and it counts twice.",
+    "Add both parts. The truck needs 60 m to stop.",
+    "Do the same with 36 km/h. You get 10 m and 10 m, together 20 m.",
+    "So with half the speed you need only a third of the way."
+   ],
+   "safety": "This sum is a simple model for a dry road and good brakes. In real traffic keep more distance. Practise hard braking only on a training ground with an instructor.",
+   "words": [
+    [
+     "Stopping distance",
+     "Gaadi rukne tak ki poori doori"
+    ],
+    [
+     "Reaction time",
+     "Khatra dekhne se brake dabane tak ka samay"
+    ],
+    [
+     "To keep a distance",
+     "Aage wali gaadi se doori rakhna"
+    ],
+    [
+     "To skid",
+     "Phisal jaana"
+    ],
+    [
+     "Worn tyre",
+     "Ghisa hua tyre"
+    ],
+    [
+     "Motorway",
+     "Expressway"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How far does a truck roll in one second at 72 km/h?",
+     "a": [
+      "20 m",
+      "7.2 m",
+      "72 m"
+     ],
+     "why": "72 divided by 3.6 is 20."
+    },
+    {
+     "q": "You drive twice as fast. What happens to the way of braking?",
+     "a": [
+      "It becomes four times as long",
+      "It becomes twice as long",
+      "It stays almost the same"
+     ],
+     "why": "The speed counts twice in the sum. 2 times 2 is 4."
+    },
+    {
+     "q": "Which distance does Germany want on the motorway for a truck over 3.5 tonnes at 80 km/h?",
+     "a": [
+      "At least 50 m",
+      "At least 20 m",
+      "At least 10 m"
+     ],
+     "why": "The rule is for trucks over 3.5 tonnes and for buses that drive faster than 50 km/h on the motorway."
+    }
+   ],
+   "try": "Go to a straight path and walk 72 long steps, about 1 m each. Look back. This is what a loaded truck needs to stop from 80 km/h.",
+   "drawing": {
+    "alt": "The way to stop for a loaded truck on a dry road, with one second before the foot brakes: 23 m at 40 km/h, 44 m at 60 km/h and 72 m at 80 km/h.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"66\" y=\"24\" font-size=\"11\">way to stop, loaded, dry road</text><text class=\"tb\" x=\"60\" y=\"54\" font-size=\"11\" text-anchor=\"end\">40 km/h</text><rect class=\"a\" x=\"66\" y=\"38\" width=\"36.7\" height=\"23\"/><rect class=\"w\" x=\"102.7\" y=\"38\" width=\"40.8\" height=\"23\"/><text class=\"tb\" x=\"138.4\" y=\"54\" font-size=\"11\" text-anchor=\"end\">23 m</text><text class=\"tb\" x=\"60\" y=\"87\" font-size=\"11\" text-anchor=\"end\">60 km/h</text><rect class=\"a\" x=\"66\" y=\"71\" width=\"55\" height=\"23\"/><rect class=\"w\" x=\"121\" y=\"71\" width=\"91.7\" height=\"23\"/><text class=\"tb\" x=\"207.7\" y=\"87\" font-size=\"11\" text-anchor=\"end\">44 m</text><text class=\"tb\" x=\"60\" y=\"120\" font-size=\"11\" text-anchor=\"end\">80 km/h</text><rect class=\"a\" x=\"66\" y=\"104\" width=\"73.3\" height=\"23\"/><rect class=\"w\" x=\"139.3\" y=\"104\" width=\"163\" height=\"23\"/><text class=\"tb\" x=\"297.3\" y=\"120\" font-size=\"11\" text-anchor=\"end\">72 m</text><path class=\"l2\" d=\"M66 32V139\"/><rect class=\"a\" x=\"66\" y=\"150\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"83\" y=\"160\" font-size=\"11\">1 second</text><rect class=\"w\" x=\"150\" y=\"150\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"167\" y=\"160\" font-size=\"11\">braking</text></svg>"
+   }
+  },
+  {
+   "title": "Driving time, breaks and rest",
+   "goal": "After this lesson you can plan a driving day in the EU and know when you must stop.",
+   "minutes": 9,
+   "text": [
+    "A tired driver is as dangerous as bad brakes. That is why the law counts your hours. In Europe a tachograph records them. You put in your driver card and choose the right sign: driving, other work, waiting or rest.",
+    "Three numbers rule the day in the EU. After 4.5 hours at the wheel you need a break of 45 minutes. You may split it, first 15 minutes and later 30. In one day you may drive 9 hours, and twice a week 10 hours. Then you rest for at least 11 hours. Three times between two weekly rests 9 hours are enough.",
+    "The week has a limit too: 56 hours at the wheel, and not more than 90 hours in two weeks together. Loading is not driving, but it is work and never a break.",
+    "Other countries count in another way. In the USA a truck driver may drive 11 hours inside a window of 14 hours, after 10 hours off. Ask for the rule before your first trip."
+   ],
+   "steps": [
+    "At 6:00 put in the card and check the vehicle. This counts as other work.",
+    "At 6:30 start to drive. At 11:00 you have 4.5 hours.",
+    "From 11:00 to 11:45 take your break. Set the tachograph to rest.",
+    "Drive again until 16:15. Now you have 9 hours at the wheel.",
+    "Park and finish the papers. At 16:30 the work ends.",
+    "Rest for at least 11 hours. The next start is at 3:30 or later."
+   ],
+   "safety": "Never drive with the card of another driver and never change the tachograph. Both are serious offences. When your eyes get heavy, stop, whatever the clock says.",
+   "words": [
+    [
+     "Tachograph",
+     "Driving ka samay likhne wali machine"
+    ],
+    [
+     "Break",
+     "Beech ka aaram"
+    ],
+    [
+     "Daily rest",
+     "Roz ka lamba aaram"
+    ],
+    [
+     "Weekly rest",
+     "Hafte ka lamba aaram"
+    ],
+    [
+     "Other work",
+     "Driving ke alawa kaam"
+    ],
+    [
+     "Tired",
+     "Thaka hua"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You have driven 4.5 hours without a stop. What does the EU rule want now?",
+     "a": [
+      "A break of 45 minutes",
+      "A break of 20 minutes",
+      "A break of 11 hours"
+     ],
+     "why": "After 4.5 hours at the wheel you need 45 minutes. 11 hours is the rest at the end of the day."
+    },
+    {
+     "q": "You take a break of 15 minutes after two hours. How long must the second part be?",
+     "a": [
+      "30 minutes",
+      "15 minutes",
+      "45 minutes"
+     ],
+     "why": "The split is first 15 and then 30 minutes, before the 4.5 hours are over."
+    },
+    {
+     "q": "You drove 50 hours last week. How many hours may you drive this week?",
+     "a": [
+      "40 hours",
+      "56 hours",
+      "45 hours"
+     ],
+     "why": "Two weeks together may have 90 hours. 90 minus 50 is 40."
+    }
+   ],
+   "try": "Plan a trip of 500 km with an average of 62 km/h. Does it fit into one day? Solution: 500 divided by 62 is about 8 hours. It fits, with one break of 45 minutes after about 280 km.",
+   "drawing": {
+    "alt": "A driving day in the EU: two blocks of 4.5 hours with a break of 45 minutes between them, a little other work, and then at least 11 hours of rest.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"12\" y=\"26\" font-size=\"11\">one day in the EU</text><rect class=\"l2\" x=\"12\" y=\"74\" width=\"6.2\" height=\"34\"/><rect class=\"a\" x=\"18.2\" y=\"74\" width=\"55.5\" height=\"34\"/><rect class=\"w\" x=\"73.7\" y=\"74\" width=\"9.2\" height=\"34\"/><rect class=\"a\" x=\"82.9\" y=\"74\" width=\"55.5\" height=\"34\"/><rect class=\"l2\" x=\"138.4\" y=\"74\" width=\"3.1\" height=\"34\"/><rect class=\"f\" x=\"141.5\" y=\"74\" width=\"166.5\" height=\"34\"/><text class=\"tb\" x=\"45.95\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">4.5 h</text><text class=\"tb\" x=\"110.65\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">4.5 h</text><text class=\"tb\" x=\"224.75\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">rest: 11 h or more</text><path class=\"l2\" d=\"M78.3 72V60\"/><text class=\"t\" x=\"78.3\" y=\"55\" font-size=\"11\" text-anchor=\"middle\">45 min break</text><path class=\"l2\" d=\"M12.0 110V118M73.7 110V118M141.5 110V118M277.2 60V108M308.0 110V118\"/><text class=\"t\" x=\"12\" y=\"130\" font-size=\"11\">6:00</text><text class=\"t\" x=\"73.7\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">11:00</text><text class=\"t\" x=\"141.5\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">16:30</text><text class=\"t\" x=\"306\" y=\"55\" font-size=\"11\" text-anchor=\"end\">next start 3:30</text><text class=\"t\" x=\"308\" y=\"130\" font-size=\"11\" text-anchor=\"end\">6:00</text><rect class=\"a\" x=\"12\" y=\"148\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"29\" y=\"158\" font-size=\"11\">driving</text><rect class=\"w\" x=\"92\" y=\"148\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"109\" y=\"158\" font-size=\"11\">break</text><rect class=\"l2\" x=\"158\" y=\"148\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"175\" y=\"158\" font-size=\"11\">other work</text></svg>"
+   }
+  },
+  {
+   "title": "Secure the load",
+   "goal": "After this lesson you can say which forces pull at the load, and why friction and the angle of the strap decide.",
+   "minutes": 10,
+   "text": [
+    "When you brake hard, the load wants to go on. The EU rule says that the securing must hold 0.8 of the weight to the front, and half of the weight to the sides and to the back. So a box of 1,000 kg pushes forward like 800 kg.",
+    "Friction is your best friend. A dry pallet on the floor holds perhaps 40 percent of its weight, and an anti-slip mat can bring 60 percent. Push the load against the front wall, because a gap lets it take a run.",
+    "A strap over the top does not hold the load like a rope. It presses the load down and makes more friction. That is why the angle matters. A steep strap presses with its full force. At 30 degrees only half is left, and you need twice as many straps.",
+    "Read two codes on the label. STF tells you how tight the ratchet pulls. LC is the strength in a straight pull. Do not mix them up."
+   ],
+   "steps": [
+    "Clean the floor and put anti-slip mats under the goods.",
+    "Push the load against the front wall. Fill the gaps, for example with empty pallets.",
+    "Read the label of the strap. No label, a cut or a knot means: do not use it.",
+    "Lay the strap over the top, as steep as possible, with edge protectors.",
+    "Tighten the ratchet firmly and close the handle.",
+    "Stop after the first kilometres and tighten again."
+   ],
+   "safety": "You check the load before the trip, also when somebody else has loaded. Machines, steel coils and dangerous goods need special training and a written plan. Our number of straps is a simple model. In real work use the lashing table of your company.",
+   "words": [
+    [
+     "Load securing",
+     "Maal ko kas kar baandhna"
+    ],
+    [
+     "Lashing strap",
+     "Maal baandhne ki patti"
+    ],
+    [
+     "Ratchet",
+     "Patti kasne wala hattha"
+    ],
+    [
+     "Anti-slip mat",
+     "Phisalan rokne wali chatai"
+    ],
+    [
+     "Friction",
+     "Ragad"
+    ],
+    [
+     "Edge protector",
+     "Kinaare ka bachaav"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does STF on the label of a strap tell you?",
+     "a": [
+      "How tight the ratchet pulls",
+      "How heavy the load may be",
+      "How long the strap is"
+     ],
+     "why": "STF is the force in the strap after you have tightened it. LC is the strength in a straight pull."
+    },
+    {
+     "q": "The strap runs at 30 degrees and not at 90. How much of the pressing force is left?",
+     "a": [
+      "One half",
+      "One third",
+      "All of it"
+     ],
+     "why": "The sine of 30 degrees is 0.5. So you need twice as many straps."
+    },
+    {
+     "q": "A box weighs 1,000 kg, and friction holds 400 kg. How much is missing to the front?",
+     "a": [
+      "400 kg",
+      "800 kg",
+      "600 kg"
+     ],
+     "why": "The rule wants 0.8 of the weight, that is 800 kg. Friction holds 400 kg, so 400 kg are missing."
+    }
+   ],
+   "try": "Put a box on a tray and lift one side until the box slides. Now put a rubber mat under the box and do it again. How much higher can you lift the tray?",
+   "drawing": {
+    "alt": "The same box of 1,000 kg with a steep and with a flat strap. The steep strap presses with full force, and two are enough. At 30 degrees only half of the force is left, and you need four. Straps with STF 400, friction 0.4.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M8 128H152M168 128H312\"/><rect class=\"f\" x=\"50\" y=\"72\" width=\"60\" height=\"56\"/><path class=\"l\" d=\"M42 128L49 71H111L118 128\"/><line class=\"a\" x1=\"80\" y1=\"22\" x2=\"80\" y2=\"58.8\"/><path class=\"a\" d=\"M80 66L75.2 57L84.8 57Z\"/><text class=\"t\" x=\"94\" y=\"42\" font-size=\"11\">full</text><text class=\"t\" x=\"94\" y=\"55\" font-size=\"11\">force</text><text class=\"t\" x=\"80\" y=\"104\" font-size=\"11\" text-anchor=\"middle\">1,000 kg</text><text class=\"t\" x=\"16\" y=\"122\" font-size=\"11\">83°</text><rect class=\"f\" x=\"212\" y=\"102\" width=\"56\" height=\"26\"/><path class=\"l\" d=\"M168 128L211 101H269L312 128\"/><line class=\"a\" x1=\"240\" y1=\"76\" x2=\"240\" y2=\"89.8\"/><path class=\"a\" d=\"M240 97L235.2 88L244.8 88Z\"/><text class=\"t\" x=\"252\" y=\"80\" font-size=\"11\">half of it</text><text class=\"t\" x=\"240\" y=\"119\" font-size=\"11\" text-anchor=\"middle\">1,000 kg</text><text class=\"t\" x=\"192\" y=\"126\" font-size=\"11\">30°</text><text class=\"tb\" x=\"80\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">steep: 2 straps</text><text class=\"tb\" x=\"240\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">flat: 4 straps</text></svg>"
+   }
+  },
+  {
+   "title": "Passengers: driving a bus",
+   "goal": "After this lesson you can stop, open the doors and drive away so that nobody falls.",
+   "minutes": 8,
+   "text": [
+    "On a bus the load can talk, stand up and fall. In British accident numbers about two thirds of the injured bus passengers were hurt without any crash. They fell when the bus braked, turned or moved off.",
+    "So drive as if a full glass of water stood on the floor. Brake early and softly, and let go of the pedal a little just before the bus stands. Wait until old people and children sit or hold on. Then close the doors, look into the mirrors and go.",
+    "Stop close to the kerb, so that nobody has to jump. Lower the bus or put out the ramp for a wheelchair, and ask the person which help is welcome. Never move with an open door.",
+    "Passengers ask many things. Look at the person and answer in one short sentence. When somebody shouts, stay calm and do not shout back. Stop at a safe place and call the control room."
+   ],
+   "steps": [
+    "Look far ahead, indicate early and brake softly.",
+    "Stop close to the kerb and set the parking brake.",
+    "Open the doors only when the bus stands.",
+    "Let people get off first. Then the others get on.",
+    "Look into the inside mirror. Does everybody sit or hold on?",
+    "Close the doors, indicate, look into the mirrors and over your shoulder, and go."
+   ],
+   "safety": "Know the emergency exits, the fire extinguisher and the first-aid box before the first trip. Smoke or fire: stop, open the doors, bring everybody out and away from the bus, then call for help.",
+   "words": [
+    [
+     "Passenger",
+     "Yaatri, sawaari"
+    ],
+    [
+     "Kerb",
+     "Footpath ka kinaara"
+    ],
+    [
+     "Ramp",
+     "Wheelchair ke liye dhalaan wali patti"
+    ],
+    [
+     "Emergency exit",
+     "Aapatkaalin darwaza"
+    ],
+    [
+     "Timetable",
+     "Samay saarni"
+    ],
+    [
+     "Control room",
+     "Jahan se poori line sambhaali jaati hai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "An old man has just got on and is still walking. What do you do?",
+     "a": [
+      "Wait until he sits or holds on",
+      "Drive off slowly to save time",
+      "Tell him that he must hurry"
+     ],
+     "why": "Many passengers are hurt without a crash, because the bus moves or brakes while they stand."
+    },
+    {
+     "q": "You are four minutes late. What comes first?",
+     "a": [
+      "Safety, then the timetable",
+      "The timetable, then safety",
+      "A shorter stop at each kerb"
+     ],
+     "why": "You can explain a late bus. You cannot take back a fall."
+    },
+    {
+     "q": "Smoke comes from the engine at the back. What is the right order?",
+     "a": [
+      "Stop, doors open, people out, call",
+      "Call, drive to the depot, people out",
+      "Open the engine cover, then call"
+     ],
+     "why": "People first. Leave the cover closed, because fresh air makes a fire stronger."
+    }
+   ],
+   "try": "Fill a glass with water almost to the top, put it on a tray and walk through your home. Start, turn and stop so softly that nothing spills. This is how a bus wants to be driven.",
+   "drawing": {
+    "alt": "Two ways to stop a bus. Hard braking at the last moment throws people forward. Soft braking starts early and ends gently.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M34 22V140H308\"/><path class=\"a\" d=\"M34 14L30 21.5L38 21.5Z\"/><path class=\"a\" d=\"M314 140L306.5 136L306.5 144Z\"/><text class=\"tb\" x=\"42\" y=\"24\" font-size=\"11\">speed</text><text class=\"tb\" x=\"300\" y=\"156\" font-size=\"11\" text-anchor=\"end\">time</text><polyline class=\"w\" points=\"36,48 236,48 276,139\"/><polyline class=\"a\" points=\"36,48 88,48 108,50 128,55 148,63 168,74 188,87 208,100 228,113 248,125 264,133 280,138\"/><text class=\"tb\" x=\"230\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">hard: people fall</text><text class=\"t\" x=\"96\" y=\"104\" font-size=\"11\" text-anchor=\"middle\">soft: brake early,</text><text class=\"t\" x=\"96\" y=\"118\" font-size=\"11\" text-anchor=\"middle\">let go at the end</text></svg>"
+   }
+  },
+  {
+   "title": "Papers, breakdown and the first trip",
+   "goal": "After this lesson you can hand over the papers, secure a broken vehicle and start your first job well prepared.",
+   "minutes": 9,
+   "text": [
+    "Every load travels with papers. Between countries this is often the consignment note with the name CMR. It has three originals: one for the sender, one with the goods and one for the carrier. Count the goods before you sign. A box is wet or missing? Write it on the paper first and take a photo.",
+    "The truck breaks down. Roll to the edge of the road, put on the hazard lights and your vest, and get out on the safe side. Put the warning triangle back along the road, far enough for others to brake in time. Then wait behind the barrier and not in the cab.",
+    "After an accident stop, protect the place, help the injured and call for help. The number is 112 in the whole EU and in India. Take photos and the names of witnesses, and do not argue about who was wrong.",
+    "Many companies ask for a test drive before they give you the job. Walk around the vehicle first, without being asked. It shows that you are a professional."
+   ],
+   "steps": [
+    "Put on the hazard lights and roll to the edge or to the next safe place.",
+    "Set the parking brake, put on the vest, look, and get out on the safe side.",
+    "Take the triangle. Walk behind the barrier, against the traffic, and put it up.",
+    "Go behind the barrier and call your company or the emergency number.",
+    "Say where you are: road, direction, kilometre, and what you carry.",
+    "Wait there until help comes."
+   ],
+   "safety": "Never change a wheel next to the traffic. When the load, a battery or dangerous goods burn, go far away from the smoke and call the fire service. Dangerous goods are only for drivers with a special training.",
+   "words": [
+    [
+     "Consignment note",
+     "Maal ke safar ka kaagaz"
+    ],
+    [
+     "Carrier",
+     "Maal dhone wali company"
+    ],
+    [
+     "Breakdown",
+     "Raaste mein gaadi kharaab hona"
+    ],
+    [
+     "Warning triangle",
+     "Chetavni wala tikona"
+    ],
+    [
+     "High-visibility vest",
+     "Chamakne wali jacket"
+    ],
+    [
+     "Witness",
+     "Gawaah"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Two of ten boxes are wet when you load. What do you do before you sign?",
+     "a": [
+      "Write it on the paper, take a photo",
+      "Sign, and tell the customer later",
+      "Cover the boxes and say nothing"
+     ],
+     "why": "Without a note on the paper it looks as if the boxes got wet in your truck."
+    },
+    {
+     "q": "How many originals does a CMR consignment note have?",
+     "a": [
+      "Three",
+      "One",
+      "Five"
+     ],
+     "why": "One is for the sender, one travels with the goods and one is for the carrier."
+    },
+    {
+     "q": "Your truck stands broken on the motorway. Where do you wait?",
+     "a": [
+      "Behind the barrier",
+      "Inside the cab",
+      "Next to the trailer"
+     ],
+     "why": "Another truck can hit yours. Behind the barrier you are much safer."
+    }
+   ],
+   "try": "Write an emergency card for your pocket: emergency numbers, your company, your blood group and one person at home. Put a second card into your vehicle folder.",
+   "drawing": {
+    "alt": "A breakdown on the motorway from above: the truck on the hard shoulder, the warning triangle far behind it, and the driver behind the barrier.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l2\" d=\"M6 24H314M6 100H314\"/><path class=\"d\" d=\"M6 62H314\"/><text class=\"t\" x=\"20\" y=\"48\" font-size=\"11\">traffic</text><line class=\"a\" x1=\"66\" y1=\"44\" x2=\"96.8\" y2=\"44\"/><path class=\"a\" d=\"M104 44L95 39.2L95 48.8Z\"/><path class=\"l\" d=\"M6 136H314\"/><path class=\"l2\" d=\"M6 141H314\"/><rect class=\"f\" x=\"206\" y=\"106\" width=\"66\" height=\"24\"/><rect class=\"f\" x=\"275\" y=\"106\" width=\"18\" height=\"24\" rx=\"4\"/><path class=\"w\" d=\"M46 128L56 108L66 128Z\"/><path class=\"d\" d=\"M74 119H198\"/><text class=\"t\" x=\"136\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">far behind</text><text class=\"t\" x=\"56\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">triangle</text><circle class=\"a\" cx=\"236\" cy=\"156\" r=\"5\"/><text class=\"t\" x=\"246\" y=\"160\" font-size=\"11\">wait here</text><text class=\"t\" x=\"136\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">barrier</text><text class=\"t\" x=\"249\" y=\"122\" font-size=\"11\" text-anchor=\"middle\">truck</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "What do you check before you start in the morning?",
+   "good": "A fixed order around the vehicle, and what you do with a fault.",
+   "example": "I walk around the truck, always the same way. I check lights, tyres, wheel nuts, the coupling, the brake pressure and the load. If I find a fault in the brakes or the tyres, I write it down, report it and do not drive."
+  },
+  {
+   "q": "How long may you drive in one day in the EU?",
+   "good": "The numbers 9 hours, 4.5 hours and 45 minutes, and the rest at the end of the day.",
+   "example": "Normally 9 hours, and twice a week 10. After 4.5 hours I take a break of 45 minutes. After work I rest for at least 11 hours, and I plan the parking place in the morning."
+  },
+  {
+   "q": "The loader wants to put 26 tonnes on your truck, but you may only carry 25. What do you do?",
+   "good": "You say no politely, you call the office and you do not drive overloaded.",
+   "example": "I show him the papers and say that one tonne must stay here. If he does not agree, I call my office. I do not drive with an overloaded truck, because it brakes badly and I am responsible."
+  },
+  {
+   "q": "How do you drive down a long hill with a full load?",
+   "good": "Low gear before the hill, engine brake, short presses with the foot brake, and why.",
+   "example": "I shift down before the hill begins and switch on the engine brake. I press the foot brake only for a short time and let it cool again. If the brakes smell or get weak, I stop at the next safe place."
+  },
+  {
+   "q": "How do you secure a pallet of 1,000 kg?",
+   "good": "Friction first, then the front wall, then straps with a good angle, and a check on the way.",
+   "example": "I use an anti-slip mat and push the pallet against the front wall. Then I put two straps over the top, as steep as possible, with edge protectors. I check the number in the lashing table, and after the first kilometres I tighten them again."
+  },
+  {
+   "q": "You are late and the customer calls. What do you say?",
+   "good": "You call early, you give an honest time and you do not drive faster.",
+   "example": "I stop and call him back. I say that there is a traffic jam and that I will be there at about three. I do not drive faster, because a late truck is better than an accident."
+  },
+  {
+   "q": "Tell me about a dangerous situation on the road. What did you learn?",
+   "good": "A true story of your own, short: what happened, what you did, what you do now in another way. The example only shows the form.",
+   "example": "It was raining and a scooter came out between two buses. I had kept my distance, so I could brake without sliding. Since that day I slow down next to every bus that stands."
+  },
+  {
+   "q": "A passenger shouts at you because the bus is late. What do you do?",
+   "good": "Calm voice, one sentence, no argument while you drive, help from the control room.",
+   "example": "I say that I am sorry and that the road was closed. I do not argue while I drive. If he does not stop, I halt at a safe place and call the control room."
+  }
+ ]
+}

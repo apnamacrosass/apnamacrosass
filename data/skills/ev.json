@@ -1,0 +1,944 @@
+{
+ "id": "ev",
+ "name": "Electric vehicle technician",
+ "group": "Vehicles and goods",
+ "line": "You check, repair and charge electric cars, scooters and buses, and you keep people safe around high voltage.",
+ "why": "The International Energy Agency expects about 23 million electric cars to be sold in 2026, about 28 % of all new cars [1]. In India the sales of electric cars grew by 75 % in 2025, to about 165,000 [2]. Great Britain could need about 175,000 technicians for electric vehicles by 2035, and the forecast says that more than 25,000 will be missing [3].",
+ "countries": [
+  "United Kingdom",
+  "Ireland",
+  "Poland",
+  "Japan",
+  "Saudi Arabia"
+ ],
+ "start": "Most people begin as a car mechanic, an auto electrician or a two-wheeler mechanic and then add the training for electric vehicles. You may help with tyres, brakes and lights early. The high-voltage system is only for people with a special qualification and the order of the employer. Germany has fixed levels for this, and Great Britain describes four groups of work. Every country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "International Energy Agency: Global EV Outlook 2026",
+   "https://www.iea.org/reports/global-ev-outlook-2026/executive-summary"
+  ],
+  [
+   "International Energy Agency: Global Energy Review 2026, electric vehicles",
+   "https://www.iea.org/reports/global-energy-review-2026/technology-electric-vehicles"
+  ],
+  [
+   "Institute of the Motor Industry, UK: forecast for technicians, July 2025",
+   "https://www.theimi.org.uk/industry-latest/research/ev-techsafe-technician-forecast-july-2025"
+  ],
+  [
+   "EURES: labour market in Poland, car mechanics",
+   "https://eures.europa.eu/living-and-working/labour-market-information/labour-market-information-poland_en"
+  ],
+  [
+   "UN Regulation 100: high voltage and insulation (lessons 2 and 8)",
+   "https://eur-lex.europa.eu/eli/reg/2021/2190/oj/eng"
+  ],
+  [
+   "HSE, Great Britain: electric and hybrid vehicles, four groups of work (lesson 3)",
+   "https://www.hse.gov.uk/mvr/topics/electric-hybrid.htm"
+  ],
+  [
+   "DGUV, Germany: training levels for high voltage (lesson 3)",
+   "https://publikationen.dguv.de/regelwerk/dguv-informationen/4727/training-for-work-on-vehicles-with-high-voltage-systems"
+  ],
+  [
+   "Kia guide: wait at least 5 minutes (lesson 3)",
+   "https://www.manualslib.com/manual/1900699/Kia-Niro.html?page=19"
+  ],
+  [
+   "Lexus guide: wait at least 10 minutes (lesson 3)",
+   "https://www.manualslib.com/manual/1718965/Lexus-Rc300h.html?page=27"
+  ],
+  [
+   "OSHA, USA: insulating gloves, rule 1910.137 (lesson 3)",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.137"
+  ],
+  [
+   "Wevolver: LFP and other lithium cells (lesson 4)",
+   "https://www.wevolver.com/article/lifepo4-vs-lithium-ion-batteries-engineering-guide"
+  ],
+  [
+   "LiTime: LFP and NMC compared (lesson 4)",
+   "https://www.litime.com/blogs/compare-batteries/lfp-vs-nmc-battery"
+  ],
+  [
+   "US Department of Energy: maintenance and battery life (lessons 4 and 6)",
+   "https://afdc.energy.gov/vehicles/electric-maintenance"
+  ],
+  [
+   "Kwik Fit: voltage of a 12 V battery (lesson 5)",
+   "https://www.kwik-fit.com/blog/what-voltage-should-a-car-battery-be"
+  ],
+  [
+   "US Department of Energy: where the energy goes in an electric car (lessons 6 and 7)",
+   "https://www.fueleconomy.gov/feg/atv-ev.shtml"
+  ],
+  [
+   "Toshiba: insulation classes F and H (lesson 6)",
+   "https://www.toshiba.com/tic/datafiles/app_notes/Temperature_Rise_1605749858.pdf"
+  ],
+  [
+   "Tamil Nadu: types of chargers (lesson 7)",
+   "https://tnev.tn.gov.in/ev-chargers/type-of-charger"
+  ],
+  [
+   "NITI Aayog: handbook for charging, 48 V and 72 V (lessons 7 and 9)",
+   "https://www.niti.gov.in/sites/default/files/2023-05/Final-smaller_Electric-Vehicles-Charging-Infrastructure.pdf"
+  ],
+  [
+   "ARAI: rules for battery safety in India (lesson 9)",
+   "https://evreporter.com/battery-safety-standards-in-india-by-arai/"
+  ],
+  [
+   "NHTSA, USA: damaged electric cars, 15 m distance (lesson 10)",
+   "https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/811576-interimguidehev-hv-batt_towing-recovery-storage-v2.pdf"
+  ],
+  [
+   "NTSB, USA: batteries can burn again (lesson 10)",
+   "https://www.ntsb.gov/news/press-releases/Pages/nr20210113.aspx"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "What moves an electric car",
+   "goal": "After this lesson you can name the main parts of an electric car and follow the energy from the socket to the wheel.",
+   "minutes": 8,
+   "text": [
+    "An electric car has fewer moving parts than a car with an engine. The big battery lies flat in the floor. It gives direct current. The inverter changes it into alternating current for the motor, and the motor turns the wheels through one fixed gear. There is no clutch, no exhaust and no engine oil.",
+    "Two more boxes are important. The on-board charger changes the alternating current from the wall into direct current for the battery. The DC-DC converter makes 12 V out of the high voltage. This feeds the lights, the computers and the small 12 V battery.",
+    "Thick orange cables join the parts with high voltage. Orange means: hands off, unless you are trained and the system is switched off.",
+    "Much of the work is still normal work: tyres, brakes, steering, lights, wipers and doors. These jobs are your way into the trade."
+   ],
+   "steps": [
+    "Look for the charging socket. From there a cable goes to the on-board charger.",
+    "Find the battery, a flat box under the floor.",
+    "Look for the orange cables, only with your eyes.",
+    "Find the inverter and the motor. They often sit together on one axle.",
+    "Find the 12 V battery. It can be in the front, in the back or under a seat.",
+    "Look into the handbook: where is the point that switches off the high voltage?"
+   ],
+   "safety": "Look, but do not touch orange cables, their plugs or a box with a yellow warning sign. Only people with high-voltage training may open or unplug them.",
+   "words": [
+    [
+     "Traction battery",
+     "Gaadi chalane wali badi battery"
+    ],
+    [
+     "Inverter",
+     "DC ko AC mein badalne wala dabba"
+    ],
+    [
+     "On-board charger",
+     "Gaadi ke andar laga charger"
+    ],
+    [
+     "Direct current, DC",
+     "Ek hi disha mein behne wali bijli"
+    ],
+    [
+     "Alternating current, AC",
+     "Disha badalne wali bijli"
+    ],
+    [
+     "Orange cable",
+     "High voltage ka narangi taar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the inverter do?",
+     "a": [
+      "It makes AC for the motor",
+      "It makes 12 V for the lights",
+      "It stores energy for the trip"
+     ],
+     "why": "The battery gives direct current, but the motor needs alternating current."
+    },
+    {
+     "q": "What does an orange cable in a car tell you?",
+     "a": [
+      "High voltage, hands off",
+      "Low voltage, safe to touch",
+      "A cable for lights and radio"
+     ],
+     "why": "Orange is the colour for high voltage. Only trained people work on it."
+    },
+    {
+     "q": "Which part charges the small 12 V battery while you drive?",
+     "a": [
+      "The DC-DC converter",
+      "The on-board charger",
+      "The fixed gear"
+     ],
+     "why": "It makes 12 V out of the high voltage. An electric car has no alternator on an engine."
+    }
+   ],
+   "try": "Look on the internet for the rescue sheet of one electric car. Rescue teams use it. Find the battery, the orange cables and the point that switches off the high voltage.",
+   "drawing": {
+    "alt": "An electric car from above. The thick lines are the orange cables with high voltage: from the battery to the inverter and the motor, and from the charger to the battery. The DC-DC converter feeds the 12 V battery.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M42 40H264Q298 42 302 90Q298 138 264 140H42Q20 138 14 90Q20 42 42 40Z\"/><rect class=\"f\" x=\"46\" y=\"30\" width=\"34\" height=\"11\" rx=\"3\"/><rect class=\"f\" x=\"46\" y=\"139\" width=\"34\" height=\"11\" rx=\"3\"/><rect class=\"f\" x=\"226\" y=\"30\" width=\"34\" height=\"11\" rx=\"3\"/><rect class=\"f\" x=\"226\" y=\"139\" width=\"34\" height=\"11\" rx=\"3\"/><rect class=\"a\" x=\"104\" y=\"58\" width=\"112\" height=\"60\" rx=\"4\"/><text class=\"tb\" x=\"160\" y=\"84\" font-size=\"12\" text-anchor=\"middle\">battery</text><text class=\"t\" x=\"160\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">about 400 V</text><rect class=\"f\" x=\"30\" y=\"54\" width=\"56\" height=\"30\"/><text class=\"t\" x=\"58\" y=\"73\" font-size=\"11\" text-anchor=\"middle\">inverter</text><rect class=\"f\" x=\"30\" y=\"98\" width=\"56\" height=\"30\"/><text class=\"t\" x=\"58\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">motor</text><rect class=\"f\" x=\"232\" y=\"54\" width=\"54\" height=\"30\"/><text class=\"t\" x=\"259\" y=\"73\" font-size=\"11\" text-anchor=\"middle\">charger</text><rect class=\"f\" x=\"232\" y=\"98\" width=\"54\" height=\"30\"/><text class=\"t\" x=\"259\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">DC-DC</text><rect class=\"f\" x=\"140\" y=\"121\" width=\"40\" height=\"16\"/><text class=\"t\" x=\"160\" y=\"133\" font-size=\"11\" text-anchor=\"middle\">12 V</text><line class=\"w\" x1=\"87\" y1=\"68\" x2=\"103\" y2=\"68\"/><line class=\"w\" x1=\"58\" y1=\"85\" x2=\"58\" y2=\"97\"/><line class=\"w\" x1=\"217\" y1=\"68\" x2=\"231\" y2=\"68\"/><line class=\"w\" x1=\"217\" y1=\"110\" x2=\"231\" y2=\"110\"/><path class=\"l2\" d=\"M232 124H206V129H181\"/><path class=\"l2\" d=\"M286 66H299M299 60V24\"/><circle class=\"a\" cx=\"299\" cy=\"66\" r=\"4\"/><text class=\"t\" x=\"292\" y=\"20\" font-size=\"11\" text-anchor=\"end\">charging socket</text><text class=\"t\" x=\"18\" y=\"22\" font-size=\"11\">front</text><text class=\"tb\" x=\"160\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">thick lines: high voltage</text></svg>"
+   }
+  },
+  {
+   "title": "Volts, amps, kilowatts and kilowatt-hours",
+   "goal": "After this lesson you can tell power from energy and calculate how far a car goes.",
+   "minutes": 9,
+   "text": [
+    "Voltage pushes, current flows, and voltage times current is power. 400 V times 100 A is 40,000 W, and that is 40 kW. Power tells you how strong something is at this moment.",
+    "Energy is power times time, and we count it in kilowatt-hours. A motor that takes 40 kW for half an hour needs 20 kWh. Think of water. Kilowatt is how fast the tap runs. Kilowatt-hour is how much is in the bucket.",
+    "Now you can calculate the range. A battery holds 40 kWh, and the car needs 16 kWh for 100 km. Then it goes 250 km. In the cold, at high speed or with a full load it is less.",
+    "Why do cars use 400 V or even 800 V? The same power then needs less current and thinner cables. The UN rules speak of high voltage above 60 V direct current or 30 V alternating current. So the battery of an electric car is always high voltage."
+   ],
+   "steps": [
+    "Read the energy of the battery in the papers, for example 50 kWh.",
+    "Read how much the car needs, for example 17 kWh for 100 km.",
+    "Divide 50 by 17. That is 2.94.",
+    "Times 100 gives about 294 km.",
+    "Take away one fifth for cold, speed and reserve. About 235 km are left.",
+    "Compare it with what the driver really gets. A big difference is a reason to test the battery."
+   ],
+   "safety": "Do these sums on paper. While you learn, measure only on small batteries up to 12 V.",
+   "words": [
+    [
+     "Voltage",
+     "Bijli ka dabaav"
+    ],
+    [
+     "Current",
+     "Bijli ka bahaav"
+    ],
+    [
+     "Power",
+     "Is pal ki taaqat, kilowatt mein"
+    ],
+    [
+     "Energy",
+     "Kul urja, kilowatt-hour mein"
+    ],
+    [
+     "Range",
+     "Ek charge mein kitni doori"
+    ],
+    [
+     "Consumption",
+     "Khapat"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A battery gives 350 V and 80 A. What is the power?",
+     "a": [
+      "28 kW",
+      "4.4 kW",
+      "280 kW"
+     ],
+     "why": "350 times 80 is 28,000 W. That is 28 kW."
+    },
+    {
+     "q": "Which unit tells you how much energy is in the battery?",
+     "a": [
+      "Kilowatt-hour",
+      "Kilowatt",
+      "Ampere"
+     ],
+     "why": "Kilowatt is the speed of the tap. Kilowatt-hour is the water in the bucket."
+    },
+    {
+     "q": "From which direct voltage do the UN rules speak of high voltage?",
+     "a": [
+      "Above 60 V",
+      "Above 12 V",
+      "Above 600 V"
+     ],
+     "why": "The border is 60 V for direct current and 30 V for alternating current."
+    }
+   ],
+   "try": "Look at the electricity bill of your home. How many kilowatt-hours do you use in one month? Divide by 16 and multiply by 100. So many kilometres an electric car could drive with it.",
+   "drawing": {
+    "alt": "Kilowatt and kilowatt-hour. The tap shows how fast the water runs, this is power. The bucket shows how much is inside, this is energy.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M14 34H58V27H74V34H88Q100 34 100 48V54H86V49H14Z\"/><path class=\"l\" d=\"M66 27V16M52 16H80\"/><path class=\"a\" d=\"M89 55H97V112H89Z\"/><path class=\"f\" d=\"M52 92H134L124 158H62Z\"/><path class=\"a\" d=\"M55.5 112H130.5L124 158H62Z\"/><text class=\"tb\" x=\"118\" y=\"44\" font-size=\"13\">kilowatt</text><text class=\"t\" x=\"118\" y=\"60\" font-size=\"11\">how fast it runs</text><text class=\"tb\" x=\"146\" y=\"110\" font-size=\"13\">kilowatt-hour</text><text class=\"t\" x=\"146\" y=\"126\" font-size=\"11\">how much is inside</text><text class=\"tb\" x=\"146\" y=\"154\" font-size=\"11\">40 kW × 0.5 h = 20 kWh</text></svg>"
+   }
+  },
+  {
+   "title": "High voltage: who may touch what",
+   "goal": "After this lesson you know the steps that make a car safe, and which of them are not for you yet.",
+   "minutes": 10,
+   "text": [
+    "The voltage in an electric car can kill. So the work has levels. In Germany somebody who only drives or washes the car is told about the danger. With a short instruction you may do oil, tyres and brakes. With a qualification you may work on the high-voltage system when it is switched off. Only specialists work on live parts or inside the battery.",
+    "The qualified person follows a fixed order. Switch off. Lock it, so that nobody can switch it on again. Wait, because capacitors keep their charge. One guide of Kia says at least 5 minutes, one of Lexus at least 10 minutes. Then prove with a tester that there is no voltage.",
+    "The gloves are special too. Class 0 is made for up to 1,000 V and is tested with 5,000 V. In the USA they are tested again every six months. Before every use the person fills them with air and looks for holes.",
+    "As a beginner you do none of this alone. But you know the order, and you keep others away from the car."
+   ],
+   "steps": [
+    "The qualified person reads the guide, takes off ring and watch, and puts up a barrier and a sign.",
+    "He switches off, takes the key far away and disconnects the 12 V battery.",
+    "He puts on gloves and face shield, pulls the service plug and locks it away.",
+    "He waits as long as the guide says.",
+    "He tests the tester, measures at the points in the guide, and tests the tester again.",
+    "No voltage? He writes it down. Only now the work begins."
+   ],
+   "safety": "This is not an exercise for home. Only persons with high-voltage training and the order of the employer may do these steps. The battery itself keeps its voltage, also when the car is switched off.",
+   "words": [
+    [
+     "Service plug",
+     "High voltage kaatne wala plug"
+    ],
+    [
+     "Insulating gloves",
+     "Bijli rokne wale dastaane"
+    ],
+    [
+     "Capacitor",
+     "Bijli jama rakhne wala part"
+    ],
+    [
+     "To lock out",
+     "Taala laga kar band rakhna"
+    ],
+    [
+     "Face shield",
+     "Chehre ka bachaav"
+    ],
+    [
+     "Qualified person",
+     "Training paaya hua vyakti"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The car is switched off. Which part still has high voltage?",
+     "a": [
+      "The battery itself",
+      "The 12 V battery",
+      "The charging socket"
+     ],
+     "why": "You cannot empty a battery with a switch. That is why it is work for specialists."
+    },
+    {
+     "q": "Why does the technician wait some minutes after switching off?",
+     "a": [
+      "Capacitors still hold a charge",
+      "The motor is still very hot",
+      "The computer saves its data"
+     ],
+     "why": "The capacitors need time to get empty. The guide of the car says how long."
+    },
+    {
+     "q": "You are new and see the sign: high voltage, work in progress. What do you do?",
+     "a": [
+      "Stay away and ask",
+      "Help with the cables",
+      "Take the sign away"
+     ],
+     "why": "Only the person in charge decides who may come near the car."
+    }
+   ],
+   "try": "Learn the six steps by heart, in the right order. Say them to a friend, who checks them on this page.",
+   "drawing": {
+    "alt": "Who may do what in a German workshop. Aware: drive and wash. Instructed: tyres, oil, brakes. Qualified: work on the high-voltage system with the power off. Specialist: live parts and inside the battery.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"8\" y=\"116\" width=\"70\" height=\"48\"/><text class=\"tb\" x=\"43\" y=\"132\" font-size=\"11\" text-anchor=\"middle\">aware</text><text class=\"t\" x=\"43\" y=\"146\" font-size=\"11\" text-anchor=\"middle\">drive,</text><text class=\"t\" x=\"43\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">wash</text><rect class=\"f\" x=\"82\" y=\"92\" width=\"74\" height=\"72\"/><text class=\"tb\" x=\"119\" y=\"108\" font-size=\"11\" text-anchor=\"middle\">instructed</text><text class=\"t\" x=\"119\" y=\"122\" font-size=\"11\" text-anchor=\"middle\">tyres, oil,</text><text class=\"t\" x=\"119\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">brakes</text><rect class=\"a\" x=\"160\" y=\"66\" width=\"72\" height=\"98\"/><text class=\"tb\" x=\"196\" y=\"82\" font-size=\"11\" text-anchor=\"middle\">qualified</text><text class=\"t\" x=\"196\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">high voltage,</text><text class=\"t\" x=\"196\" y=\"110\" font-size=\"11\" text-anchor=\"middle\">power off</text><rect class=\"w\" x=\"236\" y=\"38\" width=\"78\" height=\"126\"/><text class=\"tb\" x=\"275\" y=\"54\" font-size=\"11\" text-anchor=\"middle\">specialist</text><text class=\"t\" x=\"275\" y=\"68\" font-size=\"11\" text-anchor=\"middle\">live parts,</text><text class=\"t\" x=\"275\" y=\"82\" font-size=\"11\" text-anchor=\"middle\">inside the</text><text class=\"t\" x=\"275\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">battery</text><text class=\"tb\" x=\"8\" y=\"24\" font-size=\"11\">more training</text><path class=\"l\" d=\"M10 100L222 32\"/><path class=\"a\" d=\"M229 30L218 28L221 37Z\"/></svg>"
+   }
+  },
+  {
+   "title": "Inside the battery",
+   "goal": "After this lesson you can explain cell, module and pack, and calculate the voltage of a battery.",
+   "minutes": 10,
+   "text": [
+    "The smallest part of the battery is the cell. One cell gives only a little more than 3 V. The type LFP has about 3.2 V, the type NMC 3.6 to 3.7 V. LFP is robust and lives long. NMC stores more energy with the same weight.",
+    "Cells in a row add their voltage. This is called in series. Cells side by side add their ampere-hours. This is called in parallel. Here is an example. 96 cells in a row with 3.65 V each give about 350 V. With 120 ampere-hours this is 42 kWh.",
+    "A group of cells makes a module, and the modules make the pack. The pack is closed and tight, because water is its enemy. Inside are also sensors, and often pipes for cooling.",
+    "Every battery gets weaker with the years. The US energy department expects 12 to 15 years in a mild climate. Heat, deep discharge and standing full for weeks make it older faster."
+   ],
+   "steps": [
+    "Take 16 LFP cells in a row. 16 times 3.2 V is 51.2 V.",
+    "Each cell has 50 ampere-hours. In a row this number stays the same.",
+    "Calculate the energy. 51.2 times 50 is 2,560 Wh, about 2.6 kWh.",
+    "When it is full, one cell has up to 3.65 V. So the pack has 58.4 V.",
+    "This is just under the border of 60 V.",
+    "Now take 24 cells. 24 times 3.2 V is 76.8 V. This is already high voltage."
+   ],
+   "safety": "Never open a battery pack, never drill into it and never build one at home. A cell that is damaged or short-circuited can burn, and you cannot switch a battery off.",
+   "words": [
+    [
+     "Cell",
+     "Battery ki sabse chhoti ikaai"
+    ],
+    [
+     "Module",
+     "Kai cells ka group"
+    ],
+    [
+     "Pack",
+     "Poori battery"
+    ],
+    [
+     "In series",
+     "Ek ke baad ek joda hua"
+    ],
+    [
+     "In parallel",
+     "Saath saath joda hua"
+    ],
+    [
+     "State of health",
+     "Battery ki sehat"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "20 LFP cells with 3.2 V stand in a row. What is the voltage?",
+     "a": [
+      "64 V",
+      "3.2 V",
+      "23.2 V"
+     ],
+     "why": "20 times 3.2 is 64. In series the voltages add up."
+    },
+    {
+     "q": "Equal cells are connected in parallel. What happens?",
+     "a": [
+      "Ampere-hours add up, voltage stays",
+      "Voltage adds up, ampere-hours stay",
+      "Voltage and ampere-hours stay equal"
+     ],
+     "why": "Side by side means more water in the bucket, but the same pressure."
+    },
+    {
+     "q": "What makes a battery older faster?",
+     "a": [
+      "Heat and standing full for weeks",
+      "Many short trips in the city",
+      "Charging it again at half full"
+     ],
+     "why": "Keep it cool, and charge it to the top only before a long trip, if the guide does not say something else."
+    }
+   ],
+   "try": "Open a torch or a toy with two or more small batteries. Are they in a row? Two with 1.5 V give 3 V. Compare your sum with the label.",
+   "drawing": {
+    "alt": "From the cell to the pack. One cell gives 3.65 V. 12 cells in a row make a module with 43.8 V. 8 modules in a row make a pack with about 350 V.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"a\" x=\"20\" y=\"66\" width=\"20\" height=\"50\" rx=\"3\"/><rect class=\"f\" x=\"26\" y=\"60\" width=\"8\" height=\"6\"/><line class=\"a\" x1=\"48\" y1=\"92\" x2=\"70.8\" y2=\"92\"/><path class=\"a\" d=\"M78 92L69 87.2L69 96.8Z\"/><rect class=\"f\" x=\"84\" y=\"66\" width=\"72\" height=\"56\"/><path class=\"l2\" d=\"M90 66V122M96 66V122M102 66V122M108 66V122M114 66V122M120 66V122M126 66V122M132 66V122M138 66V122M144 66V122M150 66V122\"/><line class=\"a\" x1=\"164\" y1=\"92\" x2=\"188.8\" y2=\"92\"/><path class=\"a\" d=\"M196 92L187 87.2L187 96.8Z\"/><rect class=\"l\" x=\"202\" y=\"48\" width=\"108\" height=\"92\" rx=\"6\"/><rect class=\"a\" x=\"209\" y=\"55\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"259\" y=\"55\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"209\" y=\"75\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"259\" y=\"75\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"209\" y=\"95\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"259\" y=\"95\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"209\" y=\"115\" width=\"44\" height=\"17\" rx=\"2\"/><rect class=\"a\" x=\"259\" y=\"115\" width=\"44\" height=\"17\" rx=\"2\"/><text class=\"tb\" x=\"30\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">1 cell</text><text class=\"tb\" x=\"120\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">12 cells</text><text class=\"tb\" x=\"256\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">8 modules</text><text class=\"tb\" x=\"30\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">3.65 V</text><text class=\"tb\" x=\"120\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">43.8 V</text><text class=\"tb\" x=\"256\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">about 350 V</text><text class=\"t\" x=\"120\" y=\"24\" font-size=\"11\" text-anchor=\"middle\">module</text><text class=\"t\" x=\"256\" y=\"24\" font-size=\"11\" text-anchor=\"middle\">pack</text></svg>"
+   }
+  },
+  {
+   "title": "The guard of the battery and the small 12 V battery",
+   "goal": "After this lesson you can explain how the battery switches itself on, and why a weak 12 V battery stops the whole car.",
+   "minutes": 10,
+   "text": [
+    "A battery needs a guard. The battery management system, in short BMS, watches the voltage of the cells, the temperature and the current. It keeps the cells at the same level, and it switches off when something is dangerous.",
+    "The switches are called contactors. They are big relays, and they work with 12 V. When you press start, the car first checks its safety loop: are all orange plugs and covers closed? Then a small current flows through a resistor and fills the capacitors slowly. This is called precharge. Only then the main contactor closes with a click, and the car is ready.",
+    "Now you understand a common fault. The big battery is full, but the car is dead, because the small 12 V battery is empty. At rest a full one shows about 12.6 V or a little more. Under 12.4 V it should be charged soon. An open orange plug has the same effect, because then the safety loop is broken."
+   ],
+   "steps": [
+    "Ask the driver: since when, what was done before, which message is on the display?",
+    "Look: is the charging cable still in the car, and is the right key there?",
+    "Measure the 12 V battery at rest.",
+    "Under 12.4 V charge it with the right charger, as the guide says.",
+    "Read the fault codes and write them down before anybody deletes them.",
+    "A message about high voltage or insulation goes to the qualified technician."
+   ],
+   "safety": "The 12 V battery cannot shock you like the big one. But a spanner across its poles makes a spark and burns your hand. Take off your ring, and follow the guide when you disconnect it.",
+   "words": [
+    [
+     "Contactor",
+     "Bada relay, battery ka switch"
+    ],
+    [
+     "Precharge",
+     "Pehle dheere dheere bharna"
+    ],
+    [
+     "Safety loop, interlock",
+     "Suraksha ka gol chakkar"
+    ],
+    [
+     "Relay",
+     "Bijli se chalne wala switch"
+    ],
+    [
+     "Fault code",
+     "Kharaabi ka code"
+    ],
+    [
+     "Balancing",
+     "Sab cells ko barabar karna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The big battery is 80 percent full, but the car does not wake up. What do you check first?",
+     "a": [
+      "The small 12 V battery",
+      "The pressure of the tyres",
+      "The bearings of the motor"
+     ],
+     "why": "Without 12 V the computers and the contactors do not work."
+    },
+    {
+     "q": "Why is there a precharge before the main contactor closes?",
+     "a": [
+      "To fill the capacitors slowly",
+      "To warm up the motor slowly",
+      "To test the horn and lamps"
+     ],
+     "why": "Without it a very big current would flow at once and burn the contacts."
+    },
+    {
+     "q": "What opens the safety loop?",
+     "a": [
+      "An orange plug that is not closed",
+      "A tyre that has not enough air",
+      "A window that is not closed"
+     ],
+     "why": "The car checks the loop first. When it is open, the contactors stay open too."
+    }
+   ],
+   "try": "Stand next to an electric car or scooter when somebody switches it on. Do you hear a click? No vehicle near you? Then draw the way from the start button to the word ready in four boxes.",
+   "drawing": {
+    "alt": "How the battery switches itself on. First a small current flows through the resistor and fills the capacitor. Then the main contactor closes, and the full current can flow.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"8\" y=\"48\" width=\"54\" height=\"84\"/><text class=\"t\" x=\"35\" y=\"94\" font-size=\"11\" text-anchor=\"middle\">battery</text><path class=\"l\" d=\"M62 66H140M168 66H226M62 116H226\"/><path class=\"l\" d=\"M104 66V36H112M146 36H158M182 36H206V66\"/><rect class=\"w\" x=\"112\" y=\"28\" width=\"34\" height=\"16\"/><path class=\"l\" d=\"M158 36L179 26M140 66L165 54\"/><circle class=\"a\" cx=\"140\" cy=\"66\" r=\"3\"/><circle class=\"a\" cx=\"168\" cy=\"66\" r=\"3\"/><circle class=\"a\" cx=\"158\" cy=\"36\" r=\"3\"/><circle class=\"a\" cx=\"182\" cy=\"36\" r=\"3\"/><circle class=\"a\" cx=\"104\" cy=\"66\" r=\"3\"/><circle class=\"a\" cx=\"206\" cy=\"66\" r=\"3\"/><rect class=\"f\" x=\"226\" y=\"48\" width=\"88\" height=\"84\"/><path class=\"l\" d=\"M226 66H242V87M232 87H252M232 95H252M242 95V116H226\"/><text class=\"t\" x=\"284\" y=\"95\" font-size=\"11\" text-anchor=\"middle\">inverter</text><text class=\"tb\" x=\"156\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">1 small current first</text><text class=\"tb\" x=\"154\" y=\"84\" font-size=\"11\" text-anchor=\"middle\">2 then full current</text><text class=\"t\" x=\"270\" y=\"148\" font-size=\"11\" text-anchor=\"middle\">capacitor inside</text><text class=\"t\" x=\"129\" y=\"56\" font-size=\"11\" text-anchor=\"middle\">resistor</text><text class=\"t\" x=\"154\" y=\"134\" font-size=\"11\" text-anchor=\"middle\">contactors work with 12 V</text></svg>"
+   }
+  },
+  {
+   "title": "Motor, torque and braking with a gain",
+   "goal": "After this lesson you can explain torque and tell how the motor charges the battery when the car slows down.",
+   "minutes": 9,
+   "text": [
+    "The motor has a fixed part, the stator, and a part that turns, the rotor. The inverter sends three currents into the stator. They make a magnetic field that runs in a circle, and the rotor follows it. When the inverter changes the currents faster, the motor turns faster.",
+    "Torque is the force that turns the wheel, and it is there from the first moment. Power is torque times speed. 100 newton metres at 3,000 turns a minute make about 31 kW.",
+    "When the driver lifts the foot, the motor becomes a generator. It slows the car and sends energy back into the battery. The US energy department counts about 22 percent that can come back in mixed driving.",
+    "So the brake discs are used less. They last longer, but they can rust. Look at them at every service. The wire in the motor has a class for heat. Class F is made for 155 degrees Celsius, class H for 180 degrees."
+   ],
+   "steps": [
+    "With your instructor look up the service mode for the brakes in the guide.",
+    "Lift the car only at the marked points. The battery in the floor is not a lifting point.",
+    "Look at the discs: rust, deep lines, thickness.",
+    "Move the pads and the pins. Parts that work little get stuck.",
+    "Check the brake fluid and the date of its last change.",
+    "Put on the wheels, tighten the nuts as the guide says, and test the brakes at walking speed."
+   ],
+   "safety": "Do not tow an electric car on its driving wheels, if the guide does not allow it. The turning motor can make voltage. Only specialists take a rotor with strong magnets out of a motor.",
+   "words": [
+    [
+     "Torque",
+     "Ghumane ki taaqat"
+    ],
+    [
+     "Stator",
+     "Motor ka ruka hua hissa"
+    ],
+    [
+     "Rotor",
+     "Motor ka ghoomne wala hissa"
+    ],
+    [
+     "Regenerative braking",
+     "Brake lagate samay battery charge hona"
+    ],
+    [
+     "Insulation class",
+     "Taar kitni garmi seh sakta hai"
+    ],
+    [
+     "Brake disc",
+     "Brake ki gol plate"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the motor do when the driver lifts the foot?",
+     "a": [
+      "It charges the battery",
+      "It turns backwards",
+      "It heats the brakes"
+     ],
+     "why": "The turning wheel moves the motor, and the motor works as a generator."
+    },
+    {
+     "q": "Why can the brake discs of electric cars rust?",
+     "a": [
+      "They are used less often",
+      "They are made of soft steel",
+      "They stand closer to the road"
+     ],
+     "why": "The motor does a big part of the braking. The discs stay cold and wet for longer."
+    },
+    {
+     "q": "A motor has insulation class F. Which temperature is this made for?",
+     "a": [
+      "155 degrees Celsius",
+      "105 degrees Celsius",
+      "250 degrees Celsius"
+     ],
+     "why": "F stands for 155 degrees Celsius, H for 180."
+    }
+   ],
+   "try": "Take a small motor from an old toy and a multimeter. Set it to volts, direct current, and hold the leads on the two contacts. Turn the axle with your fingers. The meter shows a voltage, because the motor is a generator now.",
+   "drawing": {
+    "alt": "Energy goes both ways. When you drive, it flows from the battery to the wheel. When you brake, the motor works as a generator and sends a part of it back.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"160\" y=\"28\" font-size=\"11\" text-anchor=\"middle\">driving: the battery moves the car</text><line class=\"a\" x1=\"16\" y1=\"44\" x2=\"296.8\" y2=\"44\"/><path class=\"a\" d=\"M304 44L295 39.2L295 48.8Z\"/><rect class=\"f\" x=\"12\" y=\"68\" width=\"60\" height=\"42\"/><text class=\"t\" x=\"42\" y=\"93\" font-size=\"11\" text-anchor=\"middle\">battery</text><rect class=\"f\" x=\"96\" y=\"68\" width=\"62\" height=\"42\"/><text class=\"t\" x=\"127\" y=\"93\" font-size=\"11\" text-anchor=\"middle\">inverter</text><circle class=\"f\" cx=\"206\" cy=\"89\" r=\"23\"/><text class=\"t\" x=\"206\" y=\"93\" font-size=\"11\" text-anchor=\"middle\">motor</text><circle class=\"f\" cx=\"278\" cy=\"89\" r=\"30\"/><circle class=\"l2\" cx=\"278\" cy=\"89\" r=\"20\"/><text class=\"t\" x=\"278\" y=\"93\" font-size=\"11\" text-anchor=\"middle\">wheel</text><path class=\"l\" d=\"M72 89H96M158 89H183M229 89H248\"/><line class=\"w\" x1=\"304\" y1=\"136\" x2=\"23.2\" y2=\"136\"/><path class=\"w\" d=\"M16 136L25 131.2L25 140.8Z\"/><text class=\"tb\" x=\"160\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">braking: the car charges the battery</text></svg>"
+   }
+  },
+  {
+   "title": "Charging: plugs, power and time",
+   "goal": "After this lesson you can tell AC from DC charging and calculate the charging time.",
+   "minutes": 9,
+   "text": [
+    "A battery takes only direct current, but the wall gives alternating current. When you charge with AC, the charger in the car changes it. So the car decides how fast it goes, often with 7 kW or 11 kW. When you charge with DC, the big station does this work and feeds the battery directly, with 50 kW or much more.",
+    "In India most cars use the Type 2 plug for AC and CCS2 for fast charging. The early standard for light vehicles, Bharat DC-001, works with 48 V or 72 V. Other countries have other plugs, so look before you buy a cable.",
+    "Here is an example. A battery with 50 kWh goes from 20 to 80 percent. That is 30 kWh. With 7.5 kW it takes 4 hours, with 50 kW it takes 36 minutes. In real life it takes longer. About 10 percent is lost on the way, and a nearly full battery takes only a small current."
+   ],
+   "steps": [
+    "Look at plug, cable and socket: dry, no cracks, no burn marks.",
+    "Switch the car off, open the flap and push the plug in until it holds.",
+    "Look at the display. Does it charge, and with how many kilowatts?",
+    "It is slower than you thought? Compare the station, the cable and the charger in the car. The weakest one decides.",
+    "Stop the charging first. Then pull the plug, and never the cable.",
+    "Hang up the cable, so that nobody falls over it."
+   ],
+   "safety": "Never charge a car with an old extension lead or a loose socket. The full current flows for hours, and the socket can burn. A charging point at the wall is installed by a licensed electrician.",
+   "words": [
+    [
+     "Charging point",
+     "Charging ki jagah"
+    ],
+    [
+     "AC charging",
+     "Dheemi charging, ghar wali"
+    ],
+    [
+     "Fast charging",
+     "Tez charging, DC wali"
+    ],
+    [
+     "State of charge",
+     "Battery kitni bhari hai"
+    ],
+    [
+     "Extension lead",
+     "Extension board"
+    ],
+    [
+     "Burn mark",
+     "Jalne ka nishaan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You charge at home with AC. Where does it become DC?",
+     "a": [
+      "In the charger inside the car",
+      "In the socket on the wall",
+      "In the motor of the car"
+     ],
+     "why": "The on-board charger changes AC into DC. So its power decides the speed."
+    },
+    {
+     "q": "A battery needs 22 kWh. The charger gives 11 kW. How long does it take without losses?",
+     "a": [
+      "2 hours",
+      "30 minutes",
+      "11 hours"
+     ],
+     "why": "22 divided by 11 is 2."
+    },
+    {
+     "q": "The wall box can give 22 kW, but the car takes only 7 kW with AC. How fast does it charge?",
+     "a": [
+      "With 7 kW",
+      "With 22 kW",
+      "With 29 kW"
+     ],
+     "why": "The weakest part decides, and here it is the charger in the car."
+    }
+   ],
+   "try": "Read the label of your phone charger. Multiply the volts and the amps at the output. Example: 5 V times 2 A is 10 W. How many of these chargers together make 7,000 W? Solution: 700.",
+   "drawing": {
+    "alt": "AC charging: the charger sits in the car and decides the speed. DC charging: the charger sits in the station and feeds the battery directly.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"8\" y=\"16\" font-size=\"11\">AC: the charger is in the car</text><rect class=\"f\" x=\"8\" y=\"34\" width=\"52\" height=\"34\"/><text class=\"t\" x=\"34\" y=\"55\" font-size=\"11\" text-anchor=\"middle\">wall</text><rect class=\"l\" x=\"112\" y=\"24\" width=\"200\" height=\"54\" rx=\"12\"/><rect class=\"a\" x=\"126\" y=\"34\" width=\"62\" height=\"34\"/><text class=\"t\" x=\"157\" y=\"55\" font-size=\"11\" text-anchor=\"middle\">charger</text><rect class=\"f\" x=\"232\" y=\"34\" width=\"68\" height=\"34\"/><text class=\"t\" x=\"266\" y=\"55\" font-size=\"11\" text-anchor=\"middle\">battery</text><line class=\"a\" x1=\"61\" y1=\"51\" x2=\"116.8\" y2=\"51\"/><path class=\"a\" d=\"M124 51L115 46.2L115 55.8Z\"/><line class=\"a\" x1=\"189\" y1=\"51\" x2=\"222.8\" y2=\"51\"/><path class=\"a\" d=\"M230 51L221 46.2L221 55.8Z\"/><text class=\"t\" x=\"84\" y=\"44\" font-size=\"11\" text-anchor=\"middle\">AC</text><text class=\"t\" x=\"208\" y=\"44\" font-size=\"11\" text-anchor=\"middle\">DC</text><text class=\"tb\" x=\"8\" y=\"104\" font-size=\"11\">DC: the charger is in the station</text><rect class=\"f\" x=\"8\" y=\"114\" width=\"84\" height=\"56\"/><text class=\"t\" x=\"50\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">station</text><rect class=\"a\" x=\"19\" y=\"137\" width=\"62\" height=\"25\"/><text class=\"t\" x=\"50\" y=\"154\" font-size=\"11\" text-anchor=\"middle\">charger</text><rect class=\"l\" x=\"112\" y=\"114\" width=\"200\" height=\"56\" rx=\"12\"/><rect class=\"f\" x=\"232\" y=\"125\" width=\"68\" height=\"34\"/><text class=\"t\" x=\"266\" y=\"146\" font-size=\"11\" text-anchor=\"middle\">battery</text><line class=\"a\" x1=\"82\" y1=\"149\" x2=\"222.8\" y2=\"149\"/><path class=\"a\" d=\"M230 149L221 144.2L221 153.8Z\"/><text class=\"t\" x=\"160\" y=\"141\" font-size=\"11\" text-anchor=\"middle\">DC</text></svg>"
+   }
+  },
+  {
+   "title": "Service and finding a fault",
+   "goal": "After this lesson you can do a first check, read a fault code and understand an insulation test.",
+   "minutes": 10,
+   "text": [
+    "An electric car needs less service than a car with an engine. There are no spark plugs and no engine oil. But you still check tyres, brakes, brake fluid, lights, coolant, the cabin filter, the charging socket and the cables under the car.",
+    "Finding a fault begins with listening. Then you connect the tester and save the fault codes. A code shows a direction, it is not the answer. An insulation fault means that the high voltage has found a way to the body of the car. The reason is often water in a plug or a damaged cable.",
+    "The qualified technician measures this. The UN rules ask for at least 100 ohms for every volt of direct current. When alternating current is connected, they ask for 500 ohms for every volt. With 400 V that is 40,000 or 200,000 ohms. A healthy car is far above.",
+    "Go from simple to difficult. The 12 V battery, fuses and plugs come first. A new high-voltage battery is the last idea, not the first."
+   ],
+   "steps": [
+    "Listen to the customer and say the problem again in your own words.",
+    "Walk around the car: damage under the floor, warning lamps, tyres.",
+    "Save the fault codes with the date and the kilometres.",
+    "Check the 12 V battery, the fuses and the plugs that you can see.",
+    "Look up the code in the guide of the maker and follow its order.",
+    "It is about high voltage? Give the car and your notes to the qualified technician.",
+    "After the repair delete the code, drive a test round and read again."
+   ],
+   "safety": "An insulation tester works with high voltage itself. Only trained people use it, on a system that is switched off. Never clean the motor room or the charging socket with a high-pressure washer.",
+   "words": [
+    [
+     "Insulation",
+     "Bijli rokne wali parat"
+    ],
+    [
+     "Fault code",
+     "Kharaabi ka code"
+    ],
+    [
+     "Coolant",
+     "Thanda rakhne wala paani"
+    ],
+    [
+     "Cabin filter",
+     "Gaadi ke andar ki hawa ka filter"
+    ],
+    [
+     "Fuse",
+     "Zyada current par jalne wala fuse"
+    ],
+    [
+     "Test drive",
+     "Jaanch ke liye chalana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A system has 350 V direct current. The rule asks for 100 ohms for every volt. What is the least value?",
+     "a": [
+      "35,000 ohms",
+      "3,500 ohms",
+      "350 ohms"
+     ],
+     "why": "350 times 100 is 35,000."
+    },
+    {
+     "q": "What do you do first with a fault code?",
+     "a": [
+      "Save it and look it up",
+      "Delete it and drive on",
+      "Order the part it names"
+     ],
+     "why": "The code tells you where to begin. The reason can be only a wet plug."
+    },
+    {
+     "q": "Which of these does an electric car still need?",
+     "a": [
+      "New brake fluid",
+      "New spark plugs",
+      "New engine oil"
+     ],
+     "why": "The brakes still work with fluid. Spark plugs and engine oil belong to an engine."
+    }
+   ],
+   "try": "Ask somebody with a scooter or a car about one fault. Write a workshop order: which vehicle, what happens, since when, what was done before.",
+   "drawing": {
+    "alt": "An insulation fault. Water or a damaged cable makes a way from the high voltage to the body of the car. For 400 V direct current the UN rules ask for at least 40,000 ohms.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"160\" y=\"20\" font-size=\"11\" text-anchor=\"middle\">400 V: at least 40,000 ohms</text><rect class=\"f\" x=\"8\" y=\"40\" width=\"62\" height=\"62\"/><text class=\"t\" x=\"39\" y=\"68\" font-size=\"11\" text-anchor=\"middle\">battery</text><text class=\"tb\" x=\"39\" y=\"83\" font-size=\"11\" text-anchor=\"middle\">400 V</text><rect class=\"f\" x=\"248\" y=\"40\" width=\"64\" height=\"62\"/><text class=\"t\" x=\"280\" y=\"75\" font-size=\"11\" text-anchor=\"middle\">inverter</text><line class=\"w\" x1=\"71\" y1=\"52\" x2=\"247\" y2=\"52\"/><line class=\"w\" x1=\"71\" y1=\"90\" x2=\"247\" y2=\"90\"/><text class=\"t\" x=\"160\" y=\"74\" font-size=\"11\" text-anchor=\"middle\">orange cables</text><path class=\"d\" d=\"M132 92V138\"/><path class=\"a\" d=\"M132 104Q140 116 140 121A8 8 0 0 1 124 121Q124 116 132 104Z\"/><text class=\"t\" x=\"147\" y=\"118\" font-size=\"11\">water or damage</text><path class=\"l\" d=\"M8 142H312M8 147H312\"/><path class=\"a\" d=\"M132 140L128.8 134L135.2 134Z\"/><text class=\"tb\" x=\"160\" y=\"164\" font-size=\"11\" text-anchor=\"middle\">body of the car</text></svg>"
+   }
+  },
+  {
+   "title": "Scooters and three-wheelers in India",
+   "goal": "After this lesson you can name the parts of an electric scooter and check one in ten minutes.",
+   "minutes": 8,
+   "text": [
+    "In India many electric vehicles have two or three wheels. They are a good way to learn. The battery sits under the seat or in the floor. The controller is the inverter of the scooter. The motor often sits inside the rear wheel and is called a hub motor. The throttle in your right hand sends only a small signal.",
+    "Light vehicles often work with 48 V or 72 V. Now remember the border of 60 V. A battery with 48 V is under it. A battery with 72 V is above it, so for a mechanic this scooter already has high voltage.",
+    "After several fires India made the rules for batteries stricter. Since 2023 the test AIS-156 covers the cells, the BMS, the charger and the pack. Use only the charger that belongs to the scooter, and never buy a pack without papers.",
+    "Many faults are small: a loose plug, water in a switch, a flat tyre, a broken switch at the side stand."
+   ],
+   "steps": [
+    "Switch off, take out the key, and look at tyres and brakes.",
+    "Look at the plugs that you can see. None may be loose, brown or wet.",
+    "Switch on. Which lamp or code do you see?",
+    "Fold in the side stand and let go of the brake. Both can stop the motor on purpose.",
+    "With a trained person put it on the main stand and open the throttle a little. Keep hands and clothes away from the wheel.",
+    "Connect the right charger. Does its lamp change?",
+    "Write down what you have seen."
+   ],
+   "safety": "Never open the battery and never bridge its guard. Do not charge at night next to your bed or in front of the only door. The battery is swollen, hot or smells? Stop, keep away and call the service.",
+   "words": [
+    [
+     "Hub motor",
+     "Pahiye ke andar ki motor"
+    ],
+    [
+     "Controller",
+     "Motor ko chalane wala dabba"
+    ],
+    [
+     "Throttle",
+     "Race dene wala hattha"
+    ],
+    [
+     "Side stand",
+     "Side stand"
+    ],
+    [
+     "Swollen battery",
+     "Phooli hui battery"
+    ],
+    [
+     "Loose plug",
+     "Dheela plug"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where does a hub motor sit?",
+     "a": [
+      "In the wheel",
+      "Under the seat",
+      "In the handlebar"
+     ],
+     "why": "The wheel turns around the motor. There is no chain and no belt."
+    },
+    {
+     "q": "The scooter is full but does not move. What do you check first?",
+     "a": [
+      "Side stand and brake switch",
+      "The cells in the battery",
+      "The bearings of the wheel"
+     ],
+     "why": "Both switches can stop the motor for safety. This check costs nothing."
+    },
+    {
+     "q": "A battery is swollen and warm. What do you do?",
+     "a": [
+      "Keep away and call the service",
+      "Press it flat and charge it slowly",
+      "Put it into the fridge to cool it"
+     ],
+     "why": "A swollen cell is damaged. It can burn, also hours later."
+    }
+   ],
+   "try": "Look at an electric scooter in your street, only with your eyes. Name battery, controller, motor, throttle and socket. Draw what you cannot see as a box where you think it is.",
+   "drawing": {
+    "alt": "Parts of an electric scooter: 1 battery under the seat, 2 controller, 3 hub motor in the rear wheel, 4 throttle, 5 charging socket.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"f\" cx=\"50\" cy=\"128\" r=\"24\"/><circle class=\"a\" cx=\"50\" cy=\"128\" r=\"11\"/><circle class=\"f\" cx=\"204\" cy=\"128\" r=\"24\"/><circle class=\"a\" cx=\"204\" cy=\"128\" r=\"4\"/><path class=\"f\" d=\"M30 100Q34 80 58 78H124L128 112H170L186 48H196L180 122H80Q76 98 50 98Q38 98 30 100Z\"/><path class=\"f\" d=\"M50 78Q48 66 62 66H118Q126 66 124 78Z\"/><path class=\"l\" d=\"M188 66L204 128M190 48L182 32M172 35L190 28\"/><circle class=\"a\" cx=\"172\" cy=\"35\" r=\"4\"/><rect class=\"a\" x=\"86\" y=\"86\" width=\"34\" height=\"22\"/><rect class=\"w\" x=\"134\" y=\"113\" width=\"22\" height=\"8\"/><circle class=\"w\" cx=\"38\" cy=\"90\" r=\"3\"/><path class=\"l2\" d=\"M8 153H232\"/><circle class=\"f\" cx=\"103\" cy=\"97\" r=\"8\"/><text class=\"tb\" x=\"103\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">1</text><path class=\"l2\" d=\"M145 121V138\"/><circle class=\"f\" cx=\"145\" cy=\"144\" r=\"8\"/><text class=\"tb\" x=\"145\" y=\"148\" font-size=\"11\" text-anchor=\"middle\">2</text><circle class=\"f\" cx=\"50\" cy=\"128\" r=\"8\"/><text class=\"tb\" x=\"50\" y=\"132\" font-size=\"11\" text-anchor=\"middle\">3</text><path class=\"l2\" d=\"M168 33L156 26\"/><circle class=\"f\" cx=\"148\" cy=\"24\" r=\"8\"/><text class=\"tb\" x=\"148\" y=\"28\" font-size=\"11\" text-anchor=\"middle\">4</text><path class=\"l2\" d=\"M36 87L24 72\"/><circle class=\"f\" cx=\"20\" cy=\"66\" r=\"8\"/><text class=\"tb\" x=\"20\" y=\"70\" font-size=\"11\" text-anchor=\"middle\">5</text><text class=\"t\" x=\"238\" y=\"50\" font-size=\"11\">1 battery</text><text class=\"t\" x=\"238\" y=\"72\" font-size=\"11\">2 controller</text><text class=\"t\" x=\"238\" y=\"94\" font-size=\"11\">3 hub motor</text><text class=\"t\" x=\"238\" y=\"116\" font-size=\"11\">4 throttle</text><text class=\"t\" x=\"238\" y=\"138\" font-size=\"11\">5 socket</text></svg>"
+   }
+  },
+  {
+   "title": "Damaged battery, fire and your first day",
+   "goal": "After this lesson you know what to do with a damaged electric car and how to start in a workshop.",
+   "minutes": 9,
+   "text": [
+    "A battery that was hit, that stood in water or that smokes is a danger, and it stays one for days. The energy is still inside, and it can catch fire again. The road safety office of the USA gives a simple rule. Do not keep such a car in a building. Leave about 15 m to houses, to other cars and to things that burn.",
+    "Warning signs are smoke, hissing, popping, a strange smell, or a battery that gets hot. Do not play the hero. Warn everybody, go away from the smoke and call the fire service. Tell them that it is an electric car. The smoke is poisonous.",
+    "Now to your first day in the workshop. You will change tyres, clean parts and carry tools. Do it well and ask for the next training level. Write every car and every job into a small book. After one year this book tells an employer a lot about you."
+   ],
+   "steps": [
+    "Stop the damaged car outside. Do not bring it into the hall.",
+    "Look from a distance. Is there smoke, a smell, a noise or liquid under the car?",
+    "Yes? Everybody goes away, and you call the fire service.",
+    "No? Put the car alone, 15 m from everything, and put up a sign.",
+    "Call the qualified person for high voltage.",
+    "Look again during the next days and write down the time."
+   ],
+   "safety": "Do not touch broken orange cables or liquid from a battery. A damaged battery does not go into the rubbish or into a normal parcel. It is dangerous goods and needs a special company.",
+   "words": [
+    [
+     "Thermal runaway",
+     "Battery ka bekaabu garam hona"
+    ],
+    [
+     "Smoke",
+     "Dhuaan"
+    ],
+    [
+     "To hiss",
+     "Sar sar ki aawaaz"
+    ],
+    [
+     "Distance",
+     "Doori"
+    ],
+    [
+     "Fire service",
+     "Fire brigade"
+    ],
+    [
+     "Dangerous goods",
+     "Khatarnaak maal"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A crashed electric car arrives. It does not smoke. Where do you put it?",
+     "a": [
+      "Outside, alone, far from buildings",
+      "Inside, next to the extinguisher",
+      "On the lift, to look at it at once"
+     ],
+     "why": "It can start to burn later. Outside and alone it does less harm."
+    },
+    {
+     "q": "Which distance does the guide from the USA ask for?",
+     "a": [
+      "About 15 m",
+      "About 5 m",
+      "About 1 m"
+     ],
+     "why": "50 feet are about 15 m, to buildings, vehicles and everything that burns."
+    },
+    {
+     "q": "The fire is out. Is the battery safe now?",
+     "a": [
+      "No, it can burn again later",
+      "Yes, the energy is gone now",
+      "Yes, after ten quiet minutes"
+     ],
+     "why": "Energy stays in the cells that did not burn. That is why somebody must keep watching."
+    }
+   ],
+   "try": "Save the number of the fire service in your phone. Then practise two sentences in English: There is a fire in an electric car. This is the address.",
+   "drawing": {
+    "alt": "A damaged electric car stands alone and outside, about 15 m away from houses, other cars and everything that burns.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M10 112V62L36 40L62 62V112Z\"/><path class=\"l2\" d=\"M28 112V86H44V112\"/><rect class=\"w\" x=\"136\" y=\"70\" width=\"48\" height=\"26\" rx=\"6\"/><path class=\"l2\" d=\"M148 73V93M170 73V93\"/><rect class=\"f\" x=\"262\" y=\"70\" width=\"48\" height=\"26\" rx=\"6\"/><path class=\"l2\" d=\"M274 73V93M296 73V93\"/><path class=\"l\" d=\"M150 62Q144 54 150 48T150 34M162 62Q156 54 162 48T162 34\"/><path class=\"l2\" d=\"M66 83H132M66 79V87M132 79V87\"/><path class=\"l2\" d=\"M188 83H258M188 79V87M258 79V87\"/><text class=\"tb\" x=\"99\" y=\"76\" font-size=\"11\" text-anchor=\"middle\">15 m</text><text class=\"tb\" x=\"223\" y=\"76\" font-size=\"11\" text-anchor=\"middle\">15 m</text><text class=\"t\" x=\"36\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">house</text><text class=\"tb\" x=\"160\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">damaged car</text><text class=\"t\" x=\"286\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">other car</text><path class=\"l2\" d=\"M8 134H312\"/><text class=\"t\" x=\"160\" y=\"154\" font-size=\"11\" text-anchor=\"middle\">outside, alone, with a sign</text><text class=\"t\" x=\"160\" y=\"169\" font-size=\"11\" text-anchor=\"middle\">look again during the next days</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is the difference between kilowatt and kilowatt-hour?",
+   "good": "Power and energy, each with a simple picture or an example.",
+   "example": "Kilowatt is power, how strong something is now. Kilowatt-hour is energy, how much is in the battery. A motor that takes 40 kW for half an hour needs 20 kWh."
+  },
+  {
+   "q": "You see a damaged orange cable under a car. What do you do?",
+   "good": "Hands off, keep others away, tell the qualified person, no test drive.",
+   "example": "I do not touch it. I stop the work, keep other people away and put up a sign. Then I call the qualified technician and write down what I have seen."
+  },
+  {
+   "q": "How does a trained person make a high-voltage system safe?",
+   "good": "The full order: guide, switch off, lock, wait, test the tester, measure, write down. And who may do it.",
+   "example": "He switches off, takes the key away and pulls the service plug. He locks it and waits as long as the guide says. Then he measures and tests his tester before and after. I know the order, but I do it only after my training."
+  },
+  {
+   "q": "A customer says that the car does not go as far as before. How do you start?",
+   "good": "Questions first: temperature, speed, tyres, load. Then a calculation and the test of the battery.",
+   "example": "I ask about the weather, the speed and the tyres, because they change a lot. Then I compare the energy of the battery with the consumption. If the numbers do not fit, we test the health of the battery."
+  },
+  {
+   "q": "An electric car does not start, but the big battery is full. What do you check?",
+   "good": "First the 12 V battery, then the charging cable, then the fault codes and the safety loop.",
+   "example": "First I measure the 12 V battery, because the contactors need it. Then I look if the charging cable is still in. After that I read the fault codes. A code about high voltage goes to the qualified technician."
+  },
+  {
+   "q": "Do you have training for high voltage?",
+   "good": "The truth, with the name of the level, and which work you may do now.",
+   "example": "Not yet. I have learned the rules and I can do tyres, brakes and the 12 V system. I do not touch orange cables. I would like to take the first level with you this year."
+  },
+  {
+   "q": "Why does fast charging get slower at the end?",
+   "good": "A simple explanation for a customer, in two or three sentences.",
+   "example": "A battery is like a cinema. When it is empty, people find a seat quickly. When it is almost full, they need more time. So the car takes less current near the end, and this protects the battery."
+  },
+  {
+   "q": "A crashed electric car comes into the yard. What do you do first?",
+   "good": "Leave it outside, look from a distance, keep 15 m, call the right person.",
+   "example": "I leave it outside, about 15 m from buildings and other cars. I look for smoke, a smell or a noise, but only from a distance. Then I put up a sign and call the qualified person. If it smokes, I call the fire service."
+  }
+ ]
+}

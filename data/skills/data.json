@@ -1,0 +1,869 @@
+{
+ "id": "data",
+ "name": "Data and machine learning",
+ "group": "Computers and data",
+ "line": "A data worker collects and cleans data, answers questions with it and builds models that predict something useful.",
+ "why": "Big data specialists and AI and machine learning specialists are among the three fastest-growing jobs until 2030 in the survey of the World Economic Forum [1]. In the USA, jobs for data scientists are expected to grow by 35 percent from 2025 to 2035, with about 24,800 openings a year [2]. The economy ministry of Japan expects that about 3.4 million people who can use AI and robots will be missing there in 2040 [3].",
+ "countries": [
+  "Germany",
+  "Ireland",
+  "Singapore",
+  "Japan"
+ ],
+ "start": "You need no licence. Many people begin as a data analyst with spreadsheets and SQL. For a job as data scientist a degree is usual, in the USA normally a bachelor's degree [2]. Each country has its own visa rules. Germany names data science as a field with high demand [4], Ireland lists specialists for big data analytics [5], and Singapore has data scientists on its shortage list for 2027 [6].",
+ "sources": [
+  [
+   "World Economic Forum: Future of Jobs Report 2025, jobs outlook",
+   "https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/"
+  ],
+  [
+   "US Bureau of Labor Statistics: data scientists",
+   "https://www.bls.gov/ooh/math/data-scientists.htm"
+  ],
+  [
+   "Japan, Ministry of Economy, Trade and Industry: estimate of jobs in 2040, March 2026 (in Japanese)",
+   "https://www.mhlw.go.jp/content/12602000/001715120.pdf"
+  ],
+  [
+   "Make it in Germany: IT specialists",
+   "https://www.make-it-in-germany.com/en/working-in-germany/job-search-application/professions-in-demand/it-specialists"
+  ],
+  [
+   "Ireland: Critical Skills Occupations List",
+   "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/highly-skilled-eligible-occupations-list/"
+  ],
+  [
+   "Singapore Ministry of Manpower: Shortage Occupation List",
+   "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility/compass-c5-skills-bonus-shortage-occupation-list-sol"
+  ],
+  [
+   "Government of India: rules for the Digital Personal Data Protection Act",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2"
+  ],
+  [
+   "Learn free: pandas, getting started",
+   "https://pandas.pydata.org/docs/getting_started/index.html"
+  ],
+  [
+   "Learn free: scikit-learn user guide",
+   "https://scikit-learn.org/stable/user_guide.html"
+  ],
+  [
+   "Learn free: The Python Tutorial",
+   "https://docs.python.org/3/tutorial/"
+  ],
+  [
+   "Learn free: freeCodeCamp",
+   "https://www.freecodecamp.org/learn/"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Read a table before you calculate",
+   "goal": "After this lesson you can read a table and choose the right average.",
+   "minutes": 9,
+   "text": [
+    "Data usually comes as a table. Each row is one thing, for example one order. Each column is one property, such as the price, the date or the city. A good table also has a key, a number that appears only once and tells the rows apart.",
+    "First look, then calculate. What does one row mean? Is the price in rupees or in thousands? Is anything missing?",
+    "The average can mislead you. Five people earn 20, 25, 30, 35 and 140 thousand rupees a month. Together that is 250 thousand, so the mean is 50 thousand. But four of the five earn less than that. The median is the value in the middle of the sorted list, here 30 thousand. One very high salary pulls the mean up, while the median stays calm.",
+    "import statistics as s\nprint(s.mean([20, 25, 30, 35, 140]))\nprint(s.median([20, 25, 30, 35, 140]))",
+    "For salaries, prices and waiting times, always look at both."
+   ],
+   "steps": [
+    "Open code.html, choose Python and type the three lines. The results are 50 and 30.",
+    "Change 140 to 40 and run it again. Now the mean and the median are both 30.",
+    "Open the spreadsheet on sheets.html and type the five salaries below each other.",
+    "Let the functions AVERAGE and MEDIAN calculate the same two values.",
+    "Take any table, for example a bus timetable. Say for each column what it means, which unit it has and what could be wrong."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Row",
+     "Table ki ek line, jaise ek order"
+    ],
+    [
+     "Column",
+     "Table ka ek khana, jaise price"
+    ],
+    [
+     "Key",
+     "Number jo sirf ek baar aata hai"
+    ],
+    [
+     "Mean",
+     "Ausat: sab jodo, phir ginti se bhaag do"
+    ],
+    [
+     "Median",
+     "Sort karne ke baad beech wali value"
+    ],
+    [
+     "Outlier",
+     "Baaki sabse bahut alag value"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Three people earn 10, 12 and 50 thousand. What is the median?",
+     "a": [
+      "12 thousand",
+      "24 thousand",
+      "50 thousand"
+     ],
+     "why": "In the sorted list 12 stands in the middle. The mean is 24, because one value is very high."
+    },
+    {
+     "q": "What does a key do in a table?",
+     "a": [
+      "It tells the rows apart",
+      "It locks the whole table",
+      "It sorts the columns"
+     ],
+     "why": "Every key value appears only once, so it points to exactly one row."
+    },
+    {
+     "q": "When are mean and median far apart?",
+     "a": [
+      "When a few values are extreme",
+      "When there are many columns",
+      "When all values are similar"
+     ],
+     "why": "Extreme values pull the mean, but they hardly move the middle of the list."
+    }
+   ],
+   "try": "Ask five people how many minutes they need to work or school. Calculate the mean and the median and explain the difference.",
+   "drawing": {
+    "alt": "Five salaries on a line. Four stand close together on the left, one far to the right. The median is 30, the mean is 50.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M20 112H304\" class=\"l\"/><path d=\"M30 108V117M117.5 108V117M205 108V117M292.5 108V117\" class=\"l2\"/><text x=\"30\" y=\"132\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">0</text><text x=\"117.5\" y=\"132\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">50</text><text x=\"205\" y=\"132\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">100</text><text x=\"292.5\" y=\"132\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">150</text><text x=\"160\" y=\"156\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">thousand rupees a month</text><circle cx=\"65\" cy=\"112\" r=\"4.5\" class=\"a\"/><circle cx=\"73.8\" cy=\"112\" r=\"4.5\" class=\"a\"/><circle cx=\"82.5\" cy=\"112\" r=\"4.5\" class=\"a\"/><circle cx=\"91.2\" cy=\"112\" r=\"4.5\" class=\"a\"/><circle cx=\"275\" cy=\"112\" r=\"4.5\" class=\"a\"/><path d=\"M82.5 58L82.5 102M78.5 97L82.5 102L86.5 97\" class=\"l\"/><text x=\"82.5\" y=\"48\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">median 30</text><path d=\"M117.5 84L117.5 104M113.5 99L117.5 104L121.5 99\" class=\"l\"/><text x=\"126\" y=\"86\" class=\"tb\" font-size=\"12\">mean 50</text><text x=\"304\" y=\"72\" class=\"t\" font-size=\"12\" text-anchor=\"end\">one high salary</text><path d=\"M275 80L275 102M271 97L275 102L279 97\" class=\"d\"/></svg>"
+   }
+  },
+  {
+   "title": "Ask questions with SQL",
+   "goal": "After this lesson you can choose, count and sort rows with SQL.",
+   "minutes": 11,
+   "text": [
+    "SQL is the language of databases. You describe which rows you want, and the database finds the way. Learn it early, because most company data lives in databases.",
+    "SELECT city, COUNT(*) AS orders, SUM(amount) AS total\nFROM orders\nWHERE amount >= 500\nGROUP BY city\nORDER BY total DESC;",
+    "Read it like this: take the table orders, keep the rows with an amount of 500 or more, make one group for each city, count and add up each group, and show the largest total first.",
+    "WHERE filters the rows before they are grouped. HAVING filters the finished groups.",
+    "NULL means unknown. It is not zero and not an empty text. That is why a comparison with the equals sign never finds it, you have to write IS NULL. And when you count a column instead of the star, the unknown values are left out."
+   ],
+   "steps": [
+    "In code.html choose SQL. The database is new at each run, so the table has to be made first.",
+    "Make the table: CREATE TABLE orders (id INTEGER, city TEXT, amount INTEGER);",
+    "Fill it: INSERT INTO orders VALUES (1, 'Patna', 1200), (2, 'Delhi', 450), (3, 'Patna', 800), (4, 'Pune', 700), (5, 'Delhi', NULL);",
+    "Put the query from above below these lines and run it. Patna comes first with 2 orders and a total of 2000.",
+    "Now find the order without an amount. Use WHERE amount IS NULL. It is order number 5.",
+    "Count once with the star and once with the column amount. You get 5 and 4. Do you know why?"
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Query",
+     "Database se poocha gaya sawaal"
+    ],
+    [
+     "Filter",
+     "Sirf zaroori rows rakhna"
+    ],
+    [
+     "Group",
+     "Ek jaisi rows ko saath rakhna"
+    ],
+    [
+     "Sort",
+     "Kram mein lagana"
+    ],
+    [
+     "NULL",
+     "Value maloom nahi hai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which word filters the finished groups?",
+     "a": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY"
+     ],
+     "why": "WHERE works on single rows before grouping, HAVING on the groups after it."
+    },
+    {
+     "q": "How do you find rows with an unknown phone number?",
+     "a": [
+      "phone IS NULL",
+      "phone = NULL",
+      "phone = 0"
+     ],
+     "why": "Unknown is not equal to anything, not even to unknown. So you ask with IS NULL."
+    },
+    {
+     "q": "Five orders, one amount is unknown. What does COUNT(amount) give?",
+     "a": [
+      "4",
+      "5",
+      "0"
+     ],
+     "why": "Counting a column leaves out the unknown values. COUNT(*) would give 5."
+    }
+   ],
+   "try": "Say three questions about your phone contacts in SQL words, for example: select the name from contacts where the city is Patna.",
+   "drawing": {
+    "alt": "Five orders go through WHERE, three rows are left. GROUP BY makes one row for each city: Patna 2000, Pune 700.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"46\" y=\"24\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">orders</text><rect x=\"6\" y=\"32\" width=\"80\" height=\"92\" rx=\"4\" class=\"f\"/><text x=\"46\" y=\"49\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Patna 1200</text><text x=\"46\" y=\"66\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Delhi 450</text><text x=\"46\" y=\"83\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Patna 800</text><text x=\"46\" y=\"100\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Pune 700</text><text x=\"46\" y=\"117\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Delhi NULL</text><path d=\"M90 78L116 78M111 82L116 78L111 74\" class=\"l\"/><text x=\"160\" y=\"41\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">WHERE</text><rect x=\"120\" y=\"49\" width=\"80\" height=\"58\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"66\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Patna 1200</text><text x=\"160\" y=\"83\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Patna 800</text><text x=\"160\" y=\"100\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Pune 700</text><path d=\"M204 78L230 78M225 82L230 78L225 74\" class=\"l\"/><text x=\"274\" y=\"49\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">GROUP BY</text><rect x=\"234\" y=\"57\" width=\"80\" height=\"42\" rx=\"4\" class=\"f\"/><text x=\"274\" y=\"74\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Patna 2000</text><text x=\"274\" y=\"91\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">Pune 700</text><text x=\"160\" y=\"142\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">500 or more</text><text x=\"274\" y=\"142\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">one per city</text></svg>"
+   }
+  },
+  {
+   "title": "Join two tables",
+   "goal": "After this lesson you can connect two tables and notice when rows disappear.",
+   "minutes": 11,
+   "text": [
+    "Good databases store each fact once and link it with a key. The table customers has the column id. The table orders repeats this number in the column customer_id. A join puts the rows that belong together side by side.",
+    "SELECT c.name, o.amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id;",
+    "Imagine three customers: Asha with two orders, Ravi with one, and Meera, who has not ordered yet. A plain join keeps only rows with a partner. You get three rows, and Meera is missing. A left join keeps every customer. You get four rows, and the amount of Meera is NULL.",
+    "Count the rows before and after every join. Asha now stands there twice. If you add up a column of the customers now, her value counts twice. Many wrong reports begin exactly here."
+   ],
+   "steps": [
+    "In code.html make the first table: CREATE TABLE customers (id INTEGER, name TEXT); INSERT INTO customers VALUES (1, 'Asha'), (2, 'Ravi'), (3, 'Meera');",
+    "Make the second table: CREATE TABLE orders (id INTEGER, customer_id INTEGER, amount INTEGER); INSERT INTO orders VALUES (1, 1, 1200), (2, 1, 800), (3, 2, 450);",
+    "Add the query from above, run it and count the rows. There are three.",
+    "Write LEFT JOIN instead of JOIN. Now there are four.",
+    "Add WHERE o.id IS NULL before the last semicolon. Only Meera is left, the customer without an order.",
+    "Say in one sentence which join a report about all customers needs."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Join",
+     "Do tables ko key se jodna"
+    ],
+    [
+     "Foreign key",
+     "Doosri table ki row ka number"
+    ],
+    [
+     "Inner join",
+     "Sirf woh rows jinki jodi hai"
+    ],
+    [
+     "Left join",
+     "Pehli table ki sab rows, jodi ho ya na ho"
+    ],
+    [
+     "Duplicate",
+     "Ek hi cheez do baar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which join also shows customers without orders?",
+     "a": [
+      "A left join from customers",
+      "A plain join of both tables",
+      "No join can show them"
+     ],
+     "why": "The left join keeps every row of the first table and writes NULL where there is no partner."
+    },
+    {
+     "q": "After a join the sum of all deposits is too high. Why?",
+     "a": [
+      "Some customers appear twice",
+      "The join has rounded up",
+      "New customers were added"
+     ],
+     "why": "A customer with two orders stands in two rows, so the deposit counts twice."
+    },
+    {
+     "q": "What links an order with its customer?",
+     "a": [
+      "The customer number in the order",
+      "The same place in both tables",
+      "The date on which both were made"
+     ],
+     "why": "The order carries the key of the customer. The order of the rows means nothing."
+    }
+   ],
+   "try": "Write five friends on the left and the things you have lent on the right. Draw lines between them. Who has no line?",
+   "drawing": {
+    "alt": "Customers Asha, Ravi and Meera on the left, orders on the right. Lines link the equal numbers. Meera has no order, only NULL.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"62\" y=\"26\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">customers</text><text x=\"258\" y=\"26\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">orders</text><rect x=\"14\" y=\"34\" width=\"96\" height=\"78\" rx=\"4\" class=\"f\"/><rect x=\"210\" y=\"34\" width=\"96\" height=\"78\" rx=\"4\" class=\"f\"/><path d=\"M40 34V112M236 34V112M14 60H110M14 86H110M210 60H306M210 86H306\" class=\"l2\"/><text x=\"27\" y=\"52\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"27\" y=\"78\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">2</text><text x=\"27\" y=\"104\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">3</text><text x=\"50\" y=\"52\" class=\"t\" font-size=\"12\">Asha</text><text x=\"50\" y=\"78\" class=\"t\" font-size=\"12\">Ravi</text><text x=\"50\" y=\"104\" class=\"t\" font-size=\"12\">Meera</text><text x=\"223\" y=\"52\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"223\" y=\"78\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"223\" y=\"104\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">2</text><text x=\"271\" y=\"52\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">1200</text><text x=\"271\" y=\"78\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">800</text><text x=\"271\" y=\"104\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">450</text><path d=\"M110 47H210M110 47L210 73M110 73L210 99\" class=\"l\"/><path d=\"M110 99L210 132M210 120H306V144H210Z\" class=\"d\"/><text x=\"258\" y=\"136\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">NULL</text><text x=\"160\" y=\"170\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">JOIN: 3 rows. LEFT JOIN: 4 rows.</text></svg>"
+   }
+  },
+  {
+   "title": "Python and pandas",
+   "goal": "After this lesson you can read a small data set with Python and sum it up.",
+   "minutes": 11,
+   "text": [
+    "Python is easy to read and has ready-made tools for data. For whole tables people use the library pandas. Its main object is the DataFrame, a table in the memory of the computer.",
+    "import pandas as pd\ndf = pd.DataFrame({\n  \"city\": [\"Patna\", \"Delhi\", \"Patna\"],\n  \"amount\": [1200, 450, 800]})\nprint(df.groupby(\"city\")[\"amount\"].sum())",
+    "This makes a small table with three orders and adds up the amounts for each city. Delhi gets 450, Patna gets 2000.",
+    "With a real file you begin with read_csv. Then head shows the first rows, and info shows the types and how many values are filled in. Look at the result after each step, not only at the end.",
+    "Keep your work in a script or a notebook. Next month someone will ask for the same numbers again, and then one press on Run is enough. Work that nobody can repeat is not finished."
+   ],
+   "steps": [
+    "In code.html choose Python and type the lines from above. The first run needs a moment, because pandas has to be loaded.",
+    "Add a fourth order: Pune with 700. Both lists must grow by one value.",
+    "Show only the large orders: print(df[df[\"amount\"] > 500])",
+    "Add a new column with tax: df[\"with_gst\"] = df[\"amount\"] * 1.18",
+    "Replace sum by mean, then by count. Say what each result means.",
+    "Explain the script to a friend, line by line."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Library",
+     "Tayyar code ka sangrah"
+    ],
+    [
+     "DataFrame",
+     "Memory mein rakhi hui table"
+    ],
+    [
+     "CSV file",
+     "Data jo comma se alag kiya gaya hai"
+    ],
+    [
+     "Script",
+     "File mein likha hua program"
+    ],
+    [
+     "Notebook",
+     "Code aur note ek saath"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is a DataFrame?",
+     "a": [
+      "A table with rows and columns",
+      "A frame around a picture",
+      "A password for a database"
+     ],
+     "why": "It works like a sheet in a spreadsheet, but you steer it with code."
+    },
+    {
+     "q": "Which call shows the types and the gaps?",
+     "a": [
+      "df.info()",
+      "df.head()",
+      "df.sum()"
+     ],
+     "why": "info lists each column with its type and the number of filled values. head only shows the first rows."
+    },
+    {
+     "q": "Why is a script better than many clicks?",
+     "a": [
+      "You can repeat it exactly",
+      "It works without any data",
+      "It never contains mistakes"
+     ],
+     "why": "A script can be run again, checked and corrected. Clicks are forgotten."
+    }
+   ],
+   "try": "Write down the ten steps you take to make tea. Could someone repeat them exactly? This is how a good script reads.",
+   "drawing": {
+    "alt": "A small table with the columns city and amount and the rows 0, 1 and 2. Arrows show the index, one column and one row.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"212\" y=\"24\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">column df[\"amount\"]</text><path d=\"M212 29L212 42M208 37L212 42L216 37\" class=\"l\"/><rect x=\"86\" y=\"46\" width=\"156\" height=\"96\" rx=\"4\" class=\"f\"/><path d=\"M116 46V142M178 46V142M86 70H242M86 94H242M86 118H242\" class=\"l2\"/><text x=\"147\" y=\"63\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">city</text><text x=\"210\" y=\"63\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">amount</text><text x=\"101\" y=\"87\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">0</text><text x=\"101\" y=\"111\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"101\" y=\"135\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">2</text><text x=\"147\" y=\"87\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">Patna</text><text x=\"147\" y=\"111\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">Delhi</text><text x=\"147\" y=\"135\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">Patna</text><text x=\"210\" y=\"87\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">1200</text><text x=\"210\" y=\"111\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">450</text><text x=\"210\" y=\"135\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">800</text><text x=\"42\" y=\"110\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">index</text><path d=\"M60 106L82 106M77 110L82 106L77 102\" class=\"l\"/><text x=\"262\" y=\"104\" class=\"t\" font-size=\"11\">one row</text><text x=\"262\" y=\"118\" class=\"t\" font-size=\"11\">df.loc[1]</text><path d=\"M259 106L246 106M250 102.8L246 106L250 109.2\" class=\"l\"/></svg>"
+   }
+  },
+  {
+   "title": "Clean the data",
+   "goal": "After this lesson you can find and repair the usual mistakes in raw data.",
+   "minutes": 10,
+   "text": [
+    "Raw data is never clean. Values are missing. The same customer stands there twice. One person writes Delhi, the next one New Delhi. Numbers are stored as text with a comma. And the date 03/04/2026 means the third of April in India, but the fourth of March in the USA.",
+    "Keep the original file unchanged. Make all repairs in a script, so that you can repeat them and others can check them. For each problem decide whether you repair it, mark it or leave the row out. If you fill a gap with an estimate, say so.",
+    "def clean(text):\n    return int(text.replace(\",\", \"\").strip())\nprint(clean(\" 1,200 \"))",
+    "This turns the text into the number 1200. For dates use the order year, month, day. It is an international standard, and it sorts correctly.",
+    "At the end write down how many rows came in, how many went out, and why the others are missing."
+   ],
+   "steps": [
+    "Run the function in code.html with Python. The answer is 1200.",
+    "Give it the text 12,50,000, the Indian way to write one and a quarter million. It works too.",
+    "Make city names equal: print(\" new delhi \".strip().title())",
+    "Keep only possible ages: print([a for a in [21, 212, 34] if 0 <= a <= 120])",
+    "Take ten lines of real data, for example from a bill book, and count the mistakes.",
+    "Write three sentences for a report: rows in, rows out, reasons."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Raw data",
+     "Kachcha data, bina safai ke"
+    ],
+    [
+     "Duplicate",
+     "Ek hi entry do baar"
+    ],
+    [
+     "Missing value",
+     "Jo value likhi nahi gayi"
+    ],
+    [
+     "Format",
+     "Likhne ka tay tareeka"
+    ],
+    [
+     "Quality check",
+     "Data sahi hai ya nahi, iski jaanch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What do you do with the original file?",
+     "a": [
+      "Keep it unchanged",
+      "Repair it directly",
+      "Delete it at the end"
+     ],
+     "why": "If a repair was wrong, you can only start again when the original still exists."
+    },
+    {
+     "q": "An age of 212 stands in the table. What is right?",
+     "a": [
+      "Mark it and ask the source",
+      "Change it quietly to 21",
+      "Leave it, nobody will see"
+     ],
+     "why": "You cannot know the true value. A quiet guess makes a new mistake that looks real."
+    },
+    {
+     "q": "Which date is clear in every country?",
+     "a": [
+      "2026-04-03",
+      "03/04/2026",
+      "3.4.26"
+     ],
+     "why": "Year, month, day leaves no doubt. The other forms are read differently from country to country."
+    }
+   ],
+   "try": "Look at the contacts in your phone. Find one double entry, one missing number and two ways to write the same city or name.",
+   "drawing": {
+    "alt": "On the left a raw table with three marked mistakes, on the right the clean table after the script: 4 rows in, 3 rows out.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"72\" y=\"24\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">raw</text><rect x=\"10\" y=\"32\" width=\"124\" height=\"104\" rx=\"4\" class=\"f\"/><path d=\"M10 58H134M10 84H134M10 110H134\" class=\"l2\"/><text x=\"20\" y=\"50\" class=\"t\" font-size=\"12\">delhi</text><text x=\"90\" y=\"50\" class=\"t\" font-size=\"12\">1,200</text><text x=\"20\" y=\"76\" class=\"t\" font-size=\"12\">Delhi</text><text x=\"90\" y=\"76\" class=\"t\" font-size=\"12\">450</text><text x=\"20\" y=\"102\" class=\"t\" font-size=\"12\">Delhi</text><text x=\"90\" y=\"102\" class=\"t\" font-size=\"12\">450</text><text x=\"20\" y=\"128\" class=\"t\" font-size=\"12\">Pune</text><text x=\"90\" y=\"128\" class=\"t\" font-size=\"12\">?</text><circle cx=\"144\" cy=\"45\" r=\"4\" class=\"w\"/><circle cx=\"144\" cy=\"97\" r=\"4\" class=\"w\"/><circle cx=\"144\" cy=\"123\" r=\"4\" class=\"w\"/><text x=\"174\" y=\"62\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">script</text><path d=\"M156 71L192 71M187 75L192 71L187 67\" class=\"l\"/><text x=\"256\" y=\"24\" class=\"tb\" font-size=\"13\" text-anchor=\"middle\">clean</text><rect x=\"200\" y=\"32\" width=\"112\" height=\"78\" rx=\"4\" class=\"f\"/><path d=\"M200 58H312M200 84H312\" class=\"l2\"/><text x=\"210\" y=\"50\" class=\"t\" font-size=\"12\">Delhi</text><text x=\"268\" y=\"50\" class=\"t\" font-size=\"12\">1200</text><text x=\"210\" y=\"76\" class=\"t\" font-size=\"12\">Delhi</text><text x=\"268\" y=\"76\" class=\"t\" font-size=\"12\">450</text><text x=\"210\" y=\"102\" class=\"t\" font-size=\"12\">Pune</text><text x=\"268\" y=\"102\" class=\"t\" font-size=\"12\">NULL</text><text x=\"160\" y=\"164\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">4 rows in, 3 rows out, 1 double removed</text></svg>"
+   }
+  },
+  {
+   "title": "Is it real or just luck?",
+   "goal": "After this lesson you can judge whether a difference means something.",
+   "minutes": 11,
+   "text": [
+    "Two delivery services both need 30 minutes on average. The first one mostly comes between 26 and 34 minutes, the second one between 20 and 40. The mean is the same, but the first service is far more reliable. The standard deviation measures this spread.",
+    "import statistics as s\nprint(s.stdev([26, 30, 34]), s.stdev([20, 30, 40]))",
+    "When two things rise together, one need not cause the other. Ice cream sales and sunburns rise together, because of the sun. To prove a cause you need two random groups. Half of the visitors see the old page, half see the new one. This is an A/B test.",
+    "Small tests are full of luck. Of 1,000 visitors 50 buy on the old page, and of another 1,000 visitors 58 buy on the new one. That looks better, but chance alone makes such a difference quite often. Decide before the test how many visitors you need, and do not stop on the first good day."
+   ],
+   "steps": [
+    "Run the code in Python. The spread is 4 minutes for the first service and 10 for the second.",
+    "Flip a coin 20 times and count the heads. Do it three times. The number changes, although the coin is the same.",
+    "Now let the computer play 1,000 visitors, of whom 5 percent buy: import random; print(sum(random.random() < 0.05 for _ in range(1000)))",
+    "Run this line ten times and write down the results. Nothing has changed on the page, only luck.",
+    "How often did you get 58 or more? Now you know why one small test proves little."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Standard deviation",
+     "Values ausat se kitni door hain"
+    ],
+    [
+     "Correlation",
+     "Do cheezon ka saath mein badhna"
+    ],
+    [
+     "Cause",
+     "Asli wajah"
+    ],
+    [
+     "Sample",
+     "Sab mein se chuna hua chhota hissa"
+    ],
+    [
+     "A/B test",
+     "Do groups ke saath tulna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Two services have the same mean. What does a smaller standard deviation tell you?",
+     "a": [
+      "It is more reliable",
+      "It is faster on average",
+      "It has more customers"
+     ],
+     "why": "The values lie closer to the mean, so there are fewer surprises."
+    },
+    {
+     "q": "Shops with more staff sell more. What is proven?",
+     "a": [
+      "Only that both go together",
+      "That more staff raises sales",
+      "That high sales need no staff"
+     ],
+     "why": "Perhaps large shops simply have more of both. Only a test can show the cause."
+    },
+    {
+     "q": "When do you decide how long an A/B test runs?",
+     "a": [
+      "Before the test begins",
+      "On the first good day",
+      "When the money is gone"
+     ],
+     "why": "If you stop as soon as you like the result, you mostly catch luck."
+    }
+   ],
+   "try": "Measure your way to school or work on five days. Is it the mean or the spread that makes you late?",
+   "drawing": {
+    "alt": "Two curves around the same mean of 30 minutes. The narrow one belongs to a reliable service, the wide one to an unreliable one.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M16 150H304\" class=\"l\"/><path d=\"M160 40V150\" class=\"d\"/><path d=\"M100.3 149.4L107.7 148L115.2 144.4L122.7 136.5L130.1 122.2L137.6 101.3L145.1 77.4L152.5 57.7L160 50L167.5 57.7L174.9 77.4L182.4 101.3L189.9 122.2L197.3 136.5L204.8 144.4L212.3 148L219.7 149.4\" class=\"l\"/><path d=\"M20 149.6L35.5 148.9L51.1 147.4L66.7 144.6L82.2 140L97.8 133.6L113.3 125.7L128.9 118L144.4 112.2L160 110L175.6 112.2L191.1 118L206.7 125.7L222.2 133.6L237.8 140L253.3 144.6L268.9 147.4L284.5 148.9L300 149.6\" class=\"l\"/><text x=\"20\" y=\"167\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">0</text><text x=\"160\" y=\"167\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">mean 30</text><text x=\"300\" y=\"167\" class=\"t\" font-size=\"11\" text-anchor=\"end\">60</text><text x=\"188\" y=\"62\" class=\"t\" font-size=\"12\">mostly 26 to 34</text><text x=\"218\" y=\"116\" class=\"t\" font-size=\"12\">20 to 40</text><text x=\"16\" y=\"28\" class=\"t\" font-size=\"12\">minutes until the food arrives</text></svg>"
+   }
+  },
+  {
+   "title": "Charts that tell the truth",
+   "goal": "After this lesson you can choose a chart and spot a misleading one.",
+   "minutes": 9,
+   "text": [
+    "Choose the chart by the question. To compare groups, take bars. To show a change over time, take a line. To show how two numbers belong together, take points. For the parts of a whole, one divided bar is often clearer than a pie.",
+    "The length of a bar is the message, so its axis must start at zero. Suppose sales rise from 98 to 100. The two bars look almost the same, as they should. If the axis starts at 96, the second bar is suddenly twice as high. The numbers are right, and the picture still lies.",
+    "A good title says what you found: sales rose by two percent, not just sales. Name the unit, the period and the source. Use few colours, and never colour alone, because many people cannot tell red from green.",
+    "Before you send a chart, show it to someone for five seconds and ask what they saw. If it is not what you meant, change the chart."
+   ],
+   "steps": [
+    "Open sheets.html, type 98 and 100 below each other and make a bar chart.",
+    "On paper draw the same two bars with an axis that starts at 96.",
+    "Put both pictures side by side. Which one is honest?",
+    "Write a title that says the finding, then add unit, period and source.",
+    "Collect three charts from the news. Check the start of the axis, the unit and the source."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Axis",
+     "Chart ki line jis par numbers hote hain"
+    ],
+    [
+     "Bar chart",
+     "Lambai se tulna dikhane wala chart"
+    ],
+    [
+     "Line chart",
+     "Samay ke saath badlav dikhane wala chart"
+    ],
+    [
+     "Scatter plot",
+     "Do numbers ka rishta, points mein"
+    ],
+    [
+     "Source",
+     "Data kahan se aaya"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where must the axis of a bar chart start?",
+     "a": [
+      "Always at zero",
+      "At the lowest value",
+      "At any round number"
+     ],
+     "why": "People compare the length of the bars. If a part is cut off, the comparison is false."
+    },
+    {
+     "q": "Which chart shows the temperature of a whole year?",
+     "a": [
+      "A line chart",
+      "A pie chart",
+      "A single bar"
+     ],
+     "why": "A line shows how something moves from day to day."
+    },
+    {
+     "q": "Which title helps the reader most?",
+     "a": [
+      "Sales rose by 2 percent in May",
+      "Sales chart, new version 3",
+      "Numbers of the last month"
+     ],
+     "why": "The first title says the finding and the period. The reader knows at once what to look for."
+    }
+   ],
+   "try": "Find a chart in a newspaper or an advert and cover the numbers. What does the picture alone tell you? Then compare with the numbers.",
+   "drawing": {
+    "alt": "The same two values, 98 and 100. With an axis from 96 the second bar looks twice as high, with an axis from 0 both are nearly equal.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"88\" y=\"24\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">axis from 96</text><path d=\"M40 40V138H140\" class=\"l\"/><text x=\"34\" y=\"142\" class=\"t\" font-size=\"11\" text-anchor=\"end\">96</text><text x=\"34\" y=\"52\" class=\"t\" font-size=\"11\" text-anchor=\"end\">100</text><rect x=\"54\" y=\"93\" width=\"30\" height=\"45\" class=\"w\"/><rect x=\"98\" y=\"48\" width=\"30\" height=\"90\" class=\"w\"/><text x=\"69\" y=\"153\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">98</text><text x=\"113\" y=\"153\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">100</text><text x=\"88\" y=\"172\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">looks like double</text><text x=\"246\" y=\"24\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">axis from 0</text><path d=\"M198 40V138H298\" class=\"l\"/><text x=\"192\" y=\"142\" class=\"t\" font-size=\"11\" text-anchor=\"end\">0</text><text x=\"192\" y=\"52\" class=\"t\" font-size=\"11\" text-anchor=\"end\">100</text><rect x=\"212\" y=\"49.8\" width=\"30\" height=\"88.2\" class=\"a\"/><rect x=\"256\" y=\"48\" width=\"30\" height=\"90\" class=\"a\"/><text x=\"227\" y=\"153\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">98</text><text x=\"271\" y=\"153\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">100</text><text x=\"248\" y=\"172\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">the truth: 2 % more</text></svg>"
+   }
+  },
+  {
+   "title": "Your first model",
+   "goal": "After this lesson you can train a simple model and test it fairly.",
+   "minutes": 12,
+   "text": [
+    "In normal programming a person writes the rule. In machine learning the computer finds the rule from examples. If the answer is a number, such as a price, this is called regression. If it is a class, such as spam or no spam, it is called classification.",
+    "import statistics as s\nm = s.linear_regression([30, 45, 60, 75], [10, 11, 14, 19])\nprint(round(m.slope, 2), round(m.intercept, 2))",
+    "The first list holds the size of four flats, the second one their rent in thousand rupees. The computer looks for the line with the smallest squared errors. It finds: the rent is 0.2 times the size, plus 3. For 50 square metres that makes 13 thousand.",
+    "Never test a model with the examples it has learned from. Put about a fifth of the data aside first. A model that is perfect with old data and poor with new data has learned by heart. This is called overfitting. And compare with a simple guess, such as the average. If the guess is just as good, you do not need the model."
+   ],
+   "steps": [
+    "Run the code in Python. It prints 0.2 and 3.0.",
+    "Work out the rent for 80 square metres by hand. The model says 19 thousand.",
+    "A real flat of this size costs 18 thousand. So the error is one thousand.",
+    "Add this flat to both lists and run it again. The line becomes a little flatter.",
+    "Now guess the average of the four rents for every flat. Which guess is closer to the truth?",
+    "Go on with the free user guide of the library scikit-learn."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Model",
+     "Data se bana hua niyam"
+    ],
+    [
+     "Training",
+     "Examples se seekhna"
+    ],
+    [
+     "Prediction",
+     "Naye data ke liye andaza"
+    ],
+    [
+     "Overfitting",
+     "Samajhna nahi, sirf ratta maarna"
+    ],
+    [
+     "Baseline",
+     "Sabse aasaan andaza, tulna ke liye"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A model estimates the price of a used scooter. What is this?",
+     "a": [
+      "Regression",
+      "Classification",
+      "Translation"
+     ],
+     "why": "The answer is a number. With classes such as good or bad it would be classification."
+    },
+    {
+     "q": "A model is perfect with old data and poor with new data. What happened?",
+     "a": [
+      "It has learned by heart",
+      "It needs a faster computer",
+      "It has too little memory"
+     ],
+     "why": "It remembers the examples instead of the rule behind them."
+    },
+    {
+     "q": "Why do you put some data aside before the training?",
+     "a": [
+      "To test with unseen examples",
+      "To save space on the disk",
+      "To make the training longer"
+     ],
+     "why": "Only new examples show how the model will do in real life."
+    }
+   ],
+   "try": "Note the size and the price of five packets of the same product. Draw them as points and lay a ruler through them. What would a new size cost?",
+   "drawing": {
+    "alt": "Four flats as points and the line that fits best. Short dashed lines show the errors. For 50 square metres the line gives 13 thousand rupees.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path d=\"M40 20V150H300\" class=\"l\"/><text x=\"46\" y=\"28\" class=\"t\" font-size=\"11\">rent in thousand rupees</text><text x=\"300\" y=\"167\" class=\"t\" font-size=\"11\" text-anchor=\"end\">size in square metres</text><path d=\"M54.4 135.6L284.8 33.2\" class=\"l\"/><path d=\"M76 118V126\" class=\"d\"/><path d=\"M130 110V102\" class=\"d\"/><path d=\"M184 86V78\" class=\"d\"/><path d=\"M238 46V54\" class=\"d\"/><circle cx=\"76\" cy=\"118\" r=\"4.5\" class=\"a\"/><circle cx=\"130\" cy=\"110\" r=\"4.5\" class=\"a\"/><circle cx=\"184\" cy=\"86\" r=\"4.5\" class=\"a\"/><circle cx=\"238\" cy=\"46\" r=\"4.5\" class=\"a\"/><path d=\"M148 150V94H40\" class=\"d\"/><circle cx=\"148\" cy=\"94\" r=\"4\" class=\"w\"/><text x=\"148\" y=\"164\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">50</text><text x=\"34\" y=\"98\" class=\"t\" font-size=\"11\" text-anchor=\"end\">13</text><text x=\"92\" y=\"74\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">the model</text><text x=\"248\" y=\"72\" class=\"t\" font-size=\"11\">error</text></svg>"
+   }
+  },
+  {
+   "title": "How good is the model?",
+   "goal": "After this lesson you can explain precision and recall with a small example.",
+   "minutes": 11,
+   "text": [
+    "A mail filter checks 100 messages, and 20 of them are really spam. The filter raises 18 alarms. 15 of them are right, 3 hit a normal mail. So 5 spam mails slip through.",
+    "Precision asks: how many of the alarms are right? It is 15 of 18, about 83 percent. Recall asks: how many of the real spam mails were found? It is 15 of 20, that is 75 percent.",
+    "Accuracy asks how many of all decisions were right. Here it is 92 of 100, and that sounds great. But be careful. If one payment in a hundred is a fraud, a model that always says no fraud is right 99 times out of 100, and it finds nothing at all.",
+    "Which number matters depends on the damage. A test for a dangerous disease must not miss anyone, so it needs a high recall. A filter that deletes mails needs a high precision, because a lost job offer hurts more than one advert in the inbox."
+   ],
+   "steps": [
+    "Draw four boxes: found, missed, false alarm, and rightly left alone.",
+    "Fill in the numbers of the mail filter: 15, 5, 3 and 77. Together they must be 100.",
+    "Check both results in Python: print(round(15 / 18, 2), 15 / 20)",
+    "Now the filter speaks up only when it is very sure. It raises 10 alarms, and all are right. The precision is 100 percent, but the recall falls to 50.",
+    "Decide what hurts more, a miss or a false alarm: with a fire alarm, with spam, with a lie detector.",
+    "Explain both words to someone at home with the example of the fire alarm."
+   ],
+   "safety": null,
+   "words": [
+    [
+     "Precision",
+     "Kitne alarm sahi the"
+    ],
+    [
+     "Recall",
+     "Asli cases mein se kitne pakde gaye"
+    ],
+    [
+     "False alarm",
+     "Galat alarm, asal mein kuch nahi tha"
+    ],
+    [
+     "Accuracy",
+     "Sab faislon mein se kitne sahi"
+    ],
+    [
+     "Confusion matrix",
+     "Sahi aur galat faislon ki chaar khane wali table"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A model raises 10 alarms, and 8 are right. What is the precision?",
+     "a": [
+      "80 percent",
+      "20 percent",
+      "8 percent"
+     ],
+     "why": "Precision looks only at the alarms: 8 of 10 are right."
+    },
+    {
+     "q": "There are 40 real cases, and the model finds 30. What is the recall?",
+     "a": [
+      "75 percent",
+      "30 percent",
+      "40 percent"
+     ],
+     "why": "Recall looks at the real cases: 30 of 40 were found."
+    },
+    {
+     "q": "Why is accuracy a weak number for rare fraud?",
+     "a": [
+      "Always saying no looks good",
+      "Fraud cannot be counted",
+      "It takes too long to work out"
+     ],
+     "why": "If almost everything is harmless, a useless model is still right almost always."
+    }
+   ],
+   "try": "Count for one day how often your phone calls a number spam. Was it right? That is precision in real life.",
+   "drawing": {
+    "alt": "Four boxes: 15 found, 5 missed, 3 false alarms, 77 correct. Precision reads down the first column, 15 of 18. Recall reads along the first row, 15 of 20.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text x=\"137\" y=\"32\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">says spam</text><text x=\"211\" y=\"32\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">says normal</text><text x=\"92\" y=\"62\" class=\"t\" font-size=\"12\" text-anchor=\"end\">really spam</text><text x=\"92\" y=\"106\" class=\"t\" font-size=\"12\" text-anchor=\"end\">really normal</text><rect x=\"100\" y=\"40\" width=\"74\" height=\"44\" class=\"f\"/><rect x=\"174\" y=\"84\" width=\"74\" height=\"44\" class=\"f\"/><path d=\"M174 40H248V84M100 84V128H174\" class=\"l\"/><text x=\"137\" y=\"61\" class=\"tb\" font-size=\"16\" text-anchor=\"middle\">15</text><text x=\"137\" y=\"77\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">found</text><text x=\"211\" y=\"61\" class=\"tb\" font-size=\"16\" text-anchor=\"middle\">5</text><text x=\"211\" y=\"77\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">missed</text><text x=\"137\" y=\"105\" class=\"tb\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"137\" y=\"121\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">false alarm</text><text x=\"211\" y=\"105\" class=\"tb\" font-size=\"16\" text-anchor=\"middle\">77</text><text x=\"211\" y=\"121\" class=\"t\" font-size=\"11\" text-anchor=\"middle\">correct</text><path d=\"M250 62L266 62M262 65.2L266 62L262 58.8\" class=\"l\"/><text x=\"270\" y=\"58\" class=\"tb\" font-size=\"12\">recall</text><text x=\"270\" y=\"73\" class=\"t\" font-size=\"12\">15 / 20</text><path d=\"M137 130L137 144M133.8 140L137 144L140.2 140\" class=\"l\"/><text x=\"137\" y=\"158\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">precision</text><text x=\"137\" y=\"173\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">15 / 18</text></svg>"
+   }
+  },
+  {
+   "title": "From the question to the first job",
+   "goal": "After this lesson you can plan a data project and show it in an application.",
+   "minutes": 12,
+   "text": [
+    "A data project is a circle: question, data, cleaning, model or report, check, use. Then you watch it, because the world changes. A model from last year does not know the prices of this year. This slow loss of quality is called drift.",
+    "There are people behind the data. Collect only what you need, ask for consent, remove names where you can, and protect the file. India has the Digital Personal Data Protection Act of 2023, Europe has the GDPR. Also check whether your model treats a group unfairly, perhaps because this group is missing in the examples.",
+    "Chatbots can help with code and text, but they sometimes invent facts. Check every number at its source.",
+    "For your portfolio take one public data set, for example from data.gov.in, and ask one clear question. Show the whole way: question, source, cleaning, result and limits. Many first jobs are reports and data checks, and there you learn how the business works."
+   ],
+   "steps": [
+    "Choose a question that helps a real person. For example: on which weekday does the shop need more staff?",
+    "Find the data, and note the source and the day of the download.",
+    "Clean it in a script and count the rows before and after.",
+    "Make one chart and write three sentences: what you found, how sure you are, what should happen next.",
+    "Write down the limits honestly, for example that you had only one month of data.",
+    "Let a friend ask you five hard questions about it."
+   ],
+   "safety": "Never put names, phone numbers or health data of real people into a public project or a chatbot.",
+   "words": [
+    [
+     "Drift",
+     "Samay ke saath model ka kamzor hona"
+    ],
+    [
+     "Consent",
+     "Data lene ki anumati"
+    ],
+    [
+     "Bias",
+     "Kisi group ke saath galat jhukav"
+    ],
+    [
+     "Portfolio",
+     "Apne kaam ka namuna"
+    ],
+    [
+     "Limit",
+     "Result kahan tak sahi hai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does drift mean?",
+     "a": [
+      "The model gets worse over time",
+      "The data was stolen at night",
+      "The chart has moved to the left"
+     ],
+     "why": "The world changes, but the model still knows only the old examples."
+    },
+    {
+     "q": "Which project convinces an employer?",
+     "a": [
+      "One clear question with limits named",
+      "Ten models without any explanation",
+      "A copied notebook with a new name"
+     ],
+     "why": "It shows that you think, work cleanly and stay honest."
+    },
+    {
+     "q": "A chatbot gives you a number for your report. What do you do?",
+     "a": [
+      "Look it up at its source",
+      "Use it, it sounds right",
+      "Round it and then use it"
+     ],
+     "why": "Chatbots can invent facts. Without a source the number does not belong in the report."
+    }
+   ],
+   "try": "Write one question about your street that data could answer, and say where the data would come from.",
+   "drawing": {
+    "alt": "A circle of six steps: question, data, clean, model, check, use. In the middle: does it still work?",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect x=\"124\" y=\"14\" width=\"72\" height=\"28\" rx=\"4\" class=\"f\"/><rect x=\"218\" y=\"44\" width=\"72\" height=\"28\" rx=\"4\" class=\"f\"/><rect x=\"218\" y=\"108\" width=\"72\" height=\"28\" rx=\"4\" class=\"f\"/><rect x=\"124\" y=\"138\" width=\"72\" height=\"28\" rx=\"4\" class=\"f\"/><rect x=\"30\" y=\"108\" width=\"72\" height=\"28\" rx=\"4\" class=\"f\"/><rect x=\"30\" y=\"44\" width=\"72\" height=\"28\" rx=\"4\" class=\"f\"/><text x=\"160\" y=\"32\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">question</text><text x=\"254\" y=\"62\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">data</text><text x=\"254\" y=\"126\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">clean</text><text x=\"160\" y=\"156\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">model</text><text x=\"66\" y=\"126\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">check</text><text x=\"66\" y=\"62\" class=\"tb\" font-size=\"12\" text-anchor=\"middle\">use</text><path d=\"M199 32L236 42M230.1 44.6L236 42L232.2 36.8\" class=\"l\"/><path d=\"M254 75L254 105M250 100L254 105L258 100\" class=\"l\"/><path d=\"M236 138L199 149M202.7 143.7L199 149L204.9 151.4\" class=\"l\"/><path d=\"M121 149L84 138M89.9 135.6L84 138L87.7 143.3\" class=\"l\"/><path d=\"M66 105L66 75M70 80L66 75L62 80\" class=\"l\"/><path d=\"M84 42L121 32M117.2 37.2L121 32L115.1 29.4\" class=\"l\"/><text x=\"160\" y=\"86\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">does it still</text><text x=\"160\" y=\"102\" class=\"t\" font-size=\"12\" text-anchor=\"middle\">work?</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is the difference between an inner join and a left join?",
+   "good": "Which rows stay, what happens without a partner, one example, and that you check the number of rows.",
+   "example": "An inner join keeps only rows with a partner in both tables. A left join keeps all rows of the first table and writes NULL where a partner is missing. For a list of all customers I take a left join, because customers without orders would disappear otherwise. Then I compare the number of rows."
+  },
+  {
+   "q": "When do you use the median and not the mean?",
+   "good": "Extreme values pull the mean. Name an example such as salaries or waiting times, and say that you often show both.",
+   "example": "I use the median when a few values are extreme, for example with salaries or house prices. One very high salary lifts the mean, but the median still describes the person in the middle. Often I show both and explain the difference."
+  },
+  {
+   "q": "Some values in your data are missing. What do you do?",
+   "good": "First ask why they are missing, then decide between leaving out, marking and filling in, and write it down.",
+   "example": "First I count them and ask why they are missing. If only a few rows are affected by chance, I may leave them out. If a whole group is missing, that would make the result false, so I ask for better data or mark the gap. I always write in the report what I did."
+  },
+  {
+   "q": "Explain precision and recall to a colleague from marketing.",
+   "good": "Two simple questions, one example without formulas, and which mistake costs more.",
+   "example": "Imagine we send a letter to customers who will probably leave. Precision tells us how many of the letters went to the right people. Recall tells us how many of the people who really left got a letter. If a letter is cheap and a lost customer is expensive, recall is more important."
+  },
+  {
+   "q": "What is overfitting, and how do you notice it?",
+   "good": "The model learns by heart. You notice it when it is much better with training data than with test data. Name a remedy.",
+   "example": "The model remembers the examples instead of the rule. I notice it when the result is excellent with the training data and clearly worse with the test data. Then I take a simpler model, collect more examples or remove useless columns."
+  },
+  {
+   "q": "Sales fell by 20 percent yesterday. How do you find the reason?",
+   "good": "Check the data first, then split by time, place and product, then compare with other events, and report early.",
+   "example": "First I check whether the data is complete, because often one shop has simply not sent its file. Then I split the numbers by hour, city and product to see where the loss sits. I ask whether there was a holiday, a price change or a technical fault. I report the first facts early and say what I do not know yet."
+  },
+  {
+   "q": "Tell us about a data project. What did you find, and how sure are you?",
+   "good": "Question, source, cleaning, result, limits, all in two minutes.",
+   "example": "I looked at the sales of a small tea stall for eight weeks. After rain the sales were higher, but I had only nine rainy days, so I am not sure yet. The largest part of the work was cleaning the handwritten list. Next I would collect data for one more season."
+  },
+  {
+   "q": "Your manager wants a nicer number in the report. What do you say?",
+   "good": "You stay honest and polite, explain the risk, and offer a correct way to show good news.",
+   "example": "I say that I cannot change the number, because others will decide with it. I offer to show the context, for example that one city is growing well. If there is a mistake in my calculation, I am glad to check it again together."
+  }
+ ]
+}

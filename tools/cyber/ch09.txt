@@ -1,0 +1,228 @@
+# Broken software | Every program has mistakes. What counts is who finds them first.
+## The hole and the patch | An update is a letter that says: here was a hole. Thieves read it too. | 3 | Beginner
+@ maker office 0 1.2 Program maker
+@ finder person 0 3.6 Finder
+@ mal attacker 2.6 3.9 Mallory
+@ asha laptop 5.2 1.2 Asha's laptop
+@ ravi laptop 5.2 3.4 Ravi's laptop
+~ finder-maker maker-asha maker-ravi mal-asha mal-ravi
+= asha | Asha's laptop | open
+= ravi | Ravi's laptop | open/robbed
+* A finder notices a mistake: with one strange file a program opens a door that should stay closed.
+  > finder maker : letter : I found a hole
+  : asha open
+  : ravi open
+* The maker repairs the program. The repaired piece is called a patch.
+  + maker shield
+  > maker finder : answer : Thank you!
+* The update goes out to everybody. Asha installs it in the evening. Ravi presses "remind me later".
+  > maker asha : shield : Update
+  &> maker ravi : shield : Update
+  ! ravi = Later...
+  : asha closed
+* Mallory reads the update as well. He compares old and new, and now knows where the hole was.
+  > maker mal : file : old and new program
+  ! mal = So that is the place!
+* From this day on he looks for everybody who has not updated yet.
+  > mal asha : virus : strange file
+  ! asha = Nothing happens.
+  > mal ravi : virus : strange file
+  : ravi robbed
+* Ravi has learned it. Now his laptop updates by itself at night.
+  > maker ravi : shield : Update
+  : ravi closed
+T A hole that only the attacker knows is rare and expensive. Most break-ins use holes for which there has been a patch for weeks or months. So the simplest protection is also the strongest: do not wait.
+T An update sometimes changes a button that you liked. That is annoying. But behind the new button there are usually repairs that nobody talks about.
+D Switch on automatic updates: phone, laptop, browser and router.
+D Restart once a week. Many patches only work after that.
+D Replace devices for which the maker sends no updates any more.
+W Patch | Program ka marammat kiya hua hissa
+W Vulnerability | Program ki kamzori
+Q Why is waiting with an update dangerous? | The patch also shows thieves where the hole was | Updates get larger | The shop closes | After the update is out, everybody can look for the hole.
+Q Which holes do most attackers use? | Old ones with a finished patch | Holes that nobody knows | Holes in the screen | They are cheap, and enough people have not updated.
+S Known exploited vulnerabilities (US cyber agency CISA) | https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+S Patch (Wikipedia) | https://en.wikipedia.org/wiki/Patch_(computing)
+## A thousand cameras at one door | Why your forgotten camera can close a shop on the other side of the world. | 4 | Curious
+@ mal attacker 0 2.6 Mallory
+@ cam camera 2 1 Old camera
+@ router router 1.9 2.7 Old router
+@ tv laptop 1.6 4.3 Old TV box
+@ shop shop 4.2 2.6 Ticket shop
+@ asha person 5.4 1.1 Asha
+@ guard cloud 5.4 4 later Filter
+~ mal-cam mal-router mal-tv cam-shop router-shop tv-shop shop-asha
+= shop | The shop answers | nobody
+= cam | The camera obeys | Mallory
+* A camera, a router, a TV box: small computers. Nobody has ever changed their first password.
+  ^ cam router tv
+  : shop Asha
+  : cam its owner
+* A program walks through the internet and tries the passwords that stand in every manual.
+  > mal cam : password : admin / admin
+  &> mal router : password : admin / admin
+  &> mal tv : password : admin / admin
+  : cam Mallory
+* The owners notice nothing. The camera still works. It only has a second master now.
+  + cam virus
+  + router virus
+  + tv virus
+* On one day the order comes: everybody ask the ticket shop at the same time, again and again.
+  > cam shop : question : Hello?
+  &> router shop : question : Hello?
+  &> tv shop : question : Hello?
+* Not one of the questions is forbidden. There are only far too many. Asha waits in front of a door that does not open.
+  > asha shop : question : One ticket, please
+  ! shop = Too many! Too many!
+  : shop nobody
+* The shop puts a large filter in front. It takes the flood, throws away the noise and lets real people in.
+  & guard
+  > asha guard shop : question : One ticket, please
+  > shop asha : answer : Here you are
+  : shop Asha
+* And the camera? A new password and an update, and it belongs to its owner again.
+  - cam virus
+  + cam shield
+  : cam its owner
+T A crowd of captured devices is called a botnet. When it floods a page, this is a denial of service. Nothing is stolen, but nobody gets in. For a hospital, a bank or an election page that can be bad enough.
+T You are not the target here, you are the tool. That is why the first password of every device must go. It is printed in the manual, and the manual is on the internet.
+D Change the first password of router, camera and TV box today.
+D Switch off devices that nobody uses any more.
+D Buy devices whose maker promises updates for some years.
+W Botnet | Kabze mein kiye hue hazaaron devices
+W Denial of service | Itni bheed ki koi andar na aa sake
+Q What does the attacker need from your camera? | Only its connection | Your photos | Its battery | A thousand small connections together make a flood.
+Q How are most of these devices captured? | With the password from the manual | Through the window | With a phone call | Nobody has changed it since the first day.
+S Understanding denial-of-service attacks (US cyber agency CISA) | https://www.cisa.gov/news-events/news/understanding-denial-service-attacks
+S Botnet (Wikipedia) | https://en.wikipedia.org/wiki/Botnet
+## Locked for ransom | All photos are still there. But somebody else has the key. | 4 | Beginner
+@ mal attacker 0 1.2 Mallory
+@ mail cloud 1.6 2.7 Mailbox
+@ pc laptop 3.2 1.2 Office computer
+@ files database 5.2 1.2 Photos, bills
+@ disk usb 5.2 3.8 Backup disk
+@ asha person 2.9 4 Asha
+~ mal-mail mail-pc pc-files files-disk asha-pc
+= files | The files are | locked by Mallory
+= pay | Must Asha pay? | perhaps
+* A letter arrives with a bill that Asha does not expect. She opens it and presses "enable content".
+  > mal mail pc : virus : Bill 2217
+  : files open for everybody here
+  : pay no
+* The program is quiet at first. It looks around: which files are there, and is there a copy nearby?
+  > pc files : question : What is in here?
+  ^ files
+* In the night it locks everything. In the morning only one page can be read: pay, or lose it all.
+  > pc files : locked : All files locked
+  ! pc = Pay within 3 days!
+  : files locked by Mallory
+  : pay perhaps
+* Paying buys only a promise from a criminal. Often the key does not work, or he comes back.
+  > asha mal : money : ransom
+  > mal asha : fake : wrong key
+* Asha has something better: a disk that was not connected on that day.
+  ^ disk
+  + disk shield
+  : pay no
+* The computer is cleaned and set up new. Then the files come back from the disk.
+  - files locked
+  > disk files : file : Copy from Sunday
+  : files back
+T This is ransomware, and it needs only one open door: a letter, an old program or a stolen password. The lock itself is the same strong encryption that protects your messages. Without the key nobody opens it.
+T That is why the answer is made before the attack: three copies, on two kinds of storage, one of them far away or disconnected. A disk that is always connected is locked together with everything else.
+D Make a copy of your photos today, on a disk that you then unplug.
+D Try once whether you can really get a file back from the copy.
+D Open no bill that you do not expect, and never press "enable content".
+W Ransomware | Files lock karke paise maangne wala program
+W Backup | Alag rakhi hui copy
+Q Why must the backup disk be unplugged? | Otherwise it is locked too | To save power | So that it stays cool | The program locks everything that it can reach.
+Q What do you really buy when you pay? | A promise from a criminal | A sure rescue | A new computer | Nobody can force him to keep his word.
+S Stop ransomware (US cyber agency CISA) | https://www.cisa.gov/stopransomware
+S Ransomware (Wikipedia) | https://en.wikipedia.org/wiki/Ransomware
+## The poisoned parcel | You trust the maker. Does the maker trust the right people? | 4 | Curious
+@ part office 0 1.1 Small supplier
+@ maker factory 2 2.3 Program maker
+@ mal attacker 0 3.9 Mallory
+@ a office 5 1 Company A
+@ b hospital 5.2 3.3 Hospital B
+@ check authority 3 4.1 later Watchman
+~ part-maker maker-a maker-b mal-part
+= trust | Everybody trusts | a poisoned parcel
+= found | Found after | 
+* Company A has good locks. So Mallory does not go there. He looks for somebody whom the company trusts.
+  ! mal = Who has a key to all of them?
+  : trust the maker
+  : found –
+* The maker builds his program out of many small parts. One part comes from two people in a small office.
+  > part maker : file : Part 7
+* Mallory sneaks into the small office and hides something in part seven. Nobody looks at it closely.
+  > mal part : virus : hidden change
+  > part maker : virus : Part 7, new
+  : trust a poisoned parcel
+* The maker signs the finished program as always. The signature is real, and the poison is inside.
+  > maker a : signature : Update, signed
+  &> maker b : signature : Update, signed
+  : found not yet
+* A watchman does not look at the stamp but at the behaviour: why does the update call a strange address at night?
+  & check
+  > a check : question : Is this normal?
+  ! check = No! Stop it!
+  : found a few weeks
+* Everybody is warned, the update is taken back, and from now on every part gets a list of its contents.
+  > check maker : letter : Part 7 is bad
+  &> check b : letter : Remove the update
+  : trust checked parts
+  x mal
+T A signature proves who has sent a parcel. It does not prove that the sender was careful. This kind of attack is rare, but it hits thousands at once. In 2024 a patient stranger nearly hid a back door in a small free program that countless servers use. You find this story among the true cases below.
+T The answer is not to refuse updates. That would leave all old holes open. The answer is several fences: every program gets only the rights it needs, and somebody looks at what it does.
+D Install programs only from the official shop or the maker's page.
+D Remove programs and browser add-ons that you do not use. Each one is a supplier.
+D Give a program no more rights than it needs.
+W Supply chain | Jin logon se saamaan aata hai unki kadi
+W Least privilege | Sirf utna adhikaar jitna zaroori hai
+Q What does the signature of an update prove? | Who has sent it | That it is free of mistakes | That it is new | The sender himself may have received a poisoned part.
+Q Why do attackers choose a small supplier? | One small door leads to many companies | Small offices pay more | They have better computers | Everybody trusts the parts without looking.
+S Defending against software supply chain attacks (US cyber agency CISA, PDF) | https://www.cisa.gov/sites/default/files/publications/defending_against_software_supply_chain_attacks_508.pdf
+S Supply chain attack (Wikipedia) | https://en.wikipedia.org/wiki/Supply_chain_attack
+## The friendly burglar | You have found a hole. What now? Two words decide: with permission. | 3 | Beginner
+@ carol person 0 2.4 Carol
+@ page server 2.4 1.1 Town's page
+@ town office 4.6 1.1 Town hall
+@ cert authority 4.9 3.7 Report office
+@ mal attacker 1.8 4 Mallory
+~ carol-page page-town carol-cert cert-town
+= carol | Carol is | in trouble
+= hole | The hole is | open
+* Carol fills in a form of her town. By chance she sees: with another number she would read a stranger's paper.
+  > carol page : question : Form 1042
+  ! carol = That should not be possible.
+  : hole open
+  : carol a careful user
+* Temptation one: just look a little further. But every further look is a break-in, even with good intentions.
+  > page carol : file : strange papers
+  : carol in trouble
+* Temptation two: tell everybody. Then Mallory reads it before the town has time to repair it.
+  > carol mal : letter : Look what I found!
+  > mal page : question : Forms 1 to 9999
+* The right way: stop at once, note down only what you saw, and copy nothing.
+  - page file
+  x mal
+  : carol a careful user
+* She writes to the town, or to the national report office. In India this is CERT-In.
+  > carol cert town : letter : Short, clear, private
+  ! town = Thank you! We are on it.
+* The town repairs the hole. Only then does Carol talk about it. The town thanks her by name.
+  > town page : shield : repaired
+  > town carol : answer : Thank you, Carol
+  : hole closed
+  : carol proud
+T Many companies invite people to test them and pay for every hole that is found. This is called a bug bounty. The invitation stands on their page, with exact rules: what you may touch, and what not.
+T Without such an invitation, testing somebody else's computer is a crime in most countries, also in India. Learn in your own laboratory: on your own computer, or on practice pages that are made for it. The skill is the same. Only the permission makes a burglar or a guard.
+D Test only what is yours, or what you are invited to in writing.
+D Report privately and give time for the repair.
+D Want this as a job? Start with the games and the tools on this page.
+W Bug bounty | Kamzori batane par inaam
+W Responsible disclosure | Pehle maalik ko batana, sabko baad mein
+Q What makes the difference between a guard and a burglar? | Permission | The better computer | The time of day | The same knowledge, but the owner has said yes.
+Q What do you do first when you stumble over a hole? | Stop and report it privately | Look what else is there | Write about it everywhere | Every further look can hurt people and yourself.
+S CERT-In, India's office for computer emergencies | https://www.cert-in.org.in/
+S Reporting holes in important systems (NCIIPC, India) | https://nciipc.gov.in/trending/RVDP.html
