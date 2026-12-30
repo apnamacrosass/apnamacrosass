@@ -1,7 +1,7 @@
 /* The life system: one frame for the overview, the planner and the module pages. The colours of the kinds are a checked set for colour-blind readers; every colour stands beside its name. */
 :root, html[data-bg=dark] { --k-sleep: #8d97ab; --k-work: #338ced; --k-school: #9887ef; --k-study: #9887ef; --k-care: #00a888; --k-food: #d28e05; --k-move: #0aac23; --k-people: #e24d8b; --k-way: #9a8f80; --k-rest: #e76624; --lf-main: #f2b84b; --lf-on: #17130a; --lf-soft: #1b1a17; }
 html[data-bg=white] { --k-sleep: #5b6780; --k-work: #257de0; --k-school: #6a4ce2; --k-study: #6a4ce2; --k-care: #00b894; --k-food: #f2a600; --k-move: #008a17; --k-people: #ee7fac; --k-way: #766c5e; --k-rest: #f47230; --lf-main: #8a5a00; --lf-on: #ffffff; --lf-soft: #fbf6ea; }
-html[data-bg=blue] { --k-sleep: #4d5b78; --k-work: #1c66c0; --k-school: #5a3dd0; --k-study: #5a3dd0; --k-care: #00907a; --k-food: #b87a00; --k-move: #00730f; --k-people: #d0588c; --k-way: #665d50; --k-rest: #d9520f; --lf-main: #7a4f00; --lf-on: #ffffff; --lf-soft: #eef4fb; }
+html[data-bg=blue] { --k-sleep: #a9b6d6; --k-work: #64adff; --k-school: #b9a9ff; --k-study: #b9a9ff; --k-care: #35cfae; --k-food: #f3b13a; --k-move: #55d168; --k-people: #ff8abb; --k-way: #c9bca8; --k-rest: #ff9565; --lf-main: #ffcf6b; --lf-on: #17130a; --lf-soft: #0d3297; }
 .k-sleep { --k: var(--k-sleep); } .k-work { --k: var(--k-work); } .k-school { --k: var(--k-school); } .k-study { --k: var(--k-study); } .k-care { --k: var(--k-care); } .k-food { --k: var(--k-food); } .k-move { --k: var(--k-move); } .k-people { --k: var(--k-people); } .k-way { --k: var(--k-way); } .k-rest { --k: var(--k-rest); }
 
 /* the frame: the seven pages in one line, the chosen country at its end */

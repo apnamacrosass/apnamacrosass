@@ -116,7 +116,9 @@ Run it after every change. It brings all pages up to date in the only order that
 
 | Step | What it does |
 |---|---|
-| `js/home/bay.js`, `assets/home/ride*` | The studio at the top of the home page: first a still picture, then a 12 second film of our own 3D truck suspension (`js/suspension`), 0.7 MB on phones and 1.1 to 1.4 MB on computers. The film never loads by itself with less motion, data saving or a slow connection. `tools/pictures/phone` and `tools/pictures/share` hold the pictures for phones and for shared links. The row "New labs" is the list `LABS` in `tools/nav.py`. |
+| `js/home/desk.js`, `assets/home/desk-*.webp` | The typewriter desk at the top of the home page. First a still picture of it (one per background, one shape for phones, 30 to 80 KB), then the journal page itself in a frame, once the page is ready. With data saving or a very slow connection it stays a picture that opens the journal. The desk has no wall: it stands on the colour of the page. |
+| `js/home/labs.js` | The row "New labs" on the home page |
+| `css/pages.css`, `css/lab.css`, `js/theme.js` | Three backgrounds on every page, also in the video app: black, white, blue. Black and blue have light writing, only white is a light page. |
 | `tools/pictures.py` | Makes the sizes of our own pictures from the originals in `tools/pictures`: AVIF for the pages, JPEG for link previews. Texts for them are in `tools/pictures.json`. Writes the owner, and others whose work is in a picture, into each file (EXIF and XMP), so that the name goes along when somebody saves it. Also the small planet maps for the first view of `space.html` (`assets/space/small`); a full map comes when the visitor zooms in or flies to the planet. Needs Pillow 11.3 or newer |
 | `engineering/tools/build.mjs` | The pages of the engineering library (see `engineering/README.md`) |
 | `tools/first_view.mjs` | The first robot, the first city and the number of companies, written into their pages so that nothing moves when the scripts run |

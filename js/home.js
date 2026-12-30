@@ -293,7 +293,7 @@ const SOC = [
   ['isp','Image processor','#ff8f7a','Turns raw camera sensor data into a photo in real time: noise reduction, HDR merging and colour.'],
   ['modem','5G modem','#9fd8ff','Talks to cell towers over 4G and 5G. Some phones use a separate modem chip instead.'],
   ['mem','Memory controller','#c9ced3','Moves data between the chip and the LPDDR memory packaged right beside it.'],
-  ['sec','Secure enclave','#e0352b','An isolated area that guards fingerprint and face data and encryption keys, out of reach of apps.'],
+  ['sec','Secure enclave','#ff6a5c','An isolated area that guards fingerprint and face data and encryption keys, out of reach of apps.'],
   ['vid','Video engine','#7fe0a0','Dedicated hardware that records and plays 4K video without draining the battery.']
 ];
 $('#soc').innerHTML = SOC.map(([k,n,c]) => `<button type="button" data-k="${k}" style="grid-area:${k};background:${c}" aria-pressed="false">${esc(n)}</button>`).join('');

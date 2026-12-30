@@ -21,7 +21,7 @@ export function desk(canvas, { still = false, onDraw } = {}) { // → null when 
   const sky = new T.HemisphereLight('#46587a', '#1d120a', 0.5), moon = new T.DirectionalLight('#86a6dc', 0.5), sun = new T.DirectionalLight('#fff0d6', 0), work = new T.SpotLight('#ffd7a1', 0, 9, 0.62, 0.9, 1.2); moon.position.set(8, 7, 2); sun.position.set(8, 9, 5); sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.001; sun.shadow.normalBias = 0.03; Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 26 }); work.position.set(-1.2, 5.4, 3.4); work.target.position.set(0, 1, 0.4); scene.add(sky, moon, sun, work, work.target);
   const proxies = Object.entries(HITS).map(([name, [at, size]]) => { const h = new T.Mesh(new T.BoxGeometry(size.x, size.y, size.z)); h.position.copy(at); h.visible = false; h.name = name; place[name].add(h); return h; });
   const flyer = new T.Mesh(box(SHEET, 0.03, 1.42, 0.01, 0.008), all.materials.leaf); flyer.castShadow = true; flyer.visible = false; scene.add(flyer);
-  let stale = true, W = 1, H = 1, tall = false, morning = null, lampOn = true, room = null, from = null, now = null, goal = null, writing = null, asked = 0, before = 0, dead = false, fine = 2, late = 0, wait = 0; const running = new Map();
+  let stale = true, W = 1, H = 1, tall = false, morning = null, back = '#000000', lampOn = true, room = null, from = null, now = null, goal = null, writing = null, asked = 0, before = 0, dead = false, fine = 2, late = 0, wait = 0; const running = new Map();
 
   // ---- camera ----------------------------------------------------------------------------------------------------
   const pose = () => { // what the camera should see now
@@ -45,13 +45,13 @@ export function desk(canvas, { still = false, onDraw } = {}) { // → null when 
   const run = (name, ms, fn) => new Promise(done => { running.get(name)?.done(); running.set(name, { t: 0, ms, fn, done }); draw(); });
 
   // ---- light -----------------------------------------------------------------------------------------------------
-  function mood() { const day = morning; all.light(lampOn); work.intensity = lampOn && writing ? 1.5 : lampOn ? (tall ? 1.3 : 0.55) : 0; sky.intensity = day ? 1.25 : 0.5; sky.color.set(day ? '#f2efe8' : '#46587a'); sky.groundColor.set(day ? '#8c6446' : '#1d120a'); moon.intensity = day ? 0 : lampOn ? 0.45 : 0.8; sun.intensity = day ? 1.5 : 0; sun.castShadow = day; all.beam.castShadow = !day; renderer.toneMappingExposure = day ? 0.84 : 1.12; scene.background = new T.Color(day ? '#8f8a7c' : '#0a0c0c'); stale = true; draw(); }
+  function mood() { const day = morning; all.light(lampOn); work.intensity = lampOn && writing ? 1.5 : lampOn ? (tall ? 1.3 : 0.55) : 0; sky.intensity = day ? 1.25 : 0.5; sky.color.set(day ? '#f2efe8' : '#46587a'); sky.groundColor.set(day ? '#8c6446' : '#1d120a'); moon.intensity = day ? 0 : lampOn ? 0.45 : 0.8; sun.intensity = day ? 1.5 : 0; sun.castShadow = day; all.beam.castShadow = !day; renderer.toneMappingExposure = day ? 0.84 : 1.12; scene.background = new T.Color(back); stale = true; draw(); }
 
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; canvas.dispatchEvent(new Event('gone')); });
   const ray = new T.Raycaster(), spot = new T.Vector3(), me = {
-    size(w, h, light) { // CSS pixels; light: morning instead of night
+    size(w, h, light, colour) { // CSS pixels; light: morning instead of night; colour: of the page behind the desk
       if (dead || !w || !h) return; W = w; H = h; renderer.setPixelRatio(Math.min(fine, devicePixelRatio || 1)); renderer.setSize(W, H, false); const t = H > W * 1.05; if (t !== tall || !now) { tall = t; all.layout(tall); }
-      if (light !== morning) { morning = light; room?.dispose(); room = scene.environment = reflections(renderer, morning); } mood(); running.delete('camera'); goal = pose(); aim(goal);
+      back = colour || (light ? '#ffffff' : '#000000'); if (light !== morning) { morning = light; room?.dispose(); room = scene.environment = reflections(renderer, morning); } mood(); running.delete('camera'); goal = pose(); aim(goal);
     },
     // the paper of the page: centre x, height of the print line and width, all in pixels of the canvas. null: back to the desk
     write(paper, instant = false) { const was = !!writing; writing = paper; mood(); goal = pose(); if (instant || was === !!paper) { running.delete('camera'); m.blend(paper ? 1 : 0); aim(goal); draw(); return Promise.resolve(); } from = now; const to = goal; return run('camera', 1100, k => { m.blend(paper ? ease(k) : 1 - ease(k)); aim(mix(from, to, ease(k))); }); },

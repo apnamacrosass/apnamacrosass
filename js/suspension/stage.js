@@ -1,5 +1,5 @@
 // The 3D stage: renderer, camera and light, a loop that draws only when something has changed, tapping, camera glides.
-import { again, clamp, isDark, still, whileSeen } from '../kit.js';
+import { again, clamp, colour, isDark, still, whileSeen } from '../kit.js';
 import { buildSuspension, VIEWS } from './model.js';
 
 export function openStage(canvas, onTap) {
@@ -14,7 +14,7 @@ export function openStage(canvas, onTap) {
   // how much further away the camera must stand, so that the machine fits into the free part of the stage
   const calm = () => { orbit.autoRotate = false; }, wide = () => Math.max(box.clientHeight / Math.max(1, box.clientHeight - raise), 1.5 / camera.aspect, 1);
 
-  const light = () => { if (!freed) { model.studio(scene, { dark: isDark() }); fresh = 3; } }; light(); again(light); canvas.addEventListener('webglcontextrestored', light); // the reflections live on the graphics card and are lost with it
+  const light = () => { if (!freed) { model.studio(scene, { dark: isDark(), page: colour('--su-floor') }); fresh = 3; } }; light(); again(light); canvas.addEventListener('webglcontextrestored', light); // the reflections live on the graphics card and are lost with it
   // raise, raised: the picture moves up by half of this many pixels, so that a caption at the lower edge covers nothing
   let raised = 0, raise = 0; const aim = () => { const w = box.clientWidth, h = box.clientHeight; camera.aspect = w / h; if (raised) camera.setViewOffset(w, h, 0, raised / 2, w, h); else { camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
   const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); aim(); fresh = 3; }, watch = new ResizeObserver(() => { fit(); renderer.render(scene, camera); }); // a new size empties the canvas: draw at once, so that nothing flashes

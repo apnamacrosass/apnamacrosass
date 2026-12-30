@@ -8,7 +8,7 @@ Part of the website since December 2026. All pages are static files; nothing run
 | --- | --- | --- |
 | Architecture | Static pages, ES modules, no build step for the code, `tools/build.py` fills menus, search data, security rules and the offline list | The life pages use the same way: one page per part, small modules, no new library |
 | Existing helpers | `js/kit.js` (nodes, tabs, files), `js/journal/vault.js` (tested encryption), `js/tools/xlsx.js` (Excel), `js/data/countries.js` (195 countries with currency), `js/currency.js` | Reused, not copied |
-| Design | Three backgrounds (black, white, light blue), Inter and Archivo, tokens in `css/pages.css` | Kept; own styles stand in `css/life.css` and one file per part |
+| Design | Three backgrounds (black, white, blue), Inter and Archivo, tokens in `css/pages.css` | Kept; own styles stand in `css/life.css` and one file per part |
 | Privacy | No login anywhere, the diary encrypts on the device | The same for all entries of the life pages |
 
 ## How it is built

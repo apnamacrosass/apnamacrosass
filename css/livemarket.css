@@ -1,7 +1,7 @@
-/* Live market. The picture is a sea: night on the black background, a clear morning on white, open water on blue. */
-:root, html[data-bg=dark] { --sky1: #0b1533; --sky2: #1a2c5b; --sea1: #11617a; --sea2: #062634; --foam: #a6e9f2; --flat: #33456d; --up: #2fd6a3; --down: #ff7a90; --now: #ffc24b; }
-html[data-bg=white] { --sky1: #f4fafc; --sky2: #d8eef6; --sea1: #a5dbe6; --sea2: #6cb8cb; --foam: #ffffff; --flat: #d5e0e6; --up: #0b7a57; --down: #c2224a; --now: #a65a00; }
-html[data-bg=blue] { --sky1: #f3f9ff; --sky2: #d5e8fd; --sea1: #9ccaf3; --sea2: #6aa9e2; --foam: #ffffff; --flat: #cfdff0; --up: #0a7050; --down: #b81f45; --now: #985200; }
+/* Live market. The picture is a sea: blue water under a black sky, darker blue under a blue one, and on white only its line. */
+:root, html[data-bg=dark] { --sky1: #000000; --sky2: #000000; --sea1: #0f3aa8; --sea2: #03124a; --foam: #a9c8ff; --flat: #2f3444; --up: #2fd6a3; --down: #ff7a90; --now: #ffc24b; }
+html[data-bg=white] { --sky1: #ffffff; --sky2: #ffffff; --sea1: #ffffff; --sea2: #ffffff; --foam: #1d4ed8; --flat: #d9dfeb; --up: #0b7a57; --down: #c2224a; --now: #a65a00; }
+html[data-bg=blue] { --sky1: #082c91; --sky2: #082c91; --sea1: #05206f; --sea2: #010f42; --foam: #c5d8ff; --flat: #4867a8; --up: #4fe3b4; --down: #ffa3b0; --now: #ffcf6b; }
 .u { color: var(--up); } .d { color: var(--down); }
 .lv-top { padding: 30px 0 16px; background: var(--sky1); }
 .lv-say { font: 600 clamp(20px, 2.5vw, 30px)/1.3 Archivo, 'Archivo stand-in', Inter, sans-serif; margin-top: 12px; max-width: 36em; min-height: 2.6em; text-wrap: pretty; font-variant-numeric: tabular-nums; }

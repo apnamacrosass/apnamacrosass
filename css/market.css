@@ -1,13 +1,13 @@
-/* Market lab. The stage is a dark violet trading floor on the black background and a pale one on white and blue. */
-:root, html[data-bg=dark] { --stage: #110d24; --stage2: #1b1538; --up: #2fd6a3; --down: #ff7a90; --now: #ffc24b; --c1: #7aa7ff; --c2: #c79bff; }
-html[data-bg=white] { --stage: #f6f3ff; --stage2: #e9e3ff; --up: #0b7a57; --down: #c2224a; --now: #a65a00; --c1: #2a5bd7; --c2: #7a35c9; }
-html[data-bg=blue] { --stage: #eef5ff; --stage2: #d9e8ff; --up: #0a7050; --down: #b81f45; --now: #985200; --c1: #2350c4; --c2: #6d2fb8; }
+/* Market lab. The stage has the colour of the page: black, white or blue. */
+:root, html[data-bg=dark] { --stage: #000000; --stage2: #17181c; --up: #2fd6a3; --down: #ff7a90; --now: #ffc24b; --c1: #7aa7ff; --c2: #c79bff; }
+html[data-bg=white] { --stage: #ffffff; --stage2: #eef2fb; --up: #0b7a57; --down: #c2224a; --now: #a65a00; --c1: #2a5bd7; --c2: #7a35c9; }
+html[data-bg=blue] { --stage: #05247e; --stage2: #143ca1; --up: #4fe3b4; --down: #ffa3b0; --now: #ffcf6b; --c1: #a9c6ff; --c2: #ddbdff; }
 .u { color: var(--up); } .d { color: var(--down); }
 .mk-top { padding: 34px 0 22px; background: var(--stage); }
 .mk-top .lead { font-size: 18px; max-width: 42em; margin-top: 10px; }
 .mk-true { margin-top: 14px; max-width: 58em; color: var(--mute); font-size: 15px; } .mk-true b { color: var(--now); }
 
-.mk-stage { background: linear-gradient(var(--stage), var(--stage2)); padding: 14px max(16px, (100vw - 1600px) / 2) 20px; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+.mk-stage { background: var(--stage); padding: 14px max(16px, (100vw - 1600px) / 2) 20px; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
 .mk-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
 .mk-count { font-size: 17px; min-height: 33px; } .mk-count b { font-size: 21px; }
 .mk-time { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
@@ -31,7 +31,7 @@ html[data-bg=blue] { --stage: #eef5ff; --stage2: #d9e8ff; --up: #0a7050; --down:
 .mk-card .sym { font-weight: 700; } .mk-card .pc { font-variant-numeric: tabular-nums; } .mk-card .sc { justify-self: end; font-weight: 700; }
 .mk-card svg { grid-column: 1 / -1; width: 100%; height: 100%; min-height: 12px; } .mk-card path { fill: none; stroke: var(--up); stroke-width: 1.6; vector-effect: non-scaling-stroke; } .mk-side.down path { stroke: var(--down); }
 .mk-card.big { grid-column: 2; grid-row: span 2; padding: 8px 12px; border-radius: 12px; border-color: color-mix(in srgb, var(--up) 55%, transparent); grid-template-columns: auto auto 1fr; grid-template-rows: auto auto minmax(16px, 1fr) auto; box-shadow: 0 10px 30px rgba(0, 0, 0, .28); } .mk-side.down .big { border-color: color-mix(in srgb, var(--down) 55%, transparent); }
-html:not([data-bg=dark]) .mk-card.big { box-shadow: 0 8px 22px rgba(40, 20, 110, .12); }
+html[data-bg=white] .mk-card.big { box-shadow: 0 8px 22px rgba(40, 20, 110, .12); }
 .mk-card.big .sym { font-size: 17px; } .mk-card.big .pc { font-size: 14px; } .mk-card.big .sc { font-size: 18px; }
 .mk-card .nm, .mk-card .st { grid-column: 1 / -1; font-weight: 500; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; } .mk-card .nm { order: 1; } .mk-card svg { order: 2; } .mk-card .st { order: 3; color: var(--ink); }
 .mk-side.up .mk-card:not(.big) { grid-row: auto; }

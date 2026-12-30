@@ -1,7 +1,7 @@
 /* Work in another country: a departure board to choose, passport pages to read, a paper to print. */
 :root, html[data-bg=dark] { --cover: #17224a; --gold: #f3d88f; --leaf: #101216; --guilloche: rgba(243,216,143,.07); --stamp: #ff9d89; --bar: #22d3ee; --bar-soft: rgba(34,211,238,.28); --cell: #24272e; --hatch: #8d95a5; --stop: #3a1215; --wait: #33250a; --fine: #0c2f1b; }
 html[data-bg=white] { --cover: #1d2a5e; --gold: #f7dd95; --leaf: #fbf8f0; --guilloche: rgba(29,42,94,.06); --stamp: #a4321a; --bar: #0e7490; --bar-soft: rgba(14,116,144,.24); --cell: #e4eaf4; --hatch: #5d6b88; --stop: #fdeaea; --wait: #fff4da; --fine: #e5f7ec; }
-html[data-bg=blue] { --cover: #1d2a5e; --gold: #f7dd95; --leaf: #f7fbff; --guilloche: rgba(29,42,94,.07); --stamp: #9b2f18; --bar: #0b5f7a; --bar-soft: rgba(11,95,122,.26); --cell: #cfe1f5; --hatch: #4d6285; --stop: #fde8e8; --wait: #fff2d3; --fine: #e0f5e9; }
+html[data-bg=blue] { --cover: #011666; --gold: #f7dd95; --leaf: #0d3297; --guilloche: rgba(247, 221, 149, .08); --stamp: #ffb7a6; --bar: #6fe0ff; --bar-soft: rgba(111, 224, 255, .3); --cell: #2b51aa; --hatch: #b3c2ee; --stop: rgba(255, 90, 110, .3); --wait: rgba(255, 190, 70, .24); --fine: rgba(60, 225, 145, .24); }
 
 .ab-form[hidden], .ab-jump[hidden] { display: none; }
 .ab-top { padding: 26px 0 30px; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }

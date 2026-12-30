@@ -1,8 +1,8 @@
 /* Suspension page: the machine is the page. A wide stage, a quiet bench beside it, curves below.
    Red is the body (like the panels), blue is the wheel (like the springs), on every background. */
 :root, html[data-bg=dark] { --su-body: #e5595f; --su-wheel: #6b88ff; --su-load: #c9ced9; --su-road: #2b2f38; --su-glass: rgba(12,13,17,.86); --su-floor: #000000; --su-on: #0b0c0e; }
-html[data-bg=white] { --su-body: #c2213a; --su-wheel: #2f49dc; --su-load: #3a4a68; --su-road: #dce1ea; --su-glass: rgba(255,255,255,.9); --su-floor: #d9dadd; --su-on: #ffffff; }
-html[data-bg=blue] { --su-body: #c2213a; --su-wheel: #2f49dc; --su-load: #2f4666; --su-road: #c6daf0; --su-glass: rgba(244,250,255,.92); --su-floor: #d9dadd; --su-on: #ffffff; }
+html[data-bg=white] { --su-body: #c2213a; --su-wheel: #2f49dc; --su-load: #3a4a68; --su-road: #dce1ea; --su-glass: rgba(255,255,255,.9); --su-floor: #ffffff; --su-on: #ffffff; }
+html[data-bg=blue] { --su-body: #ff9ea3; --su-wheel: #b0c2ff; --su-load: #dbe2f3; --su-road: #2f509c; --su-glass: rgba(1, 30, 132, 0.88); --su-floor: #082c91; --su-on: #0b0c0e; }
 
 .su-top { padding: 22px 0 16px; }
 .su-top .lead { color: var(--mute); max-width: 44em; margin-top: 8px; font-size: 17px; }
@@ -43,7 +43,7 @@ html[data-bg=dark] .su-wait { color: #d5d9e2; }
 .su-parts li { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
 .su-parts button { border: 0; border-radius: 0; background: none; min-height: 44px; }
 .su-name { justify-content: flex-start; text-align: left; padding: 0 10px; }
-.su-name[aria-pressed=true] { box-shadow: inset 4px 0 0 var(--acc); background: var(--panel2); }
+.su-name[aria-pressed=true] { box-shadow: inset 4px 0 0 var(--acc); background: var(--press); }
 .su-eye { color: var(--mute); font-size: 14px; min-width: 64px; }
 .su-parts button:hover { color: var(--acc); }
 .su-gone .su-name { color: var(--mute); text-decoration: line-through; }

@@ -1,5 +1,5 @@
 // Everything else on the desk: table, leather pad, lamp, telephone, blank sheets, tray with filed sheets, stamp, mug, wall with the star chart
-import { at, merge, box, side, rod, bar, wood, plaster, chart, sheetSides, paper, dial, dice } from './shape.js';
+import { at, merge, box, side, rod, bar, wood, chart, sheetSides, paper, dial, dice } from './shape.js';
 const T = window.THREE, V = (x, y, z) => new T.Vector3(x, y, z);
 const mat = (color, roughness, metalness = 0, more = {}) => new T.MeshPhysicalMaterial({ color: new T.Color(color).convertSRGBToLinear(), roughness, metalness, ...more });
 const put = (to, material, ...list) => { const m = new T.Mesh(list.length > 1 ? merge(list) : list[0], material); m.castShadow = m.receiveShadow = true; to.add(m); return m; };
@@ -9,7 +9,7 @@ export function things(scene) {
 
   // ---- room
   const boards = wood(); boards.wrapS = boards.wrapT = T.RepeatWrapping; boards.repeat.set(1.5, 0.9); const table = put(scene, mat('#ffffff', 0.62, 0, { map: boards, clearcoat: 0.12, clearcoatRoughness: 0.42 }), new T.BoxGeometry(24, 0.5, 13)); table.position.set(0, -0.25, 0.6); table.castShadow = false;
-  const wall = put(scene, mat('#ffffff', 0.95, 0, { map: plaster() }), new T.PlaneGeometry(40, 18)); wall.position.set(0, 5, -5.9); wall.castShadow = false;
+  const wall = put(scene, new T.ShadowMaterial({ opacity: 0.2 }), new T.PlaneGeometry(40, 18)); wall.position.set(0, 5, -5.9); wall.castShadow = false; // no wall to see: behind the desk is the colour of the page, only shadows fall on it
   const art = group('chart'), SKY = chart(); put(art, mat('#4a2a17', 0.45, 0, { clearcoat: 0.4 }), at(box(5.5, 0.16, 0.2, 0.03, 0.03), 0, 1.95), at(box(5.5, 0.16, 0.2, 0.03, 0.03), 0, -2.05), at(box(0.2, 0.16, 3.9, 0.03, 0.03), -2.68, 0, 0, Math.PI / 2), at(box(0.2, 0.16, 3.9, 0.03, 0.03), 2.68, 0, 0, Math.PI / 2)); const sky = put(art, mat('#ffffff', 0.8, 0, { map: SKY, emissive: new T.Color('#ffffff'), emissiveMap: SKY, emissiveIntensity: 0.16 }), new T.PlaneGeometry(5.3, 3.8)); sky.position.set(0, -0.02, 0.03); art.position.set(0, 3.75, -5.75);
   const pad = put(scene, mat('#4c1a18', 0.62, 0, { clearcoat: 0.15, clearcoatRoughness: 0.5 }), box(6.3, 0.05, 4.5, 0.18, 0.02)); pad.position.set(0, 0, 0.35); const seam = put(scene, mat('#b98c5a', 0.8), ...[[0, 2.12, 6.05, 0.022], [0, -2.12, 6.05, 0.022], [-3.03, 0, 0.022, 4.24], [3.03, 0, 0.022, 4.24]].map(([x, z, w, d]) => at(new T.BoxGeometry(w, 0.006, d), x, 0.052, z))); seam.position.set(0, 0, 0.35); seam.castShadow = false;
 

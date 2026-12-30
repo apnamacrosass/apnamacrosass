@@ -1,10 +1,16 @@
 /* ApNamaCroSasS lab: deep blue base with a mix of energy colours. Loaded after the page's base styles. */
 [hidden] { display: none !important; }
 :root { --g: #39e58c; --g2: #1fae64; --b: #4da3ff; --c: #22d3ee; --v: #a78bfa; --o: #fb923c; --pk: #f472b6; --y: #fbbf24; --gr0: #0a1a3f; --gr1: #0f2452; --gr2: #173470; --gr3: #2c4f97; --gink: #eef4ff; --gmute: #b0c3e8; --warn: #ffb347; --bad: #ff6b6b; }
-/* Backgrounds. The page is written in dark colours. Black (default) and light blue are the two sets below; White is the black set
-   turned light, Light blue is the blue set turned light (see the filter rules further down). */
-:root, html[data-bg=blue] { --n0b2a6f: #0b2a6f; --n12307e: #12307e; --n2a1f72: #2a1f72; --n10215a: #10215a; --n1a1d5e: #1a1d5e; --n0a1d4a: #0a1d4a; --n0d2a5c: #0d2a5c; --n0b2350: #0b2350; --n1b2f7a: #1b2f7a; --n070d2b: #070d2b; --n0b1f52: #0b1f52; --n1e3a8a: #1e3a8a; --n4c1d95: #4c1d95; --n24408a: #24408a; --n0a1636: #0a1636; --n0a1a3f: #0a1a3f; --n0f2452: #0f2452; --n1b1550: #1b1550; --n0d2160: #0d2160; --n13256b: #13256b; --n0c1a3d: #0c1a3d; --n0d1b4d: #0d1b4d; --n12205c: #12205c; --n0d1f52: #0d1f52; --n15306f: #15306f; --n0a1740: #0a1740; --n060c26: #060c26; --n102a6b: #102a6b; --n14286b: #14286b; --n35509f: #35509f; --n0f1f57: #0f1f57; --n2f4791: #2f4791; }
+/* Backgrounds. The page is written in dark colours. Black (default) and Blue are the two sets below;
+   White is the black set turned light (see the filter rules further down). */
+:root, html[data-bg=blue] { --gr0: #082c91; --gr1: #0f359b; --gr2: #1a42a8; --gr3: #5078ce; --gink: #f5f8ff; --gmute: #c9d6fb; --n0b2a6f: #1039a6; --n12307e: #153fac; --n2a1f72: #1039a6; --n10215a: #0f3497; --n1a1d5e: #0b329d; --n0a1d4a: #133386; --n0d2a5c: #173b96; --n0b2350: #16378b; --n1b2f7a: #153eab; --n070d2b: #132c68; --n0b1f52: #11348f; --n1e3a8a: #1b46b3; --n4c1d95: #1b46b4; --n24408a: #1e49b7; --n0a1636: #173171; --n0a1a3f: #16337a; --n0f2452: #16388c; --n1b1550: #0c3090; --n0d2160: #0b329e; --n13256b: #0f37a3; --n0c1a3d: #173477; --n0d1b4d: #10328a; --n12205c: #0e339a; --n0d1f52: #11348f; --n15306f: #143da9; --n0a1740: #12317d; --n060c26: #142b62; --n102a6b: #1039a5; --n14286b: #1038a5; --n35509f: #2855c3; --n0f1f57: #0f3394; --n2f4791: #224ebc; }
 html:not([data-bg=blue]) { --gr0: #000000; --gr1: #0b0b0d; --gr2: #17181b; --gr3: #3a3c43; --gink: #f5f7fa; --gmute: #b9bec9; --n0b2a6f: #141417; --n12307e: #1b1b1e; --n2a1f72: #1b1b1e; --n10215a: #0f0f12; --n1a1d5e: #131316; --n0a1d4a: #08080b; --n0d2a5c: #0e0e11; --n0b2350: #0a0a0d; --n1b2f7a: #1c1c1f; --n070d2b: #000000; --n0b1f52: #0b0b0e; --n1e3a8a: #222225; --n4c1d95: #222225; --n24408a: #222225; --n0a1636: #020205; --n0a1a3f: #040407; --n0f2452: #0c0c0f; --n1b1550: #0d0d10; --n0d2160: #101013; --n13256b: #151518; --n0c1a3d: #040407; --n0d1b4d: #0a0a0d; --n12205c: #101013; --n0d1f52: #0b0b0e; --n15306f: #17171a; --n0a1740: #050508; --n060c26: #000000; --n102a6b: #141417; --n14286b: #151518; --n35509f: #222225; --n0f1f57: #0d0d10; --n2f4791: #222225; }
+/* White: cards and buttons are white as well and only their lines show. The page is turned light as a whole, so what is black here is white there. */
+html[data-bg=white] { --gr1: #030303; --gr2: #060606; --n0b2a6f: #050506; --n12307e: #060607; --n2a1f72: #060607; --n10215a: #040404; --n1a1d5e: #050505; --n0a1d4a: #020203; --n0d2a5c: #030304; --n0b2350: #020203; --n1b2f7a: #070707; --n070d2b: #000000; --n0b1f52: #030303; --n1e3a8a: #080809; --n4c1d95: #080809; --n24408a: #080809; --n0a1636: #000001; --n0a1a3f: #010102; --n0f2452: #030304; --n1b1550: #030304; --n0d2160: #040405; --n13256b: #050506; --n0c1a3d: #010102; --n0d1b4d: #020203; --n12205c: #040405; --n0d1f52: #030303; --n15306f: #060606; --n0a1740: #010102; --n060c26: #000000; --n102a6b: #050506; --n14286b: #050506; --n35509f: #080809; --n0f1f57: #030304; --n2f4791: #080809; }
+html[data-bg=white] :is(.spot .btn:not(.pri), .hubmore, .hubbody div a) { background: transparent; } html[data-bg=white] .hubmore { border: 1px solid var(--gr3); }
+/* The older sections of this page (chips, factory, how tech works) take the same three page colours. White is written as black and turned over. */
+html, html[data-bg=dark] { --bg: #000; --card: #0d0d10; --line: #3a3c43; --mute: #b9bec9; --stage: #0b0b0d; --band: #0d0d10; } html[data-bg=white] { --bg: #000; --card: #000; --stage: #000; --band: #060607; } html[data-bg=blue] { --bg: #082c91; --card: #0f359b; --line: #5078ce; --mute: #c9d6fb; --stage: #05247e; --band: #05247e; }
+.soc button[aria-pressed=true], .layers button[aria-pressed=true] { color: #151515; } .alt { background: transparent; } html[data-bg=white] .cpanel { background: transparent; } html[data-bg=blue] .pill:not(.ok, .warn, .bad) { background: #3a60b8; }
 
 /* ---------- Home ---------- */
 .lhome { background: radial-gradient(900px 420px at 85% 0%, rgba(167,139,250,.35), transparent 60%), radial-gradient(800px 400px at 0% 100%, rgba(34,211,238,.25), transparent 60%), radial-gradient(600px 300px at 45% 10%, rgba(57,229,140,.14), transparent 60%), linear-gradient(135deg, var(--n0b2a6f) 0%, var(--n12307e) 45%, var(--n2a1f72) 100%); color: var(--gink); padding: 44px 0 40px; }
@@ -281,7 +287,7 @@ button.link:hover { color: var(--acc); } button.link:focus-visible { outline: 2p
   .bstep { font-size: 16px; } .vcap { font-size: 15px; }
   .vtime { display: none; }
 }
-header { background: linear-gradient(90deg, var(--n0b1f52), var(--n1e3a8a) 50%, var(--n4c1d95)); }
+header { background: var(--gr0); border-bottom-color: var(--gr3); } html[data-bg=blue] :is(header, .side) { background: #05247e; }
 .logo b, .logo em { color: var(--c); }
 
 /* ---------- GPU and CPU cloud console ---------- */
@@ -351,7 +357,7 @@ header { background: linear-gradient(90deg, var(--n0b1f52), var(--n1e3a8a) 50%, 
 @media (max-width:560px){.wpacks{grid-template-columns:1fr}}
 
 /* Left sidebar with every feature (drawer on smaller screens) */
-.side{position:fixed;top:0;left:0;bottom:0;width:248px;z-index:60;background:linear-gradient(180deg,var(--n0a1a3f),var(--n0f2452) 60%,var(--n1b1550));border-right:1px solid var(--gr3);overflow-y:auto;overscroll-behavior:contain;padding:10px 10px 24px;scrollbar-width:thin;transform:translateX(-100%);transition:transform .22s ease;visibility:hidden}
+.side{position:fixed;top:0;left:0;bottom:0;width:248px;z-index:60;background:var(--gr0);border-right:1px solid var(--gr3);overflow-y:auto;overscroll-behavior:contain;padding:10px 10px 24px;scrollbar-width:thin;transform:translateX(-100%);transition:transform .22s ease;visibility:hidden}
 .side.open{transform:none;visibility:visible;box-shadow:8px 0 30px rgba(0,0,0,.45)}
 .sidehead{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 8px;color:var(--gink);font-size:15px}
 .sideclose{min-height:40px;min-width:40px;border-radius:10px;background:transparent;border:1px solid var(--gr3);color:var(--gink);font-size:16px;cursor:pointer}
@@ -495,25 +501,23 @@ header .iglink + .sidetog { margin-left: 10px; }
 .dlsteps { margin: 0; padding: 0; }
 
 /* ---------- Background themes (White / Light grey) for the main page ----------
-   The main page was drawn for a dark background. For White and Light grey the whole page is
+   The main page was drawn for a dark background. For White the whole page is
    colour-inverted with the hue kept (blue stays blue), and 3D views, photos, videos and logos
    are inverted back so they keep their real colours. */
 html[data-bg=white] { filter: invert(1) hue-rotate(180deg); background: #000; }
-html[data-bg=blue] { filter: invert(1) hue-rotate(180deg); background: #0c1d47; }
-html[data-bg=white] :is(canvas, img, video, iframe, svg, .noinv):not(svg *),
-html[data-bg=blue] :is(canvas, img, video, iframe, svg, .noinv):not(svg *) { filter: invert(1) hue-rotate(180deg); }
+html[data-bg=blue] { background: #082c91; }
+html[data-bg=white] :is(canvas, img, video, iframe, svg, .noinv):not(svg *) { filter: invert(1) hue-rotate(180deg); }
 .themesw { display: inline-flex; gap: 4px; padding: 3px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.18); flex: none; }
 .themesw .tsw { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 99px; border: 1px solid transparent; background: transparent; color: inherit; font: 600 13px/1 Inter, 'Inter stand-in', system-ui, sans-serif; cursor: pointer; }
 .themesw .tsw[aria-pressed=true] { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.45); }
 .themesw .tdot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); }
-.tsw-dark .tdot { background: #000; } .tsw-white .tdot { background: #ffffff; } .tsw-blue .tdot { background: #9fd0ff; }
+.tsw-dark .tdot { background: #000; } .tsw-white .tdot { background: #ffffff; } .tsw-blue .tdot { background: #1d4ed8; }
 @media (max-width: 1000px) { .themesw .tname { display: none; } .themesw .tsw { padding: 0 9px; } }
 .sidebgsw { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; font-size: 13px; font-weight: 700; color: #b0c3e8; }
 @media (max-width: 640px) { header .themesw { display: none; } }
 .sidebgsw .themesw .tname { display: none; }
-/* Keep the Instagram icon in its real colours under the white and light grey backgrounds */
-html[data-bg=white] :is(a[href*="instagram.com"], a[href*="ig.me/"])::before,
-html[data-bg=blue] :is(a[href*="instagram.com"], a[href*="ig.me/"])::before { filter: invert(1) hue-rotate(180deg); }
+/* Keep the Instagram icon in its real colours under the white background */
+html[data-bg=white] :is(a[href*="instagram.com"], a[href*="ig.me/"])::before { filter: invert(1) hue-rotate(180deg); }
 header .iglink { margin-left: auto; margin-right: 8px; white-space: nowrap; }
 @media (max-width: 640px) { header .iglink { margin-right: 0; } header .iglink + .themesw + .sidetog { margin-left: 8px; } }
 
@@ -540,7 +544,6 @@ header .htop a:hover { background: rgba(255,255,255,.12); }
 .lilink::before { content: "in"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: #fff; color: #0a66c2; font: 800 14px/1 Arial, sans-serif; }
 .sideig + .sideig { margin-top: 8px; }
 html[data-bg=white] .lilink { filter: invert(1) hue-rotate(180deg); }
-html[data-bg=blue] .lilink { filter: invert(1) hue-rotate(180deg); }
 /* Why use this website */
 .why { background: linear-gradient(180deg, var(--n0d1b4d), var(--n12205c)); }
 .whyhi { display: block; font-size: .6em; font-weight: 600; color: #9ec5ff; margin-top: 6px; }
@@ -562,10 +565,17 @@ html[data-bg=blue] .lilink { filter: invert(1) hue-rotate(180deg); }
 /* ---------- Main areas on the home page ---------- */
 .hubsec { margin: 34px 0 10px; }
 /* the typewriter journal on the first page (js/home/desk.js): a frame of its own, so that nothing of the two pages mixes */
-.desksub { max-width: 62ch; margin: -6px 0 16px; color: var(--gmute, #b9c4d8); } .deskall { margin: 12px 0 0; } .deskall a { color: var(--c); }
-.deskroom { position: relative; height: min(680px, calc(100svh - 110px)); min-height: 520px; border-radius: 16px; overflow: hidden; background: #0a0c0c radial-gradient(90% 60% at 50% 80%, #2b1710, #0a0c0c); }
-.deskroom > a { position: absolute; inset: auto 0 45%; text-align: center; color: #efe6d0; } .deskroom.ready > a { display: none; }
+.lhome { padding-top: 0; }
+.nightdesk h1 { max-width: none; margin: 0; padding: 24px clamp(16px, 2.2vw, 34px) 20px; font-size: clamp(26px, 7.7vw, 46px); line-height: 1.08; letter-spacing: -.025em; } .nightdesk + .wrap { margin-top: 30px; }
+/* The room has no wall of its own: it is painted in the colour of the page, so the desk stands on the page itself. */
+.deskroom { position: relative; height: clamp(440px, calc(100svh - 262px), 780px); overflow: hidden; background: #000 url(../assets/home/desk-dark.webp) center / cover no-repeat; } html[data-bg=white] .deskroom { background: #fff url(../assets/home/desk-white.webp) center / cover no-repeat; } html[data-bg=blue] .deskroom { background: var(--gr0) url(../assets/home/desk-blue.webp) center / cover no-repeat; }
+.deskroom > a { position: absolute; inset: auto 0 0; padding: 14px; text-align: center; color: #efe6d0; background: rgba(0, 0, 0, .55); } .deskroom.ready > a { display: none; }
 .deskroom iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s; } .lhome .deskroom.noinv iframe { filter: none; } .deskroom.ready iframe { opacity: 1; }
+.desksub, .desktext { padding: 0 clamp(16px, 2.2vw, 34px); } .desksub { margin: 14px 0 0; color: var(--gmute); font-size: 15.5px; } .desksub a { color: var(--c); }
+.desktext { display: grid; gap: 8px 40px; align-items: start; margin-top: 26px; } .lhome .desktext .lead { margin: 0; font-size: 18px; } .desktext .cta { margin: 6px 0 0; } #homeProg { margin: 4px 0 0; color: var(--gmute); font-size: 14px; } #homeProg:empty { display: none; }
+html[data-bg=white] .labgo svg { filter: none; } /* drawn in the colour of the writing, so it turns with the page */
+@media (min-width: 1100px) { .nightdesk h1 { font-size: clamp(42px, 3.35vw, 64px); } .nightdesk h1 br { display: none; } .desktext { grid-template-columns: minmax(300px, 5fr) 7fr; } .desktext .cta { margin-top: 0; } }
+@media (max-width: 700px) { .nightdesk h1 { padding: 16px 16px 12px; } .deskroom { height: clamp(440px, calc(100svh - 236px), 660px); } .deskroom { background-image: url(../assets/home/desk-phone-dark.webp); } html[data-bg=white] .deskroom { background-image: url(../assets/home/desk-phone-white.webp); } html[data-bg=blue] .deskroom { background-image: url(../assets/home/desk-phone-blue.webp); } }
 .hubsec h2 { font-size: clamp(24px, 3vw, 36px); margin: 0 0 14px; color: var(--gink, #eef4ff); }
 .hubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; grid-auto-flow: dense; }
 .hub { border-radius: 16px; overflow: hidden; background: var(--n0d1f52); border: 1px solid color-mix(in srgb, var(--hc) 45%, transparent); color: #eef4ff; transition: box-shadow .2s; scroll-margin-top: 90px; }
@@ -593,31 +603,6 @@ header .lilink { min-height: 40px; margin: 0 8px 0 6px; padding: 0 12px; border-
 @media (max-width: 560px) { header .ltag { display: none; } header .lname { font-size: 15px; } header .iglink, header .lilink { flex: none; width: 38px; padding: 0; justify-content: center; } header .sidetog { padding: 0 10px; } }
 @media (max-width: 420px) { header .lword { display: none; } }
 
-/* ---------- Home: the studio ----------
-   One bright room in all three backgrounds. The machine stands on the right, the words on the left.
-   The room is a picture first, then the film js/home/bay.js puts over it. Its edges fade into the same grey. */
-.lhome { padding-top: 0; }
-.bay { --ink: #14161c; --soft: #3d414b; --coil: #2e2bd0; container-type: inline-size; position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto auto 1fr; aspect-ratio: 2 / 1; min-height: 480px; max-height: min(86vh, 920px); overflow: hidden; background: #d5d5d6; color: var(--ink); }
-.bayview { position: absolute; z-index: -1; top: 0; right: 0; height: 100%; aspect-ratio: 2 / 1; }
-.bayview :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
-.bayview video { opacity: 0; transition: opacity .5s; } .bayview video.on { opacity: 1; }
-.lhome .bay.noinv :is(img, video) { filter: none; } /* the box around it already keeps its colours */
-.lhome .bay h1 { grid-row: 2; max-width: none; margin: 0 0 .32em; padding-left: 4cqw; font-size: clamp(34px, 4.5cqw, 80px); line-height: 1.02; letter-spacing: -.028em; color: var(--ink); }
-.baytext { grid-row: 3; padding-left: 4cqw; } .lhome .bay .lead { max-width: 30cqw; margin: 0; font-size: clamp(16px, 1.42cqw, 21px); line-height: 1.5; color: var(--soft); }
-.bay .cta { max-width: 32cqw; margin: 20px 0 0; gap: 8px; }
-.lhome .bay .btn { background: rgba(255, 255, 255, .5); border-color: rgba(20, 22, 28, .3); color: var(--ink); } .lhome .bay .btn:hover { background: #fff; border-color: var(--ink); }
-.lhome .bay .btn.pri { background: var(--coil); border-color: var(--coil); color: #fff; } .lhome .bay .btn.pri:hover { background: #211ea6; border-color: #211ea6; }
-.bay #homeProg { margin: 10px 0 0; color: var(--soft); font-size: 14px; } .bay #homeProg:empty { display: none; }
-.lhome .bay :focus-visible { outline: 3px solid var(--coil); outline-offset: 3px; }
-.baybar { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 8px; margin: 0; }
-.lhome .baybar :is(a, button) { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid rgba(20, 22, 28, .3); border-radius: 10px; background: rgba(255, 255, 255, .62); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 650; text-decoration: none; cursor: pointer; }
-.lhome .baybar :is(a, button):hover { background: #fff; border-color: var(--ink); } .lhome .baybar [hidden] { display: none; }
-@media (max-width: 900px) { /* the machine between the headline and the text */
-  .bay { display: block; aspect-ratio: auto; min-height: 0; max-height: none; padding-bottom: 22px; } .bayview { position: relative; height: auto; }
-  .lhome .bay h1 { position: absolute; z-index: 1; top: 22cqw; padding-left: 4cqw; font-size: 4.9cqw; } .baytext { padding: 0 max(16px, 4cqw); } .lhome .bay .lead, .bay .cta { max-width: 600px; } .lhome .bay .lead { font-size: 17px; }
-}
-@media (max-width: 620px) { .lhome .bay h1 { position: static; padding: 24px 16px 0; margin: 0; font-size: clamp(38px, 11.6cqw, 62px); } .bayview { aspect-ratio: 1; margin-top: 4px; } .bayview :is(img, video) { -webkit-mask-image: none; mask-image: none; } .baybar { right: 12px; bottom: 6px; } .baytext { padding-top: 12px; } }
-@media (prefers-reduced-motion: reduce) { .bayview video { transition: none; } }
 /* What is inside, in numbers: one quiet row with hairlines */
 .lhome .hfeat { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0; overflow: hidden; border-bottom: 1px solid var(--gr3); }
 .lhome .hfeat li { box-shadow: -1px 0 0 var(--gr3), 0 -1px 0 var(--gr3); } .lhome .hfeat a { padding: 18px 16px 20px; border: 0; border-radius: 0; background: none; }
@@ -650,7 +635,7 @@ header .lilink { min-height: 40px; margin: 0 8px 0 6px; padding: 0 12px; border-
 .sided[open] > summary, .sided > summary:hover, .sidetop:hover { background: color-mix(in srgb, var(--gc, #4da3ff) 20%, transparent); } .sided > ul { margin: 2px 0 8px 12px; border-left: 2px solid var(--gc); } .sideend { margin-top: 8px; border-top: 1px solid rgba(140,170,255,.25); padding-top: 8px; }
 .side .sidetop { display: flex; align-items: center; padding: 6px 12px; font-size: 16px; } .side .sided li a { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 
-html:not([data-bg=blue]) .lhome { background: radial-gradient(800px 380px at 85% 0%, rgba(167,139,250,.13), transparent 60%), radial-gradient(700px 360px at 0% 100%, rgba(34,211,238,.1), transparent 60%), #000; }
+.lhome { background: #000; } html[data-bg=blue] .lhome { background: #082c91; } /* one plain colour, the same as the page */
 
 .fory { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); } .fory li { background: var(--gr1); border: 1px solid var(--gr3); border-radius: 16px; padding: 16px; display: grid; align-content: start; } .fory h3 { font-size: 18px; margin: 0 0 4px; } .fory p { color: var(--gmute); font-size: 15px; margin: 0 0 8px; } .fory a { display: flex; align-items: center; min-height: 40px; font-weight: 600; text-decoration: none; border-top: 1px solid var(--gr3); }
 .sidesoc a, .sidesoc { align-items: center; } .sidesoc .iglink { display: inline-flex; line-height: 1; }
@@ -664,3 +649,4 @@ a.iglink { min-width: 40px; justify-content: center; }
 /* The buttons for the background come from js/theme.js: their place is kept from the start, so the header does not jump */
 .themesw { box-sizing: border-box; min-width: 275px; min-height: 42px; } .sidebgsw .themesw { min-width: 124px; }
 @media (max-width: 1000px) { .themesw, .sidebgsw .themesw { min-width: 118px; } }
+footer { background: var(--gr0); border-top: 1px solid var(--gr3); } html[data-bg=blue] footer { background: #05247e; }

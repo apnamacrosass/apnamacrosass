@@ -56,7 +56,7 @@ export function tabs(list, pick) {
 
 // The colours of the chosen background, for canvas drawings; again(fn) runs after the visitor changes it.
 export const colour = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-export const isDark = () => (document.documentElement.dataset.bg ?? 'dark') === 'dark';
+export const isDark = () => document.documentElement.dataset.bg !== 'white';
 export const again = fn => new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bg'] });
 
 // A canvas that is as sharp as the screen. Returns [context, width, height] in CSS pixels.

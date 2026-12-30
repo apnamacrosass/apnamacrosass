@@ -22,7 +22,7 @@ TODAY = date.today().isoformat()
 # What each page is, in the words of schema.org, and which picture goes with a shared link.
 # A page that is missing here stops the tool: nobody can forget one.
 PAGES = {
-    'index.html': ('WebPage', 'ride'), 'about.html': ('AboutPage', 'hero'), 'explore.html': ('CollectionPage', 'hero'),
+    'index.html': ('WebPage', 'lab-journal'), 'about.html': ('AboutPage', 'hero'), 'explore.html': ('CollectionPage', 'hero'),
     'learn.html': ('TechArticle', 'learn'), 'robots.html': ('TechArticle', 'robotics'), 'space.html': ('TechArticle', 'space'),
     'semiconductors.html': ('TechArticle', 'gpu'), 'humanoids.html': ('TechArticle', 'robotics'), 'engineering-videos.html': ('CollectionPage', 'videos'),
     'models.html': ('CollectionPage', 'design'), 'create.html': ('TechArticle', 'design'),
@@ -36,7 +36,7 @@ PAGES = {
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
     'live.html': ('WebApplication', 'lab-live'), 'market.html': ('WebApplication', 'lab-market'),
     'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'), 'cybersecurity.html': ('TechArticle', 'lab-security'),
- 'circuit.html': ('WebApplication', 'lab-circuit'), 'suspension.html': ('TechArticle', 'ride'),
+ 'circuit.html': ('WebApplication', 'lab-circuit'), 'suspension.html': ('TechArticle', 'lab-suspension'),
     'abroad.html': ('Article', 'lab-abroad'), 'journal.html': ('WebApplication', 'lab-journal'),
     'life.html': ('WebApplication', 'lab-life'), 'planner.html': ('WebApplication', 'lab-planner'),
     'offline.html': (None, 'hero'),

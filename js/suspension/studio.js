@@ -1,5 +1,5 @@
-// The photo studio around the machine: soft boxes and dark panels that the metal reflects, a seamless backdrop, one key
-// light with a shadow, and the soft shadow under the machine. Light on white and blue pages, dark with rim light on black.
+// The photo studio around the machine: soft boxes and dark panels that the metal reflects, one key light with a
+// shadow, and the soft shadow under the machine. Behind it is only the colour of the page. Rim light on black and blue.
 import { LIFT } from './link.js';
 function room(T, dark) {
   const s = new T.Scene(), box = new T.BoxGeometry(1, 1, 1), mats = [], put = (x, y, z, w, h, d, v, tint = '#ffffff', side = T.FrontSide) => { const c = new T.Color(tint).convertSRGBToLinear().multiplyScalar(v), m = new T.Mesh(box, new T.MeshBasicMaterial({ color: c, side })); m.position.set(x, y, z); m.scale.set(w, h, d); s.add(m); mats.push(m.material); };
@@ -16,24 +16,15 @@ function room(T, dark) {
   }
   return { scene: s, dispose() { box.dispose(); mats.forEach(m => m.dispose()); } };
 }
-// Backdrop: soft light from one side, darker towards the corners; a little noise hides the steps between the greys
-function backdrop(T, dark) {
-  const W = 128, H = 96, d = new Uint8Array(W * H * 4); let q = 7; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const u = x / (W - 1), v = y / (H - 1), glow = Math.exp(-((u - 0.62) ** 2 / 0.22 + (v - 0.42) ** 2 / 0.2)), i = (y * W + x) * 4; q = (q * 1664525 + 1013904223) >>> 0; const n = (q / 4294967296 - 0.5) * 1.6;
-    const edge = Math.min(1, Math.min(u, 1 - u, v, 1 - v) * 5), c = dark ? [34, 38, 48].map(q => q * glow * edge) : [210 + 40 * glow, 210 + 40 * glow, 214 + 37 * glow]; for (let k = 0; k < 3; k++) d[i + k] = Math.max(0, Math.round(c[k] + n * (dark ? edge : 1))); d[i + 3] = 255;
-  }
-  const t = new T.DataTexture(d, W, H, T.RGBAFormat); t.encoding = T.sRGBEncoding; t.magFilter = t.minFilter = T.LinearFilter; t.needsUpdate = true; return t;
-}
-
-export function studio(T, scene, model, { dark = false, shadows = true, background = true, exposure = null } = {}) {
+export function studio(T, scene, model, { dark = false, shadows = true, background = true, exposure = null, page = dark ? '#000000' : '#ffffff' } = {}) {
   const old = scene.userData.studio; old?.dispose(); const mine = [], add = o => { scene.add(o); mine.push(o); return o; }, free = [];
-  if (background) { const b = backdrop(T, dark); scene.background = b; free.push(b); }
+  if (background) scene.background = new T.Color(page);
   const key = add(new T.DirectionalLight(dark ? '#dfe8ff' : '#fffaf2', dark ? 0.7 : 1.35)); key.position.set(-5.5, 9.5, 6.5); add(key.target); key.target.position.set(0, 1.6, 0);
   if (shadows) { key.castShadow = true; key.shadow.autoUpdate = false; key.shadow.needsUpdate = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 3; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.022; Object.assign(key.shadow.camera, { left: -5.2, right: 5.2, top: 4.6, bottom: -4.6, near: 1, far: 26 }); }
   if (dark) { const a = add(new T.DirectionalLight('#7fb0ff', 1.5)); a.position.set(-6, 5, -7); const b = add(new T.DirectionalLight('#ffb673', 1.1)); b.position.set(7, 4, -6); }
   const flat = new T.PlaneGeometry(1, 1); free.push(flat); const soft = new T.MeshBasicMaterial({ map: model.contact.shadow, color: dark ? '#000000' : '#2b2a33', transparent: true, opacity: dark ? 0.9 : 0.62, depthWrite: false, toneMapped: false }), a = add(new T.Mesh(flat, soft)); free.push(soft); a.rotation.x = -Math.PI / 2; a.scale.set(model.contact.size, model.contact.size, 1); a.position.y = 0.002; a.scale.y *= -1; soft.side = T.DoubleSide; a.renderOrder = -2;
-  if (dark) { // a faint pool of light on the black floor, so that the machine stands on something
-    const S = 64, d = new Uint8Array(S * S * 4); for (let i = 0; i < S * S; i++) { const r = Math.min(1, Math.hypot(i % S - 31.5, Math.floor(i / S) - 31.5) / 31), k = (1 - r * r) ** 2; d.set([58, 66, 84, 150 * k], i * 4); }
+  if (dark) { // a faint pool of light on the floor, so that the machine stands on something
+    const S = 64, d = new Uint8Array(S * S * 4), c = new T.Color(page), pool = [c.r * 255 + 58, c.g * 255 + 66, c.b * 255 + 84].map(q => Math.min(255, q)); for (let i = 0; i < S * S; i++) { const r = Math.min(1, Math.hypot(i % S - 31.5, Math.floor(i / S) - 31.5) / 31), k = (1 - r * r) ** 2; d.set([...pool, 150 * k], i * 4); }
     const map = new T.DataTexture(d, S, S, T.RGBAFormat); map.magFilter = map.minFilter = T.LinearFilter; map.needsUpdate = true; const m = new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false }), p = add(new T.Mesh(flat, m)); free.push(map, m); p.rotation.x = -Math.PI / 2; p.scale.set(13, 9, 1); p.renderOrder = -3;
   }
   if (shadows) { const m = new T.ShadowMaterial({ opacity: dark ? 0.55 : 0.13, color: dark ? '#000000' : '#1c1a26', depthWrite: false }), b = add(new T.Mesh(flat, m)); free.push(m);

@@ -6,9 +6,9 @@ import { MODULES } from './modules.js';
 
 const base = { silk: '#f3f8f4', soft: 'rgba(243,248,244,.74)', pad: '#e9c766', hole: '#0a0f0d', chip: '#15181b', tin: '#d5dadc', live: '#ffd75e', pick: '#ffd75e', rim: '#a99254', copper: '#e08e45' };
 export const SKINS = {
-  dark: { ...base, mask: '#062b1d', shine: '#0b3b29', via: '#13563b', body: '#0a3425', uno: '#0f6473' },
-  white: { ...base, mask: '#0d5a3f', shine: '#12694b', via: '#22805f', body: '#0c4f37', uno: '#0b5a78', light: true },
-  blue: { ...base, mask: '#114888', shine: '#17579f', via: '#2b6cb6', body: '#0f3f78', uno: '#0b5f62', light: true },
+  dark: { ...base, mask: '#0b0b0d', shine: '#1b1d22', via: '#33363e', body: '#17181c', uno: '#0f6473' },
+  white: { ...base, mask: '#ffffff', shine: '#ffffff', via: '#cfd7e6', body: '#eef2fb', uno: '#0b5a78', silk: '#0f1a33', soft: '#33415f', pick: '#f59e0b', rim: '#b88a3a', light: true },
+  blue: { ...base, mask: '#052478', shine: '#0f359b', via: '#4a72cc', body: '#041e66', uno: '#0b6a78' },
   paper: { ...base, paper: true, mask: '#fff', shine: '#fff', via: '#ddd', silk: '#111', soft: '#333', pad: '#111', hole: '#fff', chip: '#fff', body: '#fff', tin: '#111', live: '#111', rim: '#bbb', copper: '#111' },
 };
 const WIRE = { copper: '#e08e45', red: '#ff5a4a', black: '#23282b', blue: '#5ba4ff', green: '#4fd27e', yellow: '#ffd23f', violet: '#bd90ff', white: '#f1f4f6' };

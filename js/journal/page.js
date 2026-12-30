@@ -27,7 +27,7 @@ function spot() { const W = root.clientWidth, H = root.clientHeight, w = Math.ro
 function tags() { // the names of the things stand in front of them
   if (!d || view !== 'desk') return; const W = root.clientWidth, H = root.clientHeight; for (const b of $$('#things [data-at]')) { const p = d.spot(b.dataset.at), w = b.offsetWidth, h = b.offsetHeight; b.style.transform = `translate(${Math.round(Math.min(W - w - 6, Math.max(6, p.x - w / 2)))}px, ${Math.round(Math.min(H - h - 8, Math.max(8, p.y - h / 2)))}px)`; }
 }
-function layout(force) { const W = root.clientWidth, H = root.clientHeight, light = doc.dataset.bg === 'white' || doc.dataset.bg === 'blue', key = `${W},${H},${light}`, p = spot(); if (key === seen && !force) return; seen = key; d?.size(W, H, light); if (view === 'write') { d?.write(p, true); page.follow(false); } tags(); }
+function layout(force) { const W = root.clientWidth, H = root.clientHeight, light = doc.dataset.bg === 'white', key = `${W},${H},${doc.dataset.bg}`, p = spot(); if (key === seen && !force) return; seen = key; d?.size(W, H, light, getComputedStyle(doc).getPropertyValue('--bg').trim()); if (view === 'write') { d?.write(p, true); page.follow(false); } tags(); }
 const vv = window.visualViewport; function fit() { const w = view === 'write' && vv; root.style.height = w ? `${Math.round(vv.height)}px` : ''; root.style.top = w ? `${Math.round(vv.offsetTop)}px` : ''; }
 function show(v) { view = v; root.dataset.view = v; doc.classList.toggle('jd-full', v === 'write'); by('locked').hidden = v !== 'locked'; by('elsewhere').hidden = v !== 'elsewhere'; paper.inert = v !== 'write'; fit(); }
 function lampOn(on) { d?.lamp(on); by('tagLamp').setAttribute('aria-pressed', on); }

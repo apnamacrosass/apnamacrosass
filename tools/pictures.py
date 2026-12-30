@@ -20,13 +20,13 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / 'tools/site.json').read_text(encoding='utf-8'))
 FROM, HOME, SHARE = ROOT / 'tools/pictures', ROOT / 'assets/home', ROOT / 'assets/share'
-WIDTHS = {'hero': (1600, 2560, 3840), 'ride': (960, 1600, 2400, 3200)}
+WIDTHS = {'hero': (1600, 2560, 3840)}
 TILE = (320, 640, 960, 1440)
 AVIF = {'quality': 62, 'subsampling': '4:2:0', 'speed': 3}
 # On phones the home page shows only the right part of the big picture: 60 % of its width. The cut starts where the
 # position "74%" of css/lab.css stays true: 0.74 × (1 − 0.6) of the width.
 # If tools/pictures/phone has a picture of the same name, phones get that one instead, as it is.
-PHONE = {'hero': (0.6, 0.74, (720, 1200)), 'ride': (1, 0, (480, 720, 1080, 1440))}
+PHONE = {'hero': (0.6, 0.74, (720, 1200))}
 # Width of the small maps: enough for the size each planet has in the first view, also on a sharp screen. The Sun is big there and keeps its full map.
 MAPS = {'jupiter': 768, 'saturn': 768, 'uranus': 512, 'neptune': 512, 'earth': 512, 'clouds': 512, 'venus': 512, 'mars': 512, 'mercury': 384, 'moon': 384}
 MAPS_DONE = ROOT / 'tools/planets.json'
