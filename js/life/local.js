@@ -13,6 +13,8 @@ function guess() {
 }
 let guessed;
 export const country = () => me().country ?? (guessed ??= guess());
+// The name of a country in the language of the visitor
+export const land = (id = country()) => { try { return lang() === 'en' ? byId[id].n : new Intl.DisplayNames([lang()], { type: 'region' }).of(id); } catch { return byId[id]?.n ?? ''; } };
 export const currency = () => me().cur ?? byId[country()]?.cur?.[0] ?? 'USD';
 export const lang = () => me().lang ?? (LANGS[navigator.language?.slice(0, 2)] ? navigator.language.slice(0, 2) : 'en');
 export const imperial = () => (me().units ?? (['US', 'LR', 'MM'].includes(country()) ? 'imperial' : 'metric')) === 'imperial';
@@ -21,9 +23,11 @@ const place = () => `${lang()}-${country()}`;
 const made = new Map(), once = (kind, opt) => { const k = kind.name + place() + JSON.stringify(opt); if (!made.has(k)) made.set(k, new kind(place(), opt)); return made.get(k); };
 
 export const num = (n, digits = 0) => once(Intl.NumberFormat, { maximumFractionDigits: digits }).format(n);
+// Some places write sums with other marks than plain numbers (English in Germany: 1.000 and €1,000). One page uses one kind.
+function marks() { const p = once(Intl.NumberFormat, { minimumFractionDigits: 1 }).formatToParts(123456.5), of = kind => p.find(x => x.type === kind)?.value; return { group: of('group'), decimal: of('decimal') }; }
 export function money(n, cur = currency(), exact) {
   const opt = { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }; if (!exact && (Math.abs(n) >= 100 || Number.isInteger(n))) Object.assign(opt, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-  try { return once(Intl.NumberFormat, opt).format(n); } catch { return `${cur} ${num(n, 2)}`; }
+  try { const m = marks(); return once(Intl.NumberFormat, opt).formatToParts(n).map(p => m[p.type] ?? p.value).join(''); } catch { return `${cur} ${num(n, 2)}`; }
 }
 export const symbol = (cur = currency()) => byId[country()]?.cur?.[0] === cur ? byId[country()].cur[2] ?? cur : cur;
 export const date = (k, opt = { weekday: 'long', day: 'numeric', month: 'long' }) => once(Intl.DateTimeFormat, { timeZone: 'UTC', ...opt }).format(new Date(`${k}T12:00:00Z`));

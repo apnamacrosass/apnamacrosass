@@ -55,3 +55,8 @@ html[data-bg=blue] { --k-sleep: #a9b6d6; --k-work: #64adff; --k-school: #b9a9ff;
 /* The month and the week wait for the storage. They become visible when they are drawn, so nothing jumps on a slow phone. */
 main:not([data-up]) :is(.bu-top > .wrap > :is(.lf-note, .bu-board, .bu-table, .bu-under), #weekpart) { visibility: hidden; }
 @media print { .lf-bar, .lf-slip, .lf-quickly { display: none; } }
+/* On white the signal colours of the site are too light for text */
+html[data-bg=white] { --bad: #b42318; --warn: #8a4b00; --good: #15713a; }
+/* A tick box that shows its edge on every ground */
+.lf-check input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; border: 1.5px solid var(--mute); border-radius: 5px; background: var(--bg) center / 14px no-repeat; }
+.lf-check input[type=checkbox]:checked { border-color: var(--lf-main); background-color: var(--lf-main); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='%2317130a' stroke-width='2.4'/%3E%3C/svg%3E"); } html[data-bg=white] .lf-check input[type=checkbox]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E"); }

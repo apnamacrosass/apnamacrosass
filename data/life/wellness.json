@@ -1,0 +1,286 @@
+{
+ "about": "Exercises to read along, written for this site after the pages named in \"sources\" (read in December 2026). s = seconds of a step. Every step has its own id, so that a voice can be recorded for it later: one file for each id and language.",
+ "exercises": [
+  {
+   "id": "senses",
+   "name": {
+    "en": "Five senses",
+    "hi": "पाँच इंद्रियाँ"
+   },
+   "what": {
+    "en": "For moments when everything gets too loud",
+    "hi": "जब सब कुछ बहुत ज़्यादा लगने लगे"
+   },
+   "hint": {
+    "en": "Leave out a sense that does not fit you, and stay longer with another one.",
+    "hi": "जो इंद्रिय आपके लिए ठीक न हो, उसे छोड़ दें और किसी दूसरी पर ज़्यादा रुकें।"
+   },
+   "sources": [
+    {
+     "name": "NHS inform, Scotland",
+     "url": "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/"
+    }
+   ],
+   "steps": [
+    {
+     "id": "senses-1",
+     "s": 15,
+     "text": {
+      "en": "Sit or stand as you are. Put both feet on the floor. Let one breath go slowly.",
+      "hi": "जैसे हैं वैसे ही बैठें या खड़े रहें। दोनों पैर ज़मीन पर रखें। एक साँस धीरे से जाने दें।"
+     }
+    },
+    {
+     "id": "senses-2",
+     "s": 40,
+     "text": {
+      "en": "Look around. Name five things that you can see. Small ones count, too: a shadow, a scratch, a colour.",
+      "hi": "आसपास देखें। पाँच चीज़ों के नाम लें जो दिख रही हैं। छोटी चीज़ें भी गिनें: कोई परछाई, कोई खरोंच, कोई रंग।"
+     }
+    },
+    {
+     "id": "senses-3",
+     "s": 35,
+     "text": {
+      "en": "Four things that you can feel: the floor under your feet, the cloth on your skin, the air on your face, the chair at your back.",
+      "hi": "चार चीज़ें जिन्हें आप छूकर महसूस कर सकते हैं: पैरों के नीचे ज़मीन, त्वचा पर कपड़ा, चेहरे पर हवा, पीठ के पीछे कुर्सी।"
+     }
+    },
+    {
+     "id": "senses-4",
+     "s": 30,
+     "text": {
+      "en": "Three things that you can hear. One far away, one near, and one that you notice only now.",
+      "hi": "तीन आवाज़ें जो सुनाई दे रही हैं। एक दूर की, एक पास की, और एक जिस पर अभी ध्यान गया।"
+     }
+    },
+    {
+     "id": "senses-5",
+     "s": 25,
+     "text": {
+      "en": "Two things that you can smell. If there is nothing, think of two smells that you like.",
+      "hi": "दो गंध जो आ रही हैं। अगर कुछ नहीं आ रही, तो अपनी पसंद की दो खुशबू याद करें।"
+     }
+    },
+    {
+     "id": "senses-6",
+     "s": 20,
+     "text": {
+      "en": "One thing that you can taste. A sip of water is enough.",
+      "hi": "एक स्वाद। पानी का एक घूँट भी काफ़ी है।"
+     }
+    },
+    {
+     "id": "senses-7",
+     "s": 15,
+     "text": {
+      "en": "Let one more breath go slowly. Then go on at your own speed.",
+      "hi": "एक और साँस धीरे से जाने दें। फिर अपनी रफ़्तार से आगे बढ़ें।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "name": {
+    "en": "Body scan",
+    "hi": "शरीर पर ध्यान"
+   },
+   "what": {
+    "en": "For the evening, or when the head does not stop",
+    "hi": "शाम के लिए, या जब मन रुक न रहा हो"
+   },
+   "hint": {
+    "en": "You only notice what is there. Nothing has to change, and falling asleep is fine.",
+    "hi": "बस ध्यान दें कि क्या महसूस हो रहा है। कुछ बदलना नहीं है, और नींद आ जाए तो भी ठीक है।"
+   },
+   "sources": [
+    {
+     "name": "US Department of Veterans Affairs, Whole Health Library",
+     "url": "https://www.va.gov/WHOLEHEALTHLIBRARY/tools/mindful-awareness-practice-daily-living.asp"
+    }
+   ],
+   "steps": [
+    {
+     "id": "body-1",
+     "s": 35,
+     "text": {
+      "en": "Lie down or sit comfortably. Close your eyes if you like. Let five slow breaths come and go.",
+      "hi": "लेट जाएँ या आराम से बैठें। चाहें तो आँखें बंद कर लें। पाँच धीमी साँसें आने और जाने दें।"
+     }
+    },
+    {
+     "id": "body-2",
+     "s": 40,
+     "text": {
+      "en": "Go to your feet with your attention: toes, soles, heels. Warm, cold, heavy, tingling or nothing at all, every answer is right.",
+      "hi": "ध्यान पैरों पर ले जाएँ: उँगलियाँ, तलवे, एड़ियाँ। गर्म, ठंडा, भारी, झनझनाहट या कुछ भी नहीं, हर जवाब सही है।"
+     }
+    },
+    {
+     "id": "body-3",
+     "s": 35,
+     "text": {
+      "en": "Lower legs and knees. Notice what is there. You do not have to change it.",
+      "hi": "पिंडलियाँ और घुटने। जो है उस पर ध्यान दें। उसे बदलना ज़रूरी नहीं है।"
+     }
+    },
+    {
+     "id": "body-4",
+     "s": 35,
+     "text": {
+      "en": "Thighs and hips. Feel where your body rests on the chair or the bed.",
+      "hi": "जाँघें और कूल्हे। महसूस करें कि शरीर कुर्सी या बिस्तर पर कहाँ टिका है।"
+     }
+    },
+    {
+     "id": "body-5",
+     "s": 35,
+     "text": {
+      "en": "Belly and lower back. Feel how the belly rises and falls by itself.",
+      "hi": "पेट और कमर। महसूस करें कि पेट अपने आप ऊपर और नीचे होता है।"
+     }
+    },
+    {
+     "id": "body-6",
+     "s": 30,
+     "text": {
+      "en": "Chest and upper back. Let one longer breath go out.",
+      "hi": "छाती और पीठ का ऊपरी हिस्सा। एक लंबी साँस बाहर जाने दें।"
+     }
+    },
+    {
+     "id": "body-7",
+     "s": 40,
+     "text": {
+      "en": "Hands, arms and shoulders. Let the shoulders be as heavy as they are.",
+      "hi": "हाथ, बाँहें और कंधे। कंधे जितने भारी हैं, उन्हें उतना ही भारी रहने दें।"
+     }
+    },
+    {
+     "id": "body-8",
+     "s": 40,
+     "text": {
+      "en": "Neck, jaw, eyes and forehead. Notice where you hold on tightly.",
+      "hi": "गर्दन, जबड़ा, आँखें और माथा। ध्यान दें कि आप कहाँ कसकर पकड़े हुए हैं।"
+     }
+    },
+    {
+     "id": "body-9",
+     "s": 30,
+     "text": {
+      "en": "Your thoughts have gone somewhere else? That is normal. Come back to the breath as often as you need.",
+      "hi": "मन कहीं और चला गया? यह सामान्य है। जितनी बार ज़रूरत हो, साँस पर लौट आएँ।"
+     }
+    },
+    {
+     "id": "body-10",
+     "s": 40,
+     "text": {
+      "en": "Feel the whole body once, from the soles to the top of the head. Move fingers and toes, and get up slowly.",
+      "hi": "एक बार पूरे शरीर को महसूस करें, तलवों से सिर तक। हाथ-पैर की उँगलियाँ हिलाएँ और धीरे से उठें।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tension",
+   "name": {
+    "en": "Letting go of tension",
+    "hi": "तनाव ढीला छोड़ना"
+   },
+   "what": {
+    "en": "For a tight neck, fists and a hard jaw",
+    "hi": "अकड़ी गर्दन, बंद मुट्ठी और कसे जबड़े के लिए"
+   },
+   "hint": {
+    "en": "Tense only as far as it feels good. Leave out everything that hurts or is injured.",
+    "hi": "उतना ही कसें जितना अच्छा लगे। जहाँ दर्द या चोट हो, उसे छोड़ दें।"
+   },
+   "sources": [
+    {
+     "name": "NHS, Frimley Health",
+     "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/anxiety-information-pack"
+    },
+    {
+     "name": "US Department of Veterans Affairs, Manage Stress Workbook",
+     "url": "https://www.prevention.va.gov/PREVENTION/docs/NCP-HL-Stress-Workbook-MHC-digital-v03-508.pdf"
+    }
+   ],
+   "steps": [
+    {
+     "id": "tension-1",
+     "s": 20,
+     "text": {
+      "en": "Sit or lie comfortably. With each part of the body: tense it for about two breaths, then let go and feel the difference.",
+      "hi": "आराम से बैठें या लेटें। शरीर के हर हिस्से के साथ: लगभग दो साँस तक कसें, फिर ढीला छोड़ें और फ़र्क महसूस करें।"
+     }
+    },
+    {
+     "id": "tension-2",
+     "s": 30,
+     "text": {
+      "en": "Feet. Curl your toes and hold. Now let go.",
+      "hi": "पैर। उँगलियाँ मोड़ें और रोकें। अब ढीला छोड़ दें।"
+     }
+    },
+    {
+     "id": "tension-3",
+     "s": 30,
+     "text": {
+      "en": "Calves. Pull the toes towards you and hold. Now let go.",
+      "hi": "पिंडलियाँ। पंजे अपनी ओर खींचें और रोकें। अब ढीला छोड़ दें।"
+     }
+    },
+    {
+     "id": "tension-4",
+     "s": 30,
+     "text": {
+      "en": "Thighs. Press them together and hold. Now let go.",
+      "hi": "जाँघें। दोनों को आपस में दबाएँ और रोकें। अब ढीला छोड़ दें।"
+     }
+    },
+    {
+     "id": "tension-5",
+     "s": 30,
+     "text": {
+      "en": "Hands and arms. Make fists, bend the arms and hold. Now let go, and let the hands lie open.",
+      "hi": "हाथ और बाँहें। मुट्ठी बाँधें, बाँहें मोड़ें और रोकें। अब ढीला छोड़ें, हाथ खुले रहने दें।"
+     }
+    },
+    {
+     "id": "tension-6",
+     "s": 30,
+     "text": {
+      "en": "Shoulders. Pull them up to the ears and hold. Now let them fall.",
+      "hi": "कंधे। कानों की ओर ऊपर खींचें और रोकें। अब उन्हें गिरने दें।"
+     }
+    },
+    {
+     "id": "tension-7",
+     "s": 30,
+     "text": {
+      "en": "Face. Close the eyes tightly, press the lips together and hold. Now let the forehead and the jaw go soft.",
+      "hi": "चेहरा। आँखें कसकर बंद करें, होंठ दबाएँ और रोकें। अब माथे और जबड़े को ढीला होने दें।"
+     }
+    },
+    {
+     "id": "tension-8",
+     "s": 30,
+     "text": {
+      "en": "Stay like this for a few breaths. Go through the body once more: where is it warm, where is it quiet, where is it still tight?",
+      "hi": "कुछ साँसों तक ऐसे ही रहें। एक बार फिर शरीर पर ध्यान दें: कहाँ गर्मी है, कहाँ शांति है, कहाँ अभी भी कसाव है?"
+     }
+    },
+    {
+     "id": "tension-9",
+     "s": 15,
+     "text": {
+      "en": "Stretch as you like. Get up slowly.",
+      "hi": "जैसे अच्छा लगे वैसे अंगड़ाई लें। धीरे से उठें।"
+     }
+    }
+   ]
+  }
+ ]
+}

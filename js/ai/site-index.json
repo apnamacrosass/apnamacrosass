@@ -32,6 +32,7 @@
 ["Live market","Coins, gold and share tokens every second: what falls, what rises, what could fall within the hour.","live.html","open page feature","page"],
 ["Market lab","240 American shares on real charts, 26 strategies tested on past prices, and practice without money.","market.html","open page feature","page"],
 ["Board lab in 3D","Eight boards from Arduino Uno to Raspberry Pi: turn them, learn every pin, build one from its parts, join 48 small projects.","boards.html","open page feature","page"],
+["20 ESP32 projects","Build with one small board: weather station, door lock, robot car and more. The real program runs in the page and you can change it.","esp32.html","open page feature","page"],
 ["Circuit simulator with Arduino","Join 37 parts, write Arduino code, press Start: lamps glow, motors turn, wrong wiring burns out.","circuit.html","open page feature","page"],
 ["Sun to every computer in 3D","Follow energy from the sun to solar panels, the grid, data centers and chips.","index.html#home3d","open page feature","page"],
 ["3D green data center lab","Explore, assemble, connect and simulate a solar-powered data center.","index.html#lab","open page feature","page"],
@@ -50,6 +51,7 @@
 ["Timetable maker","A week for college, work, study and sport. It finds what does not fit and saves alarms for your phone.","planner.html","open page feature","page"],
 ["Money, day by day","Your income, bills and spending as a strip of days. It shows how much is left for each evening, in your own currency.","budget.html","open page feature","page"],
 ["Clothes for the weather","A figure dressed for the weather of your place, clothes of many cultures, your own wardrobe with photos and lists with your own prices.","wardrobe.html","open page feature","page"],
+["Sleep and calm","A breathing circle that guides you, your nights on one line, break timer, walks, a mood calendar and help numbers of 13 countries.","wellness.html","open page feature","page"],
 ["Night desk: typewriter journal","A private diary on a 3D typewriter. Every sheet is encrypted and stays on this device.","journal.html","open page feature","page"],
 ["Sheets","114 formulas, charts, sort and filter. Opens and saves Excel .xlsx files.","sheets.html","open page feature","page"],
 ["Docs","Tables, pictures and links. Opens and saves Word .docx files.","docs.html","open page feature","page"],
@@ -828,7 +830,7 @@
 ["British Indian Ocean Territory","Capital: Diego Garcia. Region: Eastern Africa. Area: 60 km². Money: United States dollar (USD). Languages: English. People drive on the right.","space.html#c=IO","country capital currency language Diego Garcia  ब्रिटिश हिंद महासागरीय क्षेत्र ","country"],
 ["British Virgin Islands","Capital: Road Town. Region: Caribbean. Area: 151 km². Money: United States dollar (USD). Languages: English. People drive on the left.","space.html#c=VG","country capital currency language Road Town  ब्रिटिश वर्जिन द्वीपसमूह ","country"],
 ["Brunei","Capital: Bandar Seri Begawan. Region: South-Eastern Asia. Area: 5,765 km². Money: Brunei dollar (BND). Languages: Malay. People drive on the left.","space.html#c=BN","country capital currency language Bandar Seri Begawan Negara Brunei Darussalam ब्रूनेई ","country"],
-["Bulgaria","Capital: Sofia. Region: Southeast Europe. Area: 110,879 km². Money: Bulgarian lev (BGN). Languages: Bulgarian. People drive on the right.","space.html#c=BG","country capital currency language Sofia България बुल्गारिया ","country"],
+["Bulgaria","Capital: Sofia. Region: Southeast Europe. Area: 110,879 km². Money: Euro (EUR). Languages: Bulgarian. People drive on the right.","space.html#c=BG","country capital currency language Sofia България बुल्गारिया ","country"],
 ["Burkina Faso","Capital: Ouagadougou. Region: Western Africa. Area: 272,967 km². Money: West African CFA franc (XOF). Languages: French. People drive on the right.","space.html#c=BF","country capital currency language Ouagadougou  बुर्किना फ़ासो ","country"],
 ["Burundi","Capital: Gitega. Region: Eastern Africa. Area: 27,834 km². Money: Burundian franc (BIF). Languages: French, Kirundi. People drive on the right.","space.html#c=BI","country capital currency language Gitega Uburundi बुरुंडी ","country"],
 ["Cambodia","Capital: Phnom Penh. Region: South-Eastern Asia. Area: 181,035 km². Money: Cambodian riel (KHR). Languages: Khmer. People drive on the right.","space.html#c=KH","country capital currency language Phnom Penh Kâmpŭchéa कंबोडिया ","country"],
@@ -936,7 +938,7 @@
 ["Mauritius","Capital: Port Louis. Region: Eastern Africa. Area: 2,040 km². Money: Mauritian rupee (MUR). Languages: English, French, Mauritian Creole. People drive on the left.","space.html#c=MU","country capital currency language Port Louis Maurice मॉरीशस ","country"],
 ["Mayotte","Capital: Mamoudzou. Region: Eastern Africa. Area: 374 km². Money: Euro (EUR). Languages: French. People drive on the right.","space.html#c=YT","country capital currency language Mamoudzou  मायोते ","country"],
 ["Mexico","Capital: Mexico City. Region: North America. Area: 1,964,375 km². Money: Mexican peso (MXN). Languages: Spanish. People drive on the right.","space.html#c=MX","country capital currency language Mexico City México मैक्सिको ","country"],
-["Micronesia","Capital: Palikir. Region: Micronesia. Area: 702 km². Languages: English. People drive on the right.","space.html#c=FM","country capital currency language Palikir  माइक्रोनेशिया ","country"],
+["Micronesia","Capital: Palikir. Region: Micronesia. Area: 702 km². Money: United States dollar (USD). Languages: English. People drive on the right.","space.html#c=FM","country capital currency language Palikir  माइक्रोनेशिया ","country"],
 ["Moldova","Capital: Chișinău. Region: Eastern Europe. Area: 33,846 km². Money: Moldovan leu (MDL). Languages: Moldavian. People drive on the right.","space.html#c=MD","country capital currency language Chișinău  मॉल्डोवा ","country"],
 ["Monaco","Capital: Monaco. Region: Western Europe. Area: 2.02 km². Money: Euro (EUR). Languages: French. People drive on the right.","space.html#c=MC","country capital currency language Monaco  मोनाको ","country"],
 ["Mongolia","Capital: Ulan Bator. Region: Eastern Asia. Area: 1,564,110 km². Money: Mongolian tögrög (MNT). Languages: Mongolian. People drive on the right.","space.html#c=MN","country capital currency language Ulan Bator Монгол улс मंगोलिया ","country"],
@@ -1043,5 +1045,5 @@
 ["Western Sahara","Capital: El Aaiún. Region: Northern Africa. Area: 266,000 km². Money: Algerian dinar (DZD). Languages: Berber, Hassaniya, Spanish. People drive on the right.","space.html#c=EH","country capital currency language El Aaiún الصحراء الغربية पश्चिमी सहारा ","country"],
 ["Yemen","Capital: Sana'a. Region: Western Asia. Area: 527,968 km². Money: Yemeni rial (YER). Languages: Arabic. People drive on the right.","space.html#c=YE","country capital currency language Sana'a اليمن यमन ","country"],
 ["Zambia","Capital: Lusaka. Region: Eastern Africa. Area: 752,612 km². Money: Zambian kwacha (ZMW). Languages: English. People drive on the left.","space.html#c=ZM","country capital currency language Lusaka  ज़ाम्बिया ","country"],
-["Zimbabwe","Capital: Harare. Region: Eastern Africa. Area: 390,757 km². Money: Botswana pula (BWP). Languages: Chibarwe, English, Kalanga, Khoisan, Ndau, Northern Ndebele, Chewa, Shona, Sotho, Tonga, Tswana, Tsonga, Venda, Xhosa, Zimbabwean Sign Language. People drive on the left.","space.html#c=ZW","country capital currency language Harare  ज़िम्बाब्वे ","country"]
+["Zimbabwe","Capital: Harare. Region: Eastern Africa. Area: 390,757 km². Money: United States dollar (USD). Languages: Chibarwe, English, Kalanga, Khoisan, Ndau, Northern Ndebele, Chewa, Shona, Sotho, Tonga, Tswana, Tsonga, Venda, Xhosa, Zimbabwean Sign Language. People drive on the left.","space.html#c=ZW","country capital currency language Harare  ज़िम्बाब्वे ","country"]
 ]

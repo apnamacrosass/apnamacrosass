@@ -42,6 +42,8 @@ for (const lang of ['en', 'hi']) { const p = `market-${lang}`, w = SAY[lang]; pi
 const { INTRO, TEST } = await load('js/hear/intro.js'); for (const [en, hi] of [TEST, ...Object.values(INTRO)]) { add('intro', 'en', en); add('intro', 'hi', hi); }
 for (const s of Object.values(S.CALLS)) add('games', 'en', s);
 for (const s of await (await load('js/boards/voice.js')).texts()) add('boards', 'en', s);
+for (const s of await (await load('js/esp32/voice.js')).texts()) add('esp32', 'en', s);
+for (const x of json('data/life/wellness.json').exercises) for (const l of ['en', 'hi']) for (const s of [x.hint, ...x.steps.map(y => y.text ?? y)]) if (s?.[l]) add(l === 'en' ? 'wellness' : `wellness-${l}`, l, s[l]);
 add('small', 'hi', S.AMBULANCE.hi); add('small', 'en', S.AMBULANCE.en);
 
 fs.writeFileSync(process.argv[2], JSON.stringify(out));

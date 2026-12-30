@@ -36,7 +36,7 @@ const R = [
 ["IO","British Indian Ocean Territory","","Diego Garcia","Africa","Eastern Africa",-6,71.5,60,["USD","United States dollar","$"],"English","",0,0,0],
 ["VG","British Virgin Islands","","Road Town","Americas","Caribbean",18.43,-64.62,151,["USD","United States dollar","$"],"English","",0,1,0],
 ["BN","Brunei","Negara Brunei Darussalam","Bandar Seri Begawan","Asia","South-Eastern Asia",4.5,114.67,5765,["BND","Brunei dollar","$"],"Malay","MY",0,1,1],
-["BG","Bulgaria","България","Sofia","Europe","Southeast Europe",43,25,110879,["BGN","Bulgarian lev","лв"],"Bulgarian","GR MK RO RS TR",0,0,1],
+["BG","Bulgaria","България","Sofia","Europe","Southeast Europe",43,25,110879,["EUR","Euro","€"],"Bulgarian","GR MK RO RS TR",0,0,1],
 ["BF","Burkina Faso","","Ouagadougou","Africa","Western Africa",13,-2,272967,["XOF","West African CFA franc","Fr"],"French","BJ CI GH ML NE TG",1,0,1],
 ["BI","Burundi","Uburundi","Gitega","Africa","Eastern Africa",-3.5,30,27834,["BIF","Burundian franc","Fr"],"French, Kirundi","CD RW TZ",1,0,1],
 ["KH","Cambodia","Kâmpŭchéa","Phnom Penh","Asia","South-Eastern Asia",13,105,181035,["KHR","Cambodian riel","៛"],"Khmer","LA TH VN",0,0,1],
@@ -144,7 +144,7 @@ const R = [
 ["MU","Mauritius","Maurice","Port Louis","Africa","Eastern Africa",-20.28,57.55,2040,["MUR","Mauritian rupee","₨"],"English, French, Mauritian Creole","",0,1,1],
 ["YT","Mayotte","","Mamoudzou","Africa","Eastern Africa",-12.83,45.17,374,["EUR","Euro","€"],"French","",0,0,0],
 ["MX","Mexico","México","Mexico City","Americas","North America",23,-102,1964375,["MXN","Mexican peso","$"],"Spanish","BZ GT US",0,0,1],
-["FM","Micronesia","","Palikir","Oceania","Micronesia",6.92,158.25,702,0,"English","",0,0,1],
+["FM","Micronesia","","Palikir","Oceania","Micronesia",6.92,158.25,702,["USD","United States dollar","$"],"English","",0,0,1],
 ["MD","Moldova","","Chișinău","Europe","Eastern Europe",47,29,33846,["MDL","Moldovan leu","L"],"Moldavian","RO UA",1,0,1],
 ["MC","Monaco","","Monaco","Europe","Western Europe",43.73,7.4,2.02,["EUR","Euro","€"],"French","FR",0,0,1],
 ["MN","Mongolia","Монгол улс","Ulan Bator","Asia","Eastern Asia",46,105,1564110,["MNT","Mongolian tögrög","₮"],"Mongolian","CN RU",1,0,1],
@@ -251,7 +251,7 @@ const R = [
 ["EH","Western Sahara","الصحراء الغربية","El Aaiún","Africa","Northern Africa",24.5,-13,266000,["DZD","Algerian dinar","دج"],"Berber, Hassaniya, Spanish","DZ MR MA",0,0,0],
 ["YE","Yemen","اليمن","Sana'a","Asia","Western Asia",15,48,527968,["YER","Yemeni rial","﷼"],"Arabic","OM SA",0,0,1],
 ["ZM","Zambia","","Lusaka","Africa","Eastern Africa",-15,30,752612,["ZMW","Zambian kwacha","ZK"],"English","AO BW CD MW MZ NA TZ ZW",1,1,1],
-["ZW","Zimbabwe","","Harare","Africa","Eastern Africa",-20,30,390757,["BWP","Botswana pula","P"],"Chibarwe, English, Kalanga, Khoisan, Ndau, Northern Ndebele, Chewa, Shona, Sotho, Tonga, Tswana, Tsonga, Venda, Xhosa, Zimbabwean Sign Language","BW MZ ZA ZM",1,1,1]
+["ZW","Zimbabwe","","Harare","Africa","Eastern Africa",-20,30,390757,["USD","United States dollar","$"],"Chibarwe, English, Kalanga, Khoisan, Ndau, Northern Ndebele, Chewa, Shona, Sotho, Tonga, Tswana, Tsonga, Venda, Xhosa, Zimbabwean Sign Language","BW MZ ZA ZM",1,1,1]
 ];
 export const COUNTRIES = R.map(([id, n, nat, cap, reg, sub, lat, lng, area, cur, lang, nb, locked, left, indep], i) => ({ i, id, n, nat, cap, reg, sub: sub || reg, lat, lng, area, cur, lang, nb: nb ? nb.split(' ') : [], locked: !!locked, left: !!left, indep: !!indep }));
 export const byId = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));

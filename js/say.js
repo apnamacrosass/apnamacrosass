@@ -71,7 +71,7 @@ async function line(text, l, rate, my) {
   return my === turn ? how : 'stop';
 }
 const reset = () => { if (button) { button.textContent = button.dataset.l; button.setAttribute('aria-pressed', 'false'); button = null; } };
-function stop() { turn++; held = false; by = ''; quiet(); if (talking) { synth.cancel(); talking('stop'); } reset(); }
+function stop() { turn++; held = false; by = ''; quiet(); if (talking) { const end = talking; synth.cancel(); end('stop'); } reset(); }
 
 export const canSay = true;                                                                                   // there is always a voice: in the worst case the small one
 // false only when nothing can speak this language here
