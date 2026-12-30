@@ -2,7 +2,7 @@
 import { el } from '../kit.js';
 import { lang } from './data.js';
 import { state } from './state.js';
-import { words, bare, plain } from './kana.js';
+import { words } from './kana.js';
 
 const mark = (...kids) => el('mark.lg-key', null, ...kids);
 const spaced = nodes => nodes.flatMap((n, i) => i ? [' ', n] : [n]);
@@ -18,9 +18,14 @@ export function japanese(text, romaji, view = state.view) {
 export const sentence = row => lang === 'en' ? english(row[0]) : japanese(row[0], row[1]);
 export const hindi = (deva, roman) => el('span', { lang: state.view === 'roman' ? 'hi-Latn' : 'hi' }, state.view === 'roman' ? roman : deva);
 export const meaning = row => lang === 'en' ? hindi(row[1], row[2]) : el('span', { lang: 'en' }, row[3]);
-export const voice = row => lang === 'en' ? bare(row[0]) : row[4] ?? plain(row[0]);
-export const meaningVoice = row => lang === 'en' ? row[1] : row[3];
 export const secondTitle = t => lang === 'en' ? hindi(t[1], t[2]) : japanese(t[1], t[2]);
+
+// The sentence with a hole where its marked part was
+export function gapped(row, hole) {
+  const [a, , c] = row[0].split('*'); if (lang === 'en') return el('span', { lang: 'en' }, a, hole, c);
+  const latin = row[1].split(' '); let x = 0; const side = t => { const size = t.split(' ').filter(Boolean).length, l = latin.slice(x, x + size).join(' '); x += size; return t.trim() ? japanese(t.trim(), l) : null; };
+  const before = side(a); x = latin.length - c.split(' ').filter(w => /[^。、？！]/.test(w)).length; return el('span', null, before, ' ', hole, ' ', /[^。、？！ ]/.test(c) ? side(c) : c);
+}
 
 export function note(n) {
   if (lang === 'en') return el('p', { lang: state.view === 'roman' ? 'hi-Latn' : 'hi' }, ...n[state.view === 'roman' ? 1 : 0].split(/(\{[^}]*\})/).map(p => p[0] === '{' ? el('b.lg-en', { lang: 'en' }, p.slice(1, -1)) : p));

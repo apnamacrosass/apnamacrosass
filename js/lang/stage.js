@@ -5,9 +5,10 @@ import { state, set, changed } from './state.js';
 import { englishCells, japaneseCells, machine } from './typing.js';
 import { words, bare } from './kana.js';
 import { fingerOf, NAMES, cap } from './fingers.js';
-import { sentence, meaning, voice } from './text.js';
+import { sentence, meaning } from './text.js';
 import { makeBoard } from './board.js';
-import { listen, listenButton, quiet, can, LEARN } from './voice.js';
+import { listen, listenButton, quiet } from './voice.js';
+import { rowPiece, wordPiece } from '../film/data.js';
 import { viewSwitch } from './switch.js';
 
 const EN = lang === 'en', HARD = EN ? 'Hide the sentence' : 'Hide the romaji', clock = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
@@ -19,7 +20,7 @@ export function makeStage() {
   const say = el('p.lg-say'), means = el('p.lg-means'), line = el(EN ? 'div.lg-strip' : 'div.lg-sheet', { 'aria-hidden': 'true' }), hint = el('p.lg-hint', { 'aria-hidden': 'true' }), cards = el('div.lg-cards', { hidden: true });
   const board = makeBoard(EN ? "'" : '-', k => { press(k); focus(); });
   const switchFor = (key, text) => { const b = el('button.lg-toggle', { type: 'button', onclick: () => { set({ [key]: !state[key] }); focus(); } }, text); const sync = () => b.setAttribute('aria-pressed', state[key]); changed(sync); sync(); return b; };
-  const ear = listenButton(() => voice(rows[i]), LEARN, 'Listen'); ear.addEventListener('click', () => focus());
+  const ear = listenButton(() => rowPiece(n, i), 'Listen'); ear.addEventListener('click', () => focus());
   const node = el('div.lg-stage', { tabindex: 0, role: 'group', 'aria-label': 'Typing practice. Type the sentence on your keyboard.' },
     el('div.lg-top', null, name, steps, stats), el('div.lg-text', null, EN ? [say, means] : means, line), hint, el('div.lg-floor', null, board.node, cards),
     el('div.lg-tools', null, ear, switchFor('hide', HARD), switchFor('read', 'Read aloud'), switchFor('hands', 'Hands'), viewSwitch(focus)));
@@ -70,8 +71,9 @@ export function makeStage() {
     if (!EN) { const r = nodes[m.at].at(-1), rest = (m.cells[m.at].ways.find(w => w.startsWith(m.part)) ?? '').slice(m.part.length); r.replaceChildren(...(m.part ? [el('b', null, m.part)] : []), rest); }
   }
 
+  const hush = () => { if (node.querySelector('.lg-hear.on, .lg-card.on')) quiet(); };          // only its own voice: the lesson above may be speaking
   function begin() {
-    const row = rows[i]; clearTimeout(cue); quiet(); last = 0; from = run.ms; node.classList.remove('over'); cards.hidden = true; board.node.inert = false;
+    const row = rows[i]; clearTimeout(cue); hush(); last = 0; from = run.ms; node.classList.remove('over'); cards.hidden = true; board.node.inert = false;
     m = machine(EN ? englishCells(row[0]) : japaneseCells(row[0], row[2]));
     if (EN) say.replaceChildren(sentence(row)); means.replaceChildren(meaning(row)); EN ? drawEnglish() : drawJapanese(); fit();
     m.cells.forEach((c, k) => c.full && fill(k)); mark(); point(!state.hide); numbers(); tick();
@@ -98,12 +100,12 @@ export function makeStage() {
   const keyBars = text => el('span.lg-bars', null, ...[...text].map(ch => el('i', { style: `--f:var(--f${fingerOf(ch)})` })));
   function finish(now) {
     ended = now; clearInterval(live); board.show(''); node.classList.add('over'); board.node.inert = true; hint.replaceChildren(matchMedia('(pointer: coarse)').matches ? 'Tap a word to hear it.' : 'Space bar or Enter: next sentence. Click a word to hear it.');
-    const row = rows[i]; if (state.read && can(LEARN)) listen(voice(row), LEARN, ear);
+    const row = rows[i]; if (state.read) listen(rowPiece(n, i), ear);
     const list = EN ? bare(row[0]).split(' ') : words(row[0]).filter(w => w.kana), latin = EN ? null : row[1].split(' ').filter(x => /[\p{L}\d]/u.test(x)); let before = from;
     const items = list.map((w, k) => {
       const mine = m.cells.filter(c => c.word === k), end = Math.max(before, ...mine.map(c => c.ms ?? 0)), ms = end - before; before = end;
       const plain = EN ? w.replace(/^[^\w]+|[^\w]+$/g, '') : w.kana, keys = mine.map(c => c.typed ?? '').join('').trim();
-      return el('button.lg-card', { type: 'button', 'aria-label': `${plain}: listen`, onclick: e => { listen(plain, LEARN, e.currentTarget); focus(); } }, el('b', { lang }, EN ? plain : state.view === 'kana' ? w.kana : w.parts.map(p => p[0]).join('')), EN ? null : el('span', { lang: 'ja-Latn' }, latin[k]?.replace(/[.,?!“”]/g, '')), keyBars(keys), el('small', null, keys ? `${(ms / 1000).toFixed(1)} s` : 'fills itself'));
+      return el('button.lg-card', { type: 'button', 'aria-label': `${plain}: listen`, onclick: e => { listen(wordPiece(n, plain) ?? rowPiece(n, i, true), e.currentTarget); focus(); } }, el('b', { lang }, EN ? plain : state.view === 'kana' ? w.kana : w.parts.map(p => p[0]).join('')), EN ? null : el('span', { lang: 'ja-Latn' }, latin[k]?.replace(/[.,?!“”]/g, '')), keyBars(keys), el('small', null, keys ? `${(ms / 1000).toFixed(1)} s` : 'fills itself'));
     });
     const go = el('button.pri', { type: 'button', onclick: () => { next(); focus(); } }, i < rows.length - 1 ? 'Next sentence' : 'See your result'), redo = el('button', { type: 'button', onclick: () => { begin(); focus(); } }, 'Type it again');
     const deck = el('div.lg-deck', null, ...items); cards.replaceChildren(deck, el('div.lg-row', null, go, redo)); cards.hidden = false;
@@ -113,7 +115,7 @@ export function makeStage() {
   function next() { if (i < rows.length - 1) { i++; begin(); } else summary(); }
   function summary() {
     m = null; const minutes = run.ms / 60000, speed = minutes ? Math.round(run.right / 5 / minutes) : 0, miss = Object.entries(run.miss).sort((a, b) => b[1] - a[1]).slice(0, 6);
-    set({ typed: { ...state.typed, [n]: { speed, accuracy: accuracy() } } }); quiet(); hint.replaceChildren('All sentences of this lesson are typed.'); steps.replaceChildren(...rows.map(() => el('i.done')));
+    set({ typed: { ...state.typed, [n]: { speed, accuracy: accuracy() } } }); hush(); hint.replaceChildren('All sentences of this lesson are typed.'); steps.replaceChildren(...rows.map(() => el('i.done')));
     const fact = (k, v) => el('div', null, el('dt', null, k), el('dd', null, v));
     cards.replaceChildren(el('dl.lg-result', null, fact('Time', clock(run.ms)), fact('Words per minute', speed), fact('Accuracy', `${accuracy()}%`), fact('Longest streak', run.best)),
       el('p.lg-miss', null, miss.length ? 'Practise these keys: ' : 'No wrong key in the whole lesson.', ...miss.map(([k, c]) => el('span', { style: `--f:var(--f${fingerOf(k)})` }, cap(k), el('small', null, ` ${c}×`)))),
@@ -125,7 +127,7 @@ export function makeStage() {
   // keys belong to the stage only while it can be seen, otherwise the space bar scrolls the page as usual
   const seen = () => { const b = node.offsetParent && node.getBoundingClientRect(); return b && b.bottom > 140 && b.top < innerHeight - 80; };
   document.addEventListener('keydown', e => {
-    if (!m || !seen() || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.repeat) return;
+    if (!m || e.defaultPrevented || e.target.closest?.('.fm-box') || !seen() || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.repeat) return;
     const t = e.target, field = t.closest?.('input, textarea, select'), pushes = t !== node && t.closest?.('button, a, summary, [role=button]');
     if (field || (pushes && (e.key === ' ' || e.key === 'Enter'))) return;
     // a Hindi or Japanese key layout still sends the place of the key
@@ -137,8 +139,8 @@ export function makeStage() {
   looks(); changed(v => { looks(); if (m && 'hide' in v && !m.done) point(!state.hide); if (m && 'view' in v) { const row = rows[i]; if (EN) means.replaceChildren(meaning(row)); else if (!m.done) begin(); } });
 
   return {
-    node, focus,
+    node, focus, get busy() { return !!total() && !m?.done && document.activeElement === node; },
     async open(number, end = () => []) { onEnd = end; const l = await load(number); if (number !== n || !m) { n = number; rows = l.s; restart(); } },
-    rest() { quiet(); clearTimeout(cue); clearInterval(live); },
+    rest() { hush(); clearTimeout(cue); clearInterval(live); },
   };
 }

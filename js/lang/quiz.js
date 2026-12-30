@@ -3,8 +3,9 @@ import { el, tell } from '../kit.js';
 import { lang } from './data.js';
 import { state, set, changed, PASS } from './state.js';
 import { makeQuiz } from './quizmaker.js';
-import { sentence, meaning, voice, japanese } from './text.js';
-import { listen, listenButton, can, LEARN, NAME, quiet } from './voice.js';
+import { sentence, meaning, japanese, gapped } from './text.js';
+import { listen, listenButton, NAME, quiet } from './voice.js';
+import { rowPiece, letterPiece } from '../film/data.js';
 import { icon } from './icons.js';
 
 const TITLE = { mean: 'What does this sentence mean?', say: `How do you say this in ${NAME[lang]}?`, hear: 'Listen. Which sentence do you hear?', gap: 'What belongs in the gap?', order: 'Put the words in the right order.', sound: 'Which sound is this?', char: 'Which character makes this sound?', hearchar: 'Listen. Which character do you hear?', read: 'How do you read this word?' };
@@ -13,21 +14,20 @@ let renew = () => {}; changed(v => 'view' in v && renew());
 export function quizPanel(n, lesson, after) {
   const node = el('div.lg-quiz'); let list, at, score, missed;
   const row = q => lesson.s[q.row], glyph = c => el('span.lg-glyph', { lang: 'ja' }, c[0]);
-  function begin() { list = makeQuiz(lang, lesson, can(LEARN)); at = 0; score = 0; missed = []; show(); }
+  function begin() { list = makeQuiz(lang, lesson, true); at = 0; score = 0; missed = []; show(); }
 
   // what is asked, what the buttons say, and the right answer in words
   function parts(q) {
     const r = row(q), s = i => sentence(lesson.s[i]), m = i => meaning(lesson.s[i]);
-    const hear = (text, name = 'Listen') => listenButton(() => text, LEARN, name);
-    const gapped = () => { const [a, , c] = r[0].split('*'), hole = el('span.lg-gap', { 'aria-label': 'gap' }); if (lang === 'en') return el('span', { lang: 'en' }, a, hole, c); const k = r[1].split(' '); let x = 0; const side = t => { const count = t.split(' ').filter(Boolean).length, l = k.slice(x, x + count).join(' '); x += count; return t.trim() ? japanese(t.trim(), l) : null; }; const first = side(a); x = k.length - c.split(' ').filter(w => /[^。、？！]/.test(w)).length; return el('span', null, first, ' ', hole, ' ', /[^。、？！ ]/.test(c) ? side(c) : c); };
+    const hear = (piece, name = 'Listen') => listenButton(() => piece, name), heard = () => rowPiece(n, q.row);
     return {
-      mean: () => ({ ask: [el('p.lg-big', null, sentence(r)), hear(voice(r))], options: q.options.map(m), answer: meaning(r) }),
+      mean: () => ({ ask: [el('p.lg-big', null, sentence(r)), hear(heard())], options: q.options.map(m), answer: meaning(r) }),
       say: () => ({ ask: [el('p.lg-big', null, meaning(r))], options: q.options.map(s), answer: sentence(r) }),
-      hear: () => ({ ask: [hear(voice(r), 'Play the sentence'), el('button.lg-plain', { type: 'button', onclick: () => { q.kind = 'say'; show(); } }, 'I cannot hear it. Show the meaning.')], options: q.options.map(s), answer: sentence(r) }),
-      gap: () => ({ ask: [el('p.lg-big', null, gapped()), el('p.dim', null, meaning(r))], options: q.options.map(o => lang === 'en' ? el('span', { lang: 'en' }, o) : japanese(...o)), answer: sentence(r) }),
+      hear: () => ({ ask: [hear(heard(), 'Play the sentence'), el('button.lg-plain', { type: 'button', onclick: () => { q.kind = 'say'; show(); } }, 'I cannot hear it. Show the meaning.')], options: q.options.map(s), answer: sentence(r) }),
+      gap: () => ({ ask: [el('p.lg-big', null, gapped(r, el('span.lg-gap', { 'aria-label': 'gap' }))), el('p.dim', null, meaning(r))], options: q.options.map(o => lang === 'en' ? el('span', { lang: 'en' }, o) : japanese(...o)), answer: sentence(r) }),
       sound: () => ({ ask: [glyph(q.char)], options: q.options.map(c => c[1]), answer: el('span', null, glyph(q.char), ` is ${q.char[1]}`) }),
       char: () => ({ ask: [el('p.lg-big', null, q.char[1])], options: q.options.map(glyph), answer: el('span', null, glyph(q.char), ` is ${q.char[1]}`) }),
-      hearchar: () => ({ ask: [hear(q.char[0], 'Play the sound'), el('button.lg-plain', { type: 'button', onclick: () => { q.kind = 'char'; show(); } }, 'I cannot hear it. Show the letters.')], options: q.options.map(glyph), answer: el('span', null, glyph(q.char), ` is ${q.char[1]}`) }),
+      hearchar: () => ({ ask: [hear(letterPiece(n, lesson, q.char[0]), 'Play the sound'), el('button.lg-plain', { type: 'button', onclick: () => { q.kind = 'char'; show(); } }, 'I cannot hear it. Show the letters.')], options: q.options.map(glyph), answer: el('span', null, glyph(q.char), ` is ${q.char[1]}`) }),
       read: () => ({ ask: [el('p.lg-big', null, japanese(r[0], null, 'kana'))], options: q.options.map(i => lesson.s[i][1].toLowerCase()), answer: el('span', null, `${r[1].toLowerCase()}: ${r[3]}`) }),
     }[q.kind]();
   }
@@ -42,7 +42,7 @@ export function quizPanel(n, lesson, after) {
     const body = q.kind === 'order' ? order(q, settle) : options(q, settle);
     node.replaceChildren(el('div.lg-qhead', null, el('p', null, `Question ${at + 1} of ${list.length}`), el('div.lg-steps', { 'aria-hidden': 'true' }, ...list.map((_, k) => el(k < at ? 'i.done' : k === at ? 'i.now' : 'i')))), el('h3', { tabindex: -1 }, TITLE[q.kind]), ...body, say);
     if (at) node.querySelector('h3').focus({ preventScroll: true });
-    if (at && q.kind.startsWith('hear')) listen(q.kind === 'hear' ? voice(row(q)) : q.char[0], LEARN, node.querySelector('.lg-hear'));
+    if (at && q.kind.startsWith('hear')) listen(q.kind === 'hear' ? rowPiece(n, q.row) : letterPiece(n, lesson, q.char[0]), node.querySelector('.lg-hear'));
   }
 
   function options(q, settle) {

@@ -9,7 +9,7 @@ const FIRST = ['offline.html', 'assistant.html', 'safety.html'];
 const LATER = 'js/ai/engineering-index.json'; // the assistant asks it only when the main list has no answer: it comes with the whole website
 // needs the internet anyway, or is too big: AI program (saved with the AI), map, videos, sounds, photos of the lessons
 const NEVER = /^(?:js\/vendor\/(?:ai|maplibre)\/|assets\/(?:hub|people|tunes)\/|videos\/|server\/|db\/|tools\/|node_modules\/|sw\.js)|\.(?:mp4|webm|mp3|m4a|ogg|zip|md|py|sql)$/;
-const EXT = /\.(?:html|js|mjs|css|json|svg|png|jpg|jpeg|webp|webmanifest|ico|wasm|glb|woff2)$/;
+const EXT = /\.(?:html|js|mjs|css|json|svg|png|jpg|jpeg|webp|webmanifest|ico|wasm|dat|glb|woff2)$/;
 const has = f => EXT.test(f) && !NEVER.test(f) && !f.startsWith('..') && fs.existsSync(path.join(ROOT, f)) && fs.statSync(path.join(ROOT, f)).isFile();
 function like(dir, pattern) { // '../data/sos/${l}.js' → every file it can mean
   const p = path.posix.normalize(path.posix.join(dir, pattern.replace(/\$\{[^}]*\}/g, '\u0001'))), d = path.posix.dirname(p); if (d.includes('\u0001') || !fs.existsSync(path.join(ROOT, d))) return [];
@@ -27,7 +27,7 @@ function follow(start, seen) {
   }
   return seen;
 }
-const first = follow([...FIRST, OUT], new Set()); first.delete(OUT); first.delete(LATER);
+const first = follow([...FIRST, OUT], new Set()); first.delete(OUT); first.delete(LATER); for (const f of first) if (f.startsWith('js/voice/')) first.delete(f); // 1.4 MB: only with "Save the website", not on every first visit
 const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), all = follow([...pages, LATER], new Set(first)); all.delete(OUT);
 const files = [...first, ...[...all].filter(f => !first.has(f)).sort()], size = l => l.reduce((a, f) => a + fs.statSync(path.join(ROOT, f)).size, 0);
 // the size that visitors read before they press "Save the website" has to be true

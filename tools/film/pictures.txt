@@ -1,0 +1,375 @@
+# picture : words that call for it. The first line that fits a sentence wins, so clear things stand above general ones.
+Ambulance : ambulance
+Fire engine : fire station
+Fire extinguisher : extinguisher|fire drill
+Derelict house : earthquake|collapse|shake
+Water wave : tsunami|sea|wave
+Collision : accident|crash|hit
+Police officer* : police|theft|stolen
+Birthday cake : birthday|cake
+Ring : marry|married|wedding|wife|husband
+Diya lamp : diwali
+Hindu temple : temple|priest
+Shinto shrine : shrine|kyoto
+Mount fuji : fuji
+Tokyo tower : tokyo|osaka|shinjuku|yokohama
+Bullet train : bullet train|shinkansen
+Metro : metro|underground
+Auto rickshaw : auto rickshaw|by auto|an auto|the auto|auto stand
+Taxi : taxi|cab
+Bus stop : bus stop
+Bus : bus|coach
+Station : station|platform
+High-speed train : train|railway
+Airplane departure : airport|flight|boarding|fly
+Airplane : plane|airplane|abroad
+Luggage : luggage|suitcase|journey|trip|travel|kilo of luggage
+Passport control : passport|visa|immigration|embassy
+Identification card : aadhaar|licence|license|residence card|id card|my number card|identity
+Name badge : name|surname|spell|call me
+Tractor : tractor|farm|field|farmer|wheat|crop
+Cow : cow|milkman
+Delivery truck : truck|delivery|deliver|lorry
+Motorcycle : motorbike|bike|motorcycle|scooter
+Bicycle : bicycle|cycle|bikes
+Fuel pump : petrol|fuel|tank
+Sailboat : boat|ship|ferry
+Automobile : car|drive|driver|driving
+Vertical traffic light : traffic|traffic light|signal
+Bridge at night : bridge
+Motorway : road|street|lane|cross the
+Umbrella with rain drops : umbrella|rain|raining|rained|wet
+Snowman without snow : snow|winter|hokkaido
+Foggy : fog|foggy
+Wind face : wind|windy
+Sun behind rain cloud : weather|forecast|cloud
+Sun : sunny|summer|solar|sun
+Cherry blossom : cherry|bloom|spring
+Bouquet : flower|flowers|garden
+Deciduous tree : tree|park|forest
+Mountain : mountain|climb|hill
+Snow-capped mountain : kashmir|himalaya|shimla
+National park : river|pond|lake|picnic|kilometre|nature
+Hot pepper : spicy|chilli
+Salt : salt
+Candy : sugar|sweet|candy
+Chocolate bar : chocolate
+Ice cream : ice cream
+Mango : mango|mangoes
+Banana : banana|bananas
+Red apple : apple|apples|fruit
+Tomato : tomato|tomatoes
+Kiwi fruit : kiwi
+Cheese wedge : paneer|cheese
+Dumpling : samosa|samosas|snack
+Leafy green : vegetable|vegetables|vegetarian|salad
+Cut of meat : meat|beef|pork|cutlet
+Poultry leg : chicken
+Cooking : egg|eggs|fry|stove|cooker
+Bread : bread|bakery|roti|toast|sandwich
+Sushi : sushi
+Fish : fish
+Steaming bowl : soup|noodles|ramen|udon
+Pot of food : dal|pot|boil
+Curry rice : curry|canteen
+Cooked rice : rice
+Bento box : lunch box|bento
+Chopsticks : chopsticks|chopstick
+Spoon : spoon
+Kitchen knife : knife|cut|kitchen
+Glass of milk : milk
+Hot beverage : coffee|cocoa|hot drink
+Teacup without handle : tea|chai|green tea
+Beer mug : alcohol|beer|drunk
+Sweat droplets : leak|leaking|leaks|pipe|tap
+Droplet : water
+Cup with straw : glass|thirsty|drink|sip
+Cricket game : cricket|kabaddi|batting
+Soccer ball : football|soccer
+Tennis : tennis|badminton
+Person swimming* : swim|swam|swimming|bathe
+Video game : game|games
+Clapper board : film|films|movie|movies|cinema
+Television : tv|television|programme
+Headphone : music|song|songs|headphones|radio
+Camera : camera|photograph|take a photo|take photos|take a picture
+Framed picture : photo|photos|picture|pictures
+Newspaper : newspaper|news
+Low battery : battery|charger|charge
+Electric plug : electrician|plug|socket|electrical|electric
+High voltage : electricity|power|current|voltage
+Light bulb : light|lights|bulb|idea|turn on|turn off|switch
+Snowflake : ac|air conditioner|cooler|fan
+Wireless : wi-fi|wifi|internet|password|network
+Printer : printer|print|copier|copies
+Laptop : laptop|online|website|email id
+Desktop computer : computer|software|desk
+E-mail : email|e-mail|mail|attach|regards|reply
+Robot : robot|robots
+Toothbrush : brush|teeth
+Tooth : tooth|toothache|dentist
+Barber pole : barber|haircut
+Shower : shower
+Bathtub : bath|bathroom
+Restroom : toilet|restroom|washroom
+Soap : soap|wash your|wash my|wash hands|washes|washing
+Basket : laundry|clothes|dirty|market
+Broom : broom|clean|cleans|cleaned|cleaning|sweep|dust|floor
+Sponge : wipe|plate|plates|dishes
+Wastebasket : garbage|rubbish|burnable|trash|waste
+Recycling symbol : plastic|recycle|separate|pet bottles
+Thermometer : temperature|heating
+Face with thermometer : fever|ill|sick|unwell
+Sneezing face : cough|cold and|a cold|sneeze|allergic|allergy
+Face with medical mask : throat|sore|mask
+Face with head-bandage : headache|head|dizzy
+Adhesive bandage : hurt|hurts|injury|injured|bandage|wound|knee|fell
+Drop of blood : blood|bleed|bleeding
+Pill : medicine|medicines|tablet|tablets|pharmacy|chemist|prescription|penicillin
+Stethoscope : clinic|blood pressure|appointment
+Man health worker* : doctor
+Woman health worker* : nurse|patient
+Hospital : hospital
+Manual wheelchair : wheelchair
+Old woman* : grandmother|granny|elderly
+Old man* : grandfather|old man|uncle|aunt
+Cat : cat|cats
+Dog : dog|dogs|bark|barks|barking
+Bear : bear
+Military helmet : army|soldier
+Building construction : site|crane|construction|build|builds|built|building work
+Rescue workers helmet : helmet|helmets
+Safety vest : harness|safety|uniform|safety vest
+Gloves : glove|gloves
+Hammer : hammer|nail
+Screwdriver : screwdriver|screw
+Nut and bolt : bolt|bolts|tighten
+Straight ruler : length|measure|tape|ruler|metre|metres|size|long
+Triangular ruler : drawing|drawings|design
+Toolbox : tool|tools
+Paintbrush : paint|painted|painting|painter
+Ladder : ladder
+Brick : wall|mould|crack
+Mechanic* : plumber|mechanic|welder
+Hammer and wrench : repair|repaired|repairs|fix|fixed|broken|broke|break down|technician|maintain
+Warning : danger|dangerous|careful|slippery|risky|risk|problem|warning|wrong|fault
+Gear : machine|machines|engine|part|parts|equipment
+Factory : factory|shift|production|overtime
+Elevator : lift is|the lift|elevator|stairs|upstairs|stair|floor is
+Package : parcel|package|box|boxes|fragile|stock|warehouse|pack|packed|heavy|carry|load|items
+Backpack : bag|bags|backpack
+Purse : wallet|purse|handkerchief
+Key : key|keys|landlord|deposit
+Locked : lock|locked|pin|secret
+Door : door|gate|entrance|knock|enter|exit|come in
+Window : window|windows
+Bed : bed|blanket|sleep|sleeps|slept|sleepy|wake|overslept|dormitory
+Couch and lamp : room|sofa|relax|relaxed|rest
+Hotel : hotel|reception|booking|check in|check out
+House with garden : house|flat|rent|accommodation|apartment
+Houses : village|neighbour|neighbours|neighbor
+Chair : chair|seat|sit|table
+T-shirt : shirt|shirts|wear|wearing|clothes|size
+Coat : jacket|coat
+Kimono : kimono
+Necktie : tie|suit
+Running shoe : shoe|shoes
+Label : price|prices|cheap|cheaper|cheapest|expensive|sale|discount|cost|costs
+Atm sign : atm|withdraw|cash
+Receipt : bill|receipt|fee|tax|fees
+Money bag : salary|pay|paid|payment|salaries|earn|payday
+Yen banknote : yen
+Bank : bank|account
+Coin : rupee|rupees|money|coin
+Credit card : card|cards|scan|qr
+Post office : post office|stamp|postcard
+Postbox : post a|letter|letters|post it|postage
+Shopping cart : supermarket|groceries|mall
+Convenience store : shop|shops|store|sell|sells|sold
+Shopping bags : buy|bought|shopping|buys
+Wrapped gift : present|gift|souvenir|souvenirs
+Fork and knife with plate : restaurant|eat|eats|ate|eaten|eating|dinner|breakfast|lunch|meal|food|hungry|hotel food|dish|delicious
+Cook* : cook|cooks|cooked|cooking
+Clipboard : form|forms|menu|schedule|list|checklist|fill in|manual|rule|rules
+Fountain pen : sign|contract|signature|agreement
+Scroll : certificate|certificates|qualification|degree|diploma
+Graduation cap : graduate|graduated|college|university|course
+Hundred points : exam|exams|test|tests|n4|jlpt|pass|passed|score
+School : school|class|subject|math|childhood
+Teacher* : teacher|teach|teaches|taught|training|trained|trainer
+Student* : student|students|pupil|homework
+Books : book|books|library|study|studies|studied|studying|learn|learns|learning|learnt|learned|practise|practice|practising
+Open book : read|reads|reading|story|stories|page
+Pencil : pencil|pen|draw
+Memo : write|writes|wrote|written|writing|note|notes|cv|report|reports|document|documents|address|postcode|copy
+Telephone receiver : call|calls|called|calling|phone number|speaking|hold the line|line|hang up
+Mobile phone : phone|phones|mobile|app|message|messages|smartphone|sim|screen|tracking
+Compass : way|map|far|near|left|right|straight|ahead|corner|opposite|behind|turn
+Speaking head : speak|speaks|spoke|spoken|language|hindi|english|japanese|interpreter|pronounce|shout|loudly|loud|noise|noisy|slowly|repeat
+Speech balloon : say|says|said|tell|tells|told|talk|talked|talks|talking|discuss|explain|explained|opinion|answer
+Ear* : listen|listens|listening|hear|heard|quiet
+Red question mark : question|questions|ask|asks|asked|how do
+Magnifying glass tilted left : look for|looking for|find|found|check|checked|lost|lose|search|lost my
+Eyes : look|looks|looked|see|saw|watch|watched
+Handshake : interview|meet|met|agree|deal|welcome|colleague|colleagues|team|together|friend|friends|guest|guests|introduce|join|customer
+Office worker* : manager|boss|supervisor|senior|president|meeting|employee|staff|office|company|leader|department
+Factory worker* : worker|workers
+Briefcase : job|jobs|work|works|worked|working|experience|employer|apply|applied|skill|skills|career|duty
+Baby* : baby
+Woman* : mother|sister
+Man beard* : father|brother
+Older person* : parent|parents
+Child* : child|children|son|daughter|kids
+House with garden : family
+Sunrise : morning|early|dawn
+Crescent moon : night|tonight|midnight|evening|dark|late at
+Alarm clock : late|o'clock|clock|time|minute|minutes|hour|hours|half past|quarter|hurry|wait|waiting|waited|soon
+Tear-off calendar : today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|weeks|weekend|month|months|holiday|holidays|day|days|year|years|july|january|april|march|june|december|leave|date|calendar|appointment
+House : home|live|lives|lived|living|stay|stays|stayed
+Person bowing* : sorry|apologise|excuse|polite|pardon|trouble
+Folded hands* : thank|thanks|please|help|kind|appreciate|favour
+Yawning face : tired|sleepless
+Person running* : run|runs|ran|running|fast|quick|quickly
+Person walking* : walk|walks|walked|walking|go|goes|went|gone
+Smiling face with smiling eyes : happy|glad|nice|fine|well|good|great|like|enjoy|fun
+Thinking face : think|thought|maybe|probably|perhaps|decide|decided|know|understand|understood|remember|forget|forgot|mean|means
+Fearful face : afraid|scared|nervous|worry|worried|shy
+# single sentences: number of the lesson, dot, number of the sentence
+= en1.1 Waving hand*
+= en3.1 Backpack
+= en3.3 Round pushpin
+= en4.7 Camel
+= en6.5 Snow-capped mountain
+= en6.6 Man beard*
+= en7.2 Abacus
+= en8.4 Admission tickets
+= en14.1 Coin
+= en15.1 Briefcase
+= en16.3 Spiral calendar
+= en18.5 Busts in silhouette
+= en23.5 T-shirt
+= en23.7 Shopping bags
+= en24.7 Fork and knife with plate
+= en28.6 Antenna bars
+= en35.4 Red question mark
+= en37.3 Five oclock
+= en40.5 Handshake
+= en41.6 Houses
+= en45.3 Coin
+= en47.3 Baby*
+= en53.3 Airplane arrival
+= en56.5 Ticket
+= en58.1 Thread
+= en61.4 Desert
+= en64.6 Busts in silhouette
+= en64.8 Next track button
+= en67.3 Fire
+= en67.4 Jar
+= en67.5 Green circle
+= en68.8 Cross mark
+= en76.8 Cityscape
+= en77.6 Money bag
+= en83.5 Handshake
+= en83.7 Thought balloon
+= en85.8 Flexed biceps*
+= en87.6 Thinking face
+= en89.2 Dotted line face
+= en93.2 Pill
+= en94.5 Lungs
+= en94.8 Sos button
+= en96.2 World map
+= en96.7 Mobile phone
+= en99.6 Index pointing up*
+= en99.7 Glowing star
+= ja1.1 Blue circle
+= ja1.2 Red circle
+= ja1.5 Up arrow
+= ja1.7 Round pushpin
+= ja2.4 Sun behind small cloud
+= ja3.4 Globe showing asia-australia
+= ja3.6 Downcast face with sweat
+= ja3.7 Backhand index pointing right*
+= ja5.1 Person raising hand*
+= ja5.2 Backhand index pointing down*
+= ja8.3 Elephant
+= ja8.7 Train
+= ja9.7 Statue of liberty
+= ja10.2 Lotus
+= ja10.7 Party popper
+= ja11.2 Waving hand*
+= ja12.2 Folded hands*
+= ja13.4 Busts in silhouette
+= ja13.5 World map
+= ja14.2 Raised hand*
+= ja14.6 Backhand index pointing right*
+= ja16.1 Input numbers
+= ja16.3 Input numbers
+= ja18.6 Abacus
+= ja20.1 Folded hands*
+= ja21.3 Compass
+= ja21.5 Map of japan
+= ja21.7 Airplane departure
+= ja23.3 No smoking
+= ja28.7 Airplane
+= ja29.4 Lotus
+= ja34.5 Elevator
+= ja37.1 Six oclock
+= ja40.6 Crystal ball
+= ja47.1 No smoking
+= ja56.1 Map of japan
+= ja58.3 Person running*
+= ja65.3 Flexed biceps*
+= ja65.8 Glowing star
+= ja70.2 Ice
+= ja74.5 Cigarette
+= ja75.8 Megaphone
+= ja77.7 Red question mark
+= ja80.1 Input latin letters
+= ja81.2 Lotus
+= ja81.6 Twelve oclock
+= ja82.7 Stopwatch
+= ja84.6 Fork and knife
+= ja85.4 Check mark button
+= ja86.3 Bellhop bell
+= ja86.7 Shopping bags
+= ja87.1 Spiral calendar
+= ja88.8 No entry
+= ja91.7 Shield
+= ja92.7 Key
+= ja96.8 Paw prints
+= ja98.3 Round pushpin
+= ja98.8 Flexed biceps*
+= ja100.2 Coconut
+= en35.2 Bed
+= en57.4 Hourglass not done
+= en78.7 Hourglass not done
+= en96.3 Hourglass not done
+= ja74.2 Hourglass not done
+= ja99.8 Hammer and wrench
+= en87.3 Stopwatch
+= ja13.8 Slightly smiling face
+= ja26.7 Briefcase
+= ja52.2 Slightly smiling face
+= ja89.8 Alarm clock
+= ja90.3 Bellhop bell
+= en100.5 Tear-off calendar
+= en64.3 Ear*
+= ja68.8 Graduation cap
+= en62.6 Puzzle piece
+= ja93.7 Train
+= en18.6 Seat
+= en39.2 House
+= en66.8 Tear-off calendar
+= en13.8 Electric plug
+= ja75.7 Fire
+= en91.3 House with garden
+= en92.1 Shower
+= en67.2 Vertical traffic light
+= en98.6 Credit card
+= en25.7 Hotel
+= ja62.4 Soap
+= en8.2 Input numbers
+= en8.3 Telephone
+= ja16.2 Input numbers
+= ja47.3 Non-potable water
+= ja67.6 Potable water

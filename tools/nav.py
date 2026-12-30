@@ -23,7 +23,7 @@ SKILLS = f'Work skills: {len(READY)} with 10 lessons each'
 GROUPS = [
     ('learn', '📚', 'Learn', '#22d3ee', 'learn.html', 'Subjects, quizzes and explainers from beginner to advanced.', [
         ('Study', [('Learning center: 12 subjects', 'learn.html'), ('Daily challenge', 'learn.html#daily'), ('Daily quiz', 'index.html#quiz'), ('Universities and research', 'index.html#orgs'), ('Glossary', 'index.html#glossary')]),
-        ('Languages', [('English: 100 lessons in Hinglish', 'english.html'), ('Japanese: 100 lessons in English', 'japanese.html')]),
+        ('Languages', [('English: 100 videos in Hinglish', 'english.html'), ('Japanese: 100 videos in English', 'japanese.html')]),
         ('Work skills', [(SKILLS, 'skills.html'), ('Cybersecurity course', 'cybersecurity.html')]),
         ('Videos', [('▶ 6,454 videos in 150 topics', 'videos/'), ('Video categories', 'videos/categories/'), ('Search all videos', 'videos/browse/'), ('My video playlists', 'videos/playlists/'), ('Real engineering videos: factories and labs', 'engineering-videos.html')]),
         ('Safety', [('🆘 In danger: what to do first', 'safety.html'), ('Women\'s safety and rights', 'safety.html#women'), ('Self-defence: 13 lessons', 'safety.html#learn'), ('🥋 12 martial arts', 'safety.html#arts'), ('Emergency numbers', 'safety.html#help')]),
@@ -155,8 +155,8 @@ WIDE = '(max-width: 760px) 100vw, (max-width: 1240px) 40vw, 360px'  # tiles that
 LABS = [('lab-live', 'live.html', 'Live market', 'What falls and what rises, every second'),
         ('lab-abroad', 'abroad.html', 'Jobs abroad', 'The skills each country needs, 2027 to 2040'),
         ('lab-skills', 'skills.html', 'Work skills', f'{len(READY)} skills with 10 lessons each, from zero'),
-        ('lab-english', 'english.html', '100 English lessons', 'Explained in Hinglish, typed finger by finger'),
-        ('lab-japanese', 'japanese.html', '100 Japanese lessons', 'In simple English, from the first letter'),
+        ('lab-english', 'english.html', '100 English videos', 'A teacher explains in Hindi, you listen and repeat'),
+        ('lab-japanese', 'japanese.html', '100 Japanese videos', 'In simple English, from the first letter'),
         ('lab-circuit', 'circuit.html', 'Circuit simulator', 'Join parts, write the code, switch it on'),
         ('lab-boards', 'boards.html', 'Electronics lab', '8 boards in 3D to explore, build and wire'),
         ('lab-esp32', 'esp32.html', 'ESP32 projects', '20 projects that run on the screen'),
@@ -176,11 +176,11 @@ def labs():
 
 def playlists():
     """Learn page: every list of lessons that plays one after the other, languages first, then the skills for work."""
-    rows = [('english.html', 'English in Hinglish', 100, 'Hello, how are you?'), ('japanese.html', 'Japanese in simple English', 100, 'Hiragana: the first letters')]
+    rows = [('english.html', 'English in Hindi and Hinglish', 100, 'Hello, how are you?'), ('japanese.html', 'Japanese in simple English', 100, 'Hiragana: the first letters')]
     course = ROOT / 'data/security/index.json'
     if course.exists(): c = json.loads(course.read_text(encoding='utf-8')); rows.append(('cybersecurity.html', 'Cyber security in 3D', sum(len(x['lessons']) for x in c), c[0]['lessons'][0]['title']))
     rows = [r for r in rows if (ROOT / r[0]).exists()] + [(f'skills.html#{x["id"]}', x['short'], len(x['lessons']), x['lessons'][0]) for x in READY]
-    return '  <ul class="lists">' + ''.join(f'<li><a href="{u}"><b>{html.escape(n)}</b><span>{k} lessons</span><small>Starts with: {html.escape(first)}</small></a></li>' for u, n, k, first in rows) + '</ul>'
+    return '  <ul class="lists">' + ''.join(f'<li><a href="{u}"><b>{html.escape(n)}</b><span>{k} {"videos" if u in ("english.html", "japanese.html") else "lessons"}</span><small>Starts with: {html.escape(first)}</small></a></li>' for u, n, k, first in rows) + '</ul>'
 
 
 def hubs():
