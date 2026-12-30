@@ -2,7 +2,9 @@
 import { COUNTRIES, byId, flag } from '../data/countries.js';
 import { stage, tex, glow, ease, el, reduce } from './stage.js';
 import { links } from './links.js';
-import { say, hush, canSay } from '../say.js';
+import { say, hush, canSay, book } from '../say.js';
+import { land } from '../spoken.js';
+book('lands');
 const T = window.THREE, $ = id => document.getElementById(id), num = n => n.toLocaleString('en', { maximumFractionDigits: 0 }), KEY = 'apnama-passport';
 let S, pins, sel = null, fly = null, game = null, earth, night, seen = new Set(), tags = []; try { seen = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter(x => byId[x])); } catch { /* private mode */ }
 const pos = (lat, lng, r = 1) => { const p = (90 - lat) * Math.PI / 180, t = (lng + 180) * Math.PI / 180; return new T.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t)); };
@@ -21,7 +23,7 @@ function labels(d) { const box = $('eLabels'), max = game ? 0 : d > 2.6 ? 9 : d 
 function flyTo(c, d) { d ??= Math.max(1.55, Math.min(2.5, 1.45 + Math.sqrt(c.area) / 3500)) * Math.max(1, 0.9 / S.cam.aspect); const a = S.cam.position.clone(), b = pos(Math.max(-75, Math.min(75, c.lat)), c.lng, d); fly = { a, b, d0: a.length(), d1: d, up: reduce ? 0 : a.angleTo(b) * 0.35, t: reduce ? 1 : 0 }; S.ctl.enabled = false; }
 const left = c => c.left ? 'left' : 'right';
 function open(c, push = true) { sel = c; hush(); flyTo(c); if (!seen.has(c.id)) { seen.add(c.id); try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch { /* ignore */ } passport(); } if (push) history.replaceState(null, '', '#c=' + c.id); const row = (k, v) => v ? [el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))] : [];
-  const v = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); v.onclick = () => say(`${c.n}. ${c.cap ? `Its capital is ${c.cap}. ` : ''}It is in ${c.sub}. ${c.area ? `Its area is about ${num(c.area)} square kilometres. ` : ''}${c.lang ? `Languages: ${c.lang}. ` : ''}People drive on the ${left(c)} side of the road.`, v);
+  const v = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); v.onclick = () => say(land(c, left(c)), v);
   $('eCard').replaceChildren(el('div', { className: 'ehead' }, flag(c, 78), el('div', {}, el('h3', { textContent: c.n }), el('p', { textContent: c.nat })), v), el('dl', { className: 'pfacts' }, ...row('Capital', c.cap), ...row('Region', c.sub), ...row('Area', c.area ? num(c.area) + ' km²' : ''), ...row('Languages', c.lang), ...row('Money', c.cur ? `${c.cur[1]} (${c.cur[2] || c.cur[0]})` : ''), ...row('Drives on the', left(c)), ...row('Sea', c.locked ? 'No coast' : 'Has a coast')), ...(c.nb.length ? [el('p', { className: 'enb' }, el('b', { textContent: 'Neighbours: ' }), ...c.nb.map(n => el('button', { type: 'button', textContent: byId[n].n, onclick: () => open(byId[n]) })))] : []), el('div', { className: 'row' }, el('a', { className: 'btn pri', href: 'drive.html#c=' + c.id, textContent: '🚗 Explore the real streets' }), ...links(c).map(([t, u]) => el('a', { className: 'btn', href: u, target: '_blank', rel: 'noopener noreferrer', textContent: t }))), el('p', { className: 'rbfor', textContent: 'The video and map buttons open YouTube, Google Maps or Radio Garden in a new tab.' })); }
 function passport() { $('ePass').textContent = `🛂 Your passport: ${seen.size} of ${COUNTRIES.length} places visited`; $('ePassBar').style.width = seen.size / COUNTRIES.length * 100 + '%'; }
 // Game: find the country on the globe

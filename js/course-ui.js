@@ -1,6 +1,7 @@
 // A small course screen: lesson list, formula, live calculator, check question, voice and saved progress.
 // Lessons: { t title, x text, fx formula, in: [[key, label, unit, start, min, max, step]], out(values) → [result, tip], q, a, tol, why, pre: [[button, values]] }
 import { say, canSay } from './say.js';
+import { lesson } from './spoken.js';
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) a in e && a !== 'list' ? e[a] = v : e.setAttribute(a, v); e.append(...k); return e; };
 // opts: { lessons, key, foot(lesson, isLast) → extra buttons, plot(values) → points for lessons with pid }
 export function initCourse({ lessons: LESSONS, key: KEY, foot, plot }) {
@@ -14,7 +15,7 @@ export function initCourse({ lessons: LESSONS, key: KEY, foot, plot }) {
     const inp = l.in.map(([k, n, u, s, lo, hi, st]) => { const num = el('input', { type: 'number', value: s, min: lo, max: hi, step: 'any' }), r = el('input', { type: 'range', min: lo, max: hi, step: st, value: s, 'aria-label': n + ' slider' }); const set = (v, from) => { v = Number(v); if (!Number.isFinite(v)) return; v = Math.min(hi, Math.max(lo, v)); vals[k] = v; if (from !== num) num.value = v; if (from !== r) r.value = v; calc(); }; sets[k] = set; num.oninput = () => num.value !== '' && set(num.value, num); r.oninput = () => set(r.value, r); return el('div', { className: 'cin' }, el('label', { className: 'f' }, `${n}${u ? ` (${u})` : ''}`, num), r); });
     const ans = el('input', { type: 'number', step: 'any', 'aria-label': 'Your answer' }), msg = el('p', { className: 'rbans', 'aria-live': 'polite' });
     const chk = e => { e.preventDefault(); if (ans.value === '') { msg.textContent = 'Type a number first.'; return; } const ok = Math.abs(Number(ans.value) - l.a) <= l.tol; if (ok) { done.add(i); try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* ignore */ } bar(); } msg.textContent = ok ? `✅ Correct. ${l.why}` : 'Not yet. Use the formula above, or try the numbers in the calculator.'; };
-    const v = el('button', { type: 'button', textContent: '🔊 Listen', 'aria-pressed': 'false' }); v.onclick = () => say(`${l.t}. ${l.x}`, v); v.hidden = !canSay;
+    const v = el('button', { type: 'button', textContent: '🔊 Listen', 'aria-pressed': 'false' }); v.onclick = () => say(lesson(l), v); v.hidden = !canSay;
     box.append(el('div', { className: 'row', style: 'justify-content:space-between' }, el('h3', { textContent: `${i + 1}. ${l.t}` }), v), el('p', { textContent: l.x }), el('pre', { className: 'cfx', textContent: l.fx }), ...(pre.length ? [el('div', { className: 'row cpre' }, ...pre)] : []), el('div', { className: 'cins' }, ...inp), ...(cv ? [cv] : []), el('div', { className: 'note info' }, res, tip),
       el('form', { className: 'cq', onsubmit: chk }, el('p', {}, el('b', { textContent: 'Check yourself: ' }), l.q), el('div', { className: 'row' }, ans, el('button', { className: 'pri', textContent: 'Check answer' })), msg),
       el('div', { className: 'row' }, ...foot(l), ...(i < LESSONS.length - 1 ? [el('button', { type: 'button', textContent: 'Next lesson →', onclick: () => open(i + 1) })] : [])));

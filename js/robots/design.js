@@ -1,6 +1,7 @@
 // Robot Design Studio: choose a mission, set real engineering values, test, read which law of physics stopped you.
 import { TYPES, MISSIONS } from './design-calc.js';
 import { say, canSay } from '../say.js';
+import { machine } from '../spoken.js';
 const T = window.THREE, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, KEY = 'apnama-robot-design';
 let store = { won: {}, saved: {} }; try { store = { ...store, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* private mode */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* ignore */ } };
@@ -28,7 +29,7 @@ function look(z) { const s = S, k = Math.max(0.6, model.userData.size) * z; s.o.
 const id = x => document.getElementById(x);
 function pickMission(i) { m = MISSIONS.find(x => x.id === i) ?? MISSIONS[0]; p = { ...TYPES[m.type].start, ...store.saved[m.id] }; test = null;
   document.querySelectorAll('#dMis button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m.id)); const q = m.q; id('dBrief').textContent = ''; const needs = { load: ['Load', 'kg'], slope: ['Slope', '°'], speed: ['Speed', m.type === 'arm' ? '°/s' : 'm/s'], hours: ['Runs for', 'h'], reach: ['Reach', 'm'], sag: ['Sag under', 'mm'], min: ['Flies for', 'min'], span: ['Size under', 'm'], gap: ['Path width', 'm'], maxOwn: ['Own weight under', 'kg'] };
-  const v = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); v.onclick = () => say(`${m.t}. ${m.d} Change the values, then press test. Each check tells you which formula was used.`, v);
+  const v = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); v.onclick = () => say(machine(m), v);
   id('dBrief').append(el('div', { className: 'row', style: 'justify-content:space-between' }, el('h3', { textContent: `${TYPES[m.type].i} ${m.t} (${m.lv})` }), v), el('p', { textContent: m.d }), el('ul', { className: 'dneeds' }, ...Object.entries(needs).filter(([k]) => k in q).map(([k, [n, u]]) => el('li', {}, n + ' ', el('b', { textContent: `${q[k]} ${u}` })))));
   form(); rebuild(true); id('dOut').textContent = ''; id('dOut').append(el('p', { className: 'note info', textContent: 'Set your values, then press “Test my design”. The first design will fail. That is normal: engineers improve a design many times.' })); }
 function form() { const f = id('dForm'); f.textContent = ''; for (const x of TYPES[m.type].fields) { const k = x[0]; if (Array.isArray(x[2])) { const s = el('select', { onchange: e => { p[k] = e.target.value; ch(); } }, ...x[2].map(o => el('option', { value: o.id, textContent: o.n }))); s.value = p[k]; f.append(el('label', { className: 'f' }, x[1], s)); } else { const [, n, u, lo, hi, st] = x, num = el('input', { type: 'number', min: lo, max: hi, step: 'any', value: p[k] }), r = el('input', { type: 'range', min: lo, max: hi, step: st, value: p[k], 'aria-label': n + ' slider' }); const set = (v, from) => { v = Math.min(hi, Math.max(lo, Number(v))); if (!Number.isFinite(v)) return; p[k] = v; if (from === r) num.value = v; else r.value = v; ch(); }; num.onchange = () => { if (num.value === '') num.value = p[k]; set(num.value, num); num.value = p[k]; }; r.oninput = () => set(r.value, r); f.append(el('div', { className: 'cin' }, el('label', { className: 'f' }, `${n}${u ? ` (${u})` : ''}`, num), r)); } } }

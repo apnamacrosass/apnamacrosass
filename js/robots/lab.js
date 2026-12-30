@@ -1,12 +1,14 @@
 // Robotics Lab page: robot list, 3D stage and the Explore / Wiring / Build / Program / Deploy tabs.
 import { ROBOTS, CATS, PARTS, STAGES, DEPLOY, PROGRAMS, ROS, group } from './data.js';
 import { WHY } from './why.js';
-import { say, hush, canSay } from '../say.js';
+import { say, hush, canSay, book } from '../say.js';
+import * as S from '../spoken.js';
 import { LESSONS, pidSim } from './course.js';
 import { initCourse } from '../course-ui.js';
 import { initDesign } from './design.js';
 import { JOBS, startWork } from './work.js';
 import { buildRobot, buildWires, disposeAll, WIRE } from './build3d.js';
+book('robots');
 
 const T = window.THREE, $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +55,7 @@ function load(id, scroll) {
   s.r.domElement.setAttribute('aria-label', `3D model of ${r.n}. Drag to turn it.`);
   heading = 0; phase = 0; amount = 0; selected = null; checks = new Set(); challenge = null; buildStep = 0; order = [...new Set(K.net.map((_, i) => i))];
   $('rbName').textContent = r.n; $('rbMeta').textContent = `${r.maker} · ${r.country}`; $('rbUse').textContent = r.use; $('rbFact').textContent = r.fact; const w = WHY[r.id]; $('rbWhy').textContent = w[0]; $('rbInstead').textContent = w[1]; $('rbLimit').textContent = w[2]; hush();
-  const a = $('rbSite'), v = $('rbSay'); v.hidden = !canSay; v.onclick = () => say(`${r.n}, made by ${r.maker}. It is used for this: ${r.use}. ${r.fact} Why was it built? ${w[0]} Why a robot? ${w[1]} What it cannot do well: ${w[2]}`, v); a.hidden = !r.url; if (r.url) Object.assign(a, { href: r.url, target: '_blank', rel: 'noopener noreferrer' }); $('rbNum').textContent = `Robot ${r.num} of ${ROBOTS.length}`;
+  const a = $('rbSite'), v = $('rbSay'); v.hidden = !canSay; v.onclick = () => say(S.robot(r, w), v); a.hidden = !r.url; if (r.url) Object.assign(a, { href: r.url, target: '_blank', rel: 'noopener noreferrer' }); $('rbNum').textContent = `Robot ${r.num} of ${ROBOTS.length}`;
   document.querySelectorAll('#rbList .open').forEach(b => b.setAttribute('aria-current', b.dataset.id === r.id)); setTab(tab);
   if (booted) history.replaceState(null, '', '#r=' + r.id); booted = true; if (scroll) $('studio').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
@@ -114,7 +116,7 @@ function work() {
   const p = $('rbPanel'), J = JOBS[cur.id], li = J.steps.map(t => el('li', { textContent: t })), num = el('b', { textContent: '0' }), play = el('button', { type: 'button', className: 'pri' }), slow = el('button', { type: 'button' }), read = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }), pick = el('select', { id: 'rbJob' }, ...ROBOTS.map(r => el('option', { value: r.id, textContent: `${JOBS[r.id].title} · ${r.n}`, selected: r === cur })));
   const show = () => { play.textContent = paused ? '▶ Start work' : '⏸ Pause'; slow.textContent = `Speed ${rate}×`; }; paused = reduce;
   const begin = () => { if (job) model(cur); ghost(false); wires.visible = false; if (K.env) K.env.visible = true; stage3.grid.visible = false; num.textContent = '0'; job = startWork(cur.id, K, pos, stage3.world, { step: (i, extra) => { li.forEach((x, j) => x.classList.toggle('on', j === i)); const t = extra ?? J.steps[i]; if ($('rbMsg').textContent !== t) $('rbMsg').textContent = t; }, count: n => { num.textContent = n; } }); };
-  play.onclick = () => { paused = !paused; show(); }; slow.onclick = () => { rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1; show(); }; read.onclick = () => say(`${cur.n}. ${J.title}. ${J.steps.join('. ')}.`, read); pick.onchange = () => load(pick.value);
+  play.onclick = () => { paused = !paused; show(); }; slow.onclick = () => { rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1; show(); }; read.onclick = () => say(S.job(cur, J), read); pick.onchange = () => load(pick.value);
   p.append(el('h3', { textContent: J.title }), el('p', { className: 'rbcount' }, num, ' ' + J.unit), el('ol', { className: 'rbdo' }, ...li), el('div', { className: 'row' }, play, slow, el('button', { type: 'button', textContent: '↻ Start again', onclick: () => { begin(); paused = false; show(); } }), read), el('p', {}, el('b', { textContent: 'Why a robot does this: ' }), WHY[cur.id][1]), el('label', { className: 'f' }, 'Choose another job', pick), el('div', { className: 'row' }, el('button', { type: 'button', textContent: '🛠️ Build this robot', onclick: () => { buildStep = 0; setTab('build'); } })), el('p', { className: 'rbhelp', textContent: 'This is a teaching animation. It shows the order of the work, not the exact speed or control of the real robot.' }));
   show(); begin(); frame();
 }
@@ -123,7 +125,7 @@ function explore() {
   const p = $('rbPanel'); const sw = el('label', { className: 'rbsw' }, el('input', { type: 'checkbox', checked: true, onchange: e => ghost(e.target.checked, 0.2) }), ' See through the covers');
   p.append(el('p', { className: 'rblead', textContent: 'Tap a part here, or tap it on the robot, to see what it does and how it is connected.' }), sw, el('div', { className: 'rbchips', id: 'rbChips' }, ...partIds().map(id => el('button', { type: 'button', textContent: pname(id), 'data-p': id, 'aria-pressed': 'false', onclick: () => { highlight(id); showPart(id); } }))), el('div', { className: 'rbinfo', id: 'rbInfo', 'aria-live': 'polite' })); showPart(partIds().includes('computer') ? 'computer' : partIds()[0]); highlight(selected);
 }
-function showPart(id) { selected = id; const box = $('rbInfo'); if (!box) return; box.textContent = ''; const [n, d, c] = PARTS[id], cnt = K.inst[id].length; const sv = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); sv.onclick = () => say(`${n}. ${d} ${c}`, sv); box.append(sv, el('h3', { textContent: cnt > 1 && id !== 'cover' && id !== 'frame' ? `${n} × ${cnt}` : n }), el('p', { textContent: d }), el('p', {}, el('b', { textContent: 'Connection: ' }), c)); const rel = K.net.filter(([a, b]) => a === id || b === id); if (rel.length) box.append(el('ul', { className: 'rbrel' }, ...rel.map(([a, b, t]) => el('li', {}, dotOf(t), `${pname(a)} → ${pname(b)} (${WIRE[t].n.toLowerCase()})`)))); document.querySelectorAll('#rbChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === id)); if (selected && tab === 'explore') highlight(id); }
+function showPart(id) { selected = id; const box = $('rbInfo'); if (!box) return; box.textContent = ''; const [n, d, c] = PARTS[id], cnt = K.inst[id].length; const sv = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); sv.onclick = () => say(S.part([n, d, c]), sv); box.append(sv, el('h3', { textContent: cnt > 1 && id !== 'cover' && id !== 'frame' ? `${n} × ${cnt}` : n }), el('p', { textContent: d }), el('p', {}, el('b', { textContent: 'Connection: ' }), c)); const rel = K.net.filter(([a, b]) => a === id || b === id); if (rel.length) box.append(el('ul', { className: 'rbrel' }, ...rel.map(([a, b, t]) => el('li', {}, dotOf(t), `${pname(a)} → ${pname(b)} (${WIRE[t].n.toLowerCase()})`)))); document.querySelectorAll('#rbChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === id)); if (selected && tab === 'explore') highlight(id); }
 const dotOf = t => el('span', { className: 'wdot', style: `--w:${WIRE[t].css}`, 'aria-hidden': 'true' });
 function wiring() {
   const p = $('rbPanel'), kinds = [...new Set(K.net.map(n => n[2]))]; const old = cur.kind === 'unimate';
@@ -148,7 +150,7 @@ function build() {
   ghost(buildStep === 5, 0.1); eachPart((o, id, s) => { o.visible = s <= buildStep + 1; }); if (buildStep === 6) wires.visible = false;
   p.append(el('div', { className: 'rbsteps', role: 'group', 'aria-label': 'Build steps' }, ...STAGES.map((x, i) => el('button', { type: 'button', textContent: i + 1, 'aria-label': `Step ${i + 1}: ${x.t}`, 'aria-current': i === buildStep ? 'step' : 'false', onclick: () => { buildStep = i; build(); } }))), el('h3', { textContent: `Step ${buildStep + 1}: ${st.t}` }), el('p', { textContent: st.d[g] ?? st.d._ }));
   if (ids.length) p.append(el('p', {}, el('b', { textContent: 'Parts in this step: ' }), ids.map(pname).join(', ') + '.')); p.append(el('p', {}, el('b', { textContent: 'Tools: ' }), st.tool + '.'), el('p', { className: 'note info' }, el('b', { textContent: 'Check before you go on: ' }), st.check));
-  p.append(el('div', { className: 'row' }, ((b) => { b.onclick = () => say(`Step ${buildStep + 1}. ${st.t}. ${st.d[g] ?? st.d._} Check before you go on. ${st.check}`, b); b.hidden = !canSay; return b; })(el('button', { type: 'button', textContent: '🔊 Listen' })), el('button', { type: 'button', textContent: '← Back', disabled: buildStep === 0, onclick: () => { buildStep--; build(); } }), el('button', { type: 'button', className: 'pri', textContent: buildStep === 6 ? '⚡ Switch it on and see it work →' : 'Next step →', onclick: () => { if (buildStep === 6) setTab('work'); else { buildStep++; build(); } } })));
+  p.append(el('div', { className: 'row' }, ((b) => { b.onclick = () => say(S.buildStep(buildStep, st, st.d[g] ?? st.d._), b); b.hidden = !canSay; return b; })(el('button', { type: 'button', textContent: '🔊 Listen' })), el('button', { type: 'button', textContent: '← Back', disabled: buildStep === 0, onclick: () => { buildStep--; build(); } }), el('button', { type: 'button', className: 'pri', textContent: buildStep === 6 ? '⚡ Switch it on and see it work →' : 'Next step →', onclick: () => { if (buildStep === 6) setTab('work'); else { buildStep++; build(); } } })));
   // new parts drop into place
   if (!reduce) K.root.traverse(o => { if (o.userData.part && o.userData.stage === buildStep + 1) { o.userData.y0 ??= o.position.y; const y0 = o.userData.y0, t0 = performance.now(); const go = () => { const k = ease((performance.now() - t0) / 700); o.position.y = y0 + (1 - k) * 0.35; if (k < 1 && tab === 'build') requestAnimationFrame(go); else o.position.y = y0; }; go(); } });
 }

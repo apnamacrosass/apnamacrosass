@@ -1,6 +1,7 @@
 // Practice for one question at a time: hear or read it, think, then compare with what a good answer contains.
 import { el, store, still } from '../kit.js';
-import { canSay, hush, say } from '../say.js';
+import { canSay, hush, say, book } from '../say.js';
+book('abroad');
 const KEY = 'apnama-abroad-answers', WHO = { officer: 'A visa officer asks', employer: 'An employer asks' };
 
 export function practice(c) {

@@ -1,7 +1,8 @@
 // One lesson: walks through the steps, keeps the lamps above the table right, reads aloud if wanted, asks two questions.
 import { $, el, tell, shuffle, still, clamp } from '../kit.js';
-import { speak, hush, canSay } from '../say.js';
+import { speak, hush, book } from '../say.js';
 import { board } from './board.js';
+book('security');
 
 export function player(root, { onStep, onDone }) {
   const by = id => root.querySelector(`#${id}`), table = board(by('table'), by('tags')), voice = by('voice'); let les = null, at = -1, playing = false, round = 0, loud = false;
@@ -16,7 +17,7 @@ export function player(root, { onStep, onDone }) {
     k = clamp(k, 0, les.steps.length - 1); const mine = ++round, step = les.steps[k], was = truth(k - 1), now = truth(k), first = at !== k; at = k; table.stop(); hush();
     by('say').textContent = step.say; const paper = by('paper'); paper.replaceChildren(...(step.paper ?? []).map((t, i) => el(i ? 'span' : 'b', null, t))); paper.hidden = !step.paper; for (const b of by('dots').children) { const i = +b.dataset.k; b.setAttribute('aria-current', i === k ? 'step' : 'false'); b.classList.toggle('been', i < k); }
     by('back').disabled = k === 0; by('next').firstChild.textContent = k === les.steps.length - 1 ? 'Questions' : 'Next'; if (first) tell(`Step ${k + 1} of ${les.steps.length}. ${step.say}`); onStep?.(k);
-    const talk = loud ? speak(step.say, { lang: 'en-IN', rate: 0.95 }) : null; table.show({ here: now.here, fallen: step.send ? was.fallen : now.fallen, kept: step.send && moving ? was.kept : now.kept, mark: step.mark, bubble: step.send && moving ? {} : step.bubble, danger: step.send && moving ? was.danger : now.danger }); lamps(step.send && moving ? was.lamps : now.lamps);
+    const talk = loud ? speak(step.say) : null; table.show({ here: now.here, fallen: step.send ? was.fallen : now.fallen, kept: step.send && moving ? was.kept : now.kept, mark: step.mark, bubble: step.send && moving ? {} : step.bubble, danger: step.send && moving ? was.danger : now.danger }); lamps(step.send && moving ? was.lamps : now.lamps);
     if (step.send && moving) { let last = Promise.resolve(); for (const m of step.send) { if (m.with) last = Promise.all([last, table.send(m)]); else { await last; if (mine !== round) return false; last = table.send(m); } } await last; if (mine !== round) return false; table.show({ here: now.here, fallen: now.fallen, kept: now.kept, mark: step.mark, bubble: step.bubble, danger: now.danger }); lamps(now.lamps); }
     await talk; return mine === round;
   }
@@ -26,7 +27,7 @@ export function player(root, { onStep, onDone }) {
   }
   const step = d => { if (playing) play(false); if (d > 0 && at >= les.steps.length - 1) { by('ask').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); by('ask').querySelector('button')?.focus({ preventScroll: true }); } else go(at + d); };
   by('next').addEventListener('click', () => step(1)); by('back').addEventListener('click', () => step(-1)); by('play').addEventListener('click', () => play(!playing)); by('dots').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { if (playing) play(false); go(+b.dataset.k); } });
-  voice.hidden = !canSay; voice.addEventListener('click', () => { loud = !loud; voice.setAttribute('aria-pressed', loud); if (loud) speak(les.steps[at].say, { lang: 'en-IN', rate: 0.95 }); else hush(); });
+  voice.hidden = false; voice.addEventListener('click', () => { loud = !loud; voice.setAttribute('aria-pressed', loud); if (loud) speak(les.steps[at].say); else hush(); });
   root.addEventListener('keydown', e => { if (e.target.closest('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (e.target === by('table')) table.turn(e.key === 'ArrowRight' ? -0.12 : 0.12); else step(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); } });
 
   function questions() {

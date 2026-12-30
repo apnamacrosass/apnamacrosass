@@ -1,21 +1,16 @@
 // One lesson on its sheet: text, drawing, steps to tick, safety, trade words, quiz and the task for today.
 // sheet() also returns the lines for the player: every line has its words and the piece of the page that lights up.
 import { el, shuffle, tell } from '../kit.js';
-import { say, canSay } from '../say.js';
+import { say, canSay, book } from '../say.js';
+import { split, isCode, LOOK } from '../spoken.js';
 import { drawing } from './drawing.js';
 import { icon } from './icons.js';
 import * as P from './progress.js';
 
-// A new sentence starts after . ! or ? when a capital letter or a number follows: "0.5 mm" and "e.g. a lamp" stay whole.
-export const sentences = text => text.match(/\S.*?(?:[.!?]["')\]]*(?=\s+["'([]?[A-Z0-9])|$)/gs) ?? [text];
-// a paragraph that is program code, not a sentence
-const CODE = /^(?:const |let |var |function |if \(|for \(|while \(|console\.|document\.|fetch\(|SELECT |INSERT |UPDATE |CREATE |git |npm |sudo |docker |ssh |curl |import |from |def |print\(|<\/?[a-z!])/;
-export const isCode = t => CODE.test(t) && !/[.!?]\s+[A-Z][a-z]+ /.test(t);
-
 export function sheet(skill, n, { open, plan }) {
-  const l = skill.lessons[n - 1], id = skill.id, many = skill.lessons.length, lines = [];
-  const talk = (text, before = '') => sentences(text).map((s, i) => { const node = el('span.sn', null, `${s} `); lines.push({ text: i ? s : before + s, node }); return node; });
-  const para = text => { if (!isCode(text)) return el('p', null, talk(text)); const node = el('pre', null, el('code', null, text)); lines.push({ text: 'Now look at the code on the page.', node }); return node; };
+  const l = skill.lessons[n - 1], id = skill.id, many = skill.lessons.length, lines = []; book(`skill-${id}`);
+  const talk = (text, before = '') => split(text).map((s, i) => { const node = el('span.sn', null, `${s} `); lines.push({ text: i ? s : before + s, node }); return node; });
+  const para = text => { if (!isCode(text)) return el('p', null, talk(text)); const node = el('pre', null, el('code', null, text)); lines.push({ text: LOOK, node }); return node; };
   const tick = (on, change, ...text) => el('label', null, el('input', { type: 'checkbox', checked: on, onchange: e => change(e.target.checked) }), el('span', null, ...text.flat()));
 
   const head = el('header', null, el('p.dim', null, `Lesson ${n} of ${many}, about ${l.minutes} minutes`), el('h3#sklt', { tabindex: '-1' }, talk(l.title, `Lesson ${n}. `)), el('p.sk-goal', null, talk(l.goal)));

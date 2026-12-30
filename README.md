@@ -51,7 +51,7 @@ All pages share one header (Home, Learn, Explore, Create, Projects, Community, E
 | install.html | Installs the site as an app from the browser, steps for Android, iPhone and computer, share link and QR code | js/install.js |
 | live.html | Prices of up to 99 coins, gold tokens and share tokens every second, straight from the public data service of an exchange. A formula says how likely a fall or rise of 1 % within the hour is; the page shows how often it was right on 721,500 moments it had never seen. Alarms, 60-second game, opening hours of 9 places with an exchange, official windows for shares | js/livemarket/ (formula: signal.js, numbers.js; learnt with tools/livemarket/) |
 | market.html | 240 American shares 2013 to 2018 (MIT data): flow of the whole market, order blocks, fair value gaps, VWAP, 26 strategies tested with costs, practice game, own CSV file, position calculator | js/market/ (data: tools/market_data.mjs) |
-| english.html, japanese.html | 100 lessons each with 8 sentences: type them with the coloured finger keyboard, hear them with the voice of the device, trace the kana, quiz made from the lesson, playlist that reads by itself, search | tools/lang/*.txt, then `python3 tools/lang/build.py` (writes data/lang/; code in js/lang/) |
+| english.html, japanese.html | 100 videos each: the teacher explains the rule, then eight sentences to hear, understand and repeat, the usual mistake, two questions, and the next video by itself. Below: the lesson to read, a quiz, tracing the kana, search; typing practice only for English | Text: tools/lang/*.txt, then `python3 tools/lang/build.py` (writes data/lang/). Sound tracks: tools/film/README.md. Code in js/film/ and js/lang/ |
 | suspension.html | One rear suspension as a 3D machine: 16 parts with their job, take apart, measure, cut open, drive over four roads with live curves, five lessons, one worked example | js/suspension/ (link.js holds the geometry, sim.js the physics) |
 | skills.html | Wall with 20 skills for work. A skill has 10 lessons (read or listen), quiz, interview practice, learning record; skills without lessons show what is planned | js/skills/, data/skills/ (one file for each skill; `node tools/skills_index.mjs` makes the index and the wall, the build runs it) |
 | abroad.html | Working in 12 other countries: finder, demand 2027 to 2040 with sources, ways, papers, interview questions, comparison, own plan, how to check an agent | js/abroad/, data/abroad/ (one file for each country, with the date of the check) |
@@ -83,7 +83,7 @@ js/lab/scene.js       Renderer, camera, orbit controls, environment lighting, pi
 js/lab/campus.js      The 3D campus and its animated energy, network and coolant flows
 js/lab/assembly.js    Server assembly bench and the wiring layout
 js/lab/sim.js         Simulation model (runs in the browser)
-js/lab/voice.js       Speech narration with subtitles; dictation hook
+js/lab/voice.js       Speech narration with subtitles (on top of js/say.js); dictation hook
 js/lab/assistant.js   Offline guide search, and Claude answers through the platform or your backend
 js/lab/main.js        Connects the UI to everything above (lazy-loads the 3D modules)
 js/lab/solar.js       Home page 3D solar system
@@ -251,7 +251,7 @@ The purpose form never claims to send anything. It prepares the message and offe
 
 - The 3D models are built from code (boxes, cylinders, tubes), not imported CAD or GLB files. They are accurate in layout and function, not photoreal.
 - All figures are typical teaching values for a generic campus, and all live numbers are simulated.
-- Voices depend on the device. Hindi narration needs a Hindi voice installed; without one, Hindi subtitles show with no sound.
+- Voices: `js/say.js` speaks with the first of three voices that can do it: our own recordings (audio/say), the voice of the device, and for English a small voice that comes with the site (js/voice). After a change of texts that are read aloud, record them again: tools/say/README.md. The recorded and the small voice are made by a computer.
 - Voice input works through the claude.ai dictation capability (Chromium browsers and the desktop app). The site does not open the microphone directly.
 - Progress (assembly, connections, quiz) is stored in this browser's localStorage only.
 - Token prices and hardware rates are examples until you set your own. Payments run only on your own server with your Razorpay account; the claude.ai copy cannot take payments.

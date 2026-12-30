@@ -6,7 +6,7 @@ import { HOME, MAIN, OWNER, SITE, URL_HERE } from '@/lib/site';
 import './globals.css';
 
 // GitHub Pages cannot send headers, so the content policy travels with the page.
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.youtube.com https://s.ytimg.com; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 
 const PICTURE = { url: `${HOME}assets/share/videos.jpg`, width: 1200, height: 630, type: 'image/jpeg', alt: 'A yellow video player with a black play button in front of other video windows' };
 export const metadata: Metadata = {

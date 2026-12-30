@@ -5,6 +5,7 @@ import { find, where, weather, sunUp, places, photos } from './live.js';
 import { CITIES, VIDEOS } from './cities.js';
 import { COUNTRIES } from '../data/countries.js';
 import { say, canSay } from '../say.js';
+import { place } from '../spoken.js';
 import { People } from './people.js';
 
 const $ = id => document.getElementById(id), el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k.filter(x => x != null)); return n; };
@@ -68,7 +69,7 @@ function shot() { const p = pics[pic], b = $('exShot'); b.hidden = !p; if (!p) r
 function discover(p) { book.found[p.id] = { n: p.n, c: city.n, cc: city.cc, t: Date.now() }; lastFound = p.id; save(); p.pin?.classList.add('got'); if (p.pin) p.pin.textContent = '★'; card(p, true); score(); }
 function card(p, fresh) {
   $('exHelp').hidden = true;
-  const c = $('exCard'), d = away(pos, [p.lng, p.lat]), listen = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); listen.onclick = () => say(`${p.n}. ${p.about}`, listen); if (fresh) go(false);
+  const c = $('exCard'), d = away(pos, [p.lng, p.lat]), listen = el('button', { type: 'button', textContent: '🔊 Listen', hidden: !canSay }); listen.onclick = () => say(place(p), listen); if (fresh) go(false);
   c.replaceChildren(el('button', { type: 'button', className: 'x', textContent: '✕', ariaLabel: 'Close', onclick: () => { c.hidden = true; $('exWrap').focus(); } }), ...(p.img ? [el('img', { src: p.img, alt: p.n, className: 'exbig' })] : []), el('h3', { textContent: (fresh ? '★ You found: ' : '') + p.n }), el('p', { textContent: p.about || p.what || 'No description yet.' }), el('div', { className: 'row' }, fresh ? el('button', { type: 'button', className: 'pri', textContent: 'Keep exploring', onclick: () => { c.hidden = true; go(true); $('exWrap').focus(); } }) : el('button', { type: 'button', className: 'pri', textContent: `Go there (${metres(d)})`, onclick: () => goTo(p) }), listen, el('a', { className: 'btn', href: p.url, target: '_blank', rel: 'noopener', textContent: 'Wikipedia ↗' }))); c.hidden = false;
 }
 function chase(p) { target = p; plan(); if (path?.length > 1) { if (!going) go(true); } else stopTarget(); }

@@ -4,6 +4,9 @@ import { game, RUNS, UP, PRICE } from './sim.js';
 import { street } from '../world/street.js';
 import { traffic } from '../world/traffic.js';
 import { ambulance, beams } from '../world/kit.js';
+import { speak, book as recorded } from '../say.js';
+import { AMBULANCE } from '../spoken.js';
+recorded('small', 'en', 'hi');
 const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }, LIST = CITIES.slice(0, 20), KEY = 'ams_ambulance';
 let book = {}; try { book = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* a private window */ }
 const stars = (c, r) => Math.min(3, Math.max(0, Number(book[c.n]?.[r]) || 0)), open = (c, r) => r === 0 || stars(c, r - 1) > 0, total = () => LIST.reduce((s, c) => s + [0, 1, 2].reduce((a, r) => a + stars(c, r), 0), 0);
@@ -14,7 +17,7 @@ const cv = $('amCanvas'), press = (id, on) => $(id).setAttribute('aria-pressed',
 // ---------- siren, made in the browser ----------
 let ac = null, osc = null, amp = null;
 function siren() { const on = !!g && !g.over && g.siren && sirenOn && !document.hidden; if (on && !ac) { try { ac = new (window.AudioContext ?? window.webkitAudioContext)(); osc = ac.createOscillator(); amp = ac.createGain(); const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; osc.type = 'sawtooth'; amp.gain.value = 0; osc.connect(f).connect(amp).connect(ac.destination); osc.start(); } catch { ac = null; } } if (!ac) return; ac.resume?.(); amp.gain.setTargetAtTime(on ? .045 : 0, ac.currentTime, .05); if (on) osc.frequency.setTargetAtTime(820 + 420 * Math.sin(performance.now() / (g.call > 0 ? 160 : 620)), ac.currentTime, .03); }
-function call() { if (!g?.announce()) return; const s = window.speechSynthesis; if (!s || !sirenOn) return; const hi = city.cc === 'IN', v = s.getVoices().find(v => v.lang.toLowerCase().startsWith(hi ? 'hi' : 'en')), u = new SpeechSynthesisUtterance(hi && v ? 'कृपया एम्बुलेंस को रास्ता दीजिए' : 'Please give way to the ambulance'); if (v) { u.voice = v; u.lang = v.lang; } u.rate = 1.1; s.cancel(); s.speak(u); }
+function call() { if (!g?.announce() || !sirenOn) return; const lang = city.cc === 'IN' ? 'hi' : 'en'; speak(AMBULANCE[lang], { lang, rate: 1.1 }); }
 
 // ---------- screens ----------
 // ---------- the 3D street ----------

@@ -3,6 +3,7 @@
 //    No API key is ever in the page. 3) Self-hosted: set window.APNAMA_CONFIG = { aiEndpoint: '/api/ask' }
 //    to call your own backend (see server/ai-proxy.mjs), which keeps the key in an environment variable.
 import { KB, EQUIP, byId } from './data.js';
+import { equipmentFacts } from '../spoken.js';
 
 const STOP = new Set('a an the is are was how what why does do in of to for and or on with by it its can i my me we you your from into at as be this that which'.split(' '));
 const words = t => t.toLowerCase().replace(/[^a-z0-9\u0900-\u097f ]+/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
@@ -16,7 +17,7 @@ export function localAnswer(q) {
   const top = arts[0], topEq = eqs[0];
   if (topEq.s >= 6 && topEq.s > top.s) {
     const e = topEq.e;
-    return { title: e.n, text: `${e.p} ${e.w} Input: ${e.i}. Output: ${e.o}. Power: ${e.pw}.`, rel: [e.id, ...e.r.slice(0, 3)] };
+    return { title: e.n, text: equipmentFacts(e), rel: [e.id, ...e.r.slice(0, 3)] };
   }
   if (top.s < 2) return null;
   return { title: top.a.t, text: top.a.a, rel: top.a.rel };

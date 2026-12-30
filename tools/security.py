@@ -67,6 +67,11 @@ for _p in ('semiconductors.html', 'humanoids.html', 'engineering-videos.html'):
 # Live market: prices straight from the public data service of Binance, from Coinbase when that is out of reach; shares in the official windows of TradingView.
 PAGES['live.html'] = {'connect-src': ['https://data-api.binance.vision', 'wss://data-stream.binance.vision', 'https://api.exchange.coinbase.com', 'wss://ws-feed.exchange.coinbase.com'], 'frame-src': ['https://www.tradingview-widget.com']}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
+# These pages read texts aloud. Some of them nobody can record before (a place, an alarm, the emergency number of another country), and a
+# text may be changed before it is recorded again. The small voice in js/voice is WebAssembly; this allows only that and no eval of scripts.
+# The first page stays without it, because tokens are bought there: all its texts are recorded.
+for _p in ('drive.html', 'live.html', 'safety.html', 'robots.html', 'space.html', 'abroad.html', 'skills.html', 'cybersecurity.html'):
+    PAGES.setdefault(_p, {}).setdefault('script-src', []).append("'wasm-unsafe-eval'")
 
 # the page's own scripts; blocks of data (application/ld+json) are not scripts and need no permission
 INLINE = re.compile(r'<script(?![^>]*\bsrc=)(?![^>]*\btype="application/)[^>]*>(.*?)</script>', re.S)

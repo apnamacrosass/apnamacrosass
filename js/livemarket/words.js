@@ -23,5 +23,15 @@ export function afterwards(e) {
   const a = AFTER[e.kind]; if (!a || e.kind === 'busy' || e.x?.kind !== 'coin') return ''; const [n, up, down] = a, [, u0] = AFTER.any;
   return `${n.toLocaleString('en-US')} such moments in a year: an hour later the price was higher ${Math.round(up)} times out of 100 and lower ${Math.round(down)}. After any moment: higher ${Math.round(u0)}.`;
 }
-const HI = { dip: (n, v) => `${n} गिर रहा है, पाँच मिनट में ${v} प्रतिशत`, fall: (n, v) => `${n} तेज़ी से गिर रहा है, पाँच मिनट में ${v} प्रतिशत`, bigfall: (n, v) => `${n} बहुत तेज़ गिरा, पाँच मिनट में ${v} प्रतिशत`, hop: (n, v) => `${n} बढ़ रहा है, पाँच मिनट में ${v} प्रतिशत`, jump: (n, v) => `${n} तेज़ी से बढ़ रहा है, पाँच मिनट में ${v} प्रतिशत`, bigjump: (n, v) => `${n} बहुत तेज़ ऊपर गया, पाँच मिनट में ${v} प्रतिशत`, top: n => `${n} चौबीस घंटे के सबसे ऊँचे दाम पर`, bottom: n => `${n} चौबीस घंटे के सबसे निचले दाम पर`, allfall: () => 'लगभग पूरा बाज़ार गिर रहा है', allrise: () => 'लगभग पूरा बाज़ार बढ़ रहा है', risk: n => `${n} में एक घंटे के अंदर गिरने की संभावना पचास प्रतिशत से ऊपर` };
-export const spoken = (e, lang) => lang === 'hi' ? HI[e.kind]?.(e.x ? label(e.x) : '', Math.abs(e.value * 100).toFixed(1)) ?? '' : sentence(e).replace('−', 'minus ').replace('+', '');
+// The voice puts recorded pieces together, like the announcements in a station: the name, what it does, how much.
+// So it works for every name and every number, in both languages, also on a phone that has no voice of its own.
+export const SAY = {
+  en: { dip: 'is falling', fall: 'is falling fast', bigfall: 'has dropped hard', hop: 'is rising', jump: 'is rising fast', bigjump: 'has shot up', top: 'is at its highest price of the last 24 hours', bottom: 'is at its lowest price of the last 24 hours', busy: 'times the usual money in 15 minutes', risk: 'The chance of a fall within the hour is now above 50 percent.', allfall: 'Nearly the whole market is falling.', allrise: 'Nearly the whole market is rising.', in: 'In five minutes', point: 'point', end: 'percent', token: 'token' },
+  hi: { dip: 'गिर रहा है', fall: 'तेज़ी से गिर रहा है', bigfall: 'बहुत तेज़ गिरा है', hop: 'बढ़ रहा है', jump: 'तेज़ी से बढ़ रहा है', bigjump: 'बहुत तेज़ ऊपर गया है', top: 'चौबीस घंटे के सबसे ऊँचे दाम पर है', bottom: 'चौबीस घंटे के सबसे निचले दाम पर है', busy: 'गुना पैसा, पंद्रह मिनट में', risk: 'एक घंटे के अंदर गिरने की संभावना अब पचास प्रतिशत से ऊपर है।', allfall: 'लगभग पूरा बाज़ार गिर रहा है।', allrise: 'लगभग पूरा बाज़ार बढ़ रहा है।', in: 'पाँच मिनट में', point: 'दशमलव', end: 'प्रतिशत', token: 'टोकन' },
+};
+export const aloud = x => x.kind === 'share' ? x.name : label(x);
+export const spoken = (e, lang) => {
+  const w = SAY[lang]; if (e.kind === 'alarm') return e.value.replace(/−/g, 'minus '); if (!e.x) return [w[e.kind]];
+  const n = [aloud(e.x), ...(e.x.kind === 'share' ? [w.token] : [])]; if (e.kind === 'busy') return [...n, String(Math.min(99, Math.round(e.value))), w.busy]; if (e.kind === 'top' || e.kind === 'bottom' || e.kind === 'risk') return [...n, w[e.kind]];
+  const [a, b] = Math.min(99.9, Math.abs(e.value * 100)).toFixed(1).split('.'); return [...n, w[e.kind], w.in, a, ...(b === '0' ? [] : [`${w.point} ${b}`]), w.end];
+};

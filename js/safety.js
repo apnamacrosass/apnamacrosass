@@ -9,7 +9,8 @@ import { LANGS } from './data/sos/list.js';
 import { EMERGENCY } from './data/emergency.js';
 import { country, setCountry } from './data/zones.js';
 import { COUNTRIES } from './data/countries.js';
-import { say, hush, hasVoice } from './say.js';
+import { say, hush, hasVoice, book } from './say.js';
+import { list, ANY } from './spoken.js';
 const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* private window */ } };
 const IDS = ['follow', 'cab', 'lift', 'bus', 'door', 'grab', 'vehicle', 'group', 'weapon', 'drink', 'home', 'online'], ICON = ['👣', '🚕', '🛗', '🚌', '🚪', '✋', '🚐', '👥', '🔪', '🥤', '🏠', '📱'];
@@ -23,6 +24,8 @@ const voiceLang = () => hi() ? 'hi' : 'en';
 /* ---------- numbers of the chosen country ---------- */
 const em = () => EMERGENCY[land] || { any: '', police: '', ambulance: '', fire: '' };
 const main = () => { const e = em(); return e.any || e.police || '112'; };
+// Aloud: only the number of India is recorded. Elsewhere the recorded voice says "the emergency number", and the page shows it.
+const aloud = x => main() !== '112' && ANY[lang] ? x.replace(/(?<!\d)112(?!\d)/g, ANY[lang]) : local(x);
 const local = (t, medical) => t.replace(/(?<!\d)112(?!\d)/g, medical && !em().any && em().ambulance || main());
 
 /* ---------- pictures: from Wikimedia Commons, only when something is opened; a clip only after you press play ---------- */
@@ -49,14 +52,14 @@ function drawNow() {
   $('sfAlarm').textContent = siren ? '■ ' + stop : '🔔 ' + alarmT; $('sfWhere').textContent = '📍 ' + where; $('sfLeave').textContent = '✕ ' + leave; $('sfWhat').textContent = what; $('sfNote').textContent = T.note;
   $('sfAnyH').textContent = T.first[0]; $('sfAny').replaceChildren(...T.first.slice(1).map(s => el('li', { textContent: local(s) })));
   $('sfTiles').replaceChildren(...T.s.map((s, i) => el('a', { href: '#s-' + IDS[i], className: 'sftile' }, el('span', { textContent: ICON[i], ariaHidden: 'true' }), el('b', { textContent: s[0] }))));
-  $('sfWomen').replaceChildren(el('div', { className: 'card' }, el('h2', { textContent: T.kit[0] }), el('ul', { className: 'sfkit' }, ...T.kit.slice(1).map(s => el('li', { textContent: local(s) })))), el('div', { className: 'card' }, el('h2', { textContent: T.law[0] }), el('ul', { className: 'sfkit law' }, ...T.law.slice(1).map(s => el('li', {}, ...s.split(/((?<!\d)(?:15100|7827170170|14490)(?!\d))/).map(x => /^\d{5,}$/.test(x) ? el('a', { href: 'tel:' + x, textContent: x }) : x)))), el('div', { className: 'row' }, readBtn('🔊 ' + T.ui[6], [...T.kit, ...T.law].join('. '), lang))));
+  $('sfWomen').replaceChildren(el('div', { className: 'card' }, el('h2', { textContent: T.kit[0] }), el('ul', { className: 'sfkit' }, ...T.kit.slice(1).map(s => el('li', { textContent: local(s) })))), el('div', { className: 'card' }, el('h2', { textContent: T.law[0] }), el('ul', { className: 'sfkit law' }, ...T.law.slice(1).map(s => el('li', {}, ...s.split(/((?<!\d)(?:15100|7827170170|14490)(?!\d))/).map(x => /^\d{5,}$/.test(x) ? el('a', { href: 'tel:' + x, textContent: x }) : x)))), el('div', { className: 'row' }, readBtn('🔊 ' + T.ui[6], list(...T.kit, ...T.law), lang))));
 }
 function openNow(id) {
   const i = IDS.indexOf(id), s = i < 0 ? null : T.s[i]; $('sfPanel').hidden = !s; $('sfList').hidden = !!s; if (!s) return;
-  const steps = s.slice(1).map((x, k) => local(x, id === 'drink' && k === 2)), coach = el('button', { type: 'button', className: 'pri', textContent: `▶ 1 → 2 → 3 → 4`, ariaLabel: 'One step at a time', onclick: () => openCoach(s[0], steps, lang, T.ui[9]) });
+  const steps = s.slice(1).map((x, k) => local(x, id === 'drink' && k === 2)), coach = el('button', { type: 'button', className: 'pri', textContent: `▶ 1 → 2 → 3 → 4`, ariaLabel: 'One step at a time', onclick: () => openCoach(s[0], steps, lang, T.ui[9], s.slice(1).map(aloud)) });
   $('sfPanel').replaceChildren(el('a', { href: '#now', className: 'btn', textContent: (['ur', 'ar'].includes(lang) ? '→ ' : '← ') + T.ui[7] }), el('h2', { textContent: `${ICON[i]} ${s[0]}` }),
     el('ol', { className: 'sfsteps' }, ...steps.map((x, k) => el('li', { className: k ? '' : 'one' }, el('i', { textContent: k + 1, ariaHidden: 'true' }), el('div', {}, ...(k ? [] : [el('small', { textContent: T.ui[9] })]), el('span', { textContent: x }))))),
-    el('div', { className: 'row' }, el('a', { className: 'btn sfred', href: 'tel:' + main(), textContent: '📞 ' + local(T.ui[2]) }), coach, readBtn('🔊 ' + T.ui[6], [s[0], ...steps].join('. '), lang)));
+    el('div', { className: 'row' }, el('a', { className: 'btn sfred', href: 'tel:' + main(), textContent: '📞 ' + local(T.ui[2]) }), coach, readBtn('🔊 ' + T.ui[6], list(...s.map(aloud)), lang)));
 }
 
 /* ---------- emergency numbers ---------- */
@@ -79,7 +82,7 @@ function drawLessons() {
     const ok = el('button', { type: 'button' }), show = () => { const y = done.includes(id); ok.textContent = y ? u.learned : u.mark; ok.setAttribute('aria-pressed', String(y)); d.classList.toggle('ok', y); };
     ok.onclick = () => { done = done.includes(id) ? done.filter(x => x !== id) : [...done, id]; keep('ams-safety', done); show(); bar(); };
     const d = el('details', { className: 'card sfles', id: 'l-' + id, open: first ? i === 0 : was.has('l-' + id) }, el('summary', {}, el('b', { textContent: t }), el('small', { textContent: when })), el('div', { className: 'sfbody' }, el('div', {}, el('ol', { className: 'sfsteps' }, ...steps.map((s, k) => el('li', {}, el('i', { textContent: k + 1, ariaHidden: 'true' }), el('div', {}, el('span', { textContent: s }))))), el('p', {}, el('b', { textContent: u.bad }), bad), el('p', {}, el('b', { textContent: u.drill }), drill),
-      el('div', { className: 'row' }, el('button', { type: 'button', className: 'pri', textContent: u.coach, onclick: () => openCoach(t, steps, voiceLang()) }), ok, readBtn(u.read, [t.replace(/^\d+\. /, ''), ...steps, u.bad + bad, u.drill + drill].join('. '), voiceLang())))));
+      el('div', { className: 'row' }, el('button', { type: 'button', className: 'pri', textContent: u.coach, onclick: () => openCoach(t, steps, voiceLang()) }), ok, readBtn(u.read, list(t.replace(/^\d+\. /, ''), ...steps, u.bad + bad, u.drill + drill), voiceLang())))));
     const pics = () => { if (d.open && !d.dataset.pics) { d.dataset.pics = 1; d.querySelector('.sfbody').prepend(...media(id)); } }; d.addEventListener('toggle', pics); pics(); show(); return d;
   })); bar();
 }
@@ -98,20 +101,20 @@ function openArt(id) {
   const head = el('header', { className: 'sfahead' }, emblem(id), el('div', {}, el('h3', { textContent: a[1] }), el('p', { textContent: `${a[2]} · ${a[3]}` }), el('p', { className: 'sftags' }, el('span', { textContent: CONTACT[m[3]][hi() ? 1 : 0] }), ...m[2].split(' ').map(k => el('span', { textContent: goalName(k) })))));
   const plan = u.w.map((w, k) => el('div', { className: 'sfweek' }, el('b', { textContent: `${u.week} ${k + 1}` }), el('span', { textContent: w }), el('div', {}, ...[0, 1, 2].map(j => { const n = k * 3 + j, b = el('button', { type: 'button', textContent: j + 1, ariaLabel: `${u.week} ${k + 1}, ${u.day} ${j + 1}` }); b.setAttribute('aria-pressed', String(ticks.has(n))); b.onclick = () => { ticks.has(n) ? ticks.delete(n) : ticks.add(n); days[id] = [...ticks]; keep('ams-arts', days); b.setAttribute('aria-pressed', String(ticks.has(n))); show(); }; return b; })))); show();
   $('sfArt').style.setProperty('--ac', m[1]);
-  $('sfArt').replaceChildren(el('a', { href: '#arts', className: 'btn', textContent: u.all }), head, el('div', { className: 'sfbody' }, ...media('a-' + id), el('div', {}, el('h4', { textContent: u.five }), el('ol', { className: 'sfsteps' }, ...a[4].map(stepCard)), el('div', { className: 'row' }, el('button', { type: 'button', className: 'pri', textContent: u.coach, onclick: () => openCoach(a[1], a[4], voiceLang()) }), readBtn(u.read, [a[1], ...a[4]].join('. '), voiceLang())))),
+  $('sfArt').replaceChildren(el('a', { href: '#arts', className: 'btn', textContent: u.all }), head, el('div', { className: 'sfbody' }, ...media('a-' + id), el('div', {}, el('h4', { textContent: u.five }), el('ol', { className: 'sfsteps' }, ...a[4].map(stepCard)), el('div', { className: 'row' }, el('button', { type: 'button', className: 'pri', textContent: u.coach, onclick: () => openCoach(a[1], a[4], voiceLang()) }), readBtn(u.read, list(a[1], ...a[4]), voiceLang())))),
     el('h4', {}, u.plan + ' · ', count), el('p', { className: 'wktag', textContent: u.planp }), el('div', { className: 'sfplan' }, ...plan),
     el('p', {}, el('b', { textContent: u.need }), m[hi() ? 5 : 4]), el('p', {}, el('b', { textContent: u.good }), a[5]), el('div', { className: 'row' }, el('a', { className: 'btn pri', target: '_blank', rel: 'noopener noreferrer', href: 'https://www.google.com/maps/search/' + encodeURIComponent(raw[1] + ' classes near me'), textContent: u.find })));
 }
 
 /* ---------- coach: one big step at a time ---------- */
 let co = null, coT = 0; const D = $('sfCoach');
-function openCoach(title, steps, l, one) { co = { title, steps, l, one, i: 0 }; const u = U(); D.lang = l; D.dir = ['ur', 'ar'].includes(l) ? 'rtl' : 'ltr'; $('coT').textContent = title; $('coAt').textContent = u.auto; $('coB').textContent = u.back; $('coX').textContent = u.close; $('coV').textContent = u.read; $('coV').hidden = !hasVoice(l); delete $('coV').dataset.l; $('coA').checked = false; D.showModal(); coStep(0); }
+function openCoach(title, steps, l, one, heard = steps) { co = { title, steps, l, one, heard, i: 0 }; const u = U(); D.lang = l; D.dir = ['ur', 'ar'].includes(l) ? 'rtl' : 'ltr'; $('coT').textContent = title; $('coAt').textContent = u.auto; $('coB').textContent = u.back; $('coX').textContent = u.close; $('coV').textContent = u.read; $('coV').hidden = !hasVoice(l); delete $('coV').dataset.l; $('coA').checked = false; D.showModal(); coStep(0); }
 function coStep(i) {
   const u = U(); clearInterval(coT); $('coC').textContent = ''; if (i >= co.steps.length) { $('coN').textContent = '✓'; $('coS').textContent = u.done; $('coF').textContent = u.close; co.i = co.steps.length; return; }
   co.i = Math.max(0, i); $('coN').textContent = co.one && !co.i ? co.one : `${u.step} ${co.i + 1} / ${co.steps.length}`; $('coS').textContent = co.steps[co.i]; $('coF').textContent = u.next; $('coB').disabled = !co.i; D.classList.toggle('one', !!co.one && !co.i);
-  if ($('coA').checked) { if (hasVoice(co.l)) say(co.steps[co.i], null, co.l); const end = Date.now() + 30000, run = () => { const s = Math.ceil((end - Date.now()) / 1000); $('coC').textContent = s; if (s <= 0) { beep(880, .4); coStep(co.i + 1); } }; run(); coT = setInterval(run, 250); }
+  if ($('coA').checked) { if (hasVoice(co.l)) say(co.heard[co.i], null, co.l); const end = Date.now() + 30000, run = () => { const s = Math.ceil((end - Date.now()) / 1000); $('coC').textContent = s; if (s <= 0) { beep(880, .4); coStep(co.i + 1); } }; run(); coT = setInterval(run, 250); }
 }
-$('coF').onclick = () => { hush(); co.i >= co.steps.length ? D.close() : coStep(co.i + 1); }; $('coB').onclick = () => { hush(); coStep(co.i - 1); }; $('coX').onclick = () => D.close(); $('coV').onclick = () => say($('coS').textContent, $('coV'), co.l); $('coA').onchange = () => { audio(); hush(); coStep(co.i); }; D.onclose = () => { clearInterval(coT); hush(); };
+$('coF').onclick = () => { hush(); co.i >= co.steps.length ? D.close() : coStep(co.i + 1); }; $('coB').onclick = () => { hush(); coStep(co.i - 1); }; $('coX').onclick = () => D.close(); $('coV').onclick = () => say(co.heard[co.i] ?? $('coS').textContent, $('coV'), co.l); $('coA').onchange = () => { audio(); hush(); coStep(co.i); }; D.onclose = () => { clearInterval(coT); hush(); };
 
 /* ---------- sound: one audio context, made on the first press ---------- */
 let ac, siren; const audio = () => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
@@ -150,7 +153,7 @@ function route(move) {
   if (to.tagName === 'DETAILS') to.open = true; to.scrollIntoView(); if (s || a) to.focus({ preventScroll: true });
 }
 async function setLang(c) {
-  const m = await import(`./data/sos/${c}.js`); hush(); lang = c; T = m.default; $('sfLang').value = c; document.querySelectorAll('.sfjump [data-t]').forEach(e => { e.dataset.en ||= e.textContent; e.textContent = hi() ? HEADS[e.dataset.t] : e.dataset.en; });
+  if (ANY[c]) book(c === 'en' || c === 'hi' ? 'safety' : `safety-${c}`, c); const m = await import(`./data/sos/${c}.js`); hush(); lang = c; T = m.default; $('sfLang').value = c; document.querySelectorAll('.sfjump [data-t]').forEach(e => { e.dataset.en ||= e.textContent; e.textContent = hi() ? HEADS[e.dataset.t] : e.dataset.en; });
   $('learn-h').textContent = two('13 lessons, in order', '13 पाठ, क्रम से'); $('sfLearnP').textContent = two('Read the steps, try them slowly with a friend, then practise one step at a time.', 'क़दम पढ़ें, दोस्त के साथ धीरे आज़माएँ, फिर एक-एक क़दम का अभ्यास करें।'); document.querySelector('.sfonly').hidden = ['en', 'hi'].includes(c);
   for (const i of ['learn', 'arts']) $(i).lang = voiceLang(); drawNow(); drawNumbers(); drawLessons(); drawArts(); route(false);
 }

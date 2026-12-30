@@ -1,58 +1,25 @@
-// Narration with the Web Speech API, sentence-by-sentence subtitles, and dictation through the page platform.
+// The voice of the 3D lab, sentence by sentence with subtitles, on top of js/say.js; and dictation through the page platform.
+import { speak, hush, hold, book } from '../say.js';
+import { split } from '../spoken.js';
+book('lab', 'en', 'hi');
 export function createVoice({ subEl, statusEl, onEnd }) {
-  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
-  let voices = [], queue = [], idx = 0, lastText = '', lastLang = 'en', rate = 1, state = 'idle', timer = null;
-  const loadVoices = () => { voices = synth ? synth.getVoices() : []; };
-  if (synth) { loadVoices(); synth.addEventListener?.('voiceschanged', loadVoices); }
-  const pick = lang => voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang === 'hi' ? 'hi' : 'en-in'))
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang === 'hi' ? 'hi' : 'en'));
-  const setState = st => { state = st; statusEl && (statusEl.textContent = st === 'speaking' ? 'Speaking' : st === 'paused' ? 'Paused' : ''); };
-  const split = t => (t.match(/[^.!?\u0964]+[.!?\u0964]?/g) || [t]).map(x => x.trim()).filter(Boolean);
-
-  function next() {
-    clearTimeout(timer);
-    if (idx >= queue.length) { setState('idle'); onEnd && onEnd(); return; }
-    const sentence = queue[idx];
-    subEl.textContent = sentence;
-    const voice = pick(lastLang);
-    if (!synth || (lastLang === 'hi' && !voice)) {
-      // No voice for this language on this device: show timed subtitles only.
-      timer = setTimeout(() => { if (state === 'speaking') { idx++; next(); } }, Math.max(1800, sentence.length * 70 / rate));
-      return;
-    }
-    const u = new SpeechSynthesisUtterance(sentence);
-    u.voice = voice || null; u.lang = voice ? voice.lang : (lastLang === 'hi' ? 'hi-IN' : 'en-US'); u.rate = rate;
-    u.onend = () => { if (state === 'speaking') { idx++; next(); } };
-    u.onerror = () => { if (state === 'speaking') { idx++; next(); } };
-    synth.speak(u);
+  let queue = [], at = 0, run = 0, last = '', lang = 'en', rate = 1, state = 'idle';
+  const set = s => { state = s; if (statusEl) statusEl.textContent = { speaking: 'Speaking', paused: 'Paused' }[s] ?? ''; };
+  // When nothing can speak a sentence here, its subtitle stays as long as one needs to read it.
+  const read = async (text, my) => { for (let left = Math.max(1800, text.length * 70 / rate); left > 0 && my === run; left -= 100) { await new Promise(ok => { setTimeout(ok, 100); }); if (state === 'paused') left += 100; } };
+  async function go() {
+    const my = ++run; set('speaking');
+    for (; at < queue.length; at++) { subEl.textContent = queue[at]; if (!await speak(queue[at], { lang, rate }) && my === run) await read(queue[at], my); if (my !== run) return; }
+    set('idle'); onEnd?.();
   }
   return {
     get state() { return state; },
-    get hasHindi() { return !!pick('hi'); },
-    get supported() { return !!synth; },
-    speak(text, lang = 'en') {
-      this.stop(true);
-      lastText = text; lastLang = lang; queue = split(text); idx = 0;
-      setState('speaking'); next();
-    },
-    pause() {
-      if (state !== 'speaking') return;
-      setState('paused'); clearTimeout(timer);
-      synth && synth.pause();
-    },
-    resume() {
-      if (state !== 'paused') return;
-      setState('speaking');
-      if (synth && synth.paused) synth.resume(); else next();
-    },
-    stop(silent) {
-      clearTimeout(timer); setState('idle');
-      if (synth) synth.cancel();
-      if (!silent) subEl.textContent = '';
-    },
-    replay() { if (lastText) this.speak(lastText, lastLang); },
-    setRate(r) { rate = r; },
-    setLang(l) { lastLang = l; }
+    speak(text, l = 'en') { last = text; lang = l; queue = split(text); at = 0; go(); },
+    pause() { if (state === 'speaking') { set('paused'); hold(true); } },
+    resume() { if (state === 'paused') { set('speaking'); hold(false); } },
+    stop(silent) { run++; set('idle'); hush(); if (!silent) subEl.textContent = ''; },
+    replay() { if (last) this.speak(last, lang); },
+    setRate(r) { rate = r; }, setLang(l) { lang = l; },
   };
 }
 

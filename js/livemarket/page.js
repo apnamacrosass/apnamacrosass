@@ -1,6 +1,7 @@
 // Puts the live market page together: one heartbeat a second feeds every list, picture, alarm and game.
 import { $, $$, el, svg, store, tell, tabs, save, colour } from '../kit.js';
-import { speak, hush, canSay } from '../say.js';
+import { speak, hush, book as recorded } from '../say.js';
+import { MARKET } from '../spoken.js';
 import { Feed } from './feed.js';
 import { Book, ALL, ONE } from './book.js';
 import { sea } from './sea.js';
@@ -98,7 +99,7 @@ $('#lvfull').addEventListener('click', () => { const s = $('#sea'); if (document
 $('#lvshare').addEventListener('click', () => { // the sea as it is now, with the time and the address of this page below it
   if (set.view !== 'sea') view('sea'); requestAnimationFrame(() => requestAnimationFrame(() => { const r = canvas.width / canvas.clientWidth, pad = 58 * r, out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height + pad; const c = out.getContext('2d'); c.fillStyle = colour('--sky1'); c.fillRect(0, 0, out.width, out.height); c.drawImage(canvas, 0, 0); c.fillStyle = colour('--ink'); c.textBaseline = 'middle'; c.font = `700 ${15 * r}px Inter, system-ui, sans-serif`; c.fillText(`Live market, ${new Date(book.now()).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })}`, 14 * r, canvas.height + pad * 0.33); c.font = `${13 * r}px Inter, system-ui, sans-serif`; c.fillText(location.host + location.pathname, 14 * r, canvas.height + pad * 0.72);
     out.toBlob(async b => { if (!b) return; const f = new File([b], 'live-market.png', { type: 'image/png' }); if (phone && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: 'Live market', text: location.origin + location.pathname }); return; } catch (e) { if (e.name === 'AbortError') return; } } save('live-market.png', b, 'image/png'); tell('Picture saved'); }, 'image/png'); })); });
-const voice = $('#lvvoice'), lang = $('#lvlang'); voice.checked = false; set.voice = false; lang.value = set.lang; if (!canSay) $('#lvvoicebox').hidden = true; voice.addEventListener('change', () => { set.voice = voice.checked; keep(); if (voice.checked) { wakeSound(); speak(set.lang === 'hi' ? 'ठीक है, बड़ी चाल पर मैं बोलूँगा।' : 'All right. I speak when something big happens.', { lang: set.lang, rate: 1 }); } else { queue.length = 0; hush(); } }); lang.addEventListener('change', () => { set.lang = lang.value; keep(); });
+const voice = $('#lvvoice'), lang = $('#lvlang'); voice.checked = false; set.voice = false; lang.value = set.lang; const words = () => recorded(`market-${set.lang}`, set.lang); $('#lvvoicebox').addEventListener('pointerenter', words, { once: true }); voice.addEventListener('change', () => { set.voice = voice.checked; keep(); if (voice.checked) { wakeSound(); words(); speak([MARKET[set.lang]], { lang: set.lang }); } else { queue.length = 0; hush(); } }); lang.addEventListener('change', () => { set.lang = lang.value; keep(); words(); if (voice.checked) speak([MARKET[set.lang]], { lang: set.lang }); });
 
 /* alarms */
 const pick = $('#lvaname'), kind = $('#lvakind'), value = $('#lvavalue'), wrong = $('#lvawrong'); function options() { pick.replaceChildren(...book.list.map(x => el('option', { value: x.id }, x.kind === 'share' ? `${x.name} (${x.id})` : `${x.name}${x.kind === 'coin' ? ` (${x.id})` : ''}`))); if (chosen) pick.value = chosen.id; } options();

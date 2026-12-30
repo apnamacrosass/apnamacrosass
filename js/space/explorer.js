@@ -2,7 +2,9 @@
 import { BODIES, body, gravity, escape, density, lightMin } from './data.js';
 import { stage, tex, glow, ease, el, reduce } from './stage.js';
 import { playSound, stopSound, pitch } from './sound.js';
-import { say, hush, canSay } from '../say.js';
+import { say, hush, canSay, book } from '../say.js';
+import { planet, planetHindi } from '../spoken.js';
+book('space', 'en', 'hi');
 const T = window.THREE, $ = id => document.getElementById(id), num = (n, d = 1) => n.toLocaleString('en', { maximumFractionDigits: d });
 let S, cur = null, fly = null, inside = false, sounding = null, spin = true; const B = {};
 
@@ -47,7 +49,7 @@ export function initExplorer() {
   build(); $('pList').append(el('button', { type: 'button', textContent: 'All', onclick: () => { overview(); history.replaceState(null, '', '#top'); } }), ...BODIES.map(b => el('button', { type: 'button', 'data-b': b.id, onclick: () => go(b.id) }, el('i', { style: `background:${b.col}` }), b.n)));
   $('pIn').onclick = () => { const on = !inside; setInside(on); if (on) { const o = B[cur], d = o.r * 3.4 * Math.max(1, 1.05 / S.cam.aspect); move(new T.Vector3(o.g.position.x, d * 0.25, d), o.g.position.clone(), o.r * 1.12, o.r * 14, 0.9); } }; $('pSnd').onclick = () => { if (sounding) return quiet(); hush(); if (playSound(body(cur))) { sounding = cur; $('pSnd').textContent = '■ Stop sound'; $('pSnd').setAttribute('aria-pressed', 'true'); } else $('pSnd').textContent = 'No sound on this device'; };
   const zoom = k => { if (fly) return; const v = S.cam.position.clone().sub(S.ctl.target), d = Math.min(S.ctl.maxDistance, Math.max(S.ctl.minDistance, v.length() * k)); move(S.ctl.target.clone().add(v.setLength(d)), S.ctl.target.clone(), S.ctl.minDistance, S.ctl.maxDistance, 0.35); }; $('pPlus').onclick = () => { sharpAll(); zoom(0.7); }; $('pMinus').onclick = () => zoom(1.4);
-  $('pEn').hidden = $('pHin').hidden = !canSay; $('pEn').onclick = () => { quiet(); const b = body(cur); say(`${b.id === 'sun' || b.id === 'moon' ? 'The ' : ''}${b.n}. ${b.x} Its gravity is ${num(gravity(b) / 9.82, 2)} times the gravity of Earth. Temperature: ${b.t.replace('−', 'minus ').replace('−', 'minus ')}.`, $('pEn')); }; $('pHin').onclick = () => { quiet(); const b = body(cur); say(`${b.hi}। ${b.hx}`, $('pHin'), 'hi'); };
+  $('pEn').hidden = $('pHin').hidden = !canSay; $('pEn').onclick = () => { quiet(); const b = body(cur); say(planet(b, gravity(b) / 9.82), $('pEn')); }; $('pHin').onclick = () => { quiet(); const b = body(cur); say(planetHindi(b), $('pHin'), 'hi'); };
   $('sqGo').onclick = sndQuiz; addEventListener('pagehide', stopSound); document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
   overview(); fly.t = 1; const h = /p=(\w+)/.exec(location.hash); booted = true; if (h && body(h[1])) go(h[1]); addEventListener('hashchange', () => { const q = /p=(\w+)/.exec(location.hash); if (q && body(q[1]) && q[1] !== cur) go(q[1]); }); S.resized = () => { if (!cur && !fly) overview(); };
 }

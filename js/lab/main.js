@@ -3,6 +3,7 @@
 import { ZONES, EQUIP, byId, PRESETS, PARTS, LINKS, SCENARIOS, EXAMPLES, WALK, BUILD, VIDEO, GPUS, MODELS } from './data.js';
 import { createSim } from './sim.js';
 import { createVoice, getDictation } from './voice.js';
+import * as S from '../spoken.js';
 import { localAnswer, getClaude, claudeAnswer } from './assistant.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -22,22 +23,15 @@ function say(text, l = lang, onEnd = null) {
   voiceEnd = onEnd;
   nbar.hidden = false;
   voice.speak(text, l);
-  hindiNote();
-}
-function hindiNote() {
-  const n = $('#nNote');
-  if (lang === 'hi' && !voice.hasHindi) { n.textContent = 'No Hindi voice on this device, so Hindi subtitles show without sound.'; n.hidden = false; }
-  else if (!voice.supported) { n.textContent = 'This browser has no speech voices, so subtitles show without sound.'; n.hidden = false; }
-  else n.hidden = true;
 }
 $('#nPlay').addEventListener('click', () => { if (voice.state === 'paused') voice.resume(); else if (voice.state === 'speaking') voice.pause(); else voice.replay(); });
 $('#nStop').addEventListener('click', () => { tour.stop(); voice.stop(); });
 $('#nReplay').addEventListener('click', () => voice.replay());
 $('#nRate').addEventListener('change', e => voice.setRate(+e.target.value));
-$('#nLang').addEventListener('change', e => { lang = e.target.value; voice.setLang(lang); hindiNote(); $('#askLang').value = lang; });
+$('#nLang').addEventListener('change', e => { lang = e.target.value; voice.setLang(lang); $('#askLang').value = lang; });
 $('#nClose').addEventListener('click', () => { tour.stop(); voice.stop(); nbar.hidden = true; });
 setInterval(() => { const b = $('#nPlay'); const t = voice.state === 'speaking' ? 'Pause' : voice.state === 'paused' ? 'Resume' : 'Play'; if (b.textContent !== t) b.textContent = t; }, 300);
-const speakEq = (id, l = lang) => { const e = byId[id]; if (!e) return; say(l === 'hi' ? e.hi : `${e.n}. ${e.p} ${e.w}`, l); };
+const speakEq = (id, l = lang) => { const e = byId[id]; if (!e) return; say(S.equipment(e, l), l); };
 
 /* ================= Equipment info panel ================= */
 const infoEl = $('#info');
@@ -418,7 +412,7 @@ function ask(q) {
   if (a) { $('h3', askOut).textContent = a.title; $('.atext', askOut).textContent = a.text; }
   $('#askDeep').dataset.q = q; refreshDeep();
   if (!claudeOK && !a) askOut.insertAdjacentHTML('beforeend', '<p class="note">Live AI answers are available when this page is opened on claude.ai, or when a site owner connects a backend (see the README).</p>');
-  askOut.dataset.text = a ? a.title + '. ' + a.text : '';
+  askOut.dataset.text = a ? S.answer(a) : '';
   revealPurpose();
 }
 askOut.addEventListener('click', async e => {
@@ -786,7 +780,7 @@ const near = el => new Promise(go => { const o = new IntersectionObserver(es => 
           ${planet ? `<div><dt>From the Sun</dt><dd>${b.au} AU (${fmt(Math.round(b.au * 149.6))} million km)</dd></div><div><dt>One orbit</dt><dd>${orbit}</dd></div><div><dt>Known moons</dt><dd>${b.moons}</dd></div>` : '<div><dt>Surface</dt><dd>about 5,500 °C</dd></div><div><dt>Light to Earth</dt><dd>8 min 20 s</dd></div>'}</dl>
           <p>${esc(b.f)}</p>
           <div class="row"><button type="button" data-ssfocus="${b.id}">Zoom to ${esc(b.n.replace('The ', ''))}</button><button type="button" data-sssay>Listen</button>${b.id === 'sun' || b.id === 'earth' ? '<a class="btn" href="#renewables">How the campus uses sunlight</a>' : ''}</div>`;
-        $('#ssInfo').dataset.say = b.n + '. ' + b.f;
+        $('#ssInfo').dataset.say = S.labPlanet(b);
       }
     });
     load.hidden = true;
@@ -847,7 +841,7 @@ const near = el => new Promise(go => { const o = new IntersectionObserver(es => 
       if (!touring) return;
       if (i >= STOPS.length) { stopTour(); cw.overview(); return; }
       const s = STOPS[i]; cw.select(s.id, true);
-      say((cwLang() === 'hi' ? s.hi + '। ' + s.th : s.n + '. ' + s.t), cwLang(), () => setTimeout(() => tourStep(i + 1), 500));
+      say(S.powerStop(s, cwLang()), cwLang(), () => setTimeout(() => tourStep(i + 1), 500));
     };
     $('#cwTour').addEventListener('click', () => {
       if (touring) { stopTour(); voice.stop(); return; }
@@ -865,7 +859,7 @@ const near = el => new Promise(go => { const o = new IntersectionObserver(es => 
     $('#cwLang').addEventListener('change', () => { if (cur) show(cur); });
     $('#cwInfo').addEventListener('click', e => {
       const g = e.target.closest('[data-cwgo]'); if (g) cw.select(g.dataset.cwgo, true);
-      if (e.target.closest('[data-cwsay]') && cur) say((cwLang() === 'hi' ? cur.hi + '। ' + cur.th : cur.n + '. ' + cur.t), cwLang());
+      if (e.target.closest('[data-cwsay]') && cur) say(S.powerStop(cur, cwLang()), cwLang());
       if (e.target.closest('[data-cwnext]') && cur) cw.select(STOPS[(STOPS.indexOf(cur) + 1) % STOPS.length].id, true);
       if (e.target.closest('[data-cwlad]')) { cur = null; $('#cwInfo').innerHTML = ladder(); }
     });
@@ -1019,22 +1013,7 @@ $('#orgFilt')?.addEventListener('click', e => {
   // Design video for the selected chip.
   const CH = ['Design', 'Silicon wafer', 'Packaging', 'Assembly', 'Testing'];
   let cvNarrate = true;
-  function chapterText(i) {
-    const c = byC[sel], gpu = c.kind === 'gpu';
-    const hbm = gpu && /HBM/.test(c.mem), stacks = c.vram >= 192 ? 8 : 6;
-    const chiplets = c.form === 'cpu' && c.cores >= 64 && /Zen/.test(c.arch);
-    return [
-      `${c.n}. Step 1, design. Engineers draw the chip in software: ${gpu ? 'thousands of small compute cores grouped into blocks' : c.cores + ' CPU cores'}, a large shared cache, and the memory controllers around the edge. Every circuit is checked in simulation for months before anything is made.`,
-      `Step 2, the silicon wafer. The design is printed onto a 300 millimetre silicon wafer with light, layer by layer, in about a thousand steps over roughly three months. Then the wafer is cut and the good chips are picked out.`,
-      gpu ? (hbm ? `Step 3, packaging. The chip is placed beside ${stacks} stacks of ${c.mem} memory on one package, ${c.vram} gigabytes in total, linked at ${c.bw}.` : `Step 3, packaging. The chip is mounted on the circuit board and surrounded by ${c.mem} memory chips, ${c.vram} gigabytes in total.`)
-        : (chiplets ? `Step 3, packaging. Several small compute chiplets and one input-output die are joined on a single package to give ${c.cores} cores.` : `Step 3, packaging. The silicon die is mounted on a package with hundreds of gold contacts underneath.`),
-      c.form === 'cpu' ? `Step 4, assembly. A metal heat spreader is sealed on top of the silicon. In a server the chip sits in a socket under a large cooler.`
-        : c.form === 'fans' ? `Step 4, assembly. A cooler with fans and a metal backplate is fitted over the chip and memory.`
-        : c.form === 'pcie' ? `Step 4, assembly. A metal shroud with cooling fins covers the card; the server's fans blow air through it.`
-        : `Step 4, assembly. A large heatsink or cold plate is fitted. In a server the module plugs into a board with other accelerators.`,
-      `Step 5, testing. Every part is tested at full power${c.tdp ? ', up to ' + c.tdp + ' watts' : ''}, then installed in an ApNamaCroSasS server rack, ready for you to rent.`
-    ][i];
-  }
+  const chapterText = i => S.chip(byC[sel], i);
   const cvCtl = {
     chapter(i) { const t = chapterText(i); $('#cvCap').textContent = t; $$('#cvCh button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'step' : 'false')); if (cvNarrate && viewer.video.playing) voice.speak(t, 'en'); },
     time(t, len) { $('#cvSeek').value = t.toFixed(1); $('#cvTime').textContent = `${mmss(t)} / ${mmss(len)}`; },
