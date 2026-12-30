@@ -38,6 +38,9 @@ for (const c of CATALOG) for (let i = 0; i < 5; i++) add('chips', 'en', S.chip(c
 // the live market: names, moves and numbers, put together by js/livemarket/words.js
 const [{ ALL }, { SAY, aloud }] = await Promise.all(['book', 'words'].map(f => load(`js/livemarket/${f}.js`)));
 for (const lang of ['en', 'hi']) { const p = `market-${lang}`, w = SAY[lang]; piece(p, lang, S.MARKET[lang]); for (const x of ALL) piece(p, lang, aloud(x)); for (const [k, x] of Object.entries(w)) if (k !== 'point') piece(p, lang, x); for (let i = 0; i < 100; i++) piece(p, lang, String(i)); for (let i = 1; i < 10; i++) piece(p, lang, `${w.point} ${i}`); }
+// what every page says about itself (js/hear)
+const { INTRO, TEST } = await load('js/hear/intro.js'); for (const [en, hi] of [TEST, ...Object.values(INTRO)]) { add('intro', 'en', en); add('intro', 'hi', hi); }
+for (const s of Object.values(S.CALLS)) add('games', 'en', s);
 add('small', 'hi', S.AMBULANCE.hi); add('small', 'en', S.AMBULANCE.en);
 
 fs.writeFileSync(process.argv[2], JSON.stringify(out));

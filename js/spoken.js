@@ -27,6 +27,12 @@ export const ANY = { en: 'the emergency number', hi: 'आपातकाली�
 export const list = (...lines) => lines.join('. ');
 export const place = p => `${p.n}. ${p.about}`;
 export const AMBULANCE = { hi: 'कृपया एम्बुलेंस को रास्ता दीजिए', en: 'Please give way to the ambulance' };
+// The calls of the battle game and of the ambulance game (js/live/caller.js)
+export const CALLS = {
+  jump: 'You are in the air. Steer to a house and land near it.', land: 'You landed. Find a gun!', zone: 'The zone is closing. Go into the circle.', air: 'Air drop! Follow the orange light.',
+  out: 'You are outside the zone. Go back!', three: 'Three are left.', one: 'One is left.', won: 'Last one standing. Well done!', lost: 'You are out. Keep moving, use the shield wall, and heal early.',
+  ride: 'A patient is on board. Bring them to the hospital in time.', saved: 'You reached the hospital. Well done!', late: 'Too late this time. Try it once more.',
+};
 export const MARKET = { hi: 'ठीक है, बड़ी चाल पर मैं बोलूँगा।', en: 'All right. I speak when something big happens.' };
 
 // The 3D lab on the first page: a machine of the campus, a stop of the power tour, a planet, and how a chip is made.

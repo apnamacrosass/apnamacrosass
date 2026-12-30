@@ -243,7 +243,15 @@ function card(e, i, sec, films) {
 
 /* ---------- the page of a single project ---------- */
 const MARK = '<!-- Written by engineering/tools/build.mjs. Do not change this file: change engineering/data and run the tool. -->';
-const RULES = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: ${PHOTO_HOSTS.map(x => `https://${x}`).join(' ')} https://i.ytimg.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+// The voice of the page (js/hear) loads its lists and sounds from this site; its small voice is WebAssembly, which is all that 'wasm-unsafe-eval' allows
+const RULES = `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; media-src 'self' data: blob:; style-src 'self'; font-src 'self'; img-src 'self' data: ${PHOTO_HOSTS.map(x => `https://${x}`).join(' ')} https://i.ytimg.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`;
+// The voice of the page: the same button as in tools/nav.py
+const LISTEN = h(
+  'button',
+  { type: 'button', class: 'hearbtn', 'aria-pressed': 'false', 'aria-label': 'Listen to this page', title: 'Listen to this page' },
+  h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M4 9.5v5h4l5 4v-13l-5 4z' }), h('path', { class: 'w', d: 'M16.5 9a4.5 4.5 0 0 1 0 6' }), h('path', { class: 'w', d: 'M19 6.5a8 8 0 0 1 0 11' })),
+  h('b', null, 'Listen'),
+);
 const STYLES = css => ['../../css/fonts.css', '../../css/pages.css', `../css/engineering.css?v=${css}`];
 // What tools/seo.py has written into the head of a page: author, copyright, address, link preview and data for search engines
 const seo = page => /<!-- seo: start[\s\S]*?<!-- seo: end -->\n/.exec(page ?? '')?.[0] ?? '';
@@ -266,6 +274,7 @@ ${html([
   // Chrome does not look ahead in a page with its rules in a <meta> tag, so the styles are named before the first script (see tools/security.py)
   ...STYLES(css).map(href => h('link', { rel: 'preload', as: 'style', href })),
   h('script', { src: '../../js/theme.js' }),
+  h('script', { src: '../../js/hear.js', defer: true }),
   ...STYLES(css).map(href => h('link', { rel: 'stylesheet', href })),
 ])}
 ${ctx.seo}</head>
@@ -284,6 +293,7 @@ ${html([
         h('img', { src: '../../assets/ams-logo.svg', alt: '', width: 38, height: 38 }),
         h('span', { class: 'bname' }, 'ApNamaCroSasS'),
       ),
+      LISTEN,
       h('nav', { class: 'en-back', 'aria-label': 'Main' }, h('a', { href: `../../${p.file}` }, `All ${ctx.total} projects`)),
       h('div', { class: 'pact' }, h('div', { class: 'themesw' })),
     ),

@@ -67,13 +67,14 @@ for _p in ('semiconductors.html', 'humanoids.html', 'engineering-videos.html'):
 # Live market: prices straight from the public data service of Binance, from Coinbase when that is out of reach; shares in the official windows of TradingView.
 PAGES['live.html'] = {'connect-src': ['https://data-api.binance.vision', 'wss://data-stream.binance.vision', 'https://api.exchange.coinbase.com', 'wss://ws-feed.exchange.coinbase.com'], 'frame-src': ['https://www.tradingview-widget.com']}
 PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-src': ['https://cdn.jsdelivr.net']}
-# These pages read texts aloud. Some of them nobody can record before (a place, an alarm, the emergency number of another country), and a
-# text may be changed before it is recorded again. The small voice in js/voice is WebAssembly; this allows only that and no eval of scripts.
-# The first page stays without it, because tokens are bought there: all its texts are recorded.
+# Every page can be read aloud (js/hear). Not every sentence is recorded, and some phones have no voice of their own: the small voice in
+# js/voice is WebAssembly; this allows only that and no eval of scripts. The first page stays without it, because tokens are bought there:
+# its texts are recorded.
 # The life pages ask only for exchange rates
-for _p in ('life.html', 'planner.html', 'budget.html', 'wellness.html', 'grooming.html', 'wardrobe.html', 'nutrition.html'): PAGES.setdefault(_p, {}).setdefault('connect-src', []).append('https://open.er-api.com')
-for _p in ('drive.html', 'live.html', 'safety.html', 'robots.html', 'space.html', 'abroad.html', 'skills.html', 'cybersecurity.html'):
-    PAGES.setdefault(_p, {}).setdefault('script-src', []).append("'wasm-unsafe-eval'")
+for _p in ('life.html', 'planner.html', 'budget.html', 'wellness.html', 'grooming.html', 'wardrobe.html', 'nutrition.html'): PAGES.setdefault(_p, {}).setdefault('connect-src', []).extend(CURRENCY)
+for _p in sorted(f.name for f in ROOT.glob('*.html')):
+    if _p != 'index.html' and "'wasm-unsafe-eval'" not in PAGES.setdefault(_p, {}).setdefault('script-src', []):
+        PAGES[_p]['script-src'] = [*PAGES[_p]['script-src'], "'wasm-unsafe-eval'"]
 
 # the page's own scripts; blocks of data (application/ld+json) are not scripts and need no permission
 INLINE = re.compile(r'<script(?![^>]*\bsrc=)(?![^>]*\btype="application/)[^>]*>(.*?)</script>', re.S)

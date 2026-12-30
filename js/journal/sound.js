@@ -1,5 +1,5 @@
-// All sounds are made here, no recordings: a noise burst for a key, two bells, a ratchet for the return. Silent until somebody switches it on.
-let ctx = null, out = null, noise = null, on = false;
+// All sounds are made here, no recordings: a noise burst for a key, two bells, a ratchet for the return. It begins with the first key, which is a press, so phones allow it. The switch is remembered.
+const KEPT = 'apnama-typewriter-sound'; let ctx = null, out = null, noise = null, on = true; try { on = localStorage.getItem(KEPT) !== 'off'; } catch { /* no storage: with sound */ }
 function ready() {
   if (!on) return false; const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
   if (!ctx) { ctx = new A(); out = ctx.createGain(); out.gain.value = 0.5; const c = ctx.createDynamicsCompressor(); out.connect(c).connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
@@ -10,7 +10,7 @@ function hiss(t, freq, q, top, fall, type = 'bandpass') { const s = ctx.createBu
 function tone(t, freq, top, fall, type = 'sine') { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = freq; env(g, t, top, fall); o.connect(g).connect(out); o.start(t); o.stop(t + fall + 0.05); }
 const soft = () => 0.85 + Math.random() * 0.3;
 export const sound = {
-  get on() { return on; }, set(v) { on = v; if (v) { ready(); this.key(); } },
+  get on() { return on; }, set(v) { on = v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* only until the page closes */ } if (v) { ready(); this.key(); } },
   key() { if (!ready()) return; const t = ctx.currentTime, k = soft(); hiss(t, 2300 * k, 1.1, 0.5, 0.05); hiss(t + 0.004, 5200 * k, 0.8, 0.22, 0.022); tone(t, 150 * k, 0.32, 0.055); hiss(t + 0.052, 1500 * k, 1.4, 0.1, 0.035); },
   space() { if (!ready()) return; const t = ctx.currentTime; hiss(t, 900 * soft(), 1, 0.3, 0.05); tone(t, 105, 0.36, 0.07); },
   line() { if (!ready()) return; const t = ctx.currentTime; for (let i = 0; i < 9; i++) hiss(t + i * 0.024, 3100 + i * 90, 3, 0.13, 0.016); hiss(t, 700, 0.6, 0.12, 0.24); tone(t + 0.235, 92, 0.42, 0.1); hiss(t + 0.235, 1700, 1, 0.3, 0.05); },

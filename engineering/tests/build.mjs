@@ -49,7 +49,7 @@ export default function (test) {
           ...e.learn.map(r => r.title),
         ].filter(x => !has.includes(x.replace(/\s+/g, ' ').trim()));
         t(!gone.length, `${e.id}: missing ${JSON.stringify(gone).slice(0, 200)}`);
-        t(scripts(s) === 1 && s.includes("default-src 'none'"), `${e.id}: strict rules, one script`);
+        t(scripts(s) === 2 && s.includes("default-src 'none'"), `${e.id}: strict rules, two scripts (colours and voice)`);
         const data = [...s.matchAll(DATA)].map(m => JSON.parse(m[1])['@graph'].map(x => x['@type']));
         t(data.length === 1 && ['TechArticle', 'BreadcrumbList'].every(x => data[0].includes(x)), `${e.id}: its data for search engines`);
         t(/<a class="brand"[^>]* aria-label="/.test(s), `${e.id}: the logo has a name on a phone too`);

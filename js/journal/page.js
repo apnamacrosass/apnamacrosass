@@ -11,6 +11,7 @@ import { ask } from './prompts.js';
 const by = id => document.getElementById(id), root = by('desk'), doc = document.documentElement, paper = by('paper'), leaf = by('leaf'), text = by('text');
 const set = { lamp: true, strike: false, bright: false, rest: 10, asked: false, ...store.get('apnama-journal', {}) }, keep = () => store.set('apnama-journal', set);
 let box, safe, sheets = [], now = null, view = 'wait', panel = null, before = null, timer = 0, saving = Promise.resolve(), moved = Date.now(), busy = false, mine = false, seen = '';
+by('btSound').setAttribute('aria-pressed', String(sound.on));
 const time = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), filed = () => sheets.filter(s => s.state === 'filed');
 const d = window.THREE ? desk(by('scene'), { still }) : null; if (!d) root.classList.add('flat'); by('scene').addEventListener('gone', () => root.classList.add('flat'));
 

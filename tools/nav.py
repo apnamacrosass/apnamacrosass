@@ -85,6 +85,18 @@ SOCIAL = (f'<span class="socpair"><a class="pig" href="{IG}" target="_blank" rel
           f'<a class="pli" href="{LI}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>')
 
 
+# The voice of the page (js/hear.js): the same speaker button in the header of every page
+HEAR = ('<button type="button" class="hearbtn" aria-pressed="false" aria-label="Listen to this page" title="Listen to this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.5 9a4.5 4.5 0 0 1 0 6"/><path class="w" d="M19 6.5a8 8 0 0 1 0 11"/></svg><b>Listen</b></button>')
+
+
+def hear(s):
+    s = re.sub(r'\s*<button type="button" class="hearbtn".*?</button>', '', s, flags=re.S)
+    s = re.sub(r'(<header(?: class="ptop")?>.*?<a class="(?:brand|logo)".*?</a>)', lambda m: m[1] + '\n    ' + HEAR, s, count=1, flags=re.S)
+    if 'js/hear.js' not in s:
+        s = re.sub(r'(<script src="js/site\.js[^>]*></script>)', lambda m: m[1] + '\n<script src="js/hear.js" defer></script>', s, count=1)
+    return s
+
+
 def topics(page):
     """The topic menu of a long page as js/views.js shows it at first, so that the page does not jump when the script runs."""
     m = re.search(r'<nav id="vnav"([^>]*)>.*?</nav>', page, re.S)
@@ -258,6 +270,6 @@ for f in sorted(ROOT.glob('*.html')):
         s = re.sub(r'<nav id="pnav".*?</details></nav>|<nav id="pnav".*?</nav>(?=\s*<div class="pact">)', lambda _: topnav(f.name), s, count=1, flags=re.S)
         s = re.sub(r'<div class="pact">\s*(<a class="pig".*?</a>|<span class="socpair">.*?</span>)', lambda _: '<div class="pact">\n    ' + SOCIAL, s, count=1, flags=re.S)
         s = re.sub(r'<footer class="pfoot">.*?</footer>', lambda _: footer(), s, count=1, flags=re.S)
-    s = topics(s)
+    s = hear(topics(s))
     f.write_text(s, encoding='utf-8')
 print('menus written:', ', '.join(g[2] for g in groups()))
