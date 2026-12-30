@@ -70,6 +70,8 @@ PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-
 # These pages read texts aloud. Some of them nobody can record before (a place, an alarm, the emergency number of another country), and a
 # text may be changed before it is recorded again. The small voice in js/voice is WebAssembly; this allows only that and no eval of scripts.
 # The first page stays without it, because tokens are bought there: all its texts are recorded.
+# The life pages ask only for exchange rates
+for _p in ('life.html', 'planner.html', 'budget.html', 'wellness.html', 'grooming.html', 'wardrobe.html', 'nutrition.html'): PAGES.setdefault(_p, {}).setdefault('connect-src', []).append('https://open.er-api.com')
 for _p in ('drive.html', 'live.html', 'safety.html', 'robots.html', 'space.html', 'abroad.html', 'skills.html', 'cybersecurity.html'):
     PAGES.setdefault(_p, {}).setdefault('script-src', []).append("'wasm-unsafe-eval'")
 

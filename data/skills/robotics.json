@@ -1,0 +1,914 @@
+{
+ "id": "robotics",
+ "name": "Automation and robot technician",
+ "group": "Machines and energy",
+ "line": "You keep the machines and robots of a factory running: you check sensors, read the control program, teach positions and find the fault when a line stops.",
+ "why": "More than 5 million robots work in factories around the world, and about 603,000 new ones were installed in 2025 [1]. The USA expects 18 % more jobs for industrial machinery mechanics from 2025 to 2035 [2]. The Japanese ministry of economy expects that Japan could lack 3.4 million people who can use AI and robots in 2040 [3].",
+ "countries": [
+  "Germany",
+  "Japan",
+  "USA",
+  "UK",
+  "India"
+ ],
+ "start": "Many people come from an ITI course, a diploma or an apprenticeship in electrical work, electronics or mechanics. India has an ITI course for industrial robotics that takes one year and is open after class 10. In Germany the trade is called mechatronics, and it is among the trades where empty jobs are hardest to fill. You may clean, watch and read displays early. Open cabinets, moving robots and safety circuits are only for people who have the training and the permission of the company. Each country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "International Federation of Robotics: World Robotics 2026, five million robots in factories",
+   "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally"
+  ],
+  [
+   "US Bureau of Labor Statistics: Industrial machinery mechanics, outlook 2025 to 2035",
+   "https://www.bls.gov/ooh/installation-maintenance-and-repair/industrial-machinery-mechanics-and-maintenance-workers-and-millwrights.htm"
+  ],
+  [
+   "Japan, Ministry of Economy, Trade and Industry: jobs and people in 2040 (Japanese, PDF)",
+   "https://www.meti.go.jp/shingikai/sankoshin/shin_kijiku/pdf/030_s02_00.pdf"
+  ],
+  [
+   "German Federal Employment Agency: shortage of skilled tradespeople, 2026",
+   "https://www.arbeitsagentur.de/en/press/2026-34-shortage-of-skilled-tradespeople-it-takes-242-days-to-fill-a-vacancy"
+  ],
+  [
+   "UK government: changes to the Immigration Rules, 10 December 2026, with the Temporary Shortage List",
+   "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible"
+  ],
+  [
+   "India, Directorate General of Training: ITI course Industrial Robotics and Digital Manufacturing Technician (PDF)",
+   "https://www.dgt.gov.in/sites/default/files/2024-12/Ind%20Robotics%20%26%20Digital%20Mfg%20Tech_CTS3.0_NSQF-3.5.pdf"
+  ],
+  [
+   "OSHA: Robotics, when accidents happen",
+   "https://www.osha.gov/robotics"
+  ],
+  [
+   "OSHA Technical Manual: industrial robot systems, slow speed and enabling switch",
+   "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+  ],
+  [
+   "ISO 10218-2:2025: safety of robot applications and robot cells",
+   "https://www.iso.org/standard/73934.html"
+  ],
+  [
+   "OSHA 1910.147: control of hazardous energy, lockout and tagout",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+  ],
+  [
+   "DEHN: the five safety rules of electrical engineering",
+   "https://www.dehn-international.com/en/work-according-five-safety-rules"
+  ],
+  [
+   "OSHA 3075: Controlling Electrical Hazards, effects of current on the body",
+   "https://www.osha.gov/sites/default/files/publications/OSHA3075.pdf"
+  ],
+  [
+   "Pepperl+Fuchs: inductive sensors, colours of the wires",
+   "https://www.pepperl-fuchs.com/en/gp28962"
+  ],
+  [
+   "Control.com: PNP and NPN sensors",
+   "https://control.com/technical-articles/understanding-pnp-vs-npn-for-sensors-and-devices/"
+  ],
+  [
+   "Digi-Key: where PNP and NPN sensors are used",
+   "https://forum.digikey.com/t/applications-of-type-pnp-and-npn-sensors/36748"
+  ],
+  [
+   "Control.com: 4 to 20 mA signals",
+   "https://control.com/textbook/analog-electronic-instrumentation/4-to-20-ma-analog-current-signals/"
+  ],
+  [
+   "Vaisala: fault signals of a 4 to 20 mA output, NAMUR NE 43",
+   "https://docs.vaisala.com/r/M212411EN-B/en-US/GUID-E40476FD-D92F-4BE2-ABBD-CF64B0D2D65A"
+  ],
+  [
+   "AutomationDirect: how the scan of a PLC works",
+   "https://library.automationdirect.com/plc-scan-fundamentals/"
+  ],
+  [
+   "Nidec: speed, poles and slip of an induction motor",
+   "https://www.nidec.com/en/technology/motor/basic/00027/"
+  ],
+  [
+   "Robots.com: what the six axes of a robot do",
+   "https://www.robots.com/articles/what-are-six-axis-robots"
+  ],
+  [
+   "Kawasaki Robotics: data sheet with a repeatability of 0.03 mm (PDF)",
+   "https://kawasakirobotics.com/uploads/sites/2/2025/06/90151-0409DEB.pdf"
+  ],
+  [
+   "Keyence: safety distance of light curtains, hand speed 2,000 mm per second",
+   "https://www.keyence.com/ss/products/safetyknowledge/caution/"
+  ],
+  [
+   "DGUV, Germany: the five safety rules for electrical work (PDF)",
+   "https://www.dguv.de/medien/ifa/en/pub/ada/pdf_en/aifa0357e.pdf"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Sense, decide, move",
+   "goal": "After this lesson you can name the parts of an automatic machine and follow a signal from the sensor to the motor.",
+   "minutes": 8,
+   "text": [
+    "Watch a conveyor in a factory. A box arrives, the belt stops, an arm takes the box. Nobody pressed a button. Every automatic machine does three things again and again. It senses, it decides and it moves.",
+    "A sensor senses. It reports: a box is here. The control decides. In a factory this is usually a PLC, a small, tough computer that runs day and night. An actuator moves. That can be a motor, an air cylinder or a whole robot arm.",
+    "The PLC itself is weak. Its output usually gives 24 V and about half an ampere. A motor needs much more. So a contactor or a drive stands between them. It is a strong switch that obeys a weak signal.",
+    "This chain is your map for every fault. Walk along it: sensor, input, program, output, contactor, motor. At one point a signal goes in and nothing comes out. There is your fault. On the Robots page of this website you can turn 50 robots in 3D. Look for their joints and motors."
+   ],
+   "steps": [
+    "Choose one machine near you, for example a lift or an automatic door.",
+    "Write down what it senses: a person, a floor, a closed door.",
+    "Write down what moves: a motor, a lock, a fan.",
+    "Write the rule between them, for example: if a person comes, open for 5 seconds.",
+    "Draw the chain from the sensor to the motor.",
+    "Say for each box what you would see if only this box is broken."
+   ],
+   "safety": "Look and think, but do not touch. A machine that stands still can start at any moment, because perhaps only one sensor signal is missing.",
+   "words": [
+    [
+     "Sensor",
+     "Mehsoos karne wala part"
+    ],
+    [
+     "PLC",
+     "Machine ka control computer"
+    ],
+    [
+     "Actuator",
+     "Hilane wala part"
+    ],
+    [
+     "Contactor",
+     "Bada bijli ka switch"
+    ],
+    [
+     "Conveyor",
+     "Maal le jaane wali patti"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the job of the PLC?",
+     "a": [
+      "It decides what happens next",
+      "It pushes the heavy boxes",
+      "It measures the air pressure"
+     ],
+     "why": "It reads the sensors, follows its program and switches the outputs."
+    },
+    {
+     "q": "Why is there a contactor between the PLC and the motor?",
+     "a": [
+      "The motor needs far more current",
+      "The motor must start more slowly",
+      "The motor needs a lower voltage"
+     ],
+     "why": "The output of a PLC is weak. The contactor switches the strong current for it."
+    },
+    {
+     "q": "The lamp on the sensor is on, but the input of the PLC is off. Where do you look?",
+     "a": [
+      "At the wire between them",
+      "At the gears of the motor",
+      "At the program of the robot"
+     ],
+     "why": "The signal leaves the sensor and does not arrive. So the fault lies between these two points."
+    }
+   ],
+   "try": "Look at an automatic door, a lift or a washing machine. Write down three things that it senses and three things that it moves.",
+   "drawing": {
+    "alt": "The signal chain of a conveyor. The sensor sees the box, the PLC decides, the contactor switches the strong current and the motor moves the belt.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"66\" y=\"40\" width=\"22\" height=\"16\"/><path class=\"d\" d=\"M77 58L77 90\"/><text class=\"t\" x=\"77\" y=\"32\" font-size=\"11\" text-anchor=\"middle\">sensor</text><path class=\"l\" d=\"M90 48L124 48M117.4 44.4L124 48L117.4 51.6\"/><rect class=\"f\" x=\"126\" y=\"26\" width=\"60\" height=\"44\"/><text class=\"tb\" x=\"156\" y=\"46\" font-size=\"13\" text-anchor=\"middle\">PLC</text><text class=\"t\" x=\"156\" y=\"61\" font-size=\"11\" text-anchor=\"middle\">decides</text><path class=\"l\" d=\"M188 48L226 48M219.4 44.4L226 48L219.4 51.6\"/><rect class=\"f\" x=\"228\" y=\"26\" width=\"74\" height=\"44\"/><text class=\"tb\" x=\"265\" y=\"46\" font-size=\"11\" text-anchor=\"middle\">contactor</text><text class=\"t\" x=\"265\" y=\"61\" font-size=\"11\" text-anchor=\"middle\">switches</text><path class=\"a\" d=\"M262 72L262 94.6L257.2 94.6L265 106L272.8 94.6L268 94.6L268 72Z\"/><text class=\"t\" x=\"252\" y=\"92\" font-size=\"11\" text-anchor=\"end\">strong current</text><circle class=\"f\" cx=\"265\" cy=\"126\" r=\"18\"/><text class=\"tb\" x=\"265\" y=\"130\" font-size=\"13\" text-anchor=\"middle\">M</text><text class=\"t\" x=\"265\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">motor</text><path class=\"l\" d=\"M247 126L194 126\"/><rect class=\"f\" x=\"14\" y=\"116\" width=\"180\" height=\"20\" rx=\"10\"/><circle class=\"l2\" cx=\"24\" cy=\"126\" r=\"5\"/><circle class=\"l2\" cx=\"184\" cy=\"126\" r=\"5\"/><rect class=\"a\" x=\"60\" y=\"90\" width=\"34\" height=\"26\"/><path class=\"l\" d=\"M40 152L104 152M97.4 148.4L104 152L97.4 155.6\"/><text class=\"t\" x=\"112\" y=\"156\" font-size=\"11\">belt</text></svg>"
+   }
+  },
+  {
+   "title": "Two worlds in one cabinet",
+   "goal": "After this lesson you can tell the small voltage from the deadly one and say how a machine is made safe.",
+   "minutes": 9,
+   "text": [
+    "Behind the door of a control cabinet there are two worlds. The small world is the control voltage, usually 24 V direct current. It feeds sensors, lamps and the PLC. The big world feeds the motors, usually with 200 to 480 V, depending on the country. That world kills.",
+    "For the small world you need one law. Current is voltage divided by resistance. A signal lamp has 1,200 ohm and gets 24 V. 24 divided by 1,200 is 0.02 A, and that is 20 mA.",
+    "Now the big world. The US authority OSHA writes that 50 to 150 mA through the body can kill. That is only a few times more than your small lamp needs. So nobody repairs a live machine.",
+    "Learn five steps by heart: switch off completely, lock it, test that it is dead, connect to earth and short-circuit, cover live parts nearby. And remember what a machine can store: air pressure, a lifted weight, a tight spring, the charge in a drive."
+   ],
+   "steps": [
+    "Tell everybody that the machine will stop. Stop it with its normal button.",
+    "Switch the main switch off and let the compressed air out.",
+    "Hang your own lock and a tag with your name on the switch and on the air valve. Keep the key.",
+    "Wait until the drive is empty. The label says how long, usually 5 minutes or more.",
+    "A trained electrician tests with a two-pole tester that there is no voltage.",
+    "Press the start button once. Nothing may move. Now the work can begin."
+   ],
+   "safety": "Only trained electricians may work in an open cabinet, and only when the company has given them this job. As a learner you watch, hand over tools and ask. At home you practise only with batteries.",
+   "words": [
+    [
+     "Control cabinet",
+     "Control panel ka dabba"
+    ],
+    [
+     "Direct current",
+     "Ek disha wali bijli, DC"
+    ],
+    [
+     "Resistance",
+     "Bijli ki rukawat"
+    ],
+    [
+     "Lock and tag",
+     "Taala aur naam ki parchi"
+    ],
+    [
+     "Stored energy",
+     "Machine mein bachi hui taaqat"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A lamp has 1,200 ohm and gets 24 V. How much current flows?",
+     "a": [
+      "20 mA",
+      "50 mA",
+      "200 mA"
+     ],
+     "why": "24 divided by 1,200 is 0.02 A. One ampere has 1,000 mA, so this is 20 mA."
+    },
+    {
+     "q": "The main switch is off. Why do you still wait?",
+     "a": [
+      "A drive can hold a deadly charge",
+      "The cables must first cool down",
+      "The program must first be saved"
+     ],
+     "why": "The capacitors in a drive keep a high voltage for some minutes. The label tells you how long."
+    },
+    {
+     "q": "Who takes your lock off the switch?",
+     "a": [
+      "Only I, when I am finished",
+      "The person who comes next",
+      "The guard at the main gate"
+     ],
+     "why": "Your lock protects your hands. If somebody else opens it, the machine can start while you work."
+    }
+   ],
+   "try": "Take a torch and read the voltage of one battery. How many batteries of this kind do you need in a row for 24 V? With 1.5 V each the answer is 16.",
+   "drawing": {
+    "alt": "Inside a cabinet. On the left the small control voltage with the PLC, on the right the deadly voltage for the motor. Your own lock hangs on the main switch.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"20\" y=\"12\" width=\"200\" height=\"158\"/><path class=\"d\" d=\"M120 14L120 168\"/><rect class=\"a\" x=\"36\" y=\"44\" width=\"68\" height=\"40\"/><rect class=\"f\" x=\"44\" y=\"52\" width=\"8\" height=\"8\"/><rect class=\"f\" x=\"56\" y=\"52\" width=\"8\" height=\"8\"/><rect class=\"f\" x=\"68\" y=\"52\" width=\"8\" height=\"8\"/><rect class=\"f\" x=\"80\" y=\"52\" width=\"8\" height=\"8\"/><rect class=\"f\" x=\"36\" y=\"114\" width=\"68\" height=\"12\"/><path class=\"l2\" d=\"M44 126v14M56 126v14M68 126v14M80 126v14M92 126v14\"/><rect class=\"f\" x=\"140\" y=\"44\" width=\"60\" height=\"22\"/><path class=\"l\" d=\"M154 48v14M170 48v14M186 48v14\"/><rect class=\"f\" x=\"140\" y=\"78\" width=\"60\" height=\"24\"/><path class=\"l2\" d=\"M154 66v12M170 66v12M186 66v12M154 102v36M170 102v36M186 102v36\"/><rect class=\"f\" x=\"240\" y=\"38\" width=\"44\" height=\"50\"/><circle class=\"f\" cx=\"262\" cy=\"60\" r=\"12\"/><path class=\"l\" d=\"M262 50L262 70\"/><path class=\"l2\" d=\"M220 63h20\"/><path class=\"l\" d=\"M256 98v-6a6 6 0 0 1 12 0v6\"/><rect class=\"w\" x=\"253\" y=\"98\" width=\"18\" height=\"14\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"t\" x=\"70\" y=\"102\">PLC</text><text class=\"t\" x=\"70\" y=\"156\">to the sensors</text><text class=\"t\" x=\"170\" y=\"94\">drive</text><text class=\"t\" x=\"170\" y=\"154\">to the motor</text></g><text class=\"tb\" x=\"70\" y=\"32\" font-size=\"13\" text-anchor=\"middle\">24 V</text><text class=\"tb\" x=\"170\" y=\"32\" font-size=\"13\" text-anchor=\"middle\">400 V</text><text class=\"t\" x=\"262\" y=\"132\" font-size=\"11\" text-anchor=\"middle\">main switch</text><text class=\"t\" x=\"262\" y=\"147\" font-size=\"11\" text-anchor=\"middle\">with your lock</text></svg>"
+   }
+  },
+  {
+   "title": "Sensors and their three wires",
+   "goal": "After this lesson you can choose a sensor and connect its three wires.",
+   "minutes": 9,
+   "text": [
+    "An inductive sensor finds metal, but only a few millimetres away. A photo sensor works with light and finds almost everything. A capacitive sensor also finds plastic, water and grain. A limit switch is simple: the machine pushes it.",
+    "Many sensors have three wires with fixed colours. Brown is plus, blue is minus, black carries the signal.",
+    "Here beginners lose hours. When a PNP sensor finds something, its black wire gives plus. When an NPN sensor finds something, its black wire pulls to minus. The input card of the PLC must fit. As a rule you meet PNP in Europe and North America, and NPN more often in Asia. So read the label before you order a new one.",
+    "The small lamp on the sensor helps you. Lamp on, but input off: look at the wire and the plug. Lamp off, although the part is there: look at dirt, distance and supply."
+   ],
+   "steps": [
+    "Read the label: voltage, PNP or NPN, distance in millimetres.",
+    "Switch the supply off. Connect brown to plus and blue to minus.",
+    "Connect black to the input of the PLC.",
+    "Switch the 24 V on and hold a piece of metal in front of the sensor. Its lamp lights up.",
+    "Look at the input lamp of the PLC. It must change at the same moment.",
+    "Fix the sensor a little nearer than the printed distance, usually at about 80 % of it.",
+    "Write the number of the input on the cable."
+   ],
+   "safety": "Do this only on a training board or on a locked machine. Also at 24 V a short circuit makes a wire hot and can destroy the input. Never test a sensor with your finger inside a machine.",
+   "words": [
+    [
+     "Inductive sensor",
+     "Metal pehchanne wala sensor"
+    ],
+    [
+     "Photo sensor",
+     "Roshni se dekhne wala sensor"
+    ],
+    [
+     "Limit switch",
+     "Had par lagne wala switch"
+    ],
+    [
+     "Input",
+     "Andar aane wala signal"
+    ],
+    [
+     "Short circuit",
+     "Taaron ka seedha jud jaana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which wire carries the signal?",
+     "a": [
+      "The black wire",
+      "The brown wire",
+      "The blue wire"
+     ],
+     "why": "Brown and blue feed the sensor. Black tells the PLC if something is there."
+    },
+    {
+     "q": "Which sensor do you take for a white plastic bottle?",
+     "a": [
+      "A photo sensor",
+      "An inductive sensor",
+      "A magnet sensor"
+     ],
+     "why": "An inductive sensor finds only metal. A photo sensor sees the bottle with light."
+    },
+    {
+     "q": "The lamp on the sensor lights up, but the PLC sees nothing. What is likely?",
+     "a": [
+      "The black wire is broken",
+      "The part is made of steel",
+      "The motor is too weak"
+     ],
+     "why": "The sensor works. Its signal gets lost on the way to the input."
+    }
+   ],
+   "try": "Point the TV remote at the camera of a phone and press a button. Many phone cameras show a small light that your eye cannot see. Many photo sensors work with this invisible light.",
+   "drawing": {
+    "alt": "A PNP sensor with three wires. Brown goes to plus, blue to minus. When the sensor finds metal, the black wire gives plus to the input of the PLC.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M150 20L306 20\"/><text class=\"t\" x=\"306\" y=\"14\" font-size=\"11\" text-anchor=\"end\">plus 24 V</text><path class=\"l\" d=\"M150 158L306 158\"/><text class=\"t\" x=\"306\" y=\"173\" font-size=\"11\" text-anchor=\"end\">0 V, minus</text><rect class=\"f\" x=\"14\" y=\"66\" width=\"18\" height=\"46\"/><text class=\"t\" x=\"23\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">metal</text><path class=\"l2\" d=\"M40 78q6 11 0 22M47 74q8 15 0 30\"/><rect class=\"f\" x=\"60\" y=\"74\" width=\"70\" height=\"30\" rx=\"4\"/><rect class=\"a\" x=\"55\" y=\"76\" width=\"6\" height=\"26\"/><circle class=\"w\" cx=\"118\" cy=\"82\" r=\"3\"/><text class=\"t\" x=\"95\" y=\"64\" font-size=\"11\" text-anchor=\"middle\">PNP sensor</text><path class=\"l\" d=\"M130 82L166 82L166 20\"/><text class=\"t\" x=\"172\" y=\"54\" font-size=\"11\">brown</text><path class=\"l\" d=\"M130 89L226 89M219.4 85.4L226 89L219.4 92.6\"/><text class=\"t\" x=\"196\" y=\"83\" font-size=\"11\" text-anchor=\"middle\">black</text><path class=\"l\" d=\"M130 96L166 96L166 158\"/><text class=\"t\" x=\"172\" y=\"132\" font-size=\"11\">blue</text><rect class=\"f\" x=\"228\" y=\"70\" width=\"72\" height=\"38\"/><text class=\"tb\" x=\"264\" y=\"86\" font-size=\"11\" text-anchor=\"middle\">PLC</text><text class=\"t\" x=\"264\" y=\"100\" font-size=\"11\" text-anchor=\"middle\">input</text><path class=\"l\" d=\"M264 108L264 158\"/><circle class=\"a\" cx=\"166\" cy=\"20\" r=\"3\"/><circle class=\"a\" cx=\"166\" cy=\"158\" r=\"3\"/><circle class=\"a\" cx=\"264\" cy=\"158\" r=\"3\"/></svg>"
+   }
+  },
+  {
+   "title": "4 to 20 mA: a number travels through a wire",
+   "goal": "After this lesson you can turn a current between 4 and 20 mA into pressure, level or temperature.",
+   "minutes": 10,
+   "text": [
+    "A switch says yes or no. But how does a machine report 6 bar or 80 degrees? Very often with a current between 4 and 20 mA. Current does not get smaller on a long cable, and that is why factories like it.",
+    "4 mA is the lowest value, 20 mA is the highest. Between them lie 16 mA. An example: a sensor measures 0 to 10 bar, and you read 12 mA. Take away 4, that leaves 8. 8 is half of 16, so the pressure is half of 10 bar. It is 5 bar.",
+    "One more: you read 13.6 mA. Take away 4, that leaves 9.6. Divide by 16, that is 0.6. And 0.6 of 10 bar is 6 bar. The rule is always the same: current minus 4, divided by 16, times the range.",
+    "Why does it not begin at zero? Because 0 mA is a message too. The wire is broken or the supply is off. Many devices also report their own fault this way. They send 3.6 mA or less, or 21 mA or more."
+   ],
+   "steps": [
+    "Read the range on the label, for example 0 to 200 degrees.",
+    "Read the current, for example 8 mA.",
+    "Take away 4. That leaves 4.",
+    "Divide by 16. That is 0.25.",
+    "Multiply by the range. That is 50 degrees.",
+    "Compare with the display of the machine. Both must say the same."
+   ],
+   "safety": "Ask the operator before you open such a wire. The current falls to zero, the control sees a fault, and a pump or a valve can move. Only trained people measure in a running plant.",
+   "words": [
+    [
+     "Current loop",
+     "Current ka band raasta"
+    ],
+    [
+     "Range",
+     "Naapne ki had"
+    ],
+    [
+     "Pressure",
+     "Dabaav"
+    ],
+    [
+     "Transmitter",
+     "Naap bhejne wala part"
+    ],
+    [
+     "Broken wire",
+     "Toota hua taar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The range is 0 to 10 bar, and you read 12 mA. How high is the pressure?",
+     "a": [
+      "5 bar",
+      "6 bar",
+      "8 bar"
+     ],
+     "why": "12 minus 4 is 8, and 8 is half of 16. Half of 10 bar is 5 bar."
+    },
+    {
+     "q": "You read 0 mA. What does it mean?",
+     "a": [
+      "The wire or the supply is broken",
+      "The pressure is exactly zero now",
+      "The tank is completely full now"
+     ],
+     "why": "The lowest real value is 4 mA. Zero means that no current arrives at all."
+    },
+    {
+     "q": "Which current belongs to the middle of the range?",
+     "a": [
+      "12 mA",
+      "10 mA",
+      "16 mA"
+     ],
+     "why": "The middle between 4 and 20 is 12. Many beginners say 10, because they forget the 4 at the start."
+    }
+   ],
+   "try": "A tank holds 0 to 4 metres of water. Write down 4, 8, 12, 16 and 20 mA. Which level belongs to each? You should get 0, 1, 2, 3 and 4 metres.",
+   "drawing": {
+    "alt": "The line from 4 mA to 20 mA. At 12 mA the pressure is 5 bar. Below 4 mA there is no value any more, only a broken wire or a fault.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M60 146L304 146M297.4 142.4L304 146L297.4 149.6\"/><path class=\"l\" d=\"M60 146L60 14M56.4 20.6L60 14L63.6 20.6\"/><path class=\"l\" d=\"M104 146L280 26\"/><polyline class=\"w\" points=\"60,146 104,146\"/><text class=\"t\" x=\"64\" y=\"118\" font-size=\"11\">wire</text><text class=\"t\" x=\"64\" y=\"131\" font-size=\"11\">broken</text><path class=\"d\" d=\"M192 146L192 86\"/><path class=\"d\" d=\"M60 86L192 86\"/><path class=\"d\" d=\"M60 26L280 26\"/><circle class=\"a\" cx=\"192\" cy=\"86\" r=\"5\"/><text class=\"tb\" x=\"202\" y=\"104\" font-size=\"11\">12 mA is 5 bar</text><text class=\"t\" x=\"60\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">0</text><text class=\"t\" x=\"104\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"t\" x=\"192\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">12</text><text class=\"t\" x=\"280\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">20 mA</text><text class=\"t\" x=\"53\" y=\"150\" font-size=\"11\" text-anchor=\"end\">0</text><text class=\"t\" x=\"53\" y=\"90\" font-size=\"11\" text-anchor=\"end\">5</text><text class=\"t\" x=\"53\" y=\"30\" font-size=\"11\" text-anchor=\"end\">10 bar</text></svg>"
+   }
+  },
+  {
+   "title": "Your first rung: start and stop",
+   "goal": "After this lesson you can read a small ladder program and explain why the motor keeps running.",
+   "minutes": 10,
+   "text": [
+    "A PLC works in a circle. It reads all inputs, goes through the program and then writes all outputs. Then it begins again. One round is called a scan and usually takes only some milliseconds.",
+    "Many technicians read the program as a ladder. Each rung is one sentence: if the contacts are closed, switch this output on.",
+    "Follow the rung in the drawing. You press Start. The way is closed, and the motor goes on. Now comes the trick. A contact with the name Motor lies below Start, and it closes too. You let Start go, and the way stays closed. The program holds itself.",
+    "The stop button works the other way round. Its input is on as long as nobody presses it. Press it, and the rung opens. The motor stops and stays off. If the wire of the button breaks, the input goes off too. The machine stops, and that is the safe side."
+   ],
+   "steps": [
+    "Begin at the left rail and move your finger to the right.",
+    "Contacts one behind the other mean and. All of them must be closed.",
+    "Contacts one below the other mean or. One of them is enough.",
+    "The round sign at the end is the output.",
+    "Play four moments: press Start, let it go, press Stop, let it go.",
+    "Is the motor on or off each time? The right answers are on, on, off, off."
+   ],
+   "safety": "An emergency stop is more than the stop button in a program. It has its own safety circuit, and only specially trained people change it. Never try out a program on a running machine.",
+   "words": [
+    [
+     "Scan",
+     "Program ka ek poora chakkar"
+    ],
+    [
+     "Rung",
+     "Seedhi ka ek danda"
+    ],
+    [
+     "Contact",
+     "Judne ya khulne wala point"
+    ],
+    [
+     "Output",
+     "Bahar jaane wala signal"
+    ],
+    [
+     "Self-holding",
+     "Khud ko chalu rakhna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the PLC do right after it has read the inputs?",
+     "a": [
+      "It goes through the program",
+      "It switches everything off",
+      "It waits for the next box"
+     ],
+     "why": "The order is always the same: read the inputs, go through the program, write the outputs."
+    },
+    {
+     "q": "You let the start button go. Why does the motor keep running?",
+     "a": [
+      "Its own contact holds it on",
+      "The start button gets stuck",
+      "The motor is still very hot"
+     ],
+     "why": "The contact with the name Motor lies below Start. It keeps the way closed."
+    },
+    {
+     "q": "The wire of the stop button breaks. What happens?",
+     "a": [
+      "The motor stops",
+      "The motor runs faster",
+      "The motor turns back"
+     ],
+     "why": "The input goes off, as if somebody had pressed Stop. A fault leads to the safe side."
+    }
+   ],
+   "try": "Draw the rung from memory. Lay a coin on each contact that is closed. Play the four moments and move the coins.",
+   "drawing": {
+    "alt": "One rung of a ladder program. Start switches the motor on, the contact below it holds the motor on, and Stop opens the way.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M20 20L20 160\"/><path class=\"l\" d=\"M300 20L300 160\"/><path class=\"l\" d=\"M20 66H74M86 66H164M176 66H238M264 66H300M46 66V120H74M86 120H120V66\"/><path class=\"l\" d=\"M74 56v20M86 56v20\"/><path class=\"l\" d=\"M164 56v20M176 56v20\"/><path class=\"l\" d=\"M74 110v20M86 110v20\"/><circle class=\"f\" cx=\"251\" cy=\"66\" r=\"13\"/><circle class=\"a\" cx=\"46\" cy=\"66\" r=\"3\"/><circle class=\"a\" cx=\"120\" cy=\"66\" r=\"3\"/><text class=\"tb\" x=\"80\" y=\"46\" font-size=\"11\" text-anchor=\"middle\">Start</text><text class=\"tb\" x=\"170\" y=\"46\" font-size=\"11\" text-anchor=\"middle\">Stop</text><text class=\"tb\" x=\"251\" y=\"46\" font-size=\"11\" text-anchor=\"middle\">Motor</text><text class=\"tb\" x=\"80\" y=\"148\" font-size=\"11\" text-anchor=\"middle\">Motor</text><text class=\"t\" x=\"170\" y=\"94\" font-size=\"11\" text-anchor=\"middle\">on until</text><text class=\"t\" x=\"170\" y=\"108\" font-size=\"11\" text-anchor=\"middle\">you press it</text><text class=\"t\" x=\"130\" y=\"132\" font-size=\"11\">holds itself</text><text class=\"t\" x=\"251\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">output</text></svg>"
+   }
+  },
+  {
+   "title": "Timers and counters on a conveyor",
+   "goal": "After this lesson you can plan a small packing machine with one timer and one counter.",
+   "minutes": 9,
+   "text": [
+    "Contacts alone are not enough. A machine must also wait and count.",
+    "A box breaks the light of a photo sensor. The belt must carry it to the packing arm and then stop. How long must the belt still run? The way is 1.5 metres, and the belt moves 0.5 metres in one second. 1.5 divided by 0.5 is 3. So the sensor starts a timer, and after 3 seconds the timer stops the belt.",
+    "A counter counts boxes. At 6 it says that the carton is full. Then the program must set it back to zero. If you forget that, only the first carton is right.",
+    "The PLC reads the sensor many times while one box passes. Still it must count one box and not a hundred. So it counts only the moment when the signal changes from off to on. This moment is called the rising edge."
+   ],
+   "steps": [
+    "Write one sentence: when the box comes, run for 3 seconds, then stop.",
+    "List the inputs: start, stop, photo sensor. List the outputs: belt motor, lamp.",
+    "Work out the time from the way and the speed.",
+    "Draw one line for the sensor and one line for the belt, with the time below.",
+    "Test it slowly and without boxes, with a trained person next to you.",
+    "Write the change, the date and your name into the machine book."
+   ],
+   "safety": "Change a time or a count only with permission. A wrong time can push a heavy box against a closed gate or against a person.",
+   "words": [
+    [
+     "Timer",
+     "Samay ginne wala"
+    ],
+    [
+     "Counter",
+     "Ginti karne wala"
+    ],
+    [
+     "Rising edge",
+     "Signal chalu hone ka pal"
+    ],
+    [
+     "Reset",
+     "Phir se zero karna"
+    ],
+    [
+     "Time diagram",
+     "Samay ka chitra"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The belt moves 0.5 metres in one second. The box must go 2 metres. How long does it take?",
+     "a": [
+      "4 seconds",
+      "1 second",
+      "2.5 seconds"
+     ],
+     "why": "2 divided by 0.5 is 4. So the timer needs 4 seconds."
+    },
+    {
+     "q": "Nobody sets the counter back to zero. What happens?",
+     "a": [
+      "Only the first carton is right",
+      "The belt begins to run backwards",
+      "The photo sensor loses its light"
+     ],
+     "why": "The counter stays full. It never starts again for the next carton."
+    },
+    {
+     "q": "What does a counter count?",
+     "a": [
+      "Changes from off to on",
+      "Seconds with light on",
+      "Metres of moving belt"
+     ],
+     "why": "One box makes one change from off to on. So one box is counted once."
+    }
+   ],
+   "try": "Hold a 1 litre bottle under the kitchen tap and count the seconds until it is full. How long must the tap run for 5 litres? A filling machine does the same with a timer. Use the water for plants.",
+   "drawing": {
+    "alt": "A time diagram. The sensor sees the box and starts the timer. For 3 seconds the belt still runs, then it stops.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><text class=\"tb\" x=\"12\" y=\"42\" font-size=\"11\">sensor</text><text class=\"tb\" x=\"12\" y=\"90\" font-size=\"11\">timer</text><text class=\"tb\" x=\"12\" y=\"138\" font-size=\"11\">belt</text><path class=\"l\" d=\"M80 48L130 48L130 26L160 26L160 48L304 48\"/><path class=\"l\" d=\"M80 96L130 96L238 74L238 96L304 96\"/><path class=\"l\" d=\"M80 122L238 122L238 144L304 144\"/><path class=\"d\" d=\"M130 16L130 160\"/><path class=\"d\" d=\"M238 60L238 160\"/><text class=\"t\" x=\"166\" y=\"34\" font-size=\"11\">box is seen</text><text class=\"t\" x=\"168\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">belt runs</text><text class=\"t\" x=\"246\" y=\"136\" font-size=\"11\">stops</text><path class=\"l2\" d=\"M134 158L234 158M227.4 154.4L234 158L227.4 161.6M234 158L134 158M140.6 161.6L134 158L140.6 154.4\"/><text class=\"tb\" x=\"184\" y=\"174\" font-size=\"11\" text-anchor=\"middle\">3 seconds</text></svg>"
+   }
+  },
+  {
+   "title": "Motors, drives and air cylinders",
+   "goal": "After this lesson you can work out the speed of a motor and the force of an air cylinder.",
+   "minutes": 10,
+   "text": [
+    "The usual motor in a factory runs on alternating current. Its speed comes from the frequency and the number of poles. Take 120 times the frequency and divide by the poles. With 50 Hz and 4 poles the field turns 1,500 times in one minute. On the plate you read a little less, for example 1,450. The rotor always stays a few per cent behind. This is called slip.",
+    "A drive changes the frequency, and so it changes the speed. At 30 Hz the field of the same motor turns 900 times in one minute.",
+    "Short straight moves often come from air cylinders. The force is pressure times area. A piston with a diameter of 50 mm has an area of 19.6 square centimetres. At 6 bar the air pushes on each of them with 60 N. Together that is about 1,180 N, as much as the weight of 120 kg. Your finger has no chance."
+   ],
+   "steps": [
+    "Read the plate of the motor: volts, amperes, hertz, turns in one minute.",
+    "Listen and smell. A new noise or a burnt smell is a message.",
+    "Measure the heat from outside with an infrared thermometer and compare it with last week.",
+    "Check belt, chain and cover. Without its cover nothing may turn.",
+    "Listen for leaking air at hoses and cylinders.",
+    "Write down what you found, with date and time."
+   ],
+   "safety": "Before you touch a belt, a chain or a cylinder, the motor is locked and the air is out. A closed valve can hold pressure in a cylinder for a long time. Only electricians open the terminal box of a motor.",
+   "words": [
+    [
+     "Drive",
+     "Motor ki speed badalne wala part"
+    ],
+    [
+     "Slip",
+     "Rotor ka thoda peeche rehna"
+    ],
+    [
+     "Air cylinder",
+     "Hawa se chalne wala piston"
+    ],
+    [
+     "Compressed air",
+     "Dabi hui hawa"
+    ],
+    [
+     "Name plate",
+     "Machine ki jaankari wali plate"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A motor with 4 poles runs at 60 Hz. How fast does its field turn?",
+     "a": [
+      "1,800 times in one minute",
+      "1,500 times in one minute",
+      "3,600 times in one minute"
+     ],
+     "why": "120 times 60 is 7,200. Divided by 4 poles that is 1,800."
+    },
+    {
+     "q": "The field turns 1,500 times, the plate says 1,450. Why?",
+     "a": [
+      "The rotor runs a little behind",
+      "The motor is already worn out",
+      "The plate shows an old number"
+     ],
+     "why": "This difference is called slip. Without it the motor would have no force."
+    },
+    {
+     "q": "The pressure doubles from 3 to 6 bar. What happens to the force?",
+     "a": [
+      "It doubles too",
+      "It stays the same",
+      "It becomes half"
+     ],
+     "why": "Force is pressure times area. The area stays the same, so the force doubles."
+    }
+   ],
+   "try": "Pull out the plug of a mixer or a fan and read its plate. Write down volts, watts and hertz. What does each number tell you?",
+   "drawing": {
+    "alt": "An air cylinder cut open. 6 bar push on a piston of 50 mm. This gives about 1,180 N, the weight of 120 kg.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"50\" y=\"56\" width=\"160\" height=\"64\"/><rect class=\"a\" x=\"118\" y=\"57\" width=\"12\" height=\"62\"/><rect class=\"f\" x=\"130\" y=\"82\" width=\"120\" height=\"12\"/><rect class=\"f\" x=\"60\" y=\"42\" width=\"12\" height=\"14\"/><rect class=\"f\" x=\"188\" y=\"42\" width=\"12\" height=\"14\"/><path class=\"a\" d=\"M63 12L63 28.6L58.2 28.6L66 40L73.8 28.6L69 28.6L69 12Z\"/><text class=\"t\" x=\"78\" y=\"26\" font-size=\"11\">6 bar</text><path class=\"l\" d=\"M194 40L194 16M190.4 22.6L194 16L197.6 22.6\"/><text class=\"t\" x=\"202\" y=\"26\" font-size=\"11\">air goes out</text><path class=\"l\" d=\"M74 72L112 72M105.4 68.4L112 72L105.4 75.6M74 88L112 88M105.4 84.4L112 88L105.4 91.6M74 104L112 104M105.4 100.4L112 104L105.4 107.6\"/><path class=\"a\" d=\"M256 92.5L286.9 92.5L286.9 99.7L304 88L286.9 76.3L286.9 83.5L256 83.5Z\"/><text class=\"tb\" x=\"280\" y=\"70\" font-size=\"11\" text-anchor=\"middle\">1,180 N</text><path class=\"l2\" d=\"M30 60L30 116M33.6 109.4L30 116L26.4 109.4M30 116L30 60M26.4 66.6L30 60L33.6 66.6\"/><text class=\"t\" x=\"30\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">50 mm</text><text class=\"t\" x=\"124\" y=\"140\" font-size=\"11\" text-anchor=\"middle\">piston, 19.6 square cm</text><text class=\"t\" x=\"160\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">60 N on each square centimetre</text></svg>"
+   }
+  },
+  {
+   "title": "Six axes and one tool point",
+   "goal": "After this lesson you can name the six axes of a robot arm and choose the right kind of move.",
+   "minutes": 9,
+   "text": [
+    "Turn at your waist, lift your shoulder, bend your elbow. Then turn and bend your wrist. An industrial robot arm usually moves in the same way, with six axes. Axis 1 turns the base, axis 2 is the shoulder, axis 3 is the elbow. Axes 4, 5 and 6 are the wrist.",
+    "The most important point is the tip of the tool. It is called the tool centre point. You teach this point, and the computer works out the six angles.",
+    "You drive the arm with a hand panel, the teach pendant. In joint mode you move one axis at a time. In linear mode the tool runs on a straight line. Use joint moves for long ways through free air. Use the straight line for the last centimetres to a part.",
+    "A data sheet may promise a repeatability of 0.03 mm. That means that the arm comes back to the same point again and again. It does not mean that you taught the right point. The Robots page of this website has a course with more about this."
+   ],
+   "steps": [
+    "Switch to manual mode and slow speed. Your trainer stands next to you.",
+    "Choose the right tool in the panel. Otherwise the tool point is wrong.",
+    "Drive to a safe place above the part and save it as point 1.",
+    "Go straight down to the part and save point 2. Close the gripper.",
+    "Go straight up again and save point 3.",
+    "Run the program step by step and slowly, with one hand at the stop button."
+   ],
+   "safety": "Move a robot only after the training of your company and with a trained person next to you. Nobody else stands in the cell. The arm can move in a direction that you did not expect.",
+   "words": [
+    [
+     "Axis",
+     "Ghoomne wala jod"
+    ],
+    [
+     "Tool centre point",
+     "Auzaar ki nok ka point"
+    ],
+    [
+     "Gripper",
+     "Pakadne wala haath"
+    ],
+    [
+     "Teach pendant",
+     "Robot chalane ka panel"
+    ],
+    [
+     "Repeatability",
+     "Baar baar usi jagah aana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which axis turns the whole arm on its base?",
+     "a": [
+      "Axis 1",
+      "Axis 3",
+      "Axis 6"
+     ],
+     "why": "Axis 1 is the waist of the robot. Everything above it turns with it."
+    },
+    {
+     "q": "A pin must go into a hole. Which move is right at the end?",
+     "a": [
+      "A slow straight line",
+      "A fast joint move",
+      "A turn of axis 1"
+     ],
+     "why": "In a joint move the tool runs on a curve. The pin would hit the edge of the hole."
+    },
+    {
+     "q": "What does a repeatability of 0.03 mm mean?",
+     "a": [
+      "It comes back to the same point",
+      "It lifts only very thin parts",
+      "It repairs small errors alone"
+     ],
+     "why": "The arm repeats well. But the point is only as good as your teaching."
+    }
+   ],
+   "try": "Put a cup on the table. A friend plays the robot and closes the eyes. You may say only four commands: turn, up or down, forward, close the hand. How many commands do you need?",
+   "drawing": {
+    "alt": "A robot arm with six axes. The numbers show where each axis turns. The small dot under the gripper is the tool point that you teach.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"36\" y=\"160\" width=\"92\" height=\"10\"/><rect class=\"f\" x=\"60\" y=\"136\" width=\"44\" height=\"24\"/><path class=\"f\" d=\"M90.4 125.4L130.4 63.4A10 10 0 0 0 113.6 52.6L73.6 114.6A10 10 0 0 0 90.4 125.4Z\"/><path class=\"f\" d=\"M123.2 65.9L205.2 53.9A8 8 0 0 0 202.8 38.1L120.8 50.1A8 8 0 0 0 123.2 65.9Z\"/><path class=\"f\" d=\"M198 46L198 74A6 6 0 0 0 210 74L210 46A6 6 0 0 0 198 46Z\"/><circle class=\"f\" cx=\"82\" cy=\"149\" r=\"8\"/><circle class=\"f\" cx=\"82\" cy=\"120\" r=\"8\"/><circle class=\"f\" cx=\"122\" cy=\"58\" r=\"8\"/><circle class=\"f\" cx=\"163\" cy=\"52\" r=\"8\"/><circle class=\"f\" cx=\"204\" cy=\"46\" r=\"8\"/><circle class=\"f\" cx=\"204\" cy=\"74\" r=\"8\"/><path class=\"l\" d=\"M196 84v14l5 6M212 84v14l-5 6\"/><circle class=\"w\" cx=\"204\" cy=\"108\" r=\"3.5\"/><rect class=\"a\" x=\"190\" y=\"120\" width=\"28\" height=\"18\"/><path class=\"l\" d=\"M166 138L300 138\"/><path class=\"l2\" d=\"M52 128A32 8 0 0 0 112 128M105.6 128.2L113 127L110 133.9\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"tb\" x=\"82\" y=\"153\">1</text><text class=\"tb\" x=\"82\" y=\"124\">2</text><text class=\"tb\" x=\"122\" y=\"62\">3</text><text class=\"tb\" x=\"163\" y=\"56\">4</text><text class=\"tb\" x=\"204\" y=\"50\">5</text><text class=\"tb\" x=\"204\" y=\"78\">6</text></g><g font-size=\"11\"><text class=\"t\" x=\"214\" y=\"112\">tool point</text><text class=\"tb\" x=\"236\" y=\"22\">1 base</text><text class=\"tb\" x=\"236\" y=\"38\">2 shoulder</text><text class=\"tb\" x=\"236\" y=\"54\">3 elbow</text><text class=\"tb\" x=\"236\" y=\"70\">4, 5, 6 wrist</text></g></svg>"
+   }
+  },
+  {
+   "title": "Inside the fence: safe around a robot",
+   "goal": "After this lesson you can name the safety parts of a robot cell and enter it in the right way.",
+   "minutes": 10,
+   "text": [
+    "A robot does not see you. It follows its program, even when your head is in the way. The US authority OSHA writes that many accidents do not happen in normal work. They happen while people program, test, adjust or repair.",
+    "That is why the robot works in a cell. A fence keeps people out. The door has a safety switch: door open, robot stops. A light curtain does the same where parts go in. It stands at a distance, because a hand can move 2 metres in one second.",
+    "Sometimes a trained person must teach inside. Then the key switch stands on manual, and the arm moves at most 250 mm in one second. In one hand you hold the enabling switch with three positions. Let go, and the robot stops. Hold it in the middle, and it can move. Press hard in a fright, and it stops again.",
+    "Some robots work next to people without a fence. That also needs a risk assessment. The arm may be gentle, but the knife in its hand is not."
+   ],
+   "steps": [
+    "Let the robot finish its cycle, stop it and wait until nothing moves.",
+    "Turn the key to manual and take the key with you.",
+    "For cleaning and repair: main switch off, air out, your own lock on both.",
+    "Lock the open door too, so that nobody closes the cell behind you.",
+    "Go in with a free way behind you. Never stand between the arm and a wall.",
+    "At the end check that everybody is outside. Only then close the door and start again."
+   ],
+   "safety": "Only trained people enter a cell, and learners only with supervision. Never bridge a door switch and never climb over a fence, not even for one second. Only specially trained people change a safety circuit.",
+   "words": [
+    [
+     "Safety fence",
+     "Suraksha ki jaali"
+    ],
+    [
+     "Light curtain",
+     "Roshni ka parda"
+    ],
+    [
+     "Emergency stop",
+     "Turant band karne ka button"
+    ],
+    [
+     "Enabling switch",
+     "Ijaazat wala switch"
+    ],
+    [
+     "Risk assessment",
+     "Khatre ki jaanch"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How fast may the arm move in manual mode with a person inside?",
+     "a": [
+      "At most 250 mm per second",
+      "At most 2,500 mm per second",
+      "As fast as in normal work"
+     ],
+     "why": "250 mm per second is slow. You still have time to step back."
+    },
+    {
+     "q": "You get a fright and press the enabling switch very hard. What happens?",
+     "a": [
+      "The robot stops",
+      "The robot goes faster",
+      "The robot turns back"
+     ],
+     "why": "Only the middle position lets the robot move. Letting go and pressing hard both stop it."
+    },
+    {
+     "q": "The line must run, and the door switch makes trouble. What is right?",
+     "a": [
+      "Stop and call the safety expert",
+      "Bridge the switch until evening",
+      "Hold the door shut with a wire"
+     ],
+     "why": "Without the switch the robot moves while somebody stands inside. That can kill."
+    }
+   ],
+   "try": "Look at a washing machine, a lift and a microwave oven. What does each of them do when the door is open? Write down three answers. It is the same idea as the safety door.",
+   "drawing": {
+    "alt": "A robot cell from above. The dashed circle is the reach of the arm. Fence, door switch and light curtain keep you outside while the robot moves.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><path class=\"l\" d=\"M48 160L16 160L16 16L214 16L214 50\"/><path class=\"l\" d=\"M214 122L214 160L98 160\"/><path class=\"l\" d=\"M48 160L80 186\"/><rect class=\"w\" x=\"90\" y=\"152\" width=\"12\" height=\"12\"/><text class=\"t\" x=\"108\" y=\"178\" font-size=\"11\">door switch</text><circle class=\"d\" cx=\"112\" cy=\"86\" r=\"56\"/><path class=\"f\" d=\"M117.2 90.6L147.2 56.6A7 7 0 0 0 136.8 47.4L106.8 81.4A7 7 0 0 0 117.2 90.6Z\"/><path class=\"f\" d=\"M138.5 55.5L156.5 73.5A5 5 0 0 0 163.5 66.5L145.5 48.5A5 5 0 0 0 138.5 55.5Z\"/><circle class=\"f\" cx=\"112\" cy=\"86\" r=\"14\"/><circle class=\"a\" cx=\"142\" cy=\"52\" r=\"5\"/><text class=\"t\" x=\"100\" y=\"120\" font-size=\"11\" text-anchor=\"middle\">robot</text><rect class=\"a\" x=\"209\" y=\"50\" width=\"10\" height=\"10\"/><rect class=\"a\" x=\"209\" y=\"112\" width=\"10\" height=\"10\"/><path class=\"d\" d=\"M214 62V110M210 62V110M218 62V110\"/><text class=\"t\" x=\"228\" y=\"102\" font-size=\"11\">light curtain</text><text class=\"t\" x=\"66\" y=\"34\" font-size=\"11\" text-anchor=\"middle\">fence</text><circle class=\"w\" cx=\"238\" cy=\"28\" r=\"9\"/><circle class=\"l2\" cx=\"238\" cy=\"28\" r=\"13\"/><text class=\"t\" x=\"256\" y=\"25\" font-size=\"11\">stop</text><text class=\"t\" x=\"256\" y=\"39\" font-size=\"11\">button</text><path class=\"f\" d=\"M258 143L282 143A7 7 0 0 0 282 129L258 129A7 7 0 0 0 258 143Z\"/><circle class=\"a\" cx=\"270\" cy=\"133\" r=\"7\"/><text class=\"t\" x=\"270\" y=\"160\" font-size=\"11\" text-anchor=\"middle\">you</text></svg>"
+   }
+  },
+  {
+   "title": "Find the fault and start your first job",
+   "goal": "After this lesson you can search for a fault in the right order and prepare for your first day.",
+   "minutes": 9,
+   "text": [
+    "The line stops, and everybody looks at you. Stay calm. First ask: what did you see, when did it begin, who changed something? Read the message on the display.",
+    "Then cut the chain in the middle. Is the input at the PLC right? If yes, the fault lies behind it. If no, it lies in front of it. One test, and half of the machine is out of the question.",
+    "Good factories do not wait for the fault. They clean sensors, change filters and compare noise, heat and current with last month. Before every change they save the program.",
+    "One number shows how well a line runs. A shift has 480 minutes, and the line stood still for 48. So it ran 432 minutes, and that is 90 %.",
+    "Bring a small model with a sensor and a motor to the interview, photos of it and a notebook with faults that you found."
+   ],
+   "steps": [
+    "Show your papers and ask for the safety training. Nobody starts without it.",
+    "Ask four things: where are the stop buttons, the main switch, the exit and the first-aid box?",
+    "Walk along the line with a colleague and draw it: sensors, motors, cabinets.",
+    "Write down each fault with time, message, reason and what helped.",
+    "Repeat every order in your own words before you begin.",
+    "Tell the next shift what runs, what does not run and what is still open."
+   ],
+   "safety": "If you are not sure, stop and ask. As a new technician you do not open a cabinet, enter a cell or change a program alone.",
+   "words": [
+    [
+     "Fault",
+     "Kharabi"
+    ],
+    [
+     "Downtime",
+     "Machine band rehne ka samay"
+    ],
+    [
+     "Maintenance",
+     "Dekhbhaal"
+    ],
+    [
+     "Backup",
+     "Program ki copy"
+    ],
+    [
+     "Shift handover",
+     "Agli shift ko kaam samjhana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The input of the PLC is right, but the motor does not run. Where do you look next?",
+     "a": [
+      "At the output and the contactor",
+      "At the sensor and its long cable",
+      "At the lamp above the conveyor"
+     ],
+     "why": "The signal arrives well at the PLC. So the fault lies behind it."
+    },
+    {
+     "q": "A shift has 480 minutes. The line stood still for 48. How much of the time did it run?",
+     "a": [
+      "90 %",
+      "80 %",
+      "48 %"
+     ],
+     "why": "480 minus 48 is 432. That is nine tenths of 480, so 90 %."
+    },
+    {
+     "q": "What do you do before somebody changes a program?",
+     "a": [
+      "Save the old version",
+      "Delete the old version",
+      "Print the old message"
+     ],
+     "why": "If the change does not work, you go back to the old version in some minutes."
+    }
+   ],
+   "try": "Take a torch and play a fault: put a small piece of paper between two batteries. Now ask a friend to find it. Which test did your friend do first?",
+   "drawing": {
+    "alt": "Search in the middle of the chain. If the signal at the input is right, look behind it. If it is wrong, look in front of it.",
+    "svg": "<svg viewBox=\"0 0 320 160\"><rect class=\"f\" x=\"6\" y=\"62\" width=\"52\" height=\"30\"/><rect class=\"f\" x=\"70\" y=\"62\" width=\"52\" height=\"30\"/><rect class=\"f\" x=\"134\" y=\"62\" width=\"52\" height=\"30\"/><rect class=\"f\" x=\"198\" y=\"62\" width=\"52\" height=\"30\"/><rect class=\"f\" x=\"262\" y=\"62\" width=\"52\" height=\"30\"/><path class=\"l\" d=\"M59 77L68 77M64.1 74.8L68 77L64.1 79.2M123 77L132 77M128.1 74.8L132 77L128.1 79.2M187 77L196 77M192.1 74.8L196 77L192.1 79.2M251 77L260 77M256.1 74.8L260 77L256.1 79.2\"/><path class=\"a\" d=\"M156.5 28L156.5 44.7L150.9 44.7L160 58L169.1 44.7L163.5 44.7L163.5 28Z\"/><path class=\"a\" d=\"M148 105L95.4 105L95.4 100.2L84 108L95.4 115.8L95.4 111L148 111Z\"/><path class=\"a\" d=\"M172 111L224.6 111L224.6 115.8L236 108L224.6 100.2L224.6 105L172 105Z\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"t\" x=\"32\" y=\"81\">sensor</text><text class=\"t\" x=\"96\" y=\"81\">wire</text><text class=\"t\" x=\"160\" y=\"81\">input</text><text class=\"t\" x=\"224\" y=\"81\">output</text><text class=\"t\" x=\"74\" y=\"130\">signal is wrong:</text><text class=\"t\" x=\"74\" y=\"145\">fault on this side</text></g><text class=\"t\" x=\"288\" y=\"81\" font-size=\"11\" text-anchor=\"middle\">motor</text><text class=\"tb\" x=\"160\" y=\"20\" font-size=\"12\" text-anchor=\"middle\">test here first</text><text class=\"t\" x=\"246\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">signal is right:</text><text class=\"t\" x=\"246\" y=\"145\" font-size=\"11\" text-anchor=\"middle\">fault on this side</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "A machine does not start. What do you do first?",
+   "good": "Safety, questions, the message on the display, then a clear order along the chain from the middle.",
+   "example": "First I ask the operator what happened and read the message on the display. Then I check if a stop button is pressed or a door is open. After that I look at the inputs of the PLC and see on which side the fault lies."
+  },
+  {
+   "q": "What does 4 to 20 mA mean, and why does it not start at zero?",
+   "good": "Lowest and highest value, a small example, and the broken wire.",
+   "example": "4 mA is the lowest value and 20 mA the highest. With a range of 0 to 10 bar, 12 mA means 5 bar. If I read 0 mA, I know that the wire or the supply is broken."
+  },
+  {
+   "q": "What is the difference between a PNP and an NPN sensor?",
+   "good": "What the black wire does, and that the input card must fit.",
+   "example": "When a PNP sensor finds something, its black wire gives plus. An NPN sensor pulls the black wire to minus. Before I change a sensor, I read the label and check that it fits the input card."
+  },
+  {
+   "q": "How do you make a machine safe before you work on it?",
+   "good": "Stop, switch off, let air out, own lock and tag, wait, test, try to start.",
+   "example": "I tell the operator, stop the machine and switch the main switch off. I let the air out and put on my own lock and tag. A trained electrician tests that there is no voltage, and I press start once to see that nothing moves."
+  },
+  {
+   "q": "How do you teach a robot to take a part?",
+   "good": "Manual mode, slow speed, right tool, safe point above, straight line down, slow test.",
+   "example": "I work in manual mode with slow speed. I choose the right tool and teach a safe point above the part. Then I go straight down, close the gripper and go straight up. I run the program slowly, step by step, before anybody uses it."
+  },
+  {
+   "q": "The same sensor fault comes back every week. What do you do?",
+   "good": "Not only change the part, but look for the real reason and write it down.",
+   "example": "I do not only put in a new sensor. I look at what is the same each time: dirt, vibration, a cable that bends. I write it into the machine book and suggest a better holder or a cover, so that it does not come back."
+  },
+  {
+   "q": "Production is late. A colleague wants to bridge a safety door switch. What do you say?",
+   "good": "A clear no, a report to the boss, and help with the real fault.",
+   "example": "I say no, because a person can be inside when the robot moves. I stop the machine and tell the shift leader. Then I help to find out why the switch makes trouble."
+  },
+  {
+   "q": "What do you tell the next shift?",
+   "good": "What runs, what stands still, what was changed, what is open, in writing.",
+   "example": "I say which machines run and which stand still. I show what I changed, with the time, and what is still open. I write it into the book too, because people forget what they only hear."
+  }
+ ]
+}

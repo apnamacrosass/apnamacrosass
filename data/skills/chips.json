@@ -1,0 +1,921 @@
+{
+ "id": "chips",
+ "name": "Chip factory technician",
+ "group": "Machines and energy",
+ "line": "You run and look after the machines that turn a thin disc of silicon into hundreds of chips, in a room with almost no dust.",
+ "why": "The chip industry needs more than one million additional skilled people in the world by 2030, says a study of Deloitte [1]. The USA alone could lack 67,000 people in this industry by 2030, and 26,400 of them are technicians [2]. The Indian government wants to train 1 lakh technicians for chip factories in five years [3].",
+ "countries": [
+  "Taiwan",
+  "USA",
+  "Germany",
+  "Japan",
+  "Singapore",
+  "India"
+ ],
+ "start": "Many beginners have an ITI certificate or a diploma in electronics, electrical work, mechanics or chemistry. The factory then teaches its own machines and rules, and you first work next to a trained person. You must be ready for shifts, also at night, and for many hours in a clean-room suit. Process gases, acids and open machines are only for people who have a special training and the permission of the company. Each country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "Deloitte: the global shortage of people in the chip industry",
+   "https://www.deloitte.com/us/en/Industries/tmt/articles/global-semiconductor-talent-shortage.html"
+  ],
+  [
+   "Semiconductor Industry Association: missing workers in the USA until 2030, study of 2023",
+   "https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/"
+  ],
+  [
+   "Government of India, Press Information Bureau: 1 lakh technicians for chip factories, 17 September 2026",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311630&reg=48&lang=2"
+  ],
+  [
+   "US Bureau of Labor Statistics: Semiconductor processing technicians, work and outlook 2025 to 2035",
+   "https://www.bls.gov/ooh/production/semiconductor-processing-technicians.htm"
+  ],
+  [
+   "Singapore, Ministry of Manpower: Shortage Occupation List from January 2027 (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/compass/sol-guidebook-upcoming.pdf"
+  ],
+  [
+   "STMicroelectronics: how a chip is made, more than 300 steps",
+   "https://www.st.com/content/st_com/en/about/manufacturing-at-st/semiconductor-value-chain.html"
+  ],
+  [
+   "ISO 14644-1: classes of clean air",
+   "https://www.iso.org/standard/53394.html"
+  ],
+  [
+   "Item: clean room classes after ISO 14644",
+   "https://blog.item24.com/en/item-world/cleanroom-classes-putting-the-spotlight-on-iso-14644-and-gmp/"
+  ],
+  [
+   "News-Medical: clean room classes and particle limits",
+   "https://www.news-medical.net/whitepaper/20260501/Cleanroom-classification-for-pharmaceutical-applications-and-contamination-control.aspx"
+  ],
+  [
+   "MIT.nano: why you dress from top to bottom",
+   "https://mitnano.mit.edu/facility-updates/reviewing-mitnano-gowning-procedures"
+  ],
+  [
+   "MIT.nano: clean room protocol (PDF)",
+   "https://mitnano.mit.edu/sites/default/files/2022-05/Cleanroom%20Protocol%20May%202022_0.pdf"
+  ],
+  [
+   "University of Notre Dame: laboratory and safety manual with the order of dressing (PDF)",
+   "https://nanofabrication.nd.edu/assets/521131/ndnf_lab_operations_and_safety_procedures_manual.pdf"
+  ],
+  [
+   "University of Waterloo: gowning procedure",
+   "https://qnfcf.uwaterloo.ca/data/general/operating-policies/gowning-procedure"
+  ],
+  [
+   "WikiChip: diameter and thickness of wafers",
+   "https://en.wikichip.org/wiki/wafer_size"
+  ],
+  [
+   "Max Planck Society, semiconductor laboratory: lithography and yellow light",
+   "https://www.hll.mpg.de/2888765/lithography"
+  ],
+  [
+   "NIOSH Pocket Guide: arsine",
+   "https://www.cdc.gov/niosh/npg/npgd0040.html"
+  ],
+  [
+   "NIOSH Pocket Guide: hydrogen fluoride",
+   "https://www.cdc.gov/niosh/npg/npgd0334.html"
+  ],
+  [
+   "Vanderbilt University: safe work with silane (PDF)",
+   "https://cdn.vanderbilt.edu/vu-URL/wp-content/uploads/sites/425/2023/06/20172439/CSP-Silane.pdf"
+  ],
+  [
+   "University of Illinois: hydrofluoric acid and first aid",
+   "https://drs.illinois.edu/Page/SafetyLibrary/HydrofluoricAcid"
+  ],
+  [
+   "US Chemical Safety Board: hazards of nitrogen asphyxiation (PDF)",
+   "https://www.csb.gov/assets/1/6/nitrogen_asphyxiation_safety_bulletin_(6-11-03).pdf"
+  ],
+  [
+   "OSHA 1910.147: control of hazardous energy, lockout and tagout",
+   "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+  ],
+  [
+   "104 Job Bank, Taiwan: chip companies offer 47,000 jobs a month, 2026 (Chinese)",
+   "https://blog.104.com.tw/104data-semicon-report-2026/"
+  ],
+  [
+   "EMD Group: missing people in the chip industry, with numbers for Germany",
+   "https://www.emdgroup.com/en/the-future-transformation/war-talent-semiconductor-industry.html"
+  ],
+  [
+   "McKinsey: the talent gap of chip makers, also in Japan",
+   "https://www.mckinsey.com/industries/semiconductors/our-insights/how-semiconductor-companies-can-fill-the-expanding-talent-gap"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "From sand to chip",
+   "goal": "After this lesson you can tell the way of a chip from sand to the finished part and say where technicians work.",
+   "minutes": 8,
+   "text": [
+    "A chip begins as sand. From the sand people make very pure silicon, melt it and pull one large crystal. The crystal is sawn into thin discs. Such a disc is called a wafer.",
+    "Then the wafer goes into the front end, the factory that people call a fab. There one thin layer after the other is built. A layer is put on, a pattern is printed with light, the rest is etched away. Then it starts again. One large maker speaks of more than 300 steps for one chip.",
+    "In the back end the chips are tested, sawn apart and put into a housing with metal contacts. This part is also called assembly and test.",
+    "Technicians work everywhere. A process technician watches the steps. An equipment technician keeps the machines running. A test technician finds the bad chips. The Semiconductors page of this website shows how chips are made. Look at it after this lesson."
+   ],
+   "steps": [
+    "Write six words on six pieces of paper: sand, crystal, wafer, layers, test, chip.",
+    "Mix them and lay them in the right order.",
+    "Say for each step what goes in and what comes out.",
+    "Mark the step where one grain of dust hurts most. It is the layers.",
+    "Tell a friend the whole way in one minute."
+   ],
+   "safety": "For the task at home open only things that run on small batteries. A charger, a screen or a microwave oven can give a deadly shock even without its plug.",
+   "words": [
+    [
+     "Wafer",
+     "Silicon ki patli gol plate"
+    ],
+    [
+     "Crystal",
+     "Shuddh silicon ka bada tukda"
+    ],
+    [
+     "Layer",
+     "Parat"
+    ],
+    [
+     "Fab",
+     "Chip banane ki factory"
+    ],
+    [
+     "Housing",
+     "Chip ka khol"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is a wafer?",
+     "a": [
+      "A thin disc of silicon",
+      "A small box for chips",
+      "A machine that prints"
+     ],
+     "why": "It is sawn from a silicon crystal. Hundreds of chips are made on it at the same time."
+    },
+    {
+     "q": "What happens in the back end?",
+     "a": [
+      "Chips are tested, sawn and packed",
+      "Sand is melted and made very pure",
+      "Layers are printed on the wafer"
+     ],
+     "why": "The front end builds the layers. The back end turns the wafer into single finished chips."
+    },
+    {
+     "q": "How often do the layer steps come back?",
+     "a": [
+      "Again and again, many times",
+      "Only once for each wafer",
+      "Only when there is a fault"
+     ],
+     "why": "Put on, print, etch: this circle is repeated layer by layer."
+    }
+   ],
+   "try": "Find an old electronic thing that does not work any more, for example a broken remote control. Take out the batteries and open it. How many black housings with metal legs do you see?",
+   "drawing": {
+    "alt": "The way of a chip: sand, pure crystal, wafer, layers in the fab, test and saw, finished chip.",
+    "svg": "<svg viewBox=\"0 0 320 184\"><path class=\"f\" d=\"M22 66Q38 52 53 26Q68 52 84 66Z\"/><path class=\"l\" d=\"M94 46L124 46M117.4 42.4L124 46L117.4 49.6\"/><path class=\"f\" d=\"M146 68V28L156 14H164L174 28V68Z\"/><path class=\"l2\" d=\"M146 28H174\"/><path class=\"l\" d=\"M192 46L226 46M219.4 42.4L226 46L219.4 49.6\"/><circle class=\"f\" cx=\"267\" cy=\"42\" r=\"27\"/><path class=\"l2\" d=\"M264 69l3-5 3 5\"/><path class=\"l\" d=\"M267 92L267 108M270.6 101.4L267 108L263.4 101.4\"/><rect class=\"f\" x=\"238\" y=\"140\" width=\"58\" height=\"12\"/><rect class=\"a\" x=\"238\" y=\"132\" width=\"58\" height=\"8\"/><rect class=\"f\" x=\"238\" y=\"124\" width=\"34\" height=\"8\"/><rect class=\"f\" x=\"282\" y=\"124\" width=\"14\" height=\"8\"/><rect class=\"a\" x=\"238\" y=\"116\" width=\"58\" height=\"8\"/><path class=\"l\" d=\"M230 134L200 134M206.6 137.6L200 134L206.6 130.4\"/><rect class=\"f\" x=\"132\" y=\"112\" width=\"56\" height=\"40\"/><path class=\"l2\" d=\"M146 112v40M160 112v40M174 112v40M132 125h56M132 139h56\"/><rect class=\"a\" x=\"147\" y=\"126\" width=\"12\" height=\"12\"/><path class=\"l\" d=\"M124 134L94 134M100.6 137.6L94 134L100.6 130.4\"/><rect class=\"f\" x=\"30\" y=\"118\" width=\"46\" height=\"30\"/><path class=\"l\" d=\"M38 118v-6M49 118v-6M60 118v-6M69 118v-6M38 148v6M49 148v6M60 148v6M69 148v6\"/><circle class=\"a\" cx=\"38\" cy=\"126\" r=\"2.5\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"t\" x=\"53\" y=\"84\">sand</text><text class=\"t\" x=\"160\" y=\"84\">pure crystal</text><text class=\"t\" x=\"267\" y=\"84\">wafer</text><text class=\"t\" x=\"267\" y=\"170\">layers</text><text class=\"t\" x=\"160\" y=\"170\">test and saw</text><text class=\"t\" x=\"53\" y=\"170\">finished chip</text></g></svg>"
+   }
+  },
+  {
+   "title": "A room with almost no dust",
+   "goal": "After this lesson you can explain the classes of a clean room and why the air flows from top to bottom.",
+   "minutes": 9,
+   "text": [
+    "The lines on a chip are much thinner than a hair. One small grain of dust can destroy a chip. That is why chips are made in a clean room.",
+    "The standard ISO 14644 sorts such rooms into classes. The smaller the number, the cleaner the air. We count particles of half a micrometre or more in one cubic metre of air. In class 5 at most 3,520 are allowed. In class 9 it is 35.2 million. So the limit for class 5 is 10,000 times lower.",
+    "How does the air stay so clean? Fans press it through fine filters in the ceiling. It sinks straight down like quiet rain, takes the dust with it and leaves through holes in the floor. The pressure inside is a little higher than outside. When a door opens, air flows out and no dust comes in.",
+    "The largest source of dust is you: skin, hair and breath. So you move slowly."
+   ],
+   "steps": [
+    "Come without make-up and perfume. Food, pencil and normal paper stay outside.",
+    "Step on the sticky mat with both feet.",
+    "Open only one door of the air lock at a time.",
+    "Walk slowly. A fast step throws many particles into the air.",
+    "Do not bend over an open wafer. Your body would stand in the clean air.",
+    "Wipe every tool before you bring it in, as the rule of the factory says."
+   ],
+   "safety": "When the alarm sounds, dust is not important any more. Leave at once by the nearest exit, in your suit, and go to the meeting point.",
+   "words": [
+    [
+     "Clean room",
+     "Bina dhool ka kamra"
+    ],
+    [
+     "Particle",
+     "Dhool ka bahut chhota kan"
+    ],
+    [
+     "Filter",
+     "Hawa ki chhanni"
+    ],
+    [
+     "Air lock",
+     "Do darwaze wala chhota kamra"
+    ],
+    [
+     "Pressure",
+     "Dabaav"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which room has the cleanest air?",
+     "a": [
+      "ISO class 5",
+      "ISO class 7",
+      "ISO class 9"
+     ],
+     "why": "A smaller number means fewer particles. Class 5 is the cleanest of these three."
+    },
+    {
+     "q": "Why is the pressure inside a little higher?",
+     "a": [
+      "Air flows out, so dust stays out",
+      "People can breathe more easily",
+      "Machines need a lot more oxygen"
+     ],
+     "why": "Air always flows to the lower pressure. So it goes out through every gap and not in."
+    },
+    {
+     "q": "What brings the most dust into a clean room?",
+     "a": [
+      "The people",
+      "The wafers",
+      "The filters"
+     ],
+     "why": "We lose skin and hair all day. The suit keeps them inside."
+    }
+   ],
+   "try": "In the evening make your room dark and shine a torch through it. Look at the dust in the light. Now shake a shirt and look again. That is what a fast move does in a clean room.",
+   "drawing": {
+    "alt": "A clean room from the side. The air sinks from the filters in the ceiling through holes in the floor and goes back up at the side.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><rect class=\"f\" x=\"24\" y=\"12\" width=\"254\" height=\"22\"/><text class=\"tb\" x=\"151\" y=\"27\" font-size=\"11\" text-anchor=\"middle\">filters in the ceiling</text><rect class=\"a\" x=\"24\" y=\"34\" width=\"254\" height=\"6\"/><path class=\"l\" d=\"M24 40L24 144\"/><path class=\"l\" d=\"M278 40L278 144\"/><path class=\"l2\" d=\"M50 48L50 84M53.6 77.4L50 84L46.4 77.4M140 48L140 84M143.6 77.4L140 84L136.4 77.4M170 48L170 84M173.6 77.4L170 84L166.4 77.4M260 48L260 84M263.6 77.4L260 84L256.4 77.4M50 100L50 136M53.6 129.4L50 136L46.4 129.4M140 100L140 136M143.6 129.4L140 136L136.4 129.4M260 100L260 136M263.6 129.4L260 136L256.4 129.4\"/><path class=\"l\" d=\"M95 88L82 108M95 88L108 108M93 112L90 143M97 112L100 143\"/><path class=\"f\" d=\"M89 88L89 110A6 6 0 0 0 101 110L101 88A6 6 0 0 0 89 88Z\"/><circle class=\"f\" cx=\"95\" cy=\"70\" r=\"8\"/><rect class=\"f\" x=\"180\" y=\"98\" width=\"64\" height=\"44\"/><text class=\"t\" x=\"212\" y=\"124\" font-size=\"11\" text-anchor=\"middle\">machine</text><path class=\"d\" d=\"M24 146L278 146\"/><rect class=\"f\" x=\"24\" y=\"150\" width=\"254\" height=\"24\"/><text class=\"t\" x=\"151\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">air leaves through the floor</text><rect class=\"f\" x=\"278\" y=\"12\" width=\"20\" height=\"162\"/><path class=\"l\" d=\"M288 150L288 40M284.4 46.6L288 40L291.6 46.6\"/></svg>"
+   }
+  },
+  {
+   "title": "Dress from top to bottom",
+   "goal": "After this lesson you can put on a clean-room suit in the right order and take it off again.",
+   "minutes": 9,
+   "text": [
+    "The suit does not protect you from the chips. It protects the chips from you.",
+    "The main rule is: from top to bottom. The head gives off the most particles, and they fall down. So the head is covered first, and every next piece closes the one before. The end of the hood goes into the collar of the suit. The legs of the suit go into the high boots. The gloves go over the sleeves.",
+    "One university clean room uses this order: hair net, shoe covers, gloves, hood, suit, high boots, safety glasses. Other places change the order a little, and many want a mask and a second pair of gloves. The list on the wall of your factory counts.",
+    "On the way out you undress the other way round: boots, suit, hood, and the net and the gloves at the end. A suit must never touch the floor. If a glove has a hole, change it at once."
+   ],
+   "steps": [
+    "Wash and dry your hands. Take off ring, watch and chain.",
+    "Put on the hair net. No hair may look out. Cover a beard too.",
+    "Pull on the shoe covers and the gloves.",
+    "Put on the hood.",
+    "Hold the suit up, step in and close it over the end of the hood.",
+    "Pull the high boots over the legs of the suit and close them.",
+    "Put on the glasses. Pull the gloves over the sleeves and look into the mirror."
+   ],
+   "safety": "This suit is not a protection against acid. Work with acids and gases needs other gloves, an apron, a face shield and special training.",
+   "words": [
+    [
+     "Hair net",
+     "Baalon ki jaali"
+    ],
+    [
+     "Hood",
+     "Sar aur gardan ka cover"
+    ],
+    [
+     "Coverall suit",
+     "Poore sharir ka suit"
+    ],
+    [
+     "Sleeve",
+     "Aasteen"
+    ],
+    [
+     "Shoe cover",
+     "Joote ka cover"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why do you begin with the head?",
+     "a": [
+      "Particles from the head fall down",
+      "The head gets cold before the feet",
+      "The hood is heavier than the boots"
+     ],
+     "why": "If you begin with the suit, hair and skin fall on it while you cover your head."
+    },
+    {
+     "q": "Where do the legs of the suit go?",
+     "a": [
+      "Into the high boots",
+      "Over the high boots",
+      "Into the shoe covers"
+     ],
+     "why": "Every next piece closes the one before. So nothing can fall out at the bottom."
+    },
+    {
+     "q": "The sleeve of your suit touched the floor. What is right?",
+     "a": [
+      "Take a fresh suit",
+      "Shake the dust off",
+      "Roll the sleeve up"
+     ],
+     "why": "The floor of the dressing room is dirty for a wafer. A new suit costs less than a lost wafer."
+    }
+   ],
+   "try": "Practise with a rain jacket, rain trousers, a cap and gloves. Put everything on so that nothing touches the floor and no gap stays open at neck, hands and feet.",
+   "drawing": {
+    "alt": "The order of dressing in one university clean room. The hair net lies under the hood, and the shoe covers lie inside the high boots.",
+    "svg": "<svg viewBox=\"0 0 320 196\"><path class=\"f\" d=\"M144 54H176L196 64L214 112L203 117L186 86L187 118L189 152H165L160 126L155 152H131L133 118L134 86L117 117L106 112L124 64Z\"/><circle class=\"f\" cx=\"160\" cy=\"36\" r=\"19\"/><ellipse class=\"l2\" cx=\"160\" cy=\"39\" rx=\"11\" ry=\"10\"/><rect class=\"a\" x=\"149\" y=\"33\" width=\"22\" height=\"7\" rx=\"3\"/><path class=\"l2\" d=\"M160 55L160 118\"/><ellipse class=\"a\" cx=\"209\" cy=\"122\" rx=\"6\" ry=\"8\" transform=\"rotate(-20 209 122)\"/><ellipse class=\"a\" cx=\"111\" cy=\"122\" rx=\"6\" ry=\"8\" transform=\"rotate(20 111 122)\"/><path class=\"a\" d=\"M130 150H155L154 186H121Q121 176 130 172Z\"/><path class=\"a\" d=\"M190 150H165L166 186H199Q199 176 190 172Z\"/><path class=\"l2\" d=\"M172 22L226 18M179 38L226 38M172 36L226 58M200 170L226 164M200 180L226 184M136 74L92 74M104 122L92 122\"/><text class=\"t\" x=\"230\" y=\"22\" font-size=\"11\">1 hair net</text><text class=\"t\" x=\"230\" y=\"42\" font-size=\"11\">4 hood</text><text class=\"t\" x=\"230\" y=\"62\" font-size=\"11\">7 glasses</text><text class=\"t\" x=\"230\" y=\"168\" font-size=\"11\">6 high boots</text><text class=\"t\" x=\"230\" y=\"188\" font-size=\"11\">2 shoe covers</text><text class=\"t\" x=\"88\" y=\"78\" font-size=\"11\" text-anchor=\"end\">5 suit</text><text class=\"t\" x=\"88\" y=\"126\" font-size=\"11\" text-anchor=\"end\">3 gloves</text></svg>"
+   }
+  },
+  {
+   "title": "Hold a wafer without killing it",
+   "goal": "After this lesson you can read the marks of a wafer and handle it safely.",
+   "minutes": 9,
+   "text": [
+    "In new factories a wafer usually has a diameter of 300 mm, but it is only 775 micrometres thick. That is less than one millimetre. Older factories use 200 mm. A wafer breaks like thin glass, and with it hundreds of chips are lost.",
+    "Never touch the front side. Fat and salt from the skin destroy the layers. A wafer is held at the edge or at the back, with a vacuum pen. Most of the time a small robot does it and no hand at all.",
+    "The wafers travel in a closed box that people call FOUP. It usually holds 25 wafers, each in its own slot. A railway under the ceiling often brings the box from machine to machine.",
+    "At the edge you find a small notch. It shows the direction of the crystal, so the machine can turn the wafer the right way. Each wafer also has a number. Compare it with the screen before you start. A good wafer in the wrong machine is lost too."
+   ],
+   "steps": [
+    "Compare the number on the box with the number on the screen.",
+    "Look at your gloves. A hole or a wet spot means new gloves.",
+    "Put the box straight on the loading place of the machine.",
+    "With the vacuum pen touch only the back, near the edge.",
+    "Lift the wafer slowly and straight out of its slot.",
+    "Count at the end. Every wafer lies in its own slot, and none lies crooked.",
+    "Dropped or scratched? Do not put it back. Stop and report it."
+   ],
+   "safety": "Broken silicon is as sharp as glass, and small pieces fly. Keep your glasses on. Do not pick up pieces with your fingers. Use the tool that the rule names.",
+   "words": [
+    [
+     "Notch",
+     "Kinare ka chhota kat"
+    ],
+    [
+     "Slot",
+     "Wafer rakhne ki jagah"
+    ],
+    [
+     "Edge",
+     "Kinara"
+    ],
+    [
+     "Scratch",
+     "Khroch"
+    ],
+    [
+     "Vacuum pen",
+     "Hawa se pakadne wala pen"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where may a wafer be held?",
+     "a": [
+      "At the edge or at the back",
+      "In the middle of the front",
+      "Everywhere, with clean gloves"
+     ],
+     "why": "The chips are on the front. Every touch there leaves particles or a scratch."
+    },
+    {
+     "q": "What is the notch good for?",
+     "a": [
+      "It shows the crystal direction",
+      "It lets the gas flow through",
+      "It makes the wafer lighter"
+     ],
+     "why": "The machine finds the notch and turns the wafer. So each layer lies the right way."
+    },
+    {
+     "q": "How thick is a wafer with 300 mm diameter?",
+     "a": [
+      "Less than one millimetre",
+      "About five millimetres",
+      "About two centimetres"
+     ],
+     "why": "It is 775 micrometres. 1,000 micrometres are one millimetre."
+    }
+   ],
+   "try": "Take an old CD. Put it into its cover and take it out ten times, and touch only the edge. Then hold it against the light. Do you find a fingerprint?",
+   "drawing": {
+    "alt": "Left a wafer with its chips and the notch at the edge. Right the closed box with one slot for each wafer.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><circle class=\"f\" cx=\"88\" cy=\"96\" r=\"62\"/><path class=\"l\" d=\"M83 158l5-7 5 7\"/><path class=\"l2\" d=\"M46 58H130M34 77H142M28 96H148M34 115H142M46 134H130M50 50V142M69 39V153M88 36V150M107 39V153M126 50V142\"/><rect class=\"a\" x=\"89\" y=\"78\" width=\"17\" height=\"17\"/><path class=\"l2\" d=\"M28 22L146 22M139.4 18.4L146 22L139.4 25.6M146 22L28 22M34.6 25.6L28 22L34.6 18.4\"/><path class=\"d\" d=\"M26 16L26 92\"/><path class=\"d\" d=\"M150 16L150 92\"/><text class=\"t\" x=\"88\" y=\"16\" font-size=\"11\" text-anchor=\"middle\">300 mm</text><text class=\"t\" x=\"88\" y=\"176\" font-size=\"11\" text-anchor=\"middle\">notch</text><rect class=\"f\" x=\"198\" y=\"34\" width=\"100\" height=\"112\" rx=\"6\"/><rect class=\"f\" x=\"228\" y=\"22\" width=\"40\" height=\"12\"/><path class=\"l\" d=\"M208 48H288M208 62H288M208 76H288M208 90H288M208 104H288M208 118H288M208 132H288\"/><text class=\"t\" x=\"248\" y=\"164\" font-size=\"11\" text-anchor=\"middle\">closed box, usually</text><text class=\"t\" x=\"248\" y=\"178\" font-size=\"11\" text-anchor=\"middle\">for 25 wafers</text></svg>"
+   }
+  },
+  {
+   "title": "Print with light: one layer in six pictures",
+   "goal": "After this lesson you can explain how light, resist and etching make a pattern.",
+   "minutes": 10,
+   "text": [
+    "How do you draw a line that is thinner than a hair? You print it with light, a little like a photo.",
+    "First the wafer gets a thin layer, for example oxide. Then a drop of resist is spun into a very even film. Resist is a lacquer that changes in light. Now light shines through a mask, and the mask has the pattern. The developer washes away the resist that was in the light. Etching removes the layer where no resist protects it. At the end the rest of the resist comes off. The pattern stays.",
+    "Resist reacts to ultraviolet and blue light. That is why the lamps in this area are yellow.",
+    "Each new pattern must lie exactly on the old one. The machine looks for small marks on the wafer and moves until they fit. After printing you measure the width of a line. If it is wrong, the resist can come off and the step is repeated. After etching there is no way back."
+   ],
+   "steps": [
+    "Compare the wafer number and the recipe on the screen.",
+    "After the coating look at the film. Stripes or bubbles are faults.",
+    "Check that the right mask is in the machine.",
+    "Let the machine line up the mask with the marks. Then it sends the light.",
+    "After developing measure the line width at several places of the wafer.",
+    "Inside the limits: go on to etching. Outside: stop and call the engineer."
+   ],
+   "safety": "The light in these machines can burn your eyes, and you do not feel it at first. Never open a cover and never bridge a switch. Resist and developer are chemicals, so wear the gloves and glasses of the instruction.",
+   "words": [
+    [
+     "Mask",
+     "Pattern wali sheet"
+    ],
+    [
+     "Resist",
+     "Roshni se badalne wali parat"
+    ],
+    [
+     "Developer",
+     "Pattern nikalne wala ghol"
+    ],
+    [
+     "Etching",
+     "Khuli parat ko hatana"
+    ],
+    [
+     "Alignment",
+     "Nishaan milana"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the resist do during etching?",
+     "a": [
+      "It protects the layer below it",
+      "It makes the wafer much harder",
+      "It cools the hot gas a little"
+     ],
+     "why": "Where resist lies, the layer stays. Where it was washed away, the layer is removed."
+    },
+    {
+     "q": "Why are the lamps in this area yellow?",
+     "a": [
+      "Blue light would change the resist",
+      "Yellow light needs far less power",
+      "Yellow light kills the fine dust"
+     ],
+     "why": "Resist reacts to blue and ultraviolet light. Yellow light leaves it as it is."
+    },
+    {
+     "q": "The printed line is too wide, and nothing is etched yet. What is possible?",
+     "a": [
+      "Remove the resist and print again",
+      "Etch longer and hope for the best",
+      "Make the line smaller by hand"
+     ],
+     "why": "Before etching the layer below is still whole. So the step can be repeated."
+    }
+   ],
+   "try": "Lay a key on coloured paper or a newspaper and leave both in strong sun for one or two days. The paper changes its colour, and only the shape of the key stays. The key was your mask.",
+   "drawing": {
+    "alt": "One layer in six pictures: layer, resist, light through the mask, develop, etch, resist off. The opening in the layer stays.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M10 50h92v14h-92zM114 50h92v14h-92zM218 50h92v14h-92zM10 138h92v14h-92zM114 138h92v14h-92zM218 138h92v14h-92z\"/><path class=\"a\" d=\"M10 41h92v9h-92zM114 41h92v9h-92zM218 41h92v9h-92zM10 129h92v9h-92zM114 129h33v9h-33zM173 129h33v9h-33zM218 129h33v9h-33zM277 129h33v9h-33z\"/><path class=\"w\" d=\"M114 33h92v8h-92zM218 33h92v8h-92zM10 121h33v8h-33zM69 121h33v8h-33zM114 121h33v8h-33zM173 121h33v8h-33z\"/><path class=\"f\" d=\"M218 18h33v6h-33zM277 18h33v6h-33z\"/><path class=\"l2\" d=\"M258 6L258 31M260.9 25.7L258 31L255.1 25.7M270 6L270 31M272.9 25.7L270 31L267.1 25.7\"/><path class=\"l2\" d=\"M154 104L154 126M156.9 120.7L154 126L151.1 120.7M166 104L166 126M168.9 120.7L166 126L163.1 120.7\"/><text class=\"t\" x=\"56\" y=\"80\" font-size=\"11\" text-anchor=\"middle\">1 layer</text><text class=\"t\" x=\"160\" y=\"80\" font-size=\"11\" text-anchor=\"middle\">2 resist</text><text class=\"t\" x=\"264\" y=\"80\" font-size=\"11\" text-anchor=\"middle\">3 light and mask</text><text class=\"t\" x=\"56\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">4 develop</text><text class=\"t\" x=\"160\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">5 etch</text><text class=\"t\" x=\"264\" y=\"168\" font-size=\"11\" text-anchor=\"middle\">6 resist off</text></svg>"
+   }
+  },
+  {
+   "title": "Put on, take away, change, measure",
+   "goal": "After this lesson you can name the four kinds of process steps and work out an etching time.",
+   "minutes": 9,
+   "text": [
+    "A chip needs hundreds of steps, but there are only four kinds. Something is put on, something is taken away, something is changed, something is measured.",
+    "Put on: oxide grows in a hot furnace. Other layers come out of a gas or from a block of metal. Take away: etching, washing and polishing. Polishing makes the wafer flat, so that the next picture gets sharp. Change: ions, for example of boron or phosphorus, are shot into the silicon. This is called doping, and it changes how the silicon conducts. Heat then repairs the crystal. Measure: how thick, how wide, how clean?",
+    "An example from etching. A layer is 300 nanometres thick. The machine takes away 100 nanometres in one minute. That needs 3 minutes, and that is 180 seconds. No layer is the same everywhere, so the engineer adds a little, here 10 %. The recipe says 198 seconds."
+   ],
+   "steps": [
+    "Read the recipe: name, step, time, temperature, gas.",
+    "Measure a test wafer before the step, for example 500 nanometres.",
+    "Run the step for 2 minutes and measure again, for example 300 nanometres.",
+    "Work out the rate: 200 nanometres in 2 minutes are 100 in one minute.",
+    "Compare the rate with yesterday.",
+    "Outside the limits? Take the machine out of production and call the engineer."
+   ],
+   "safety": "Never change a recipe on your own, not even by one second. Furnaces are often hotter than 800 degrees. Baths with acid need special training and special clothes.",
+   "words": [
+    [
+     "Deposition",
+     "Parat chadhana"
+    ],
+    [
+     "Furnace",
+     "Bhatti"
+    ],
+    [
+     "Doping",
+     "Silicon mein doosra tatva daalna"
+    ],
+    [
+     "Polishing",
+     "Ghis kar samtal karna"
+    ],
+    [
+     "Recipe",
+     "Machine ke kadam ki list"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A layer has 400 nanometres, and 100 go away in one minute. How long does it take, without extra time?",
+     "a": [
+      "4 minutes",
+      "2 minutes",
+      "40 minutes"
+     ],
+     "why": "400 divided by 100 is 4."
+    },
+    {
+     "q": "Why is a wafer polished between the layers?",
+     "a": [
+      "The next picture gets sharp",
+      "The wafer looks much nicer",
+      "The number is easy to read"
+     ],
+     "why": "The light has only one sharp plane. On hills and valleys the picture is not sharp."
+    },
+    {
+     "q": "What does doping do?",
+     "a": [
+      "It changes how silicon conducts",
+      "It makes the wafer much thicker",
+      "It washes dust from the wafer"
+     ],
+     "why": "A few foreign atoms are enough to change how well the silicon conducts."
+    }
+   ],
+   "try": "Drop a sugar cube into cold water and one into warm water. Stop the time until they are gone. Which rate is higher? Etching also gets faster when it is warmer.",
+   "drawing": {
+    "alt": "The four kinds of steps: put a layer on, take a part away, change the silicon with ions, and measure.",
+    "svg": "<svg viewBox=\"0 0 320 170\"><path class=\"f\" d=\"M10 84h60v30h-60zM90 84h60v30h-60zM170 84h60v30h-60zM250 84h60v30h-60z\"/><rect class=\"a\" x=\"10\" y=\"72\" width=\"60\" height=\"12\"/><path class=\"l\" d=\"M24 32L24 66M27.6 59.4L24 66L20.4 59.4M40 32L40 66M43.6 59.4L40 66L36.4 59.4M56 32L56 66M59.6 59.4L56 66L52.4 59.4\"/><path class=\"a\" d=\"M90 72h20v12h-20zM130 72h20v12h-20z\"/><path class=\"l\" d=\"M114 78L104 44M102.4 51.3L104 44L109.3 49.3M120 76L120 40M116.4 46.6L120 40L123.6 46.6M126 78L136 44M130.7 49.3L136 44L137.6 51.3M184 32L184 78M187.6 71.4L184 78L180.4 71.4M200 32L200 78M203.6 71.4L200 78L196.4 71.4M216 32L216 78M219.6 71.4L216 78L212.4 71.4\"/><circle class=\"w\" cx=\"180\" cy=\"92\" r=\"3\"/><circle class=\"w\" cx=\"192\" cy=\"97\" r=\"3\"/><circle class=\"w\" cx=\"204\" cy=\"92\" r=\"3\"/><circle class=\"w\" cx=\"216\" cy=\"97\" r=\"3\"/><circle class=\"w\" cx=\"222\" cy=\"90\" r=\"3\"/><rect class=\"a\" x=\"250\" y=\"72\" width=\"60\" height=\"12\"/><path class=\"l2\" d=\"M268 60V84M292 60V84M268 64H292\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"tb\" x=\"40\" y=\"134\">put on</text><text class=\"tb\" x=\"120\" y=\"134\">take away</text><text class=\"tb\" x=\"200\" y=\"134\">change</text><text class=\"t\" x=\"40\" y=\"150\">gas, metal</text><text class=\"t\" x=\"120\" y=\"150\">etch, polish</text><text class=\"t\" x=\"200\" y=\"150\">ions, heat</text></g><text class=\"t\" x=\"280\" y=\"52\" font-size=\"11\" text-anchor=\"middle\">how wide?</text><text class=\"tb\" x=\"280\" y=\"134\" font-size=\"11\" text-anchor=\"middle\">measure</text><text class=\"t\" x=\"280\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">every step</text></svg>"
+   }
+  },
+  {
+   "title": "Vacuum, the invisible tool",
+   "goal": "After this lesson you can explain why machines work without air and test a chamber for leaks.",
+   "minutes": 10,
+   "text": [
+    "Many steps run in a closed chamber with almost no air. Air would bring water, oxygen and dust into the new layer.",
+    "The pressure is often given in Torr. Normal air at sea level has 760 Torr. A chamber for etching usually works with a few thousandths of one Torr, and such a thousandth is called a millitorr. Two pumps do the work. The first takes out most of the air, and a very fast second pump takes out the rest.",
+    "Then a little gas and strong electric power come in, and the gas begins to glow. This is a plasma. Its ions hit the wafer from above and cut straight walls.",
+    "A leak is your daily enemy. The test is simple. Close the valve to the pump and watch the pressure. It rises from 5 to 25 millitorr in 10 minutes. That is 20 in 10 minutes, so 2 in one minute. If the limit is 1, the chamber fails. It has a leak, or it is still wet inside."
+   ],
+   "steps": [
+    "Take the machine out of production and tell the shift leader.",
+    "Pump until the pressure does not fall any more.",
+    "Close the valve to the pump and start the clock.",
+    "Read the pressure after 10 minutes.",
+    "Work out the rise in one minute and write it down.",
+    "Too high? Ask first: was the chamber open, and which seal is old?",
+    "A trained technician then searches for the leak with helium."
+   ],
+   "safety": "Never open a chamber on your own. Poisonous residue can stick to its walls. Trained people flush it first, measure the air and wear protection. Plasma machines also work with deadly voltage.",
+   "words": [
+    [
+     "Vacuum",
+     "Bina hawa ki jagah"
+    ],
+    [
+     "Chamber",
+     "Machine ke andar ka band kamra"
+    ],
+    [
+     "Leak",
+     "Risaav"
+    ],
+    [
+     "Seal",
+     "Rubber ki ring"
+    ],
+    [
+     "Plasma",
+     "Chamakti hui gas"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The pressure rises from 5 to 35 millitorr in 10 minutes. How much is that in one minute?",
+     "a": [
+      "3 millitorr",
+      "7 millitorr",
+      "30 millitorr"
+     ],
+     "why": "35 minus 5 is 30. Divided by 10 minutes that is 3."
+    },
+    {
+     "q": "Why do many steps run without air?",
+     "a": [
+      "Air would spoil the new layer",
+      "Air would make the wafer heavy",
+      "Air would cost too much money"
+     ],
+     "why": "Water and oxygen from the air react with the layer. Dust would fall on it."
+    },
+    {
+     "q": "The chamber is pumped out. What do you do now for the leak test?",
+     "a": [
+      "Close the valve to the pump",
+      "Open the door for a moment",
+      "Turn the plasma to full power"
+     ],
+     "why": "Only when the pump is shut off, you see if air comes in from outside."
+    }
+   ],
+   "try": "Press a suction hook on a clean tile and note the time. Then try it on a tile with a small scratch or some dust. Which one falls first? A leak in a chamber works the same way.",
+   "drawing": {
+    "alt": "A chamber for plasma. Gas comes in from above, the wafer lies below, the pump sucks through the valve and the gauge shows the pressure.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><rect class=\"f\" x=\"58\" y=\"40\" width=\"150\" height=\"94\" rx=\"8\"/><path class=\"l\" d=\"M133 12L133 48\"/><path class=\"l\" d=\"M136.6 29.4L133 36L129.4 29.4\"/><text class=\"t\" x=\"142\" y=\"24\" font-size=\"11\">gas in</text><rect class=\"a\" x=\"93\" y=\"48\" width=\"80\" height=\"8\"/><path class=\"l2\" d=\"M103 58V64M118 58V64M133 58V64M148 58V64M163 58V64\"/><ellipse class=\"w\" cx=\"133\" cy=\"82\" rx=\"48\" ry=\"13\"/><text class=\"t\" x=\"222\" y=\"120\" font-size=\"11\">plasma</text><path class=\"l2\" d=\"M182 84L220 114\"/><rect class=\"a\" x=\"93\" y=\"104\" width=\"80\" height=\"5\"/><rect class=\"f\" x=\"103\" y=\"110\" width=\"60\" height=\"16\"/><text class=\"t\" x=\"50\" y=\"110\" font-size=\"11\" text-anchor=\"end\">wafer</text><path class=\"l2\" d=\"M54 106L92 106\"/><rect class=\"f\" x=\"180\" y=\"134\" width=\"14\" height=\"28\"/><path class=\"l\" d=\"M176 142L198 154V142L176 154Z\"/><text class=\"t\" x=\"204\" y=\"152\" font-size=\"11\">valve</text><rect class=\"f\" x=\"160\" y=\"162\" width=\"54\" height=\"22\"/><text class=\"t\" x=\"187\" y=\"177\" font-size=\"11\" text-anchor=\"middle\">pump</text><path class=\"l\" d=\"M208 62L232 62\"/><circle class=\"f\" cx=\"246\" cy=\"62\" r=\"14\"/><path class=\"l\" d=\"M246 62L254 54\"/><text class=\"t\" x=\"246\" y=\"90\" font-size=\"11\" text-anchor=\"middle\">pressure</text></svg>"
+   }
+  },
+  {
+   "title": "Gases and acids: respect, not fear",
+   "goal": "After this lesson you can name the most dangerous substances of a fab and say what you do when the alarm sounds.",
+   "minutes": 10,
+   "text": [
+    "Arsine is a very poisonous gas. The US limit for a working day is 0.05 parts in one million parts of air. 3 parts in one million are already an immediate danger to life.",
+    "Silane can catch fire by itself when it meets air. Sometimes it does not burn at once, but collects and can then explode.",
+    "Nitrogen is not poisonous, and that makes it dangerous. It pushes the oxygen away. With less than 10 % oxygen a person can fall unconscious after one or two breaths, without any warning. Helpers who run in die too.",
+    "Hydrofluoric acid goes deep through the skin, and the pain can come late. A university safety page says: rinse with water for 5 minutes, put on calcium gluconate gel and always go to a doctor.",
+    "So gas bottles stand in closed cabinets, the air is sucked out, pipes often have two walls and sensors watch day and night."
+   ],
+   "steps": [
+    "The gas alarm sounds. Stop your work and do not look for the leak.",
+    "Leave at once by the nearest marked exit, in your suit.",
+    "Tell the people near you while you walk. Do not go back.",
+    "Go to the meeting point and give your name, so that you are counted.",
+    "Say what you saw, smelled or touched.",
+    "Go in again only when the emergency team allows it."
+   ],
+   "safety": "Only specially trained people change gas bottles, open gas pipes or work with hydrofluoric acid. After every contact with this acid see a doctor at once, even if nothing hurts.",
+   "words": [
+    [
+     "Poisonous",
+     "Zehreela"
+    ],
+    [
+     "Gas cabinet",
+     "Gas cylinder ki band almari"
+    ],
+    [
+     "Acid",
+     "Tezaab"
+    ],
+    [
+     "Unconscious",
+     "Behosh"
+    ],
+    [
+     "Meeting point",
+     "Sab ke milne ki jagah"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Nitrogen is not poisonous. Why can it kill?",
+     "a": [
+      "It takes the place of the oxygen",
+      "It burns as soon as it meets air",
+      "It eats through skin and glass"
+     ],
+     "why": "Without oxygen you faint after one or two breaths. You do not feel it coming."
+    },
+    {
+     "q": "The gas alarm sounds. What do you do?",
+     "a": [
+      "Leave at once and get counted",
+      "Search for the leak and close it",
+      "Wait until you can smell the gas"
+     ],
+     "why": "Many gases are deadly before you smell them. The search is the job of the emergency team."
+    },
+    {
+     "q": "A drop of hydrofluoric acid touched your skin. It does not hurt. What now?",
+     "a": [
+      "Rinse, put on gel, see a doctor",
+      "Wipe it off and go on working",
+      "Wait until tomorrow and look"
+     ],
+     "why": "The damage goes on under the skin, sometimes for days. Pain can begin much later."
+    }
+   ],
+   "try": "Look at the bottles of cleaning products at home. Draw the danger signs that you find and write down what each one means. Do not open or mix anything.",
+   "drawing": {
+    "alt": "A gas cabinet. The bottle stands behind closed doors, the air is sucked out, a sensor watches, and a pipe with two walls leads to the machine.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"96\" y=\"38\" width=\"86\" height=\"126\"/><rect class=\"f\" x=\"122\" y=\"12\" width=\"30\" height=\"26\"/><path class=\"l\" d=\"M137 32L137 8M133.4 14.6L137 8L140.6 14.6\"/><text class=\"t\" x=\"160\" y=\"22\" font-size=\"11\">air is sucked out</text><rect class=\"f\" x=\"112\" y=\"84\" width=\"34\" height=\"74\" rx=\"8\"/><rect class=\"a\" x=\"124\" y=\"72\" width=\"10\" height=\"12\"/><text class=\"t\" x=\"129\" y=\"126\" font-size=\"11\" text-anchor=\"middle\">gas</text><rect class=\"f\" x=\"182\" y=\"92\" width=\"60\" height=\"14\"/><path class=\"l\" d=\"M129 72L129 62L162 62L162 99L242 99\"/><circle class=\"w\" cx=\"110\" cy=\"54\" r=\"5\"/><path class=\"l2\" d=\"M104 54L90 54\"/><text class=\"t\" x=\"86\" y=\"58\" font-size=\"11\" text-anchor=\"end\">gas sensor</text><text class=\"t\" x=\"86\" y=\"126\" font-size=\"11\" text-anchor=\"end\">closed</text><text class=\"t\" x=\"86\" y=\"140\" font-size=\"11\" text-anchor=\"end\">cabinet</text><text class=\"t\" x=\"212\" y=\"122\" font-size=\"11\" text-anchor=\"middle\">double</text><text class=\"t\" x=\"212\" y=\"135\" font-size=\"11\" text-anchor=\"middle\">pipe</text><rect class=\"f\" x=\"242\" y=\"72\" width=\"66\" height=\"58\"/><text class=\"t\" x=\"275\" y=\"104\" font-size=\"11\" text-anchor=\"middle\">machine</text></svg>"
+   }
+  },
+  {
+   "title": "Keep the machine healthy",
+   "goal": "After this lesson you can follow a maintenance plan and work out how well a machine is used.",
+   "minutes": 9,
+   "text": [
+    "The machines of a fab run day and night. When one of them stands still, many wafers wait. So good technicians work after a plan and not after the fault. They change filters, clean chambers, replace seals and check pumps and sensors.",
+    "Before anybody reaches in, the machine must be dead. It has many kinds of energy: mains voltage, compressed air, vacuum, heat and gas. Each one is switched off, locked and tested. Every person puts on their own lock.",
+    "How well is a machine used? A usual number is called OEE. It multiplies three things: the time, the speed and the good parts. An example: the machine ran 90 % of the time, with 95 % of its speed, and 98 % of the wafers were good. 0.90 times 0.95 times 0.98 is 0.838. So 83.8 % became good work.",
+    "After a repair no real wafer goes in at first. A test wafer shows if the machine is clean and if the values are right."
+   ],
+   "steps": [
+    "Read the instruction and the last pages of the machine book.",
+    "Lay parts and tools on a clean cloth and count them.",
+    "The trained technician switches off, locks and tests every energy. You add your own lock.",
+    "Take a photo before the part comes out. Then change it.",
+    "Count the tools again. None may stay inside.",
+    "Test for leaks and run a test wafer.",
+    "Write down the time, the part number and the result."
+   ],
+   "safety": "As a beginner you work on a machine only together with a trained technician. Never reach into the way of the wafer robot, and never bridge the switch of a door.",
+   "words": [
+    [
+     "Maintenance plan",
+     "Dekhbhaal ka plan"
+    ],
+    [
+     "Spare part",
+     "Badalne wala part"
+    ],
+    [
+     "Machine book",
+     "Machine ki diary"
+    ],
+    [
+     "Test wafer",
+     "Jaanch wala wafer"
+    ],
+    [
+     "Uptime",
+     "Machine chalne ka samay"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A machine runs 80 % of the time, at full speed, and 90 % of the wafers are good. What is the OEE?",
+     "a": [
+      "72 %",
+      "85 %",
+      "90 %"
+     ],
+     "why": "0.80 times 1 times 0.90 is 0.72. You multiply, you do not take the middle."
+    },
+    {
+     "q": "Why do you count the tools at the end?",
+     "a": [
+      "None may stay in the machine",
+      "The next shift wants to buy them",
+      "The boss likes very long lists"
+     ],
+     "why": "A forgotten screwdriver can destroy the machine and many wafers."
+    },
+    {
+     "q": "What goes into the machine first after a repair?",
+     "a": [
+      "A test wafer",
+      "A customer wafer",
+      "A full box of wafers"
+     ],
+     "why": "It shows particles and wrong values before real chips are lost."
+    }
+   ],
+   "try": "Write a maintenance plan for a bicycle, a scooter or a ceiling fan. What do you check every week, every month and every year?",
+   "drawing": {
+    "alt": "How the OEE is made. Each loss makes the bar shorter: first the time, then the speed, then the bad parts. 83.8 % are left.",
+    "svg": "<svg viewBox=\"0 0 320 170\"><rect class=\"f\" x=\"96\" y=\"20\" width=\"160\" height=\"20\"/><rect class=\"a\" x=\"96\" y=\"54\" width=\"144\" height=\"20\"/><rect class=\"a\" x=\"96\" y=\"88\" width=\"136.8\" height=\"20\"/><rect class=\"a\" x=\"96\" y=\"122\" width=\"134.1\" height=\"20\"/><path class=\"d\" d=\"M256 14L256 148\"/><text class=\"tb\" x=\"88\" y=\"34\" font-size=\"11\" text-anchor=\"end\">planned</text><text class=\"tb\" x=\"88\" y=\"68\" font-size=\"11\" text-anchor=\"end\">it runs</text><text class=\"tb\" x=\"88\" y=\"102\" font-size=\"11\" text-anchor=\"end\">its speed</text><text class=\"tb\" x=\"88\" y=\"136\" font-size=\"11\" text-anchor=\"end\">good parts</text><text class=\"t\" x=\"264\" y=\"34\" font-size=\"11\">100 %</text><text class=\"t\" x=\"264\" y=\"68\" font-size=\"11\">90 %</text><text class=\"t\" x=\"264\" y=\"102\" font-size=\"11\">85.5 %</text><text class=\"tb\" x=\"264\" y=\"136\" font-size=\"11\">83.8 %</text></svg>"
+   }
+  },
+  {
+   "title": "The chart, the yield and your first shift",
+   "goal": "After this lesson you can read a control chart, work out the yield and prepare for shift work.",
+   "minutes": 10,
+   "text": [
+    "A control chart shows the same value again and again, for example the thickness of a layer. In the middle is the target, above and below are the limits. If a point lies outside, you stop. But look at the direction too. When about seven points climb one after the other, that is usually a warning, even inside the limits. Something is wearing out.",
+    "Yield is the share of good chips. A wafer has 600 chips, and 540 of them work. 540 divided by 600 is 0.9. So the yield is 90 %.",
+    "Chip factories run all day and all night. So technicians work in shifts, also at night and at weekends. When the shift changes, you have a few minutes. Say which machine, which wafers, which problem and what comes next.",
+    "In the interview show that you are careful. Talk about a mistake that you found and reported. In a fab a reported mistake is cheap, and a hidden one is expensive."
+   ],
+   "steps": [
+    "Come early. Dressing takes time.",
+    "Read the notes of the last shift and ask what is still open.",
+    "Look at the alarms and the charts of your machines.",
+    "Do the daily checks. Tick a line only when the work is really done.",
+    "Let a trained colleague watch you the first times.",
+    "Report every mistake at once, also your own."
+   ],
+   "safety": "Tired people make mistakes. Sleep before a night shift and say when you are too tired for a dangerous task. New people never work alone with chemicals, gases or open machines.",
+   "words": [
+    [
+     "Control chart",
+     "Naap ka chart"
+    ],
+    [
+     "Limit",
+     "Had"
+    ],
+    [
+     "Yield",
+     "Sahi chips ka hissa"
+    ],
+    [
+     "Lot",
+     "Ek saath chalne wale wafers"
+    ],
+    [
+     "Night shift",
+     "Raat ki paali"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A wafer has 500 chips, and 450 of them work. How high is the yield?",
+     "a": [
+      "90 %",
+      "45 %",
+      "95 %"
+     ],
+     "why": "450 divided by 500 is 0.9, and that is 90 %."
+    },
+    {
+     "q": "Seven points climb one after the other, but all are inside the limits. What do you do?",
+     "a": [
+      "Report it, something is changing",
+      "Nothing, because all are inside",
+      "Delete the points and go on"
+     ],
+     "why": "The direction is a warning. If you act now, no wafer is lost."
+    },
+    {
+     "q": "You scratched a wafer, and nobody saw it. What is right?",
+     "a": [
+      "Report it at once",
+      "Put it back quietly",
+      "Wait for the next shift"
+     ],
+     "why": "A scratch makes particles that also hurt other wafers. Fast honesty saves the rest."
+    }
+   ],
+   "try": "Measure one thing every day for a week, for example the minutes for your way to work or school. Draw the points and the line in the middle. Which day was unusual, and why?",
+   "drawing": {
+    "alt": "A control chart. The points climb for a long time, and this is the warning. The last point lies above the limit, so the machine is stopped.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M44 16L44 152\"/><path class=\"l\" d=\"M44 152L304 152\"/><path class=\"d\" d=\"M44 40L304 40\"/><path class=\"l2\" d=\"M44 86L304 86\"/><path class=\"d\" d=\"M44 132L304 132\"/><path class=\"l2\" d=\"M62 92L82 80L102 98L122 88L142 82L162 74L182 66L202 60L222 53L242 47L262 26\"/><circle class=\"a\" cx=\"62\" cy=\"92\" r=\"3.5\"/><circle class=\"a\" cx=\"82\" cy=\"80\" r=\"3.5\"/><circle class=\"a\" cx=\"102\" cy=\"98\" r=\"3.5\"/><circle class=\"a\" cx=\"122\" cy=\"88\" r=\"3.5\"/><circle class=\"a\" cx=\"142\" cy=\"82\" r=\"3.5\"/><circle class=\"a\" cx=\"162\" cy=\"74\" r=\"3.5\"/><circle class=\"a\" cx=\"182\" cy=\"66\" r=\"3.5\"/><circle class=\"a\" cx=\"202\" cy=\"60\" r=\"3.5\"/><circle class=\"a\" cx=\"222\" cy=\"53\" r=\"3.5\"/><circle class=\"a\" cx=\"242\" cy=\"47\" r=\"3.5\"/><circle class=\"w\" cx=\"262\" cy=\"26\" r=\"5\"/><text class=\"t\" x=\"40\" y=\"44\" font-size=\"11\" text-anchor=\"end\">limit</text><text class=\"t\" x=\"40\" y=\"90\" font-size=\"11\" text-anchor=\"end\">target</text><text class=\"t\" x=\"40\" y=\"136\" font-size=\"11\" text-anchor=\"end\">limit</text><text class=\"t\" x=\"272\" y=\"24\" font-size=\"11\">stop</text><text class=\"t\" x=\"232\" y=\"67\" font-size=\"11\">climbs:</text><text class=\"t\" x=\"232\" y=\"80\" font-size=\"11\">warning</text><text class=\"t\" x=\"174\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">one point for each lot</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why do you want to work in a clean room?",
+   "good": "Real reasons, patience, and that you know about the suit, the rules and the shifts.",
+   "example": "I like exact work, and I stay calm when I do the same step many times. I know that I wear the suit for hours and that I cannot eat or use my phone inside. I practised dressing without touching the floor."
+  },
+  {
+   "q": "In which order do you put on the suit?",
+   "good": "From top to bottom, each piece closes the one before, and the list of the factory counts.",
+   "example": "I start with the hair net, because particles fall down. Then come shoe covers, gloves, hood, suit and high boots. At the end I put on the glasses and look into the mirror. If your list is different, I follow your list."
+  },
+  {
+   "q": "What does ISO class 5 mean?",
+   "good": "A small number means clean air, with the limit for particles.",
+   "example": "It is a class of clean air. In one cubic metre there may be at most 3,520 particles of half a micrometre or more. Class 6 allows ten times more."
+  },
+  {
+   "q": "Explain in simple words how a pattern gets on a wafer.",
+   "good": "Layer, resist, light through a mask, develop, etch, remove the resist.",
+   "example": "The wafer gets a layer and a film of resist. Light shines through a mask, and the developer washes the lit parts away. Then the open parts are etched, and the rest of the resist comes off."
+  },
+  {
+   "q": "The gas alarm sounds while you change a box. What do you do?",
+   "good": "Leave at once, no search, no way back, meeting point.",
+   "example": "I leave the box and go out by the nearest exit in my suit. I warn people on the way, but I do not go back. At the meeting point I give my name and say what I saw."
+  },
+  {
+   "q": "You break a wafer in the night shift. What do you do?",
+   "good": "Stop, protect the other wafers, no fingers, report at once.",
+   "example": "I stop the machine and report it to the shift leader at once. I do not touch the pieces with my fingers, because they are sharp. We check the other wafers in the box, and I write down what happened."
+  },
+  {
+   "q": "A chamber fails the leak test. What can be the reason?",
+   "good": "Seal, dirt on the seal, a chamber that is still wet, a valve, and a clear order.",
+   "example": "First I ask if the chamber was open, because water on the walls also raises the pressure. Then I think of the seal that was changed last, or of dirt on it. The trained technician searches with helium."
+  },
+  {
+   "q": "Are you ready for nights and weekends?",
+   "good": "An honest answer with a plan for sleep, travel and family.",
+   "example": "Yes. The factory runs all the time, so I expect it. I plan my sleep before the night shift, and I have a safe way home at night. If I am too tired for a dangerous task, I say so."
+  }
+ ]
+}

@@ -38,6 +38,7 @@ PAGES = {
     'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'), 'cybersecurity.html': ('TechArticle', 'lab-security'),
  'circuit.html': ('WebApplication', 'lab-circuit'), 'suspension.html': ('TechArticle', 'ride'),
     'abroad.html': ('Article', 'lab-abroad'), 'journal.html': ('WebApplication', 'lab-journal'),
+    'life.html': ('WebApplication', 'lab-life'), 'planner.html': ('WebApplication', 'lab-planner'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}
@@ -46,7 +47,8 @@ LIBRARY = {'semiconductors': ('semiconductors.html', 'gpu'), 'humanoids': ('huma
 APP = {'sheets.html': 'BusinessApplication', 'docs.html': 'BusinessApplication', 'mail.html': 'BusinessApplication', 'files.html': 'UtilitiesApplication',
        'code.html': 'DeveloperApplication', 'tools.html': 'UtilitiesApplication', 'shop.html': 'ShoppingApplication', 'assistant.html': 'EducationalApplication',
        'drive.html': 'TravelApplication', 'listen.html': 'EntertainmentApplication', 'ambulance.html': 'GameApplication', 'battle.html': 'GameApplication',
-       'live.html': 'FinanceApplication', 'market.html': 'FinanceApplication', 'circuit.html': 'EducationalApplication', 'journal.html': 'LifestyleApplication'}
+       'live.html': 'FinanceApplication', 'market.html': 'FinanceApplication', 'circuit.html': 'EducationalApplication', 'journal.html': 'LifestyleApplication',
+       **dict.fromkeys(('life.html', 'planner.html', 'wellness.html', 'grooming.html', 'wardrobe.html'), 'LifestyleApplication')}
 
 PERSON = {'@type': 'Person', 'name': OWNER}
 MINE = {'creator': PERSON, 'author': PERSON, 'copyrightHolder': PERSON, 'copyrightYear': YEAR, 'copyrightNotice': NOTICE}

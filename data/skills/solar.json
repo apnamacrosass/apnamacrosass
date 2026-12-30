@@ -1,0 +1,931 @@
+{
+ "id": "solar",
+ "name": "Solar installer",
+ "group": "Machines and energy",
+ "line": "You put solar panels on roofs and fields, fix them against the wind, join them in strings and help to check the power.",
+ "why": "Solar power gave work to 7.2 million people in 2024, more than any other kind of renewable energy [1]. The USA expects 36.5 % more solar installers from 2025 to 2035 [2]. India had more than 180 GW of solar power at the end of November 2026 [3], and it wants 500 GW of electricity without coal, oil and gas by 2030 [4].",
+ "countries": [
+  "India",
+  "USA",
+  "Germany",
+  "Australia",
+  "UAE",
+  "Singapore"
+ ],
+ "start": "In the USA many installers learn on the job after school. India has a free course called Suryamitra. It takes about three months and is for people from 18 years. Look at the official page to see who may join. At the beginning you may carry, sort and screw parts together. For every roof you need a training in fall protection, live strings need a special training, and only a licensed electrician connects a plant to the house and the grid. Each country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "IRENA and ILO: Renewable energy and jobs, review of January 2026 (PDF)",
+   "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jan/IRENA_SOC_RE_and_jobs_2026.pdf"
+  ],
+  [
+   "US Bureau of Labor Statistics: fastest growing occupations, 2025 to 2035",
+   "https://www.bls.gov/emp/tables/fastest-growing-occupations.htm"
+  ],
+  [
+   "India, Ministry of New and Renewable Energy: installed power on 30 November 2026",
+   "https://mnre.gov.in/documents/guidelines/physical-achievements-kzN2kTMtQWa?pageTitle=Physical-Achievements"
+  ],
+  [
+   "Government of India, Press Information Bureau: 500 GW without fossil fuel by 2030",
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2250039&reg=3&lang=1"
+  ],
+  [
+   "US Bureau of Labor Statistics: Solar photovoltaic installers, how to become one",
+   "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm"
+  ],
+  [
+   "India, Ministry of New and Renewable Energy: skill development, Suryamitra",
+   "https://mnre.gov.in/en/skill-development-programme/"
+  ],
+  [
+   "National Institute of Solar Energy: about the Suryamitra course",
+   "https://sm.nise.res.in/about-us"
+  ],
+  [
+   "Jobs and Skills Australia: clean energy workers until 2050 (PDF)",
+   "https://www.jobsandskills.gov.au/download/19313/clean-energy-generation/2385/clean-energy-generation/pdf"
+  ],
+  [
+   "UAE government: Energy Strategy 2050 and green jobs",
+   "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/uae-energy-strategy-2050"
+  ],
+  [
+   "Singapore, Ministry of Manpower: Shortage Occupation List from January 2027 (PDF)",
+   "https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/compass/sol-guidebook-upcoming.pdf"
+  ],
+  [
+   "India, Ministry of New and Renewable Energy: how much sun India gets",
+   "https://mnre.gov.in/en/solar-overview/"
+  ],
+  [
+   "Fraunhofer ISE: standard test conditions for solar panels",
+   "https://www.ise.fraunhofer.de/en/service-units/callab/callab-pv-modules/stc-messungen.html"
+  ],
+  [
+   "pv magazine: tilt angles in India",
+   "https://www.pv-magazine.com/2025/08/13/seasonally-optimized-pv-panel-tilt-can-boost-yield-by-up-to-9-in-india/"
+  ],
+  [
+   "EnergySage: direction and tilt of a roof",
+   "https://www.energysage.com/solar/101/impact-of-roof-orientation/"
+  ],
+  [
+   "HSE: ladders, 1 in 4 and 1 metre above the edge",
+   "https://www.hse.gov.uk/work-at-height/ladders/types-of-ladder.htm"
+  ],
+  [
+   "HSE: work at height on buildings, questions and answers",
+   "https://www.hse.gov.uk/construction/faq-height.htm"
+  ],
+  [
+   "OSHA: solar energy, falls",
+   "https://www.osha.gov/green-jobs/solar/falls"
+  ],
+  [
+   "OSHA: solar energy, electrical hazards",
+   "https://www.osha.gov/green-jobs/solar/electrical"
+  ],
+  [
+   "OSHA: solar energy, lockout and tagout",
+   "https://www.osha.gov/green-jobs/solar/lockout-tagout"
+  ],
+  [
+   "Schletter: mounting instruction of a module clamp with 15 Nm (PDF)",
+   "https://www.bimblesolar.com/docs/RapidPro_Module_Clamp_-_Mounting_instruction_EN_202102_V1.asd_1784.pdf"
+  ],
+  [
+   "IAEI Magazine: sample calculations for the string voltage in the cold",
+   "https://iaeimagazine.org/2019/2019september/pv-systems-math-sample-calculations"
+  ],
+  [
+   "NT WorkSafe: mismatched DC connectors in solar plants",
+   "https://worksafe.nt.gov.au/forms-and-resources/bulletins/electrical-safety-identifying-mismatched-d.c.-connectors-in-solar-pv-installations"
+  ],
+  [
+   "Staubli: why connectors of different makers do not belong together",
+   "https://www.staubli.com/at/en/electrical-connectors/industries/renewable-energy/cross-connection.html"
+  ],
+  [
+   "Sandia National Laboratories: inverter off within 2 seconds, back after 5 minutes",
+   "https://pvpmc.sandia.gov/?p=462"
+  ],
+  [
+   "VDE: contents of IEC 62446-1, tests and papers of a solar plant (PDF)",
+   "https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec62446-1{ed1.1}b.pdf"
+  ],
+  [
+   "Fluke: insulation test in solar plants",
+   "https://www.fluke.com/en-in/learn/blog/renewable-energy/insulation-resistance-testing-in-solar"
+  ],
+  [
+   "Fraunhofer ISE: Photovoltaics Report with the performance ratio",
+   "https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report.html"
+  ],
+  [
+   "German Chambers of Commerce and Industry: skilled workers for solar, wind and hydrogen until 2030 (German)",
+   "https://www.dihk.de/de/newsroom/-fehlende-fachkraefte-gefaehrden-die-energiewende--175106"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "From sunlight to the socket",
+   "goal": "After this lesson you can name the parts of a solar plant and estimate what it gives in one day.",
+   "minutes": 9,
+   "text": [
+    "Light falls on a solar cell and pushes a direct current. One cell usually gives about half a volt, so many cells sit together in one panel. Panels are connected one behind the other, and this row is called a string.",
+    "The inverter turns the direct current into alternating current, the kind that comes out of the socket. A meter counts what the house uses and what goes into the grid.",
+    "The size of a plant is given as its power in a test light. This light brings 1,000 W on each square metre, and the cells have 25 degrees. A panel usually has 400 to 600 W. Ten panels with 450 W make 4.5 kW.",
+    "What does this give in one day? The ministry in India writes that most parts of the country get 4 to 7 kWh of sun on each square metre every day. Let us take 5, and lose one fifth on the way. 4.5 times 5 times 0.8 is 18. So this plant gives about 18 kWh, and in India people say 18 units."
+   ],
+   "steps": [
+    "Find a house or a shop with panels. Stay on the ground.",
+    "Count the panels.",
+    "Multiply by the power of one panel, for example 10 times 450 W.",
+    "Look for the way of the cable down to the inverter.",
+    "Look for the meter and the main switch.",
+    "Draw the way: panels, inverter, breakers, meter, grid."
+   ],
+   "safety": "Look only from the ground. A panel gives voltage as soon as light falls on it, and nobody can switch off the sun.",
+   "words": [
+    [
+     "Solar panel",
+     "Solar plate"
+    ],
+    [
+     "String",
+     "Ek line mein jude panel"
+    ],
+    [
+     "Inverter",
+     "DC ko AC banane wala"
+    ],
+    [
+     "Meter",
+     "Bijli ginne wala"
+    ],
+    [
+     "Grid",
+     "Bijli ka bada network"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the inverter do?",
+     "a": [
+      "It makes AC out of DC",
+      "It stores sun for the night",
+      "It turns panels to the sun"
+     ],
+     "why": "Panels give direct current. The house and the grid need alternating current."
+    },
+    {
+     "q": "A plant has 12 panels with 450 W each. How large is it?",
+     "a": [
+      "5.4 kW",
+      "4.5 kW",
+      "54 kW"
+     ],
+     "why": "12 times 450 W is 5,400 W, and 1,000 W are 1 kW."
+    },
+    {
+     "q": "What is a string?",
+     "a": [
+      "Panels joined one behind the other",
+      "A rope that secures the installer",
+      "A cable from the meter to the road"
+     ],
+     "why": "In a string the voltages of the panels add up, and the current stays the same."
+    }
+   ],
+   "try": "Read the electricity bill of your home. How many units do you use in one month? Divide by 30. One panel with 450 W gives about 1.8 units a day in this example. How many panels would you need?",
+   "drawing": {
+    "alt": "The way of the power in a house: panels, inverter, breakers, meter and the grid.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"w\" cx=\"34\" cy=\"34\" r=\"11\"/><path class=\"l2\" d=\"M49 34L54 34M44.6 44.6L48.1 48.1M34 49L34 54M23.4 44.6L19.9 48.1M19 34L14 34M23.4 23.4L19.9 19.9M34 19L34 14M44.6 23.4L48.1 19.9M58 46L84 60M79.9 53.7L84 60L76.5 60\"/><path class=\"l\" d=\"M12 162L226 162\"/><rect class=\"f\" x=\"94\" y=\"92\" width=\"96\" height=\"70\"/><path class=\"f\" d=\"M84 94L142 44L200 94Z\"/><path class=\"a\" d=\"M92 82L130 49L126 44L88 77Z\"/><path class=\"l\" d=\"M112 65L112 112\"/><rect class=\"f\" x=\"102\" y=\"112\" width=\"24\" height=\"20\"/><path class=\"l\" d=\"M126 122L140 122\"/><rect class=\"f\" x=\"140\" y=\"112\" width=\"18\" height=\"20\"/><path class=\"l2\" d=\"M145 117v10M149 117v10M153 117v10\"/><path class=\"l\" d=\"M158 122L170 122\"/><rect class=\"a\" x=\"170\" y=\"114\" width=\"12\" height=\"16\"/><path class=\"l\" d=\"M182 122L200 122L216 74M216 58L216 162M206 66L226 66\"/><circle class=\"f\" cx=\"74\" cy=\"72\" r=\"8\"/><circle class=\"f\" cx=\"114\" cy=\"146\" r=\"8\"/><circle class=\"f\" cx=\"149\" cy=\"146\" r=\"8\"/><circle class=\"f\" cx=\"176\" cy=\"146\" r=\"8\"/><circle class=\"f\" cx=\"232\" cy=\"54\" r=\"8\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"tb\" x=\"74\" y=\"76\">1</text><text class=\"tb\" x=\"114\" y=\"150\">2</text><text class=\"tb\" x=\"149\" y=\"150\">3</text><text class=\"tb\" x=\"176\" y=\"150\">4</text><text class=\"tb\" x=\"232\" y=\"58\">5</text></g><g font-size=\"11\"><text class=\"tb\" x=\"246\" y=\"88\">1 panels</text><text class=\"tb\" x=\"246\" y=\"106\">2 inverter</text><text class=\"tb\" x=\"246\" y=\"124\">3 breakers</text><text class=\"tb\" x=\"246\" y=\"142\">4 meter</text><text class=\"tb\" x=\"246\" y=\"160\">5 grid</text></g></svg>"
+   }
+  },
+  {
+   "title": "Angle and direction",
+   "goal": "After this lesson you can choose the direction and the angle of a panel and explain why.",
+   "minutes": 8,
+   "text": [
+    "A panel gives the most power when the sun shines straight on it. If the light comes from the side, it spreads over a larger area and gets weaker.",
+    "North of the equator the sun stands in the south at noon for most of the year. So in India and Germany panels look to the south. In Australia they look to the north. East and west also work. They give less in the whole day, but more in the morning or in the evening.",
+    "And the angle? A common rule for the whole year says: take the latitude of the place. Ahmedabad lies at 23 degrees, Delhi at about 29. On a sloped roof the roof decides, and the direction matters more than a few degrees of tilt. Many planners do not go below 10 degrees, so that rain can wash off the dust.",
+    "An example for a flat roof. A panel is 2 metres long and stands at 30 degrees. The sine of 30 degrees is 0.5. So its upper edge lies 1 metre higher than its lower edge."
+   ],
+   "steps": [
+    "Find the latitude of the place in the map of your phone.",
+    "Find south with the compass of your phone, away from steel.",
+    "Read the tilt of the roof from the building plan or measure it from inside.",
+    "Note everything that throws a shadow: tree, water tank, next house.",
+    "Write down direction, tilt and size of the roof.",
+    "Give the values to the planner. The planning program decides, not the rule."
+   ],
+   "safety": "Do all this from the ground or from inside the building. Nobody goes on a roof without training and protection against falling.",
+   "words": [
+    [
+     "Tilt",
+     "Jhukaav"
+    ],
+    [
+     "Direction",
+     "Disha"
+    ],
+    [
+     "Latitude",
+     "Akshansh"
+    ],
+    [
+     "Flat roof",
+     "Sapaat chhat"
+    ],
+    [
+     "Shadow",
+     "Parchhaai"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Where do panels look in India?",
+     "a": [
+      "To the south",
+      "To the north",
+      "To the west"
+     ],
+     "why": "India lies north of the equator. At noon the sun stands in the south for most of the year."
+    },
+    {
+     "q": "A place lies at 23 degrees north. Which tilt is a good start for the whole year?",
+     "a": [
+      "About 23 degrees",
+      "About 60 degrees",
+      "About 90 degrees"
+     ],
+     "why": "The common rule is: tilt about the same as the latitude. The planning program then checks it."
+    },
+    {
+     "q": "Why are panels not laid completely flat?",
+     "a": [
+      "Rain could not wash off the dust",
+      "The panels would slide off the roof",
+      "The current would flow backwards"
+     ],
+     "why": "On a flat panel water stays and dust dries on the glass."
+    }
+   ],
+   "try": "Shine a torch straight down on a sheet of paper in a dark room. Now shine from the side. The spot gets larger and weaker. The sun does the same with a panel.",
+   "drawing": {
+    "alt": "A panel of 2 metres at 30 degrees. The sun shines straight on it, and the upper edge stands 1 metre higher.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"w\" cx=\"106\" cy=\"24\" r=\"11\"/><path class=\"l2\" d=\"M121 24L126 24M116.6 34.6L120.1 38.1M106 39L106 44M95.4 34.6L91.9 38.1M91 24L86 24M95.4 13.4L91.9 9.9M106 9L106 4M116.6 13.4L120.1 9.9\"/><path class=\"l2\" d=\"M108 46L140 102M139.9 94.5L140 102L133.6 98.1M125 37L157 92M156.8 84.5L157 92L150.6 88.1M142 28L174 82M173.7 74.5L174 82L167.6 78.2\"/><path class=\"a\" d=\"M110 150L214 90L211 85L107 145Z\"/><path class=\"l\" d=\"M40 150L290 150\"/><path class=\"l\" d=\"M152 150A42 42 0 0 0 146.4 129\"/><text class=\"t\" x=\"158\" y=\"143\" font-size=\"11\">30°</text><path class=\"d\" d=\"M214 90L214 150\"/><path class=\"l2\" d=\"M232 92L232 148M235.6 141.4L232 148L228.4 141.4M232 148L232 92M228.4 98.6L232 92L235.6 98.6\"/><text class=\"tb\" x=\"240\" y=\"124\" font-size=\"11\">1 m</text><text class=\"tb\" x=\"194\" y=\"126\" font-size=\"11\" text-anchor=\"middle\">2 m</text><path class=\"l\" d=\"M76 166L36 166M42.6 169.6L36 166L42.6 162.4\"/><text class=\"t\" x=\"82\" y=\"170\" font-size=\"11\">south</text><text class=\"t\" x=\"66\" y=\"72\" font-size=\"11\" text-anchor=\"middle\">straight on</text><text class=\"t\" x=\"66\" y=\"86\" font-size=\"11\" text-anchor=\"middle\">the panel</text></svg>"
+   }
+  },
+  {
+   "title": "Shadow: the thief on the roof",
+   "goal": "After this lesson you can measure a roof and work out how long a shadow is.",
+   "minutes": 9,
+   "text": [
+    "All panels of a string carry the same current. If one of them lies in the shadow, it slows the others down, like a slow truck on a narrow road. Panels have small bypass diodes. They let the current go around the shaded part. That helps, but the power of this part is lost.",
+    "In winter and in the morning the sun is low, and shadows are long. You can work out the length: height divided by the tangent of the angle of the sun.",
+    "An example. A wall at the edge of the roof is 0.5 metres high, and the sun stands at 30 degrees. The tangent of 30 degrees is 0.577. 0.5 divided by 0.577 is 0.87. So the first row must stand at least 0.87 metres behind the wall.",
+    "Rows on a flat roof also shade each other, so they need a distance. The planner works it out for the shortest day of the year. And stay away from the edge of the roof. There the wind pulls the hardest."
+   ],
+   "steps": [
+    "Ask the owner: how old is the roof, and is it dry inside when it rains?",
+    "Measure length and width and draw the roof with north at the top.",
+    "Draw in all high things with height and distance: tank, chimney, trees.",
+    "Take photos in the morning, at noon and in the afternoon.",
+    "Note cracks, rust and weak places. An engineer checks if the roof can carry the load.",
+    "Look at the meter and the breaker board together with the electrician."
+   ],
+   "safety": "Old corrugated sheets can contain asbestos, and they break under your feet. Do not step on them, do not drill, do not cut. Tell the planner.",
+   "words": [
+    [
+     "Survey",
+     "Jagah ki jaanch"
+    ],
+    [
+     "Water tank",
+     "Paani ki tanki"
+    ],
+    [
+     "Bypass diode",
+     "Current ka doosra raasta"
+    ],
+    [
+     "Row distance",
+     "Linon ke beech ki doori"
+    ],
+    [
+     "Load",
+     "Wazan, bhaar"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "One panel of a string lies in the shadow. What happens?",
+     "a": [
+      "The whole string can lose power",
+      "Only this one panel gets colder",
+      "The other panels give much more"
+     ],
+     "why": "The same current flows through all panels of a string. The weakest one slows it down."
+    },
+    {
+     "q": "The sun stands at 45 degrees. How long is the shadow of a tank with 2 metres?",
+     "a": [
+      "2 metres",
+      "1 metre",
+      "4 metres"
+     ],
+     "why": "The tangent of 45 degrees is 1. So the shadow is as long as the tank is high."
+    },
+    {
+     "q": "When are the shadows at noon the longest?",
+     "a": [
+      "In winter",
+      "In summer",
+      "In spring"
+     ],
+     "why": "In winter the sun stands lowest at noon. That is why the planner takes the shortest day."
+    }
+   ],
+   "try": "Put a bottle in the sun at 9, at 12 and at 4 o'clock. Mark the end of its shadow each time. How many bottles long is the longest shadow?",
+   "drawing": {
+    "alt": "The sun stands at 30 degrees. A wall of 0.5 metres throws a shadow of 0.87 metres. The first row stands behind it.",
+    "svg": "<svg viewBox=\"0 0 320 186\"><circle class=\"w\" cx=\"32\" cy=\"45\" r=\"11\"/><path class=\"l2\" d=\"M47 45L52 45M42.6 55.6L46.1 59.1M32 60L32 65M21.4 55.6L17.9 59.1M17 45L12 45M21.4 34.4L17.9 30.9M32 30L32 25M42.6 34.4L46.1 30.9\"/><path class=\"d\" d=\"M48 54.2L214 150\"/><rect class=\"f\" x=\"98\" y=\"90\" width=\"12\" height=\"60\"/><path class=\"l\" d=\"M16 150L306 150\"/><polyline class=\"w\" points=\"110,150 214,150\"/><path class=\"l2\" d=\"M184 150A30 30 0 0 1 188 135\"/><text class=\"t\" x=\"168\" y=\"145\" font-size=\"11\" text-anchor=\"middle\">30°</text><path class=\"l2\" d=\"M86 92L86 148M89.6 141.4L86 148L82.4 141.4M86 148L86 92M82.4 98.6L86 92L89.6 98.6\"/><text class=\"tb\" x=\"80\" y=\"124\" font-size=\"11\" text-anchor=\"end\">0.5 m</text><path class=\"l2\" d=\"M112 162L212 162M205.4 158.4L212 162L205.4 165.6M212 162L112 162M118.6 165.6L112 162L118.6 158.4\"/><text class=\"tb\" x=\"162\" y=\"178\" font-size=\"11\" text-anchor=\"middle\">0.87 m</text><text class=\"t\" x=\"117\" y=\"84\" font-size=\"11\">wall</text><path class=\"a\" d=\"M222 148L290 122L288 117L220 143Z\"/><text class=\"t\" x=\"262\" y=\"108\" font-size=\"11\" text-anchor=\"middle\">first row</text></svg>"
+   }
+  },
+  {
+   "title": "Safe on the roof",
+   "goal": "After this lesson you can set up a ladder in the right way and say when nobody may go up.",
+   "minutes": 10,
+   "text": [
+    "A fall is one of the greatest dangers in this work. In the USA protection against falling is needed on building sites from 6 feet, that is 1.8 metres. The British safety authority speaks of edge protection when a person can fall more than 2 metres. So almost every roof counts.",
+    "The best protection is a guard rail around the edge. If that is not possible, you wear a harness with a line to a strong anchor point. A harness without an anchor point is only a heavy belt.",
+    "Weak roofs are a trap. Skylights, old sheets and thin metal look strong and break under your weight.",
+    "The ladder stands at 75 degrees. The rule is 1 in 4. For 4 metres up, its foot stands 1 metre away from the wall. Its top stands 1 metre above the edge, so that you can hold on when you step off."
+   ],
+   "steps": [
+    "Look at the weather. With strong wind, rain, lightning or a wet roof nobody goes up.",
+    "Check the ladder: feet, rungs, locks.",
+    "Put it on firm ground, 1 metre out for 4 metres up, and tie it at the top.",
+    "Climb with your face to the ladder. Three of your hands and feet always hold on. Tools come up on a rope.",
+    "Let a second person check your harness and the anchor point.",
+    "Close off the ground below, so that nobody stands under you."
+   ],
+   "safety": "You go on a roof only after a training for work at height and with a supervisor. Keep at least 3 metres away from overhead lines, also with a ladder or a panel in your hands. Before the work starts, everybody must know how a hanging person is rescued.",
+   "words": [
+    [
+     "Harness",
+     "Poore sharir ka safety belt"
+    ],
+    [
+     "Anchor point",
+     "Rassi baandhne ka mazboot point"
+    ],
+    [
+     "Guard rail",
+     "Kinare ki railing"
+    ],
+    [
+     "Skylight",
+     "Chhat ki khidki"
+    ],
+    [
+     "Rung",
+     "Seedhi ka danda"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A ladder reaches 6 metres up. How far from the wall is its foot?",
+     "a": [
+      "1.5 metres",
+      "0.5 metres",
+      "3 metres"
+     ],
+     "why": "The rule is 1 in 4. 6 divided by 4 is 1.5."
+    },
+    {
+     "q": "How do you cross an old roof with skylights?",
+     "a": [
+      "Only on the secured way",
+      "Fast, over the skylights",
+      "With soft shoes, anywhere"
+     ],
+     "why": "Old skylights break without a warning. Only covers and secured ways hold you."
+    },
+    {
+     "q": "What is a harness worth without an anchor point?",
+     "a": [
+      "Nothing, it cannot hold you",
+      "Enough for the first 5 metres",
+      "Enough if you are very careful"
+     ],
+     "why": "Only the line to a strong point stops the fall."
+    }
+   ],
+   "try": "Lean a broom against a wall. Its foot stands one part away, and its top touches the wall four parts up. Look from the side and remember this angle. It is about 75 degrees.",
+   "drawing": {
+    "alt": "The ladder rule: 4 metres up, 1 metre out, and 1 metre above the edge. The ladder is tied at the top.",
+    "svg": "<svg viewBox=\"0 0 320 194\"><rect class=\"f\" x=\"170\" y=\"60\" width=\"130\" height=\"100\"/><path class=\"l\" d=\"M20 160L306 160\"/><path class=\"l\" d=\"M142 160L173.3 35M148 160L179.3 35M144.8 148.6h6M147.7 137.3h6M150.5 125.9h6M153.4 114.5h6M156.2 103.2h6M159 91.8h6M161.9 80.5h6M164.7 69.1h6M167.6 57.7h6M170.4 46.4h6\"/><path class=\"l2\" d=\"M118 62L118 158M121.6 151.4L118 158L114.4 151.4M118 158L118 62M114.4 68.6L118 62L121.6 68.6\"/><path class=\"d\" d=\"M112 60L168 60\"/><text class=\"tb\" x=\"110\" y=\"114\" font-size=\"11\" text-anchor=\"end\">4 m</text><path class=\"l2\" d=\"M146 172L169 172M162.4 168.4L169 172L162.4 175.6M169 172L146 172M152.6 175.6L146 172L152.6 168.4\"/><text class=\"tb\" x=\"158\" y=\"188\" font-size=\"11\" text-anchor=\"middle\">1 m</text><path class=\"l2\" d=\"M194 36L194 59M197.6 52.4L194 59L190.4 52.4M194 59L194 36M190.4 42.6L194 36L197.6 42.6\"/><text class=\"tb\" x=\"200\" y=\"52\" font-size=\"11\">1 m</text><path class=\"d\" d=\"M178 35L200 35\"/><path class=\"l\" d=\"M238 60V26M294 60V26M238 26H294M238 43H294\"/><text class=\"t\" x=\"266\" y=\"18\" font-size=\"11\" text-anchor=\"middle\">guard rail</text><text class=\"t\" x=\"235\" y=\"114\" font-size=\"11\" text-anchor=\"middle\">house</text><circle class=\"w\" cx=\"170\" cy=\"58\" r=\"4\"/><text class=\"t\" x=\"156\" y=\"46\" font-size=\"11\" text-anchor=\"end\">tie it here</text></svg>"
+   }
+  },
+  {
+   "title": "Rails, hooks and clamps",
+   "goal": "After this lesson you can fix a panel so that no storm lifts it, with the right torque.",
+   "minutes": 9,
+   "text": [
+    "For the wind a panel is a sail. The wind does not only press it down, it also lifts it from below. The force runs through a chain: panel, clamp, rail, hook, rafter. Every part of this chain must hold.",
+    "On a roof with tiles the hook is screwed into the rafter, the strong wooden beam below. A tile alone holds nothing. On a flat concrete roof the frames are bolted down or loaded with weights. Every hole is a possible leak, so seal it as the maker says.",
+    "The clamps hold a panel only in the places that its maker shows. Now the torque: it is force times arm. One maker asks for 15 Nm for its clamp. Your wrench is 0.25 metres long. 15 divided by 0.25 is 60 N, and that feels like 6 kg at the end of the wrench. Too loose, and the panel flies away. Too tight, and the glass breaks. So use a torque wrench and the value from your own instruction."
+   ],
+   "steps": [
+    "Mark the rafters and the places of the hooks as the plan says.",
+    "Screw the hooks on. Each screw must sit in solid wood.",
+    "Put on the rails and make them straight with a cord.",
+    "Lay the first panel very exactly. All others follow it.",
+    "Set the clamps and tighten them with the torque wrench.",
+    "Put a mark on every finished screw.",
+    "Join frames and rails to earth as the plan says. The electrician checks it."
+   ],
+   "safety": "Two trained people carry one panel, and never in strong wind. Do not step on a panel. The cells crack inside, you cannot see it, and they lose power for years.",
+   "words": [
+    [
+     "Rail",
+     "Panel ke neeche ki patri"
+    ],
+    [
+     "Rafter",
+     "Chhat ki lakdi ki beam"
+    ],
+    [
+     "Clamp",
+     "Panel pakadne wali clip"
+    ],
+    [
+     "Torque wrench",
+     "Naap kar kasne wala paana"
+    ],
+    [
+     "Seal",
+     "Paani rokne wali rubber"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The maker asks for 15 Nm, and your wrench is 0.5 metres long. How hard do you pull?",
+     "a": [
+      "With 30 N",
+      "With 60 N",
+      "With 15 N"
+     ],
+     "why": "15 divided by 0.5 is 30. A longer wrench needs less force."
+    },
+    {
+     "q": "Where does the screw of a roof hook go?",
+     "a": [
+      "Into the rafter",
+      "Into the tile",
+      "Into the gutter"
+     ],
+     "why": "Only the rafter carries the pull of the wind down into the house."
+    },
+    {
+     "q": "Why do you never step on a panel?",
+     "a": [
+      "Cells crack, and nobody sees it",
+      "The glass gets dirty from shoes",
+      "The frame gets too warm for it"
+     ],
+     "why": "Fine cracks in the cells take power away, year after year."
+    }
+   ],
+   "try": "Hold a strong stick at one end. Hang a full 1 litre bottle at 10 cm and then at 30 cm from your hand. The weight is the same. The torque is three times as large. Do you feel it?",
+   "drawing": {
+    "alt": "Cut through a roof with tiles. The hook sits in the rafter, the rail lies on the hook, and one clamp holds two panels.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><rect class=\"f\" x=\"24\" y=\"148\" width=\"224\" height=\"28\"/><text class=\"t\" x=\"214\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">rafter</text><rect class=\"f\" x=\"20\" y=\"122\" width=\"96\" height=\"8\"/><rect class=\"f\" x=\"134\" y=\"112\" width=\"122\" height=\"8\"/><text class=\"t\" x=\"50\" y=\"117\" font-size=\"11\" text-anchor=\"middle\">tile</text><path class=\"l\" d=\"M84 144L126 144L126 102L152 102L152 90\"/><path class=\"l\" d=\"M84 140L122 140L122 98L148 98L148 90\"/><path class=\"l\" d=\"M92 136v28M106 136v28\"/><text class=\"t\" x=\"64\" y=\"143\" font-size=\"11\" text-anchor=\"end\">hook</text><rect class=\"f\" x=\"138\" y=\"70\" width=\"26\" height=\"20\"/><text class=\"t\" x=\"172\" y=\"86\" font-size=\"11\">rail</text><rect class=\"a\" x=\"24\" y=\"50\" width=\"120\" height=\"14\"/><rect class=\"a\" x=\"158\" y=\"50\" width=\"120\" height=\"14\"/><path class=\"l\" d=\"M136 50V46H166V50M151 40V78\"/><rect class=\"f\" x=\"144\" y=\"37\" width=\"14\" height=\"7\"/><text class=\"t\" x=\"151\" y=\"28\" font-size=\"11\" text-anchor=\"middle\">clamp</text><text class=\"t\" x=\"60\" y=\"43\" font-size=\"11\" text-anchor=\"middle\">panel</text><text class=\"t\" x=\"240\" y=\"43\" font-size=\"11\" text-anchor=\"middle\">panel</text><path class=\"a\" d=\"M287.5 112L287.5 83.3L293.1 83.3L284 70L274.9 83.3L280.5 83.3L280.5 112Z\"/><text class=\"t\" x=\"284\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">wind</text><text class=\"t\" x=\"284\" y=\"141\" font-size=\"11\" text-anchor=\"middle\">lifts</text></svg>"
+   }
+  },
+  {
+   "title": "A string on a cold morning",
+   "goal": "After this lesson you can work out the highest voltage of a string and how many panels are allowed.",
+   "minutes": 11,
+   "text": [
+    "Panels in a row add their voltages. The label gives the open voltage of one panel, for example 49.5 V at 25 degrees.",
+    "A cold panel gives more voltage. The label tells you how much, for example 0.27 % more for each degree colder. On a morning with minus 10 degrees the panel is 35 degrees colder than in the test. 35 times 0.27 % is 9.45 %. So one panel now gives 54.2 V.",
+    "The inverter in our example takes 1,000 V at most. 18 cold panels give 975 V, and that is allowed. 19 give 1,029 V, and that is too much. The inverter can die on the first cold morning.",
+    "Here is the trap. At 25 degrees even 20 panels look fine, because 20 times 49.5 V is 990 V. On the cold morning they give 1,084 V. So always work with the lowest temperature of the place. In Chennai the difference is small. In Ladakh, Germany or Japan it counts every winter."
+   ],
+   "steps": [
+    "Read the open voltage and the temperature value in the data sheet.",
+    "Take the lowest temperature of the place from the plan.",
+    "How many degrees is it below 25? For minus 10 that is 35.",
+    "Multiply by the temperature value. That is the extra voltage in per cent.",
+    "Work out the voltage of one cold panel, here 54.2 V.",
+    "Divide 1,000 V by it. The answer lies between 18 and 19. Always go down, so 18.",
+    "Compare with the plan of the engineer. The plan counts."
+   ],
+   "safety": "A string has several hundred volts, even under clouds. You do this sum on paper. Only trained people measure on a string, with a meter that is made for it.",
+   "words": [
+    [
+     "Open voltage",
+     "Bina load ka voltage"
+    ],
+    [
+     "Data sheet",
+     "Panel ki jaankari ka kagaz"
+    ],
+    [
+     "Lowest temperature",
+     "Sabse kam taapmaan"
+    ],
+    [
+     "To round down",
+     "Neeche ka poora number lena"
+    ],
+    [
+     "Per cent",
+     "Pratishat"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What happens to the voltage of a panel in the cold?",
+     "a": [
+      "It rises",
+      "It falls",
+      "It stays"
+     ],
+     "why": "Cold cells give more voltage. That is why the coldest morning decides."
+    },
+    {
+     "q": "One cold panel gives 54.2 V. The inverter takes 1,000 V. How many panels may be in the string?",
+     "a": [
+      "18 panels",
+      "19 panels",
+      "20 panels"
+     ],
+     "why": "1,000 divided by 54.2 lies between 18 and 19. You always go down, never up."
+    },
+    {
+     "q": "Which temperature do you use for this sum?",
+     "a": [
+      "The lowest of the place",
+      "The highest of the place",
+      "The middle of the year"
+     ],
+     "why": "The highest voltage comes at the lowest temperature."
+    }
+   ],
+   "try": "Do the sum again for a place where it never gets colder than 5 degrees. That is 20 degrees below 25. How many panels are allowed now? The answer is 19.",
+   "drawing": {
+    "alt": "The same strings at 25 degrees and at minus 10 degrees. In the cold only 18 panels stay below the limit of 1,000 V.",
+    "svg": "<svg viewBox=\"0 0 320 186\"><rect class=\"f\" x=\"88\" y=\"60.9\" width=\"28\" height=\"89.1\"/><rect class=\"a\" x=\"122\" y=\"52.5\" width=\"28\" height=\"97.5\"/><rect class=\"f\" x=\"166\" y=\"55.9\" width=\"28\" height=\"94.1\"/><rect class=\"w\" x=\"200\" y=\"47.1\" width=\"28\" height=\"102.9\"/><rect class=\"f\" x=\"244\" y=\"51\" width=\"28\" height=\"99\"/><rect class=\"w\" x=\"278\" y=\"41.6\" width=\"28\" height=\"108.4\"/><path class=\"l\" d=\"M74 150L312 150\"/><path class=\"d\" d=\"M60 50L312 50\"/><text class=\"tb\" x=\"6\" y=\"47\" font-size=\"11\">1,000 V</text><text class=\"t\" x=\"6\" y=\"62\" font-size=\"11\">limit</text><text class=\"t\" x=\"102\" y=\"74.9\" font-size=\"11\" text-anchor=\"middle\">891</text><text class=\"t\" x=\"136\" y=\"47.5\" font-size=\"11\" text-anchor=\"middle\">975</text><text class=\"tb\" x=\"119\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">18 panels</text><text class=\"t\" x=\"180\" y=\"69.9\" font-size=\"11\" text-anchor=\"middle\">941</text><text class=\"t\" x=\"214\" y=\"42.1\" font-size=\"11\" text-anchor=\"middle\">1,029</text><text class=\"tb\" x=\"197\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">19 panels</text><text class=\"t\" x=\"258\" y=\"65\" font-size=\"11\" text-anchor=\"middle\">990</text><text class=\"t\" x=\"292\" y=\"36.6\" font-size=\"11\" text-anchor=\"middle\">1,084</text><text class=\"tb\" x=\"275\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">20 panels</text><text class=\"t\" x=\"192\" y=\"181\" font-size=\"11\" text-anchor=\"middle\">left 25 degrees, right minus 10</text></svg>"
+   }
+  },
+  {
+   "title": "Direct current does not let go",
+   "goal": "After this lesson you can explain why direct current is so dangerous and how a plug is opened safely.",
+   "minutes": 10,
+   "text": [
+    "Alternating current passes zero 100 times in one second, at 50 Hz. When you open a switch, the small arc goes out at such a moment. Direct current never passes zero. If you pull a plug while current flows, the arc burns on. It melts the plug and burns your hand.",
+    "And you cannot switch off the panels. As long as light falls on them, the voltage is there. The US authority OSHA advises to cover them during the work with a sheet that lets no light through.",
+    "Bad connections get hot and can start a fire. So there is a strict rule: only plugs of the same maker and the same type go together. Others may click, but the metal inside does not fit. Safety authorities and makers warn about this.",
+    "The contact is pressed on with the tool of the maker. Normal pliers are not enough. A string is work for trained people. While you learn, a trained person stands next to you."
+   ],
+   "steps": [
+    "Before you open a plug, switch off the AC side of the inverter.",
+    "Then switch off the DC switch.",
+    "Lock both, so that nobody can switch on again.",
+    "The trained person measures with a DC clamp meter. The current must be zero.",
+    "Only now open the plug with its special key.",
+    "Put a cap on both open ends, so that no water and no finger gets in."
+   ],
+   "safety": "Never pull a plug under load and never cut a DC cable. Work on a live string only with training and supervision. In a fire stay away and tell the fire service that there are panels on the roof.",
+   "words": [
+    [
+     "Arc",
+     "Bijli ki jalti chingari"
+    ],
+    [
+     "Under load",
+     "Jab current chal raha ho"
+    ],
+    [
+     "Plug",
+     "Connector"
+    ],
+    [
+     "To crimp",
+     "Daba kar jodna"
+    ],
+    [
+     "Clamp meter",
+     "Current naapne wala clip meter"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why does an arc of direct current burn on?",
+     "a": [
+      "The current never passes zero",
+      "The cable is always too thin",
+      "The panel heats the dry air"
+     ],
+     "why": "Alternating current gives the arc a pause at zero. Direct current gives no pause."
+    },
+    {
+     "q": "Two plugs of different makers fit into each other. What do you do?",
+     "a": [
+      "I do not join them",
+      "I join them with tape",
+      "I press them harder"
+     ],
+     "why": "They can get hot after months and start a fire. Both ends need plugs of the same maker."
+    },
+    {
+     "q": "What must be true before you open a DC plug?",
+     "a": [
+      "No current flows any more",
+      "The sun shines very strong",
+      "The plug is wet and cool"
+     ],
+     "why": "Without current there is no arc. The clamp meter shows it."
+    }
+   ],
+   "try": "Draw alternating current as a wave through a line and direct current as a straight line above it. Mark every place where the wave touches zero. How many such places does the straight line have?",
+   "drawing": {
+    "alt": "Alternating current passes zero again and again, so an arc can go out. Direct current never does, so the arc burns on.",
+    "svg": "<svg viewBox=\"0 0 320 184\"><text class=\"tb\" x=\"20\" y=\"18\" font-size=\"11\">AC</text><path class=\"l2\" d=\"M20 56L206 56\"/><path class=\"l\" d=\"M20 56q15 -52 30 0q15 52 30 0q15 -52 30 0q15 52 30 0q15 -52 30 0q15 52 30 0\"/><circle class=\"a\" cx=\"50\" cy=\"56\" r=\"3.5\"/><circle class=\"a\" cx=\"80\" cy=\"56\" r=\"3.5\"/><circle class=\"a\" cx=\"110\" cy=\"56\" r=\"3.5\"/><circle class=\"a\" cx=\"140\" cy=\"56\" r=\"3.5\"/><circle class=\"a\" cx=\"170\" cy=\"56\" r=\"3.5\"/><circle class=\"a\" cx=\"200\" cy=\"56\" r=\"3.5\"/><text class=\"t\" x=\"216\" y=\"42\" font-size=\"11\">passes zero:</text><text class=\"t\" x=\"216\" y=\"56\" font-size=\"11\">the arc can</text><text class=\"t\" x=\"216\" y=\"70\" font-size=\"11\">go out</text><text class=\"tb\" x=\"20\" y=\"106\" font-size=\"11\">DC</text><path class=\"l2\" d=\"M20 156L206 156\"/><path class=\"l\" d=\"M20 124L206 124\"/><text class=\"t\" x=\"20\" y=\"172\" font-size=\"11\">zero</text><text class=\"t\" x=\"216\" y=\"118\" font-size=\"11\">never zero:</text><text class=\"t\" x=\"216\" y=\"132\" font-size=\"11\">the arc</text><text class=\"t\" x=\"216\" y=\"146\" font-size=\"11\">burns on</text></svg>"
+   }
+  },
+  {
+   "title": "The inverter and the grid",
+   "goal": "After this lesson you can explain what an inverter does and why it switches off in a power cut.",
+   "minutes": 10,
+   "text": [
+    "The inverter has three jobs. It looks for the best point, it makes alternating current and it protects the grid.",
+    "First the best point. Power is voltage times current. In our example a panel gives 11.5 A at 30 V, and that is 345 W. At 42 V it gives 10.8 A, and that is 454 W. At 47 V only 6.9 A are left, and that is 324 W. So the power is a hill, and the inverter walks up and down all day to stay on the top.",
+    "Then the grid. If the grid is dead, the inverter must switch off too. The rule in many places says within 2 seconds. Otherwise it would feed a line on which somebody is working. When the grid is back, it usually waits 5 minutes. So a normal plant gives no light in a power cut, even in full sun. For that you need a battery and a special switch.",
+    "An inverter wants a cool, dry place in the shade with free air around it."
+   ],
+   "steps": [
+    "Read the display: power now, energy today, messages.",
+    "Write down the voltage and the current of each string.",
+    "Compare. Equal strings with the same direction show nearly the same current.",
+    "Look at the cooling openings. Dust makes the inverter hot.",
+    "A red lamp? Write down the code before anybody switches off.",
+    "If the message says insulation fault, touch no metal part and call the electrician."
+   ],
+   "safety": "Only a licensed electrician connects an inverter to the house and to the grid. Inside, a deadly voltage stays for some minutes after switching off. The label says how long you wait.",
+   "words": [
+    [
+     "Power cut",
+     "Bijli jaana"
+    ],
+    [
+     "To feed in",
+     "Grid mein bijli bhejna"
+    ],
+    [
+     "Best point",
+     "Sabse zyada power ka point"
+    ],
+    [
+     "Insulation fault",
+     "Taar ke cover ki kharabi"
+    ],
+    [
+     "Cooling",
+     "Thanda rakhna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The grid is dead at noon. What does a normal inverter do?",
+     "a": [
+      "It switches off",
+      "It feeds the street",
+      "It cools the panels"
+     ],
+     "why": "It must not feed a dead line. A person could be working on it."
+    },
+    {
+     "q": "A panel gives 40 V and 11 A. How much power is that?",
+     "a": [
+      "440 W",
+      "51 W",
+      "4,400 W"
+     ],
+     "why": "Power is voltage times current. 40 times 11 is 440."
+    },
+    {
+     "q": "Two equal strings: one shows 10 A, the other 6 A. What do you think of?",
+     "a": [
+      "Shadow, dirt or a fault in one string",
+      "A normal difference between two strings",
+      "Too much sunlight on the second string"
+     ],
+     "why": "Equal strings with the same direction must show nearly the same current."
+    }
+   ],
+   "try": "Write down three things that should still work in a power cut. Find their watts and multiply by the hours. A lamp with 10 W needs 50 watt-hours in 5 hours.",
+   "drawing": {
+    "alt": "The power of one panel is a hill. At 42 V it gives the most, 454 W. The inverter always looks for the top.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M46 150L308 150M301.4 146.4L308 150L301.4 153.6\"/><path class=\"l\" d=\"M46 150L46 14M42.4 20.6L46 14L49.6 20.6\"/><path class=\"l\" d=\"M46 150L93 121.3L140 92.5L187 63.8L205.8 52.6L219.9 44.7L229.3 40.2L236.3 37.8L243.4 36.8L249 37.9L254.7 41.8L260.3 50L266 65.1L269.7 81L273.5 103.6L276.3 126.3L278.6 150\"/><circle class=\"w\" cx=\"243.4\" cy=\"36.8\" r=\"5\"/><circle class=\"a\" cx=\"187\" cy=\"63.8\" r=\"4\"/><circle class=\"a\" cx=\"266.9\" cy=\"68.6\" r=\"4\"/><path class=\"d\" d=\"M243.4 150L243.4 42.8\"/><text class=\"tb\" x=\"243.4\" y=\"26\" font-size=\"11\" text-anchor=\"middle\">best point 454 W</text><text class=\"t\" x=\"179\" y=\"59.8\" font-size=\"11\" text-anchor=\"end\">345 W</text><text class=\"t\" x=\"274.9\" y=\"72.6\" font-size=\"11\">324 W</text><text class=\"t\" x=\"187\" y=\"165\" font-size=\"11\" text-anchor=\"middle\">30 V</text><text class=\"t\" x=\"243.4\" y=\"165\" font-size=\"11\" text-anchor=\"middle\">42 V</text><text class=\"t\" x=\"56\" y=\"24\" font-size=\"11\">power</text></svg>"
+   }
+  },
+  {
+   "title": "Test, write down, hand over",
+   "goal": "After this lesson you can name the tests before switching on and find a missing panel with a sum.",
+   "minutes": 10,
+   "text": [
+    "Later nobody sees your cables. So the team proves with tests that they are right. The international standard IEC 62446-1 names the tests and the papers.",
+    "First you look: are all clamps tight, do cables hang loose, does a plug lie in water? Then the trained person measures each string: plus and minus, open voltage, current, insulation. For the insulation often at least 1 megaohm is asked, but the standard and the maker decide.",
+    "Compare with your own sum. 18 panels with 49.5 V give 891 V at 25 degrees. Today the cells have 50 degrees. That is 25 degrees more, so the voltage is 6.75 % lower. You expect 831 V. The meter shows 785 V. 46 V are missing, and that is just one warm panel. So one panel was left out of the row, or it is broken.",
+    "At the end the owner gets the plan, the data sheets, the test report and a page that shows how to switch off."
+   ],
+   "steps": [
+    "Go through the whole plant with the list in your hand.",
+    "Check the earth connection of frames and rails.",
+    "The trained person measures plus and minus of each string.",
+    "Write down the open voltage together with the temperature.",
+    "Then come the current and the insulation, with the right instrument.",
+    "Switch on in the order that the manual gives.",
+    "Show the owner how to switch off, and sign the report."
+   ],
+   "safety": "These tests are done on live strings with several hundred volts. Only trained people do them, with a meter for this voltage, and never alone. As a learner you read the values aloud and write.",
+   "words": [
+    [
+     "Test report",
+     "Jaanch ki report"
+    ],
+    [
+     "Polarity",
+     "Plus aur minus ki disha"
+    ],
+    [
+     "Insulation",
+     "Bijli rokne wala cover"
+    ],
+    [
+     "Earth",
+     "Zameen se jodna"
+    ],
+    [
+     "Handover",
+     "Kaam saunpna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A string shows about one panel less than you worked out. What is likely?",
+     "a": [
+      "One panel was left out of it",
+      "The meter measures the power",
+      "The sun is too strong today"
+     ],
+     "why": "The voltages add up. If one panel is missing, its voltage is missing."
+    },
+    {
+     "q": "Why do you write down the temperature with the voltage?",
+     "a": [
+      "The voltage depends on it",
+      "The owner wants to read it",
+      "The cable length needs it"
+     ],
+     "why": "A hot panel gives less voltage. Without the temperature you cannot compare."
+    },
+    {
+     "q": "Who measures on a live string?",
+     "a": [
+      "Trained people with the right meter",
+      "Everybody who wears rubber shoes",
+      "The youngest person of the team"
+     ],
+     "why": "Several hundred volts of direct current kill. A wrong meter can explode in the hand."
+    }
+   ],
+   "try": "Write a handover page for a machine at home, for example the water pump. How is it switched on and off, what must be checked, and whom do you call?",
+   "drawing": {
+    "alt": "18 panels in one string. The meter shows 46 V less than expected, so one panel does not work.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"f\" x=\"22\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"47\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"72\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"97\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"122\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"147\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"172\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"197\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"222\" y=\"28\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"22\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"47\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"72\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"w\" x=\"97\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"122\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"147\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"172\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"197\" y=\"84\" width=\"20\" height=\"34\"/><rect class=\"f\" x=\"222\" y=\"84\" width=\"20\" height=\"34\"/><path class=\"l\" d=\"M42 45h5M67 45h5M92 45h5M117 45h5M142 45h5M167 45h5M192 45h5M217 45h5M42 101h5M67 101h5M92 101h5M117 101h5M142 101h5M167 101h5M192 101h5M217 101h5M242 45L250 45L250 101L242 101M22 45L10 45L10 146L238 146M22 101L16 101L16 134L238 134\"/><rect class=\"f\" x=\"238\" y=\"122\" width=\"72\" height=\"42\"/><g font-size=\"11\"><text class=\"t\" x=\"258\" y=\"60\">expected</text><text class=\"t\" x=\"258\" y=\"74\">831 V</text></g><g font-size=\"11\" text-anchor=\"middle\"><text class=\"t\" x=\"112\" y=\"168\">one panel does not work</text></g><text class=\"tb\" x=\"274\" y=\"148\" font-size=\"13\" text-anchor=\"middle\">785 V</text><text class=\"t\" x=\"274\" y=\"176\" font-size=\"11\" text-anchor=\"middle\">measured</text></svg>"
+   }
+  },
+  {
+   "title": "Clean, check and start your first job",
+   "goal": "After this lesson you can check a plant through the year and prepare for your first day.",
+   "minutes": 9,
+   "text": [
+    "Panels do not move, but they need care. Dust, leaves and bird droppings cost power. Clean with plain water and a soft brush, early in the morning, when the glass is cool. Cold water on hot glass can break it. High pressure and hard powder destroy the seal and the glass.",
+    "Is the plant still good? Compare what it gives with what it could give. 5 kW and 5 hours of full sun could give 25 kWh. The meter shows 20. 20 divided by 25 is 0.8, and that is 80 %. This number is called performance ratio. The research institute Fraunhofer ISE names 80 to 90 % for plants of today. If the number falls, look for new shadow, dirt, a dead string or a fault in the inverter.",
+    "For the first job bring your training papers and shoes with a good grip. Say openly what you may do and what you may not do. A good team likes people who come down in time when the weather changes."
+   ],
+   "steps": [
+    "Show your papers and your protective equipment.",
+    "Ask who leads the site, where the first-aid box is and who calls for help.",
+    "Listen to the plan of the day and repeat your task in your own words.",
+    "Check ladder, harness and tools together with a second person.",
+    "Carry, hand over and watch. Ask before every new step.",
+    "Clean the roof at the end. A lost screw makes rust and holes."
+   ],
+   "safety": "Clean from the ground or from a secured place, with a long brush. Water together with a broken panel or an open plug is deadly. In that case stop and call the electrician.",
+   "words": [
+    [
+     "Soft brush",
+     "Naram brush"
+    ],
+    [
+     "Bird droppings",
+     "Chidiya ki beet"
+    ],
+    [
+     "Yield",
+     "Kitni bijli bani"
+    ],
+    [
+     "Performance ratio",
+     "Asli aur sambhav bijli ka anupaat"
+    ],
+    [
+     "Protective equipment",
+     "Suraksha ka samaan"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A plant could give 30 kWh today and gives 24. How high is its performance ratio?",
+     "a": [
+      "80 %",
+      "24 %",
+      "60 %"
+     ],
+     "why": "24 divided by 30 is 0.8, and that is 80 %."
+    },
+    {
+     "q": "When do you clean panels?",
+     "a": [
+      "Early, when the glass is cool",
+      "At noon, when the sun is high",
+      "In a storm, when it rains hard"
+     ],
+     "why": "Cold water on hot glass can break it. In the morning there is no such shock."
+    },
+    {
+     "q": "The yield falls by half from one day to the next, with the same sun. What do you check first?",
+     "a": [
+      "The strings and the inverter",
+      "The dust on all the panels",
+      "The age of all the panels"
+     ],
+     "why": "Dust and age work slowly. A sudden fall means that something has stopped."
+    }
+   ],
+   "try": "Clean one half of a dusty glass lid or a clear plastic box and hold white paper behind it. Which half is brighter? That is what dust does to a panel."
+  }
+ ],
+ "interview": [
+  {
+   "q": "How do you set up a ladder for a roof?",
+   "good": "Weather, check, 1 in 4, 1 metre above the edge, tied, and the area below closed.",
+   "example": "I check the weather and the ladder first. For 4 metres up I put the foot 1 metre away from the wall. The top stands 1 metre above the edge and is tied. I keep other people away from below."
+  },
+  {
+   "q": "The wind gets stronger while you carry panels. What do you do?",
+   "good": "Stop, lay the panels down safely, come down, tell the leader.",
+   "example": "A panel is a sail, so we stop. We lay the panels flat and secure them, and then we come down. I tell the site leader, and we wait until the wind is weaker."
+  },
+  {
+   "q": "Why is the voltage of a string worked out for the coldest day?",
+   "good": "Cold panels give more voltage, the limit of the inverter, a small example.",
+   "example": "A cold panel gives more voltage than the label says for 25 degrees. In my example 18 panels give 975 V at minus 10 degrees, and 19 give more than 1,000 V. That could destroy the inverter."
+  },
+  {
+   "q": "How is a DC plug opened safely?",
+   "good": "Inverter off, DC switch off, locked, current measured, special key, never under load.",
+   "example": "First the AC side of the inverter is switched off, then the DC switch. Both are locked. A trained person measures that no current flows. Only then we open the plug with its key."
+  },
+  {
+   "q": "One string gives less current than the others. How do you search?",
+   "good": "Same direction and size? Then shadow and dirt, then plugs and panels, and the trained person measures.",
+   "example": "I check if the strings have the same size and direction. Then I look for shadow and dirt. If I see nothing, the trained person measures the string and we look at the plugs and the panels."
+  },
+  {
+   "q": "A customer asks: the sun shines, so why have I no light in a power cut?",
+   "good": "Safety of people who work on the grid, and the honest hint about a battery.",
+   "example": "Your inverter switches off to protect the people who repair the line. That is correct and not a fault. If you want light in a power cut, you need a battery and a special switch, and an electrician must install them."
+  },
+  {
+   "q": "A colleague works at the edge without protection. What do you do?",
+   "good": "Speak at once, stop the work, tell the leader, no discussion about time.",
+   "example": "I call to my colleague to stop and come back from the edge. We start again only when the rail or the anchor point is ready. I tell the site leader, because this can happen again."
+  },
+  {
+   "q": "What may you do alone, and what not?",
+   "good": "An honest line between helping, trained work and the work of a licensed electrician.",
+   "example": "I can prepare rails, carry panels and tighten clamps after the instruction. On the roof I work only with fall protection and a supervisor. Work on strings needs a trained person, and the connection to the grid is done by a licensed electrician."
+  }
+ ]
+}

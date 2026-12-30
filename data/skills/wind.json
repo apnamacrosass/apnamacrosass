@@ -1,0 +1,929 @@
+{
+ "id": "wind",
+ "name": "Wind turbine technician",
+ "group": "Machines and energy",
+ "line": "You climb wind turbines, look after bolts, oil, brakes and electric parts, and keep your team safe high above the ground.",
+ "why": "The wind industry expects 682,000 technicians in the world by 2030, and in 2026 there are 571,000 [1]. The USA expects 29.5 % more wind technicians from 2025 to 2035 [2]. India could build more than 41 GW of new wind power by 2030 [3].",
+ "countries": [
+  "India",
+  "USA",
+  "UK",
+  "Germany"
+ ],
+ "start": "Many technicians begin with an ITI certificate, a diploma or an apprenticeship in electrical work or mechanics. In the USA the usual way is a course at a technical school and then a long training on the job. In India the National Institute of Wind Energy runs the Vayumitra training programme. Employers in many countries also want the safety training of the Global Wind Organisation and a check by a doctor. Nobody climbs without training, and only authorised electricians work on high voltage. Each country has its own rules, so read the official page before you pay anybody.",
+ "sources": [
+  [
+   "Global Wind Energy Council: 682,000 technicians by 2030, December 2026",
+   "https://www.gwec.net/news/global-wind-industry-could-generate-682000-technician-jobs-by-2030"
+  ],
+  [
+   "US Bureau of Labor Statistics: fastest growing occupations, 2025 to 2035",
+   "https://www.bls.gov/emp/tables/fastest-growing-occupations.htm"
+  ],
+  [
+   "Global Wind Organisation: new wind power and skills in India until 2030",
+   "https://www.globalwindsafety.org/news/mapping-the-workforce-shift-as-new-wind-capacity-ramps-up-in-india-continued-investment-in-infrastructure-and-skills-is-a-must"
+  ],
+  [
+   "Global Wind Organisation: Global Wind Workforce Outlook 2026 to 2030",
+   "https://www.globalwindsafety.org/statistics/global-wind-workforce-outlook-2026-2030"
+  ],
+  [
+   "US Bureau of Labor Statistics: Wind turbine technicians, work and training",
+   "https://www.bls.gov/ooh/installation-maintenance-and-repair/wind-turbine-technicians.htm"
+  ],
+  [
+   "India, Ministry of New and Renewable Energy: skill development, Vayumitra",
+   "https://mnre.gov.in/en/skill-development-programme/"
+  ],
+  [
+   "US Department of Energy: how a wind turbine works, part by part",
+   "https://www.energy.gov/cmei/systems/how-wind-turbine-works-text-version"
+  ],
+  [
+   "US Department of Energy: gearbox and generator",
+   "https://www.energy.gov/articles/how-wind-turbine-works"
+  ],
+  [
+   "Penn State University: the power in the wind and its limit",
+   "https://courses.ems.psu.edu/earth104/node/923"
+  ],
+  [
+   "Queen Mary University of London: power in the wind (PDF)",
+   "https://ph.qmul.ac.uk/sites/default/files/u75/Power%20in%20the%20wind.pdf"
+  ],
+  [
+   "Global Wind Organisation: Basic Safety Training and its refresher",
+   "https://www.globalwindsafety.org/standards/basic-safety-training-refresher-standard"
+  ],
+  [
+   "Global Wind Organisation: why the refresher comes every two years",
+   "https://www.globalwindsafety.org/news/explained-why-do-some-gwo-courses-require-a-refresher-every-two-years"
+  ],
+  [
+   "Global Wind Organisation: Basic Technical Training",
+   "https://www.globalwindsafety.org/standards/basic-technical-training-standard"
+  ],
+  [
+   "Global Wind Organisation: technical training book with bolt tightening",
+   "https://online.flippingbook.com/view/985575754/352/"
+  ],
+  [
+   "University of Duisburg-Essen: grease and the pull in a bolt (PDF)",
+   "https://uni-due.de/imperia/md/content/iml/siroco-d_1.5.pdf"
+  ],
+  [
+   "Vertex: standards for work at height, EN 355",
+   "https://www.vertexsafety.com/en/knowledge-centre/work-at-height-standards-guide"
+  ],
+  [
+   "Marine Ropes: free space below a shock absorber",
+   "https://www.marine-ropes.com/en-gb/post/energy-absorbing-lanyards-en355-shock-packs-fall-clearance"
+  ],
+  [
+   "OSHA: hanging in a harness and prompt rescue (PDF)",
+   "https://www.osha.gov/dts/shib/shib032404.pdf"
+  ],
+  [
+   "OSHA: wind energy, the main hazards",
+   "https://www.osha.gov/green-jobs/wind-energy"
+  ],
+  [
+   "OSHA: wind energy, lockout and tagout",
+   "https://www.osha.gov/green-jobs/wind-energy/lockout-tagout"
+  ],
+  [
+   "OSHA letter of 2007: every worker in the tower uses their own lock",
+   "https://www.osha.gov/laws-regs/standardinterpretations/2007-06-26"
+  ],
+  [
+   "ABB: from 690 V to 66 kV in a turbine at sea",
+   "https://new.abb.com/news/detail/41844/transforming-offshore-wind-energy"
+  ],
+  [
+   "OSHA: lightning safety, 30 minutes",
+   "https://www.osha.gov/emergency-preparedness/lightning-safety-infographics"
+  ],
+  [
+   "NOAA: lightning safety",
+   "https://www.noaa.gov/jetstream/lightning/lightning-safety"
+  ],
+  [
+   "DGUV, Germany: the five safety rules for electrical work (PDF)",
+   "https://www.dguv.de/medien/ifa/en/pub/ada/pdf_en/aifa0357e.pdf"
+  ],
+  [
+   "RenewableUK: Offshore Wind Skills Report 2025, turbine technicians most in demand (PDF)",
+   "https://www.renewableuk.com/media/jvsdey0k/ruk-owic-offshore-wind-skills-report_2025.pdf"
+  ],
+  [
+   "German Chambers of Commerce and Industry: skilled workers for solar, wind and hydrogen until 2030 (German)",
+   "https://www.dihk.de/de/newsroom/-fehlende-fachkraefte-gefaehrden-die-energiewende--175106"
+  ]
+ ],
+ "lessons": [
+  {
+   "title": "Inside a wind turbine",
+   "goal": "After this lesson you can name the large parts of a turbine and say what each one does.",
+   "minutes": 9,
+   "text": [
+    "From far away a wind turbine looks simple: a tower, a house on top and three blades. The house on top is called nacelle. It is often as large as a bus, and it is your workplace.",
+    "The wind flows around the blades like around the wing of a plane, and the rotor turns. Rotor means blades and hub together. In many turbines a gearbox makes the slow turning fast, and a generator makes electricity. Other turbines have no gearbox but a very large, slow generator.",
+    "Two movements help. Yaw turns the whole nacelle into the wind. Pitch turns each blade around its own long axis. If the wind gets too strong, the blades turn out of it, and the rotor gets slow.",
+    "A turbine usually starts at 3 to 5 metres per second. Above about 25 metres per second most of them stop to protect themselves. Computers watch each turbine day and night. Technicians come for the service, usually one to three times a year, and for every fault."
+   ],
+   "steps": [
+    "Look at a turbine, or at a video of one. Which way does the nacelle look? The wind comes from there.",
+    "Count how often the rotor turns in one minute.",
+    "Say the way of the power aloud: wind, blade, hub, gearbox, generator, transformer, grid.",
+    "Find the door at the foot of the tower.",
+    "Draw the turbine and write six names on it."
+   ],
+   "safety": "Keep away from a turbine in a thunderstorm and when ice can fall from the blades. The door in the tower is only for trained people.",
+   "words": [
+    [
+     "Nacelle",
+     "Tower ke upar ka machine ghar"
+    ],
+    [
+     "Blade",
+     "Pankh"
+    ],
+    [
+     "Hub",
+     "Jahan teeno pankh judte hain"
+    ],
+    [
+     "Yaw",
+     "Hawa ki taraf ghoomna"
+    ],
+    [
+     "Pitch",
+     "Pankh ka kon badalna"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the yaw system do?",
+     "a": [
+      "It turns the nacelle into the wind",
+      "It turns each blade on its own axis",
+      "It makes the generator turn faster"
+     ],
+     "why": "Yaw moves the whole house on top of the tower. Pitch moves the single blade."
+    },
+    {
+     "q": "A storm comes with 30 metres per second. What does the turbine do?",
+     "a": [
+      "It turns its blades out of the wind",
+      "It works with its highest power now",
+      "It turns its back to the generator"
+     ],
+     "why": "In such a wind the forces are too large. With turned blades the rotor gets slow and stops."
+    },
+    {
+     "q": "What belongs to the rotor?",
+     "a": [
+      "The blades and the hub",
+      "The tower and the door",
+      "The gearbox and the oil"
+     ],
+     "why": "Everything that turns outside in the wind is the rotor."
+    }
+   ],
+   "try": "Make a small paper windmill. Blow from the front and then from the side. When does it turn well? This is why a turbine needs yaw.",
+   "drawing": {
+    "alt": "The parts of a wind turbine. The nacelle on the tower carries the hub with three blades. The transformer stands at the foot, in other turbines it is inside.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><path class=\"l\" d=\"M10 176L310 176\"/><path class=\"f\" d=\"M82 176L98 176L94 66L86 66Z\"/><path class=\"a\" d=\"M92.5 55L95 45.2L90.8 6L89.2 6L88 45.2L88 55Z\"/><path class=\"a\" d=\"M84.4 60.3L74.7 63.1L42.8 86.3L43.6 87.7L78.2 69.1L86.7 64.2Z\"/><path class=\"a\" d=\"M93.1 64.7L100.3 71.7L136.4 87.7L137.2 86.3L103.8 65.7L95.3 60.8Z\"/><rect class=\"f\" x=\"80\" y=\"51\" width=\"20\" height=\"18\" rx=\"4\"/><circle class=\"f\" cx=\"90\" cy=\"60\" r=\"5\"/><rect class=\"w\" x=\"86\" y=\"162\" width=\"8\" height=\"14\"/><rect class=\"f\" x=\"126\" y=\"158\" width=\"26\" height=\"18\"/><path class=\"l2\" d=\"M132 158v-5M139 158v-5M146 158v-5\"/><path class=\"l2\" d=\"M94 22L180 22M97 58L180 50M102 66L180 78M95 120L180 120M96 168L112 146L180 146M152 170L180 170\"/><text class=\"tb\" x=\"186\" y=\"26\" font-size=\"11\">blade</text><text class=\"tb\" x=\"186\" y=\"54\" font-size=\"11\">hub</text><text class=\"tb\" x=\"186\" y=\"82\" font-size=\"11\">nacelle</text><text class=\"tb\" x=\"186\" y=\"124\" font-size=\"11\">tower</text><text class=\"tb\" x=\"186\" y=\"150\" font-size=\"11\">door</text><text class=\"tb\" x=\"186\" y=\"170\" font-size=\"11\">transformer</text><text class=\"t\" x=\"240\" y=\"82\" font-size=\"11\">turns with</text><text class=\"t\" x=\"240\" y=\"95\" font-size=\"11\">the wind</text></svg>"
+   }
+  },
+  {
+   "title": "Twice the wind, eight times the power",
+   "goal": "After this lesson you can work out the power in the wind and explain why its speed counts so much.",
+   "minutes": 11,
+   "text": [
+    "If the wind is twice as fast, it has eight times the power. Why eight? Twice the speed brings twice as much air each second. Every kilogram of this air carries four times the energy. 2 times 4 is 8.",
+    "You can work it out. One cubic metre of air weighs about 1.225 kg. Take half of it, multiply by the area of the rotor and three times by the speed.",
+    "An example. A rotor with a diameter of 120 metres has an area of about 11,310 square metres. The wind blows with 8 metres per second. 8 times 8 times 8 is 512, and half of 1.225 is 0.6125. Multiply 0.6125 by 11,310 and by 512. That is about 3.55 million W, or 3.55 MW.",
+    "No turbine gets all of it, because the air must flow away behind the rotor. Physics sets the limit at 59.3 %. Good turbines usually reach about 45 %, and that gives 1.6 MW here.",
+    "And with 4 metres per second? Half the speed, one eighth of the power. Only 0.2 MW are left."
+   ],
+   "steps": [
+    "Do it yourself for a wind of 10 metres per second. Take the radius of the rotor, 60 metres.",
+    "Area: 3.14 times 60 times 60 is about 11,300 square metres.",
+    "10 times 10 times 10 is 1,000.",
+    "Half of 1.225 is about 0.61. Multiply all three numbers. That gives about 6.9 MW.",
+    "Take 45 % of it. That is about 3.1 MW.",
+    "Compare with 1.6 MW at 8 metres per second. Only 2 metres per second more give almost twice the power."
+   ],
+   "safety": "More wind also means more force on ladders, cranes and people. Every site has its limits. Above them nobody goes up.",
+   "words": [
+    [
+     "Wind speed",
+     "Hawa ki raftaar"
+    ],
+    [
+     "Area",
+     "Kshetrafal"
+    ],
+    [
+     "Megawatt",
+     "Das lakh watt"
+    ],
+    [
+     "Radius",
+     "Gole ki aadhi chaudaai"
+    ],
+    [
+     "Limit",
+     "Had"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The wind speed doubles. What happens to the power in the wind?",
+     "a": [
+      "It becomes 8 times as large",
+      "It becomes 2 times as large",
+      "It becomes 4 times as large"
+     ],
+     "why": "The speed is multiplied three times. 2 times 2 times 2 is 8."
+    },
+    {
+     "q": "At 10 metres per second the wind brings 4 MW. How much is it at 5?",
+     "a": [
+      "0.5 MW",
+      "1 MW",
+      "2 MW"
+     ],
+     "why": "Half the speed means one eighth of the power. 4 divided by 8 is 0.5."
+    },
+    {
+     "q": "Why can no turbine take all the energy out of the wind?",
+     "a": [
+      "The air must also flow away",
+      "The blades are far too thin",
+      "The gearbox needs the rest"
+     ],
+     "why": "If the air stopped behind the rotor, no new air could come in."
+    }
+   ],
+   "try": "Build cubes from sugar cubes: one with 1, one with 2 and one with 3 pieces on each side. Count the pieces. You get 1, 8 and 27. The power of the wind grows in the same way.",
+   "drawing": {
+    "alt": "The same turbine at four wind speeds. From 4 to 8 metres per second the wind doubles, and the power grows from 0.2 to 1.6 MW.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"l\" d=\"M34 148L308 148\"/><rect class=\"a\" x=\"50\" y=\"140.8\" width=\"40\" height=\"7.2\"/><rect class=\"a\" x=\"116\" y=\"123.9\" width=\"40\" height=\"24.1\"/><rect class=\"w\" x=\"182\" y=\"90.4\" width=\"40\" height=\"57.6\"/><rect class=\"a\" x=\"248\" y=\"35.7\" width=\"40\" height=\"112.3\"/><text class=\"tb\" x=\"70\" y=\"133.8\" font-size=\"11\" text-anchor=\"middle\">0.2 MW</text><text class=\"tb\" x=\"136\" y=\"116.9\" font-size=\"11\" text-anchor=\"middle\">0.7 MW</text><text class=\"tb\" x=\"202\" y=\"83.4\" font-size=\"11\" text-anchor=\"middle\">1.6 MW</text><text class=\"tb\" x=\"268\" y=\"28.7\" font-size=\"11\" text-anchor=\"middle\">3.1 MW</text><text class=\"t\" x=\"70\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"t\" x=\"136\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">6</text><text class=\"t\" x=\"202\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">8</text><text class=\"t\" x=\"268\" y=\"163\" font-size=\"11\" text-anchor=\"middle\">10</text><text class=\"t\" x=\"170\" y=\"177\" font-size=\"11\" text-anchor=\"middle\">wind in metres per second</text><path class=\"d\" d=\"M70 120V40H202V64\"/><path class=\"l2\" d=\"M205.6 61.4L202 68L198.4 61.4\"/><text class=\"t\" x=\"136\" y=\"32\" font-size=\"11\" text-anchor=\"middle\">twice the wind,</text><text class=\"t\" x=\"136\" y=\"54\" font-size=\"11\" text-anchor=\"middle\">8 times the power</text></svg>"
+   }
+  },
+  {
+   "title": "Inside the nacelle: slow becomes fast",
+   "goal": "After this lesson you can follow the power through the nacelle and work out the gear ratio and the speed of the blade tip.",
+   "minutes": 10,
+   "text": [
+    "The rotor turns slowly, for example 12 times in one minute. Many generators want about 1,500 turns. 1,500 divided by 12 is 125. So the gearbox makes 125 fast turns out of each slow one. We say that the gear ratio is 1 to 125.",
+    "Slow does not mean harmless. The blade tip runs along a large circle. With a rotor of 120 metres this circle is 377 metres long. 12 rounds in one minute are 4,524 metres. That is about 75 metres in one second, or 271 kilometres per hour.",
+    "In the nacelle you find in a row: main bearing, gearbox, brake and generator. The brake does not stop the running rotor. First the blades turn out of the wind, and then the brake holds the rotor still.",
+    "Then the power goes down. The generator often gives 690 V. A transformer raises it, for example to 33 kV on land or 66 kV at sea. With a high voltage less energy is lost in the long cable."
+   ],
+   "steps": [
+    "Start at the hub and go back: bearing, gearbox, brake, generator.",
+    "Say for each part: what moves here, what gets hot, what can leak?",
+    "Look for oil on the floor and note the place and the amount.",
+    "Listen. A tired bearing makes a new noise.",
+    "Compare the temperatures with the turbine next to it.",
+    "Write down the values and take a photo."
+   ],
+   "safety": "Never touch a shaft or a brake disc before a trained person has locked the rotor. Even a light wind can turn it. High voltage is only for authorised electricians.",
+   "words": [
+    [
+     "Gearbox",
+     "Gear ka dabba"
+    ],
+    [
+     "Shaft",
+     "Ghoomne wali rod"
+    ],
+    [
+     "Bearing",
+     "Shaft ko sambhalne wala part"
+    ],
+    [
+     "Generator",
+     "Bijli banane wali machine"
+    ],
+    [
+     "Transformer",
+     "Voltage badalne wala"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The rotor turns 15 times in one minute and the generator 1,500 times. What is the gear ratio?",
+     "a": [
+      "1 to 100",
+      "1 to 15",
+      "1 to 150"
+     ],
+     "why": "1,500 divided by 15 is 100."
+    },
+    {
+     "q": "What makes the running rotor slow?",
+     "a": [
+      "The blades turn out of the wind",
+      "The brake disc on the fast shaft",
+      "The oil pump inside the gearbox"
+     ],
+     "why": "The wind gives no more force to the blades. The brake only holds the rotor at the end."
+    },
+    {
+     "q": "Why does the transformer raise the voltage?",
+     "a": [
+      "Less energy is lost on the way",
+      "The rotor can turn more slowly",
+      "The tower does not get so warm"
+     ],
+     "why": "With a higher voltage the same power needs less current. Less current means less heat in the cable."
+    }
+   ],
+   "try": "Turn a bicycle upside down. Turn the pedal once and count the turns of the back wheel. This is a gear. Change the gear and count again.",
+   "drawing": {
+    "alt": "A cut through the nacelle. The slow shaft goes from the hub into the gearbox, the fast shaft drives the generator. The yaw ring turns everything into the wind.",
+    "svg": "<svg viewBox=\"0 0 320 190\"><path class=\"a\" d=\"M46 70L60 70L56 6L50 6Z\"/><path class=\"a\" d=\"M46 112L60 112L56 184L50 184Z\"/><path class=\"f\" d=\"M74 62Q34 66 34 91Q34 116 74 120Z\"/><rect class=\"f\" x=\"74\" y=\"48\" width=\"212\" height=\"88\" rx=\"8\"/><rect class=\"f\" x=\"74\" y=\"84\" width=\"60\" height=\"14\"/><rect class=\"a\" x=\"92\" y=\"74\" width=\"14\" height=\"34\"/><rect class=\"f\" x=\"134\" y=\"64\" width=\"46\" height=\"54\"/><rect class=\"f\" x=\"180\" y=\"88\" width=\"44\" height=\"6\"/><rect class=\"w\" x=\"196\" y=\"72\" width=\"5\" height=\"38\"/><rect class=\"a\" x=\"224\" y=\"66\" width=\"48\" height=\"50\"/><rect class=\"f\" x=\"130\" y=\"144\" width=\"64\" height=\"46\"/><rect class=\"a\" x=\"122\" y=\"136\" width=\"80\" height=\"8\"/><path class=\"l2\" d=\"M99 40V74M157 40V64M198 40V72M248 40V66\"/><text class=\"t\" x=\"96\" y=\"34\" font-size=\"11\" text-anchor=\"middle\">bearing</text><text class=\"t\" x=\"154\" y=\"34\" font-size=\"11\" text-anchor=\"middle\">gearbox</text><text class=\"t\" x=\"203\" y=\"34\" font-size=\"11\" text-anchor=\"middle\">brake</text><text class=\"t\" x=\"252\" y=\"34\" font-size=\"11\" text-anchor=\"middle\">generator</text><text class=\"t\" x=\"30\" y=\"95\" font-size=\"11\" text-anchor=\"end\">hub</text><text class=\"t\" x=\"116\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">slow</text><text class=\"t\" x=\"211\" y=\"130\" font-size=\"11\" text-anchor=\"middle\">fast</text><text class=\"t\" x=\"208\" y=\"152\" font-size=\"11\">yaw turns</text><text class=\"t\" x=\"208\" y=\"166\" font-size=\"11\">the nacelle</text><text class=\"t\" x=\"162\" y=\"172\" font-size=\"11\" text-anchor=\"middle\">tower</text></svg>"
+   }
+  },
+  {
+   "title": "Always hooked on",
+   "goal": "After this lesson you can use two hooks in the right order and explain why you need free space below you.",
+   "minutes": 10,
+   "text": [
+    "On the tower ladder a small device runs with you on a rail. If you slip, it holds you at once. On platforms and outside you use a lanyard with two hooks. The rule is short: one hook is always closed. First close the new one, then open the old one.",
+    "In a fall a shock absorber tears open slowly. The European standard EN 355 allows at most 6 kN on your body. That is like the weight of about 600 kg.",
+    "The absorber needs space. A common sum has four parts. The lanyard has 2 metres, the open absorber 1.75 metres. From the ring at your back to your feet there are 1.5 metres. Keep 1 metre as reserve. Together that is 6.25 metres. If a platform lies 4 metres below, you hit it. So hook in as high as you can, best above your head.",
+    "After a fall every minute counts. The US authority OSHA warns that hanging still in a harness can kill. So the rescue kit and the plan come first, and then the climb."
+   ],
+   "steps": [
+    "Check the harness before every use: straps, seams, buckles, test date.",
+    "Put it on and let your partner check it.",
+    "Click into the rail of the ladder and pull once to test it.",
+    "Climb calmly. Close every hatch behind you.",
+    "On the platform close a hook before you leave the ladder.",
+    "Move only one hook at a time.",
+    "The rescue bag goes up with you. It never stays in the car."
+   ],
+   "safety": "Only trained and healthy people climb, with a valid certificate and never alone. After a fall nobody uses this equipment again. The manual of your own equipment tells you the real free space.",
+   "words": [
+    [
+     "Lanyard",
+     "Do hook wali rassi"
+    ],
+    [
+     "Shock absorber",
+     "Jhatka kam karne wala part"
+    ],
+    [
+     "Hatch",
+     "Farsh ka darwaza"
+    ],
+    [
+     "Buckle",
+     "Belt ka taala"
+    ],
+    [
+     "Rescue bag",
+     "Bachaav ka bag"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You want to move on with two hooks. What is the right order?",
+     "a": [
+      "Close the new hook, then open the old",
+      "Open the old hook, then close the new",
+      "Open both hooks and move very fast"
+     ],
+     "why": "In this way you are never free, not even for one second."
+    },
+    {
+     "q": "How much free space does the sum in this lesson give?",
+     "a": [
+      "6.25 metres",
+      "4.25 metres",
+      "2.75 metres"
+     ],
+     "why": "2 plus 1.75 plus 1.5 plus 1 is 6.25."
+    },
+    {
+     "q": "Where do you hook in, if you can choose?",
+     "a": [
+      "Above your head",
+      "At your knees",
+      "At your feet"
+     ],
+     "why": "The higher the hook, the shorter the fall."
+    }
+   ],
+   "try": "Take two clothes pegs and a clothes line. Move them along the line, one after the other, so that one peg always holds. Say aloud: close, open, close, open.",
+   "drawing": {
+    "alt": "The free space below the hook: lanyard, open absorber, body and reserve. In this example 6.25 metres together.",
+    "svg": "<svg viewBox=\"0 0 320 196\"><rect class=\"f\" x=\"30\" y=\"8\" width=\"110\" height=\"9\"/><circle class=\"w\" cx=\"84\" cy=\"21\" r=\"5\"/><path class=\"l\" d=\"M84 26L84 69\"/><path class=\"l\" d=\"M84 69l-6 4l12 6l-12 6l12 6l-12 6l12 6l-6 4\"/><path class=\"l\" d=\"M90 116L78 128M90 116L102 128M88 132L86 147M92 132L96 147\"/><path class=\"f\" d=\"M85 114L85 130A5 5 0 0 0 95 130L95 114A5 5 0 0 0 85 114Z\"/><circle class=\"f\" cx=\"97\" cy=\"108\" r=\"6\"/><path class=\"l\" d=\"M20 171L150 171\"/><path class=\"l2\" d=\"M150 21H186M150 69H186M150 111H186M150 147H186M150 171H186\"/><path class=\"l2\" d=\"M168 24L168 67M170.2 63.1L168 67L165.8 63.1M168 67L168 24M165.8 27.9L168 24L170.2 27.9M168 72L168 109M170.2 105.1L168 109L165.8 105.1M168 109L168 72M165.8 75.9L168 72L170.2 75.9M168 114L168 145M170.2 141.1L168 145L165.8 141.1M168 145L168 114M165.8 117.9L168 114L170.2 117.9M168 150L168 169M170.2 165.1L168 169L165.8 165.1M168 169L168 150M165.8 153.9L168 150L170.2 153.9\"/><text class=\"t\" x=\"194\" y=\"49\" font-size=\"11\">2 m lanyard</text><text class=\"t\" x=\"194\" y=\"94\" font-size=\"11\">1.75 m absorber</text><text class=\"t\" x=\"194\" y=\"133\" font-size=\"11\">1.5 m to the feet</text><text class=\"t\" x=\"194\" y=\"164\" font-size=\"11\">1 m reserve</text><text class=\"tb\" x=\"20\" y=\"188\" font-size=\"11\">together 6.25 m free space</text></svg>"
+   }
+  },
+  {
+   "title": "The safety training that opens the door",
+   "goal": "After this lesson you can name the parts of the GWO safety training and plan your way to the certificate.",
+   "minutes": 8,
+   "text": [
+    "Before the first climb you go to a training centre for some days. Employers in many countries ask for the Basic Safety Training of the Global Wind Organisation, in short GWO.",
+    "It has five parts: first aid, manual handling, fire awareness, work at height and, for work at sea, sea survival. You do not only listen. You lift, you put out a small fire, and you bring a person down with the rescue kit.",
+    "The training is not for ever. The refresher comes every two years, because people forget what they do not use. A date that has passed closes the door of the tower.",
+    "After that many people do the Basic Technical Training. It teaches mechanical, electrical and hydraulic work and the tightening of bolts.",
+    "Before you pay for a course, look on the website of GWO. It names the certified training centres. A paper from another place often does not count. And ask the employer first. Some of them pay for it."
+   ],
+   "steps": [
+    "Ask the employer: work on land or at sea? Which parts do you need?",
+    "Look for a certified centre on the website of GWO.",
+    "Ask for the full price, the language and the dates in writing.",
+    "Go to a doctor for the check for work at height.",
+    "Train for it. Climb stairs, three times a week.",
+    "Write the end date of each part in your calendar, three months early."
+   ],
+   "safety": "Tell the doctor and the trainer the truth about dizziness, heart trouble, fits and medicine. Safety equipment is only made up to a certain body weight. The label shows it.",
+   "words": [
+    [
+     "First aid",
+     "Pehli madad"
+    ],
+    [
+     "Manual handling",
+     "Sahi tareeke se uthana"
+    ],
+    [
+     "Sea survival",
+     "Samundar mein jaan bachana"
+    ],
+    [
+     "Refresher",
+     "Dobara chhoti training"
+    ],
+    [
+     "Certificate",
+     "Pramaan patra"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which part is only for people who work at sea?",
+     "a": [
+      "Sea survival",
+      "First aid",
+      "Fire awareness"
+     ],
+     "why": "The other four parts are needed on land too."
+    },
+    {
+     "q": "How often does the refresher come?",
+     "a": [
+      "Every two years",
+      "Every ten years",
+      "Only one time"
+     ],
+     "why": "Rescue must work without thinking. So it is practised again and again."
+    },
+    {
+     "q": "A man sells a certificate without any training. What do you do?",
+     "a": [
+      "I refuse and report it",
+      "I ask for a lower price",
+      "I buy it for the visa"
+     ],
+     "why": "In an emergency your partner needs what you can really do, not a paper."
+    }
+   ],
+   "try": "Climb stairs for ten minutes at your own speed and count your pulse after it. Do it every second day for two weeks. How does the number change? Stop if you feel unwell."
+  },
+  {
+   "title": "Lock every energy",
+   "goal": "After this lesson you can list the energies in a turbine and explain why every person has their own lock.",
+   "minutes": 10,
+   "text": [
+    "A turbine is never completely asleep. There is wind in the rotor and voltage from the generator and from the grid. There is oil pressure in the brake and charge in the capacitors. Heavy parts can swing.",
+    "Voltage can come from two sides: from the generator with about 690 V and from the grid through the transformer with many thousand volts. One switch alone is not enough.",
+    "So each energy gets its own stop. The main switches are off. A steel pin holds the rotor. The oil pressure is let out. For the capacitors you wait as long as the instruction says. Then the authorised electrician tests that everything is really dead and connects the lines to earth.",
+    "Now your own lock. Three people work, so three locks hang on the switch. The US authority OSHA says that every worker in the tower uses their own lock. While one lock hangs there, nobody can start the turbine.",
+    "A control room far away can start a turbine too. Call it before you begin."
+   ],
+   "steps": [
+    "Call the control room and switch the turbine to service.",
+    "Stop the turbine. The blades turn out of the wind.",
+    "The trained person puts in the rotor pin. The wind must be below the limit of the maker.",
+    "Main switches off. Every person puts on their own lock and tag.",
+    "Let the oil pressure out and wait for the capacitors.",
+    "The authorised electrician tests on both sides and connects the lines to earth.",
+    "At the end count people and tools. Then take off your own lock and call the control room."
+   ],
+   "safety": "Only authorised people switch high voltage, test it or put in the rotor pin. As a learner you put on your own lock, watch every step and ask.",
+   "words": [
+    [
+     "Rotor pin",
+     "Rotor ko rokne wala pin"
+    ],
+    [
+     "Oil pressure",
+     "Tel ka dabaav"
+    ],
+    [
+     "Capacitor",
+     "Bijli jama karne wala part"
+    ],
+    [
+     "Control room",
+     "Door se machine chalane ka kamra"
+    ],
+    [
+     "Own lock",
+     "Apna taala"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Three people work in the tower. How many locks hang on the switch?",
+     "a": [
+      "Three, one for each person",
+      "One, from the team leader",
+      "None, if all have a radio"
+     ],
+     "why": "Each lock protects one life. The turbine starts only when the last one is gone."
+    },
+    {
+     "q": "The generator is switched off. Why can there still be voltage?",
+     "a": [
+      "It also comes from the grid",
+      "It also comes from the tower",
+      "It also comes from the oil"
+     ],
+     "why": "The grid feeds the turbine from the other side, through the transformer."
+    },
+    {
+     "q": "Who takes your lock off?",
+     "a": [
+      "I do it myself",
+      "The control room",
+      "My team leader"
+     ],
+     "why": "Only you know that your hands are out of the machine."
+    }
+   ],
+   "try": "Think of a pressure cooker, a washing machine and a scooter. Which energies are in them: heat, pressure, electricity, movement? How would you make each one safe?",
+   "drawing": {
+    "alt": "Four energies come to your workplace: wind, grid, generator, oil with capacitors. Each one gets its own lock or its own stop.",
+    "svg": "<svg viewBox=\"0 0 320 196\"><rect class=\"f\" x=\"104\" y=\"72\" width=\"112\" height=\"54\"/><path class=\"l\" d=\"M132 98L122 108M132 98L142 108M130 110L128 122M134 110L136 122\"/><path class=\"f\" d=\"M128 96L128 108A4 4 0 0 0 136 108L136 96A4 4 0 0 0 128 96Z\"/><circle class=\"f\" cx=\"132\" cy=\"84\" r=\"5\"/><path class=\"a\" d=\"M8 103L34.8 103L34.8 109.4L50 99L34.8 88.6L34.8 95L8 95Z\"/><path class=\"l\" d=\"M61 93v-5a5 5 0 0 1 10 0v5\"/><rect class=\"w\" x=\"58\" y=\"93\" width=\"16\" height=\"12\"/><path class=\"l2\" d=\"M76 99L102 99\"/><path class=\"a\" d=\"M156 6L156 14.8L149.6 14.8L160 30L170.4 14.8L164 14.8L164 6Z\"/><path class=\"l\" d=\"M155 42v-5a5 5 0 0 1 10 0v5\"/><rect class=\"w\" x=\"152\" y=\"42\" width=\"16\" height=\"12\"/><path class=\"l2\" d=\"M160 56L160 70\"/><path class=\"a\" d=\"M312 95L285.2 95L285.2 88.6L270 99L285.2 109.4L285.2 103L312 103Z\"/><path class=\"l\" d=\"M249 93v-5a5 5 0 0 1 10 0v5\"/><rect class=\"w\" x=\"246\" y=\"93\" width=\"16\" height=\"12\"/><path class=\"l2\" d=\"M244 99L218 99\"/><path class=\"a\" d=\"M164 190L164 183.2L170.4 183.2L160 168L149.6 183.2L156 183.2L156 190Z\"/><path class=\"l\" d=\"M155 148v-5a5 5 0 0 1 10 0v5\"/><rect class=\"w\" x=\"152\" y=\"148\" width=\"16\" height=\"12\"/><path class=\"l2\" d=\"M160 137L160 128\"/><g font-size=\"11\"><text class=\"t\" x=\"150\" y=\"96\">you work</text><text class=\"t\" x=\"150\" y=\"110\">here</text><text class=\"t\" x=\"8\" y=\"84\">wind</text><text class=\"t\" x=\"172\" y=\"20\">grid, 33 kV</text><text class=\"t\" x=\"174\" y=\"54\">main switch</text><text class=\"t\" x=\"172\" y=\"190\">oil and capacitors</text><text class=\"t\" x=\"174\" y=\"160\">let out, wait</text></g><g font-size=\"11\" text-anchor=\"middle\"><text class=\"t\" x=\"66\" y=\"122\">rotor pin</text><text class=\"t\" x=\"262\" y=\"122\">switch</text></g><text class=\"t\" x=\"312\" y=\"84\" font-size=\"11\" text-anchor=\"end\">690 V</text></svg>"
+   }
+  },
+  {
+   "title": "Bolts: the right torque in the right order",
+   "goal": "After this lesson you can work out a torque and tighten a ring of bolts in the right order.",
+   "minutes": 9,
+   "text": [
+    "Large bolts hold the parts of the tower, the blades and the gearbox. Often more than a hundred of them stand in one ring. A loose bolt leaves its load to its neighbours. They get tired and break.",
+    "Torque is force times arm. You pull with 400 N on a wrench of 0.5 metres. 400 times 0.5 is 200 Nm. For the big bolts of a tower this is far too little. They usually need several thousand Nm, and a hydraulic wrench does this work.",
+    "The order is important. First all nuts go on by hand. Then comes a first round with a part of the torque, always from one side to the opposite side. So the ring closes evenly. Then comes a second round with the full torque. At the end every nut gets a mark.",
+    "And the grease? With another grease the same torque pulls the bolt much harder or much weaker. So use only the grease and the value from the work instruction."
+   ],
+   "steps": [
+    "Read the instruction: bolt, torque, grease.",
+    "Look at the wrench. Is its test date still valid?",
+    "Clean the thread. Put the grease only where the picture shows it.",
+    "Turn all nuts on by hand.",
+    "First round with a part of the torque, from side to side.",
+    "Second round with the full torque.",
+    "Draw a line over nut and plate. If the line is broken next year, the nut has moved."
+   ],
+   "safety": "A hydraulic wrench crushes fingers in a moment. Hands go away before anybody presses the button. Only trained people use it, and one person alone gives the command.",
+   "words": [
+    [
+     "Bolt",
+     "Mota bada screw"
+    ],
+    [
+     "Nut",
+     "Dhibri"
+    ],
+    [
+     "Thread",
+     "Choodi"
+    ],
+    [
+     "Torque",
+     "Ghumane ki taaqat"
+    ],
+    [
+     "Work instruction",
+     "Kaam ka likha hua tareeka"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You pull with 300 N on a wrench of 0.6 metres. How large is the torque?",
+     "a": [
+      "180 Nm",
+      "500 Nm",
+      "300 Nm"
+     ],
+     "why": "300 times 0.6 is 180."
+    },
+    {
+     "q": "Why do you go from one side to the opposite side?",
+     "a": [
+      "The ring closes evenly",
+      "The wrench stays cool",
+      "The grease dries faster"
+     ],
+     "why": "If you go around in a circle, one side closes first and the other side stays open."
+    },
+    {
+     "q": "What is the line over nut and plate good for?",
+     "a": [
+      "It shows if the nut has moved",
+      "It keeps the rain off the nut",
+      "It shows the size of the nut"
+     ],
+     "why": "You see a broken line at once, without any tool."
+    }
+   ],
+   "try": "Push a door open close to its hinge and then at the handle. The door needs the same torque both times. Where do you need less force, and why?",
+   "drawing": {
+    "alt": "Left the order for a ring of bolts, always from side to side. Right a wrench: 400 N at 0.5 metres give 200 Nm.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"f\" cx=\"88\" cy=\"90\" r=\"76\"/><circle class=\"f\" cx=\"88\" cy=\"90\" r=\"38\"/><circle class=\"f\" cx=\"88\" cy=\"33\" r=\"8\"/><circle class=\"f\" cx=\"88\" cy=\"147\" r=\"8\"/><circle class=\"f\" cx=\"145\" cy=\"90\" r=\"8\"/><circle class=\"f\" cx=\"31\" cy=\"90\" r=\"8\"/><circle class=\"f\" cx=\"128.3\" cy=\"49.7\" r=\"8\"/><circle class=\"f\" cx=\"47.7\" cy=\"130.3\" r=\"8\"/><circle class=\"f\" cx=\"128.3\" cy=\"130.3\" r=\"8\"/><circle class=\"f\" cx=\"47.7\" cy=\"49.7\" r=\"8\"/><path class=\"f\" d=\"M204 67L292 67A5 5 0 0 0 292 57L204 57A5 5 0 0 0 204 67Z\"/><path class=\"a\" d=\"M204 48L216 55L216 69L204 76L192 69L192 55Z\"/><circle class=\"f\" cx=\"204\" cy=\"62\" r=\"5\"/><path class=\"l2\" d=\"M206 32L290 32M283.4 28.4L290 32L283.4 35.6M290 32L206 32M212.6 35.6L206 32L212.6 28.4\"/><path class=\"l2\" d=\"M204 38V26M292 38V26\"/><path class=\"a\" d=\"M288.5 72L288.5 98.7L282.9 98.7L292 112L301.1 98.7L295.5 98.7L295.5 72Z\"/><g font-size=\"11\" text-anchor=\"middle\"><text class=\"tb\" x=\"88\" y=\"37\">1</text><text class=\"tb\" x=\"88\" y=\"151\">2</text><text class=\"tb\" x=\"145\" y=\"94\">3</text><text class=\"tb\" x=\"31\" y=\"94\">4</text><text class=\"tb\" x=\"128.3\" y=\"53.7\">5</text><text class=\"tb\" x=\"47.7\" y=\"134.3\">6</text><text class=\"tb\" x=\"128.3\" y=\"134.3\">7</text><text class=\"tb\" x=\"47.7\" y=\"53.7\">8</text><text class=\"t\" x=\"248\" y=\"26\">0.5 m</text></g><g font-size=\"11\" text-anchor=\"end\"><text class=\"t\" x=\"284\" y=\"108\">400 N</text></g><text class=\"tb\" x=\"248\" y=\"140\" font-size=\"13\" text-anchor=\"middle\">200 Nm</text></svg>"
+   }
+  },
+  {
+   "title": "Service: oil, grease and filters",
+   "goal": "After this lesson you can do the usual service jobs in the right order and report them well.",
+   "minutes": 9,
+   "text": [
+    "The US statistics office writes that turbines get their routine service one to three times a year. It follows a long list, and this list is your boss.",
+    "Oil comes first. You look at the level, fill a small clean bottle and send it to the laboratory. Fine metal in the oil tells of a worn gear long before you can hear it.",
+    "Then grease. The bearings of the blades, the main shaft and the generator need it. Too little kills a bearing. Too much is bad too, because the bearing gets hot and the seals can be pushed out. So count the strokes of the grease gun. The card asks for 90 grams, and your gun gives 1.5 grams with each stroke. 90 divided by 1.5 is 60 strokes.",
+    "After that come filters, brake pads, bolts, lamps, fire extinguishers and the ladder. At the end the nacelle is clean. Oil on the floor makes people fall, and it burns."
+   ],
+   "steps": [
+    "Lock all energies before you open anything.",
+    "Follow the list from the first line to the last, always in the same order.",
+    "Write the value and not only a tick: level, thickness, temperature.",
+    "Take a photo before and after the work.",
+    "Put old oil, grease and cloths into closed boxes and take them down.",
+    "Count the tools and note what the next team must bring."
+   ],
+   "safety": "Oil under high pressure goes through the skin like a needle. Never look for a leak with your hand. Hold a piece of cardboard there, from a distance, and let the pressure out before the repair.",
+   "words": [
+    [
+     "Oil sample",
+     "Tel ka namoona"
+    ],
+    [
+     "Grease gun",
+     "Grease bharne ki gun"
+    ],
+    [
+     "Stroke",
+     "Ek baar dabana"
+    ],
+    [
+     "Brake pad",
+     "Brake ka pad"
+    ],
+    [
+     "Leak",
+     "Risaav"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The card asks for 120 grams. Your gun gives 2 grams with each stroke. How many strokes?",
+     "a": [
+      "60 strokes",
+      "120 strokes",
+      "240 strokes"
+     ],
+     "why": "120 divided by 2 is 60."
+    },
+    {
+     "q": "The laboratory finds metal in the oil. What does it mean?",
+     "a": [
+      "A gear or a bearing is wearing",
+      "The oil is new and very clean",
+      "The tower needs a new paint"
+     ],
+     "why": "Teeth or rollers lose small pieces. Now there is still time to plan the repair."
+    },
+    {
+     "q": "How do you look for a leak in an oil hose under pressure?",
+     "a": [
+      "With cardboard, from a distance",
+      "With my bare hand on the hose",
+      "With a burning match close to it"
+     ],
+     "why": "The jet is so thin that you do not see it. It cuts through the skin."
+    }
+   ],
+   "try": "Clean a bicycle chain with an old cloth. Put one drop of oil on each link, turn the pedal and wipe off what is too much. Listen before and after. What has changed?",
+   "drawing": {
+    "alt": "Three oil samples. Clear oil is usually good, and dark oil can be too old. Shining metal means that a part is wearing. The laboratory decides.",
+    "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"f\" d=\"M40 30V44L24 60V132H84V60L68 44V30Z\"/><rect class=\"a\" x=\"26\" y=\"72\" width=\"56\" height=\"58\"/><rect class=\"f\" x=\"38\" y=\"20\" width=\"32\" height=\"11\"/><path class=\"f\" d=\"M146 30V44L130 60V132H190V60L174 44V30Z\"/><rect class=\"w\" x=\"132\" y=\"72\" width=\"56\" height=\"58\"/><rect class=\"f\" x=\"144\" y=\"20\" width=\"32\" height=\"11\"/><path class=\"f\" d=\"M252 30V44L236 60V132H296V60L280 44V30Z\"/><rect class=\"a\" x=\"238\" y=\"72\" width=\"56\" height=\"58\"/><rect class=\"f\" x=\"250\" y=\"20\" width=\"32\" height=\"11\"/><circle class=\"w\" cx=\"248\" cy=\"120\" r=\"2.6\"/><circle class=\"l2\" cx=\"248\" cy=\"120\" r=\"2.6\"/><circle class=\"w\" cx=\"258\" cy=\"124\" r=\"2.6\"/><circle class=\"l2\" cx=\"258\" cy=\"124\" r=\"2.6\"/><circle class=\"w\" cx=\"269\" cy=\"119\" r=\"2.6\"/><circle class=\"l2\" cx=\"269\" cy=\"119\" r=\"2.6\"/><circle class=\"w\" cx=\"280\" cy=\"124\" r=\"2.6\"/><circle class=\"l2\" cx=\"280\" cy=\"124\" r=\"2.6\"/><circle class=\"w\" cx=\"286\" cy=\"117\" r=\"2.6\"/><circle class=\"l2\" cx=\"286\" cy=\"117\" r=\"2.6\"/><circle class=\"w\" cx=\"263\" cy=\"113\" r=\"2.6\"/><circle class=\"l2\" cx=\"263\" cy=\"113\" r=\"2.6\"/><text class=\"tb\" x=\"54\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">clear</text><text class=\"tb\" x=\"160\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">dark</text><text class=\"tb\" x=\"266\" y=\"150\" font-size=\"11\" text-anchor=\"middle\">metal in it</text><text class=\"t\" x=\"54\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">usually good</text><text class=\"t\" x=\"160\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">perhaps too old</text><text class=\"t\" x=\"266\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">stop and ask</text></svg>"
+   }
+  },
+  {
+   "title": "Weather, sea and blades",
+   "goal": "After this lesson you can decide when work must wait and say what is special at sea and on the blades.",
+   "minutes": 9,
+   "text": [
+    "In this job the weather is the boss. Every site has limits for the wind: for climbing, for the crane, for work outside on the nacelle. You find them in the work plan.",
+    "With lightning there is no discussion. The US authorities say: go to a safe place when you hear thunder and stay there for 30 minutes after the last thunder. But coming down takes time. Say you need 20 minutes, and the storm moves with 40 kilometres in one hour. Then it comes 13 kilometres nearer while you pack. So the decision must come early.",
+    "At sea everything takes longer. You go by boat and step over to a ladder when the wave is right. If the waves get too high, nobody can fetch you. So the forecast for the way back counts too.",
+    "Blades suffer from rain, sand and lightning, most of all at the front edge. Often a drone takes photos first. Then specialists hang on ropes and repair the damage."
+   ],
+   "steps": [
+    "Read the forecast for the whole day and not only for the morning.",
+    "Compare wind, lightning and waves with the limits in the work plan.",
+    "Fix the time when everybody must be down.",
+    "One person watches the sky and the warnings.",
+    "At the first thunder or warning stop, secure the tools and go down.",
+    "Wait 30 minutes after the last thunder. Then ask before you start again."
+   ],
+   "safety": "Everybody in the team may say stop, also the youngest. Rope work on blades and the step from the boat to the ladder are only for people with a special training.",
+   "words": [
+    [
+     "Forecast",
+     "Mausam ka anumaan"
+    ],
+    [
+     "Thunder",
+     "Baadal ki garaj"
+    ],
+    [
+     "Wave",
+     "Leher"
+    ],
+    [
+     "Front edge",
+     "Pankh ka aage ka kinara"
+    ],
+    [
+     "Rope work",
+     "Rassi par latak kar kaam"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You hear the last thunder at 10:20. When may the work start again at the earliest?",
+     "a": [
+      "At 10:50",
+      "At 10:30",
+      "At 10:25"
+     ],
+     "why": "30 minutes after the last thunder. With every new thunder the time starts again."
+    },
+    {
+     "q": "Who may stop the work because of the weather?",
+     "a": [
+      "Everybody in the team",
+      "Only the control room",
+      "Only the oldest person"
+     ],
+     "why": "One pair of eyes is enough to see the danger. Nobody needs a permission to say stop."
+    },
+    {
+     "q": "A storm moves with 30 kilometres in one hour. How much nearer does it come in 20 minutes?",
+     "a": [
+      "10 kilometres",
+      "15 kilometres",
+      "6 kilometres"
+     ],
+     "why": "20 minutes are one third of an hour. One third of 30 is 10."
+    }
+   ],
+   "try": "When you see lightning from inside your house, count the seconds until the thunder and divide by 3. That is about the distance in kilometres.",
+   "drawing": {
+    "alt": "While the team needs 20 minutes to come down, the storm comes 13 km nearer. After the last thunder everybody waits 30 minutes.",
+    "svg": "<svg viewBox=\"0 0 320 186\"><path class=\"l\" d=\"M8 112L312 112\"/><path class=\"f\" d=\"M38 112L46 112L44 56L40 56Z\"/><path class=\"a\" d=\"M43.8 49L45.5 42.8L42.8 18L41.2 18L40.6 42.8L40.6 49Z\"/><path class=\"a\" d=\"M38.5 52L32.3 53.6L12.2 68.3L13 69.7L34.7 57.8L40.1 54.7Z\"/><path class=\"a\" d=\"M43.7 55L48.2 59.6L71 69.7L71.8 68.3L50.7 55.4L45.3 52.3Z\"/><circle class=\"f\" cx=\"42\" cy=\"52\" r=\"4\"/><path class=\"f\" d=\"M226 58Q206 58 208 42Q210 28 226 30Q232 12 252 18Q272 10 280 28Q300 28 300 44Q300 58 284 58Z\"/><path class=\"w\" d=\"M252 58L240 82L250 82L242 106L264 76L254 76L262 58Z\"/><path class=\"a\" d=\"M200 77L103.4 77L103.4 72.2L92 80L103.4 87.8L103.4 83L200 83Z\"/><text class=\"tb\" x=\"146\" y=\"68\" font-size=\"11\" text-anchor=\"middle\">13 km</text><text class=\"t\" x=\"146\" y=\"100\" font-size=\"11\" text-anchor=\"middle\">in 20 minutes</text><path class=\"l\" d=\"M40 146L280 146\"/><path class=\"l\" d=\"M40 138V154M280 138V154\"/><polyline class=\"w\" points=\"42,146 278,146\"/><text class=\"t\" x=\"40\" y=\"134\" font-size=\"11\" text-anchor=\"middle\">last thunder</text><text class=\"t\" x=\"280\" y=\"134\" font-size=\"11\" text-anchor=\"middle\">start again</text><text class=\"tb\" x=\"40\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">10:20</text><text class=\"tb\" x=\"280\" y=\"170\" font-size=\"11\" text-anchor=\"middle\">10:50</text><text class=\"tb\" x=\"160\" y=\"138\" font-size=\"11\" text-anchor=\"middle\">wait 30 minutes</text></svg>"
+   }
+  },
+  {
+   "title": "Find the fault and start your first job",
+   "goal": "After this lesson you can read the data of a turbine and prepare for your first day.",
+   "minutes": 9,
+   "text": [
+    "Many working days begin at a screen. Each turbine sends its wind, power, temperatures and messages. Compare it with its neighbours. The same wind, but less power? Then something is wrong.",
+    "An example. At 8 metres per second the neighbours give 1.6 MW, and yours gives 1.2 MW. 1.2 divided by 1.6 is 0.75. So one quarter is missing. Perhaps the blades stand at a wrong angle, a blade is damaged, or the nacelle does not look into the wind.",
+    "If many messages come at once, read them in the order of time. The first one often shows the reason. The others only follow from it.",
+    "For the first job teams look for calm people who can say no to a danger. You travel a lot, sleep in hotels and are sometimes on call at night or at weekends. Bring your GWO certificates, your papers and one example of a repair that you wrote down with photos."
+   ],
+   "steps": [
+    "Show your certificates, the doctor's paper and your identity card.",
+    "Check your own equipment: number, test date, size.",
+    "Listen in the morning talk: weather, work, dangers, rescue.",
+    "Ask for your partner, the emergency number and the exact position of the turbine.",
+    "Carry, hand over, read values aloud and write.",
+    "Report at the end: what was done, which values, what is open."
+   ],
+   "safety": "Fear on the first climb is normal. Say it. A good partner goes down with you, and you try it again another day. Nobody climbs alone.",
+   "words": [
+    [
+     "Fault message",
+     "Kharabi ka sandesh"
+    ],
+    [
+     "Neighbour",
+     "Paas wala turbine"
+    ],
+    [
+     "On call",
+     "Bulane par aana"
+    ],
+    [
+     "Position",
+     "Sahi jagah, GPS number"
+    ],
+    [
+     "Report",
+     "Likhi hui jaankari"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The neighbours give 2 MW, and your turbine gives 1.5 MW. How much is missing?",
+     "a": [
+      "One quarter",
+      "One half",
+      "One tenth"
+     ],
+     "why": "0.5 MW are missing. 0.5 divided by 2 is one quarter."
+    },
+    {
+     "q": "Ten messages come in one minute. Where do you begin?",
+     "a": [
+      "With the first message",
+      "With the last message",
+      "With the longest message"
+     ],
+     "why": "The first fault often makes all the others."
+    },
+    {
+     "q": "You call the emergency number. What do they need first?",
+     "a": [
+      "The exact position",
+      "The name of the maker",
+      "The age of the turbine"
+     ],
+     "why": "Many turbines stand in fields without a street. Without a position nobody finds you."
+    }
+   ],
+   "try": "Open the map on your phone and find your own position in numbers. Read them aloud as if you spoke to the emergency service. Could another person write them down?",
+   "drawing": {
+    "alt": "The power curve. At 8 metres per second the neighbours lie on the curve with 1.6 MW, your turbine lies below it with 1.2 MW.",
+    "svg": "<svg viewBox=\"0 0 320 184\"><path class=\"l\" d=\"M44 146L308 146M301.4 142.4L308 146L301.4 149.6\"/><path class=\"l\" d=\"M44 146L44 16M40.4 22.6L44 16L47.6 22.6\"/><path class=\"l\" d=\"M44 143L70 138.8L96 132L122 121.8L148 107.5L174 88.5L200 64.2L222.9 38L298.8 38\"/><path class=\"d\" d=\"M174 146L174 108.8\"/><circle class=\"a\" cx=\"174\" cy=\"88.4\" r=\"5\"/><circle class=\"w\" cx=\"174\" cy=\"102.8\" r=\"5\"/><text class=\"t\" x=\"164\" y=\"86.4\" font-size=\"11\" text-anchor=\"end\">neighbours 1.6 MW</text><text class=\"tb\" x=\"186\" y=\"106.8\" font-size=\"11\">yours 1.2 MW</text><text class=\"t\" x=\"174\" y=\"162\" font-size=\"11\" text-anchor=\"middle\">8</text><text class=\"t\" x=\"70\" y=\"162\" font-size=\"11\" text-anchor=\"middle\">4</text><text class=\"t\" x=\"278\" y=\"162\" font-size=\"11\" text-anchor=\"middle\">12</text><text class=\"t\" x=\"176\" y=\"178\" font-size=\"11\" text-anchor=\"middle\">wind in metres per second</text><text class=\"t\" x=\"52\" y=\"24\" font-size=\"11\">power</text><text class=\"t\" x=\"298.8\" y=\"30\" font-size=\"11\" text-anchor=\"end\">full power 3 MW</text></svg>"
+   }
+  }
+ ],
+ "interview": [
+  {
+   "q": "How do you feel about work at a height of 100 metres?",
+   "good": "Honest respect, no showing off, training, and trust in the equipment and the partner.",
+   "example": "I have respect for the height, and that keeps me careful. I have practised with harness and rail in the training. If I feel unwell, I say it at once and do not climb."
+  },
+  {
+   "q": "How do you move with two hooks?",
+   "good": "One hook is always closed, hook high, check of the partner.",
+   "example": "I close the new hook first and only then I open the old one. So I am never free. If I can choose, I hook in above my head, because then a fall is shorter."
+  },
+  {
+   "q": "What do you lock before you work in the nacelle?",
+   "good": "Control room, wind and rotor pin, both sides of the voltage, oil pressure, capacitors, own lock, test.",
+   "example": "We call the control room and switch the turbine to service. The trained person locks the rotor, and the switches on both sides are off. I put on my own lock and wait until the electrician has tested that everything is dead and has connected the lines to earth."
+  },
+  {
+   "q": "You are in the nacelle and hear thunder. What do you do?",
+   "good": "Stop at once, secure tools, go down, wait 30 minutes after the last thunder.",
+   "example": "I say stop, and we secure the tools and go down. We should have seen the warning earlier, so I note that too. We go up again only 30 minutes after the last thunder and when the leader agrees."
+  },
+  {
+   "q": "How do you tighten a ring of large bolts?",
+   "good": "Instruction, test date, grease, by hand, first round with a part, second round with full torque, marks.",
+   "example": "I read the instruction and check the test date of the wrench. All nuts go on by hand. Then we go from side to side with a part of the torque and once more with the full torque. At the end every nut gets a mark."
+  },
+  {
+   "q": "Why is a little more wind so important?",
+   "good": "The speed counts three times, a small example.",
+   "example": "The power grows with the speed multiplied three times. With twice the wind there is eight times the power. From 8 to 10 metres per second the power almost doubles."
+  },
+  {
+   "q": "Your partner has fallen and hangs in the harness. What do you do?",
+   "good": "Emergency call with position, trained rescue at once, own safety first, first aid.",
+   "example": "I make the emergency call and give the position of the turbine. I stay hooked on myself and use the rescue kit at once, as I learned it. I bring my partner down, look at the breathing and give first aid until help comes."
+  },
+  {
+   "q": "You will be away from home for weeks. How do you live with that?",
+   "good": "A realistic picture of travel, family, sleep and money, and reliability for the team.",
+   "example": "I have talked about it with my family, and we have a fixed time for calls. On the road I sleep enough and cook for myself when I can. My team can count on me, because up there we need each other."
+  }
+ ]
+}

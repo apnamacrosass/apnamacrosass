@@ -46,6 +46,7 @@ GROUPS = [
     ('games', '🎮', 'Games', '#fb7185', 'battle.html', 'Full 3D games: a battle royale in India and an ambulance in city traffic.', [
         ('Games', [('🎯 Battle royale: Last Zone India', 'battle.html'), ('🚑 Ambulance Run: 20 cities', 'ambulance.html')])]),
     ('tools', '🛠️', 'Tools', '#f472b6', 'tools.html', 'Office files, code, video and design tools, free in the browser.', [
+        ('My life', [('Today: my day at a glance', 'life.html'), ('Timetable maker', 'planner.html'), ('Budget and salary planner', 'budget.html'), ('Sleep and calm', 'wellness.html'), ('Hygiene, skin and hair', 'grooming.html'), ('Wardrobe and style', 'wardrobe.html'), ('Food, nutrition and prices', 'nutrition.html')]),
         ('Office', [('Sheets: Excel files', 'sheets.html'), ('Docs: Word files', 'docs.html'), ('Mail: send with Outlook', 'mail.html'), ('Calendar and tasks', 'mail.html#calendar'), ('1,038 work templates', 'templates.html'), ('My drive', 'files.html'), ('Typewriter journal', 'journal.html')]),
         ('Developer', [('Code playground', 'code.html'), ('Developer tools', 'code.html#dev'), ('Live tech news', 'tools.html#news')]),
         ('Shopping', [('🛒 Find a product in any country', 'shop.html'), ('Compare prices', 'shop.html#compare'), ('Grocery list', 'shop.html#list'), ('My price list', 'shop.html#prices')]),
@@ -163,7 +164,8 @@ LABS = [('lab-live', 'live.html', 'Live market', 'What falls and what rises, eve
         ('lab-market', 'market.html', 'Market lab', '26 strategies tested on real prices'),
         ('lab-suspension', 'suspension.html', 'Truck suspension', 'Take it apart, cut it open, drive it'),
         ('lab-security', 'cybersecurity.html', 'Cyber security', 'See an attack, then stop it'),
-        ('lab-journal', 'journal.html', 'Typewriter journal', 'A private diary with a lock')]
+        ('lab-journal', 'journal.html', 'Typewriter journal', 'A private diary with a lock'),
+        ('lab-life', 'life.html', 'Life planner', 'Your day, money, sleep and goals in one clock')]
 
 
 def labs():
@@ -172,6 +174,23 @@ def labs():
     arrow = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
     return (f'   <div class="hubsec" id="labs"><div class="labhead"><h2>New labs</h2><p class="labgo"><button type="button" aria-label="Show the labs before">{arrow("M15 5l-7 7 7 7")}</button>'
             f'<button type="button" aria-label="Show more labs">{arrow("M9 5l7 7-7 7")}</button></p></div><ul class="labrail">{out}</ul></div>')
+
+
+# The life system: name in its own bar, colour, name and line on the overview
+LIFE = [('life.html', 'Today', '', '', ''),
+        ('planner.html', 'Timetable', 'k-work', 'Timetable', 'A day, a week and a month made from your own times.'),
+        ('budget.html', 'Money', 'k-food', 'Money and budget', 'Income, costs and savings in your own currency.'),
+        ('nutrition.html', 'Food', 'k-move', 'Food and nutrition', 'What food contains, what it costs, and good combinations.'),
+        ('wellness.html', 'Sleep and mind', 'k-sleep', 'Sleep and mind', 'Sleep, breathing, breaks and a quiet look at your mood.'),
+        ('grooming.html', 'Hygiene', 'k-care', 'Hygiene and grooming', 'Teeth, skin, hair and beard, step by step.'),
+        ('wardrobe.html', 'Clothes', 'k-people', 'Clothes and wardrobe', 'What to wear for this weather and this occasion.')]
+
+
+def life(page):
+    """The bar on top of every page of the life system, and the list of its parts on the overview. Only pages that exist."""
+    here = [x for x in LIFE if (ROOT / x[0]).exists()]
+    bar = ''.join(f'<a href="{u}"{" aria-current=page" if u == page else ""} data-t>{n}</a>' for u, n, *_ in here)
+    return bar, ''.join(f'<a class="{k}" href="{u}"><b data-t>{n}</b><span data-t>{line}</span></a>' for u, _, k, n, line in here if k)
 
 
 def playlists():
@@ -227,6 +246,10 @@ for f in sorted(ROOT.glob('*.html')):
         s = re.sub(r'<nav class="htop".*?</nav>', lambda _: '<nav class="htop" aria-label="Main areas">' + ''.join(f'<a href="{g[4].replace("index.html#", "#")}">{g[2]}</a>' for g in groups()) + '</nav>', s, count=1, flags=re.S)
         s = between(s, '<!-- hubs: start -->', '<!-- hubs: end -->', hubs())
         s = between(s, '<!-- labs: start -->', '<!-- labs: end -->', labs())
+    if '<!-- life: start -->' in s:
+        bar, parts = life(f.name)
+        s = re.sub(r'<!-- life: start -->.*?<!-- life: end -->', lambda _: f'<!-- life: start -->{bar}<!-- life: end -->', s, flags=re.S)
+        s = re.sub(r'<!-- lifeparts: start -->.*?<!-- lifeparts: end -->', lambda _: f'<!-- lifeparts: start -->{parts}<!-- lifeparts: end -->', s, flags=re.S)
     if '<!-- playlists: start -->' in s:
         s = between(s, '<!-- playlists: start -->', '<!-- playlists: end -->', playlists())
         s = re.sub(r'(<a class="spotimg"[^>]*>)(?:<picture>.*?</picture>|<img[^>]*>)(</a>)', lambda m: m[1] + picture(re.search(r'assets/home/(\w+)\.webp', m[0])[1], '(max-width: 760px) 100vw, 580px') + m[2], s, flags=re.S)
