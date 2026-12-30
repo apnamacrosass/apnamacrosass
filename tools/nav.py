@@ -272,4 +272,10 @@ for f in sorted(ROOT.glob('*.html')):
         s = re.sub(r'<footer class="pfoot">.*?</footer>', lambda _: footer(), s, count=1, flags=re.S)
     s = hear(topics(s))
     f.write_text(s, encoding='utf-8')
+# The video library (videos/) is an app of its own, exported by Next.js. Its pages get only the script: js/hear.js hangs the voice button itself.
+for f in sorted(ROOT.glob('videos/**/*.html')):
+    s = f.read_text(encoding='utf-8')
+    base = re.search(r'src="([^"]*?)videos/_next/', s)
+    if base and 'js/hear.js' not in s:
+        i = s.rindex('</body>'); f.write_text(f'{s[:i]}<script src="{base[1]}js/hear.js" defer></script>{s[i:]}', encoding='utf-8')
 print('menus written:', ', '.join(g[2] for g in groups()))

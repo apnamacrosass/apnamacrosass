@@ -15,14 +15,14 @@ const T = {
 };
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(`apnama-voice-${k}`); if (v === null) localStorage.removeItem(`apnama-voice-${k}`); else localStorage.setItem(`apnama-voice-${k}`, v); } catch { /* no storage: only for this page */ } return null; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, by = s => bar.querySelector(`[data-h=${s}]`);
-let page = 'index', lang = keep('lang') ?? (/^hi/i.test(navigator.language) ? 'hi' : 'en'), bar = null, from = null, style = null, words = null;
+let where = '', page = 'index', lang = keep('lang') ?? (/^hi/i.test(navigator.language) ? 'hi' : 'en'), bar = null, from = null, style = null, words = null;
 let list = [], at = 0, run = 0, state = '', marked = null, moved = 0, beat = 0, short = false, spoke = 0;
 
 export const about = name => { page = name; };
 const t = () => T[lang];
 
 // ---------- the player ----------
-const dress = () => style ??= new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../../css/hear.css', import.meta.url).href; l.onload = l.onerror = ok; document.head.append(l); });
+const dress = () => style ??= document.querySelector('link[href*="css/hear.css"]') ? Promise.resolve() : new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../../css/hear.css', import.meta.url).href; l.onload = l.onerror = ok; document.head.append(l); });
 const flip = e => e.classList.toggle('flip', !!document.querySelector('link[href*="css/lab.css"]'));                       // the first page turns all colours round for White
 async function build() {
   await dress(); bar = document.createElement('section'); bar.className = 'hearbar'; bar.hidden = true; flip(bar);
@@ -52,13 +52,16 @@ function mark(e) {
 
 // ---------- what is read ----------
 async function gather(greeting) {
+  where = location.pathname;
   words ??= import('./intro.js'); const { INTRO } = await words, own = INTRO[page] ?? [], intro = split(own[lang === 'hi' ? 1 : 0] ?? '').map(text => ({ text, lang, piece: -1 })); short = greeting;
   const body = greeting ? [] : sentences(); list = [...intro, ...body];
   // somebody who has scrolled down wants to hear what is on the screen now
   const here = lang !== 'hi' && scrollY > innerHeight * 0.8 ? list.findIndex(s => s.el && s.el.getBoundingClientRect().bottom > 90 && s.el.getBoundingClientRect().top < innerHeight) : 0; at = Math.max(0, here);
 }
+// the video library changes its page without loading a new one
+const gone = () => location.pathname !== where;
 async function play() {
-  const mine = ++run; let empty = 0; state = 'on'; clearInterval(beat); beat = setInterval(paint, 250); paint(); let end = 'done';
+  const mine = ++run; let empty = 0; state = 'on'; clearInterval(beat); beat = setInterval(() => { if (gone()) shut(); else paint(); }, 250); paint(); let end = 'done';
   while (at < list.length) {
     const s = list[at]; if (s.el && !s.el.isConnected) { at++; continue; }
     if (lang === 'hi' && s.piece === 0 && list[at - 1]?.piece === -1 && !s.told) { s.told = true; end = 'intro'; break; }          // the page itself is in English: ask before the language changes
@@ -70,8 +73,8 @@ async function play() {
 const pause = () => { run++; hush(); clearInterval(beat); state = 'paused'; paint(); };
 function shut() { run++; hush(); clearInterval(beat); state = ''; mark(null); paint(); bar.hidden = true; room(); from?.focus({ preventScroll: true }); if (navigator.mediaSession) navigator.mediaSession.metadata = null; }
 const DO = {
-  hold() { touch(); if (state === 'on') pause(); else { if (at >= list.length) at = 0; play(); } },
-  next() { touch(); const p = list[at]?.piece; if (state !== 'intro') while (at < list.length && list[at].piece === p) at++; if (at >= list.length) at = 0; hush(); play(); },
+  async hold() { touch(); if (gone()) await gather(false); if (state === 'on') pause(); else { if (at >= list.length) at = 0; play(); } },
+  async next() { touch(); if (gone()) { await gather(false); return play(); } const p = list[at]?.piece; if (state !== 'intro') while (at < list.length && list[at].piece === p) at++; if (at >= list.length) at = 0; hush(); play(); },
   async lang() { touch(); const inside = list[at]?.piece ?? -1; lang = lang === 'en' ? 'hi' : 'en'; keep('lang', lang); run++; hush(); write(); await gather(short); if (lang === 'hi') at = 0; else if (inside > -1) at = Math.max(0, list.findIndex(s => s.piece === inside)); play(); room(); },   // in Hindi there is the introduction, so it begins there
   help(b) { const h = by('help'); h.hidden = !h.hidden; b.setAttribute('aria-expanded', String(!h.hidden)); room(); },
   async test() { touch(); run++; hush(); clearInterval(beat); state = 'paused'; mark(null); by('testing').textContent = t().testing; bar.dataset.test = '1'; const { TEST } = await (words ??= import('./intro.js')); for (const s of split(TEST[lang === 'hi' ? 1 : 0])) if (await read(s, { lang }) !== 'end') break; delete bar.dataset.test; paint(); },
@@ -81,7 +84,7 @@ function phone() { // the player of the phone: title on the locked screen, keys 
   const m = navigator.mediaSession; if (!m || !window.MediaMetadata) return; m.metadata = new MediaMetadata({ title: document.title, artist: 'ApNamaCroSasS' });
   for (const [k, f] of [['play', () => state !== 'on' && DO.hold()], ['pause', () => state === 'on' && pause()], ['nexttrack', () => DO.next()]]) try { m.setActionHandler(k, f); } catch { /* not on this device */ }
 }
-async function open(greeting) { book('intro', 'en', 'hi'); if (RECORDED.has(page)) book(`page-${page}`, 'en', 'hi'); if (!bar) await build(); keep('used', String(+(keep('used') ?? 0) + 1)); bar.hidden = false; await gather(greeting); phone(); play(); room(); }
+async function open(greeting) { dispatchEvent(new Event('apnama-videos:pause')); book('intro', 'en', 'hi'); if (RECORDED.has(page)) book(`page-${page}`, 'en', 'hi'); if (!bar) await build(); keep('used', String(+(keep('used') ?? 0) + 1)); bar.hidden = false; await gather(greeting); phone(); play(); room(); }
 
 // ---------- what js/hear.js calls ----------
 export async function press(button) { touch(); from = button; document.querySelector('.hearcall')?.remove(); if (bar && !bar.hidden) shut(); else await open(false); }

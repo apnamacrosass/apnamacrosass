@@ -1,7 +1,7 @@
 /* The player of the page voice (js/hear/bar.js). Three grounds like the site: black, white, deep blue. */
 .hearbar, .hearcall { --hb: #000; --ink: #fff; --soft: #c9d2e3; --line: rgba(255, 255, 255, .34); --press: rgba(255, 255, 255, .13); --beat: #38bdf8; }
-html[data-bg=blue] :is(.hearbar, .hearcall) { --hb: #05247e; --soft: #d6e1ff; --beat: #7dd3fc; }
-html[data-bg=white] :is(.hearbar, .hearcall):not(.flip) { --hb: #fff; --ink: #0b1220; --soft: #414b5c; --line: rgba(11, 18, 32, .34); --press: rgba(11, 18, 32, .08); --beat: #0369a1; }
+html:is([data-bg=blue], [data-theme=blue]) :is(.hearbar, .hearcall) { --hb: #05247e; --soft: #d6e1ff; --beat: #7dd3fc; }
+html:is([data-bg=white], [data-theme=light]) :is(.hearbar, .hearcall):not(.flip) { --hb: #fff; --ink: #0b1220; --soft: #414b5c; --line: rgba(11, 18, 32, .34); --press: rgba(11, 18, 32, .08); --beat: #0369a1; }
 .hearbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; box-sizing: border-box; width: min(720px, 100%); margin: 0 auto; padding: 14px 16px max(14px, env(safe-area-inset-bottom)); border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; background: var(--hb); color: var(--ink); font: 500 15px/1.45 Inter, 'Inter stand-in', system-ui, sans-serif; text-align: left; max-height: 86vh; overflow: auto; overscroll-behavior: contain; }
 .hearbar[hidden], .hearbar [hidden] { display: none; }
 .hearbar * { box-sizing: border-box; }
@@ -26,8 +26,12 @@ html[data-bg=white] :is(.hearbar, .hearcall):not(.flip) { --hb: #fff; --ink: #0b
 .hb-help ol { padding: 8px 0 12px 20px; } .hb-help li { padding: 3px 0; color: var(--ink); }
 .hb-help .hb-test { width: 100%; } .hb-say { min-height: 1.45em; padding: 6px 0; font-size: 14px; color: var(--soft) !important; }
 .hb-help label { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; min-height: 44px; padding: 8px 0; cursor: pointer; color: var(--ink); } .hb-help input { width: 22px; height: 22px; margin: 0; accent-color: #2563eb; } .hb-help b, .hb-help small { display: block; font-size: 15px; } .hb-help b { font-weight: 600; } .hb-help small { font-size: 13px; color: var(--soft); }
+/* the video library has no other style of this site: its button */
+html[data-theme] .hearfab { position: fixed; right: 16px; bottom: 16px; z-index: 35; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 18px 0 14px; border: 1px solid #fff; border-radius: 99px; background: #fff; color: #05247e; font: 800 16px/1 Inter, system-ui, sans-serif; box-shadow: 0 10px 28px rgba(0, 0, 0, .45); cursor: pointer; }
+html[data-theme=light] .hearfab { border-color: #05247e; background: #05247e; color: #fff; } html[data-theme] .hearfab.on { background: #2563eb; border-color: #2563eb; color: #fff; } html[data-theme] .hearfab.waits { opacity: .6; } html[data-theme] .hearfab:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+html[data-theme] .hearfab svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } html[data-theme] .hearfab svg path:first-child { fill: currentColor; }
 /* what is being read, on the page */
-.hear-now { outline: 3px solid #38bdf8; outline-offset: 5px; border-radius: 6px; } html[data-bg=white] .hear-now { outline-color: #0284c7; }
+.hear-now { outline: 3px solid #38bdf8; outline-offset: 5px; border-radius: 6px; } html:is([data-bg=white], [data-theme=light]) .hear-now { outline-color: #0284c7; }
 /* the small note for new visitors under the speaker button */
 .hearcall { position: fixed; z-index: 119; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--hb); color: var(--ink); font: 700 15px/1.2 Inter, 'Inter stand-in', system-ui, sans-serif; cursor: pointer; }
 .hearcall::before { content: ""; position: absolute; left: 20px; top: -7px; width: 12px; height: 12px; border: 1px solid var(--line); border-right: 0; border-bottom: 0; background: var(--hb); transform: rotate(45deg); }
