@@ -3,7 +3,8 @@
 import { $, el, tell } from '../kit.js';
 import * as store from './store.js';
 import { t, language, translate } from './words.js';
-import { byId, country, currency, lang } from './local.js';
+import { byId, country, currency, lang, num } from './local.js';
+import { reads } from './types.js';
 
 const WHY = { full: 'This device has no room left. Please delete something and try again.', phrase: 'This is not the right password.', short: 'Please use at least 8 letters.', file: 'This file is not a copy of your life data.', locked: 'The page is locked. Please open it with your password.' };
 export const reason = e => t(WHY[e?.why] ?? e?.why ?? 'Something went wrong. Please try again.', e?.data);
@@ -41,7 +42,10 @@ let ready;
 export function start() {
   return ready ??= (async () => {
     const main = $('#main'), chosen = await language(lang()); main.lang = chosen; main.dir = ['ar', 'ur', 'fa', 'he'].includes(chosen) ? 'rtl' : 'ltr'; translate(main); document.documentElement.classList.add('lf-on');
-    const where = $('#lfSet'); const show = () => { if (where) { where.querySelector('span').textContent = `⚙ ${byId[country()]?.n ?? ''}, ${currency()}`; } }; show(); store.on('me', show);
+    reads(() => num(123456.5, 1).match(/[^\d]/)?.[0]);
+    const where = $('#lfSet'); const show = () => { if (where) { where.querySelector('span').textContent = `⚙ ${byId[country()]?.n ?? ''}, ${currency()}`; }
+      // on a phone the bar is longer than the screen, and the button beside it takes its share
+      $('.lf-nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }; show(); store.on('me', show);
     where?.addEventListener('click', async () => { where.disabled = true; try { (await import('./settings.js')).settings(); } catch (e) { say(reason(e)); } where.disabled = false; });
     await open(main);
     if (!store.state.lasting) say(t('This window does not allow saving. Your entries are lost when you close it.'));

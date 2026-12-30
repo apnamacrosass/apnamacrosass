@@ -1,5 +1,6 @@
 // The data model of the life system. Everything that is saved or imported goes through check(): fields that are not described
 // here are dropped, and a wrong value is refused with a sentence that the page can show and translate.
+import { amount } from './amount.js';
 export const VERSION = 1;
 export class Wrong extends Error { constructor(field, why, data) { super(why); Object.assign(this, { field, why, data }); } }
 const fail = (at, why, data) => { throw new Wrong(at, why, data); };
@@ -10,9 +11,11 @@ const text = (most, need) => (v, at) => {
   if (!s) return need ? fail(at, 'Please write something here.') : undefined;
   return [...s].length > most ? fail(at, 'Please use at most {n} letters.', { n: most }) : s;
 };
+// "1,299" is one thousand in one country and one and a bit in another: the frame of the page tells which mark the country uses
+let group = () => ','; export const reads = f => { group = f; };
 const number = (low, high, need) => (v, at) => {
   if (none(v)) return need ? fail(at, 'Please write a number.') : undefined;
-  const n = typeof v === 'number' ? v : Number(String(v).trim().replace(',', '.'));
+  const n = typeof v === 'number' ? v : Number(amount(v, group()));
   return Number.isFinite(n) && n >= low && n <= high ? n : fail(at, 'Please write a number from {a} to {b}.', { a: low, b: high });
 };
 const whole = (low, high, need) => (v, at) => { const n = number(low, high, need)(v, at); return n === undefined || Number.isInteger(n) ? n : fail(at, 'Please write a whole number.'); };
@@ -59,7 +62,7 @@ const TYPES = {
   bill: { name: text(60, true), amount: money(true), cur, cat: one(...CATS), kind: one('out', 'in'), need: yes, day: whole(1, 31), from: date(), until: date(), ring: yes },
   month: { cur, income: money(), limits: table(money(), 30), warn: whole(1, 100), scene: text(24) },
   goal: { name: text(80, true), kind: one('save', 'time', 'count', 'habit'), area: one(...AREAS), want: number(0, 1e12), have: number(0, 1e12), unit: text(16), cur, due: date(), done: date(), log: many(shape({ date: date(true), add: number(-1e12, 1e12, true) }), 1000) },
-  wear: { name: text(60, true), kind: text(24, true), colour: like(/^#[0-9a-f]{6}$/i, 'Please choose a colour.'), fabric: text(24), fits: many(one(...OCCASIONS), 10), warm: number(0, 3), price: money(), cur, bought: date(), worn: many(date(), 3000), wash: whole(1, 90), dirty: yes, off: yes, note: text(300),
+  wear: { name: text(60, true), kind: text(24, true), colour: like(/^#[0-9a-f]{6}$/i, 'Please choose a colour.'), fabric: text(24), fits: many(one(...OCCASIONS), 10), warm: number(0, 3), price: money(), cur, bought: date(), worn: many(date(), 3000), wash: whole(1, 90), dirty: yes, clean: date(), off: yes, note: text(300),
     photo: v => none(v) ? undefined : typeof v === 'string' && v.length < 160000 && /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(v) ? v : fail('photo', 'This picture is too large or has a wrong format.') },
   outfit: { name: text(60, true), parts: many(text(60), 14), fits: one(...OCCASIONS), last: date() },
   meal: { name: text(80, true), slot: one(...SLOTS), food: many(portion, 40), serves: whole(1, 40), note: text(1000) },

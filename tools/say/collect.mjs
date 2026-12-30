@@ -41,6 +41,7 @@ for (const lang of ['en', 'hi']) { const p = `market-${lang}`, w = SAY[lang]; pi
 // what every page says about itself (js/hear)
 const { INTRO, TEST } = await load('js/hear/intro.js'); for (const [en, hi] of [TEST, ...Object.values(INTRO)]) { add('intro', 'en', en); add('intro', 'hi', hi); }
 for (const s of Object.values(S.CALLS)) add('games', 'en', s);
+for (const s of await (await load('js/boards/voice.js')).texts()) add('boards', 'en', s);
 add('small', 'hi', S.AMBULANCE.hi); add('small', 'en', S.AMBULANCE.en);
 
 fs.writeFileSync(process.argv[2], JSON.stringify(out));

@@ -36,9 +36,9 @@ PAGES = {
     'feedback.html': ('ContactPage', 'community'), 'install.html': ('TechArticle', 'tools'), 'policy.html': ('WebPage', 'hero'),
     'live.html': ('WebApplication', 'lab-live'), 'market.html': ('WebApplication', 'lab-market'),
     'english.html': ('TechArticle', 'lab-english'), 'japanese.html': ('TechArticle', 'lab-japanese'), 'skills.html': ('TechArticle', 'lab-skills'), 'cybersecurity.html': ('TechArticle', 'lab-security'),
- 'circuit.html': ('WebApplication', 'lab-circuit'), 'suspension.html': ('TechArticle', 'lab-suspension'),
+    'boards.html': ('TechArticle', 'lab-boards'), 'circuit.html': ('WebApplication', 'lab-circuit'), 'suspension.html': ('TechArticle', 'lab-suspension'),
     'abroad.html': ('Article', 'lab-abroad'), 'journal.html': ('WebApplication', 'lab-journal'),
-    'life.html': ('WebApplication', 'lab-life'), 'planner.html': ('WebApplication', 'lab-planner'),
+    'life.html': ('WebApplication', 'lab-life'), 'planner.html': ('WebApplication', 'lab-planner'), 'budget.html': ('WebApplication', 'lab-budget'), 'wardrobe.html': ('WebApplication', 'lab-wardrobe'),
     'offline.html': (None, 'hero'),
 }
 NO_INDEX = {'offline.html'}
@@ -48,7 +48,7 @@ APP = {'sheets.html': 'BusinessApplication', 'docs.html': 'BusinessApplication',
        'code.html': 'DeveloperApplication', 'tools.html': 'UtilitiesApplication', 'shop.html': 'ShoppingApplication', 'assistant.html': 'EducationalApplication',
        'drive.html': 'TravelApplication', 'listen.html': 'EntertainmentApplication', 'ambulance.html': 'GameApplication', 'battle.html': 'GameApplication',
        'live.html': 'FinanceApplication', 'market.html': 'FinanceApplication', 'circuit.html': 'EducationalApplication', 'journal.html': 'LifestyleApplication',
-       **dict.fromkeys(('life.html', 'planner.html', 'wellness.html', 'grooming.html', 'wardrobe.html'), 'LifestyleApplication')}
+       **dict.fromkeys(('life.html', 'planner.html', 'wellness.html', 'grooming.html', 'wardrobe.html'), 'LifestyleApplication'), 'budget.html': 'FinanceApplication'}
 
 PERSON = {'@type': 'Person', 'name': OWNER}
 MINE = {'creator': PERSON, 'author': PERSON, 'copyrightHolder': PERSON, 'copyrightYear': YEAR, 'copyrightNotice': NOTICE}

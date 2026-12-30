@@ -1,0 +1,12 @@
+// What each board brings to the wiring bench: its voltages, the pins that the projects use, and how pins are called in the program.
+const avr = { chip: 'uno', volt: 5, plus: '5V', five: '5V', most: 1023, high: 3, low: 1.5, supply: { '5V': 5, '3V3': 3.3 }, number: n => (n < 14 ? `D${n}` : `A${n - 14}`), code: p => (p[0] === 'D' ? p.slice(1) : p), servoLib: 'Servo.h' };
+const NODE = { 16: 'D0', 5: 'D1', 4: 'D2', 0: 'D3', 2: 'D4', 14: 'D5', 12: 'D6', 13: 'D7', 15: 'D8', 3: 'RX', 1: 'TX', 36: 'A0' }, PLUS5 = { VIN: 5 };
+// same: pins that are joined on the board itself. high, low: from which voltage a pin reads HIGH, below which it reads LOW.
+export const SETUP = {
+  uno: { ...avr, same: { SDA: 'A4', SCL: 'A5', IOREF: '5V', MISO: 'D12', SCK: 'D13', MOSI: 'D11' }, led: 'D9', button: 'D2', analog: 'A0', buzzer: 'D8', servo: 'D9', motor: 'D9', trig: 'D7', echo: 'D6' },
+  nano: { ...avr, same: { MISO: 'D12', SCK: 'D13', MOSI: 'D11' }, led: 'D9', button: 'D2', analog: 'A0', buzzer: 'D8', servo: 'D9', motor: 'D9', trig: 'D7', echo: 'D6' },
+  mega: { ...avr, same: { SDA: 'D20', SCL: 'D21', IOREF: '5V', MISO: 'D50', SCK: 'D52', MOSI: 'D51' }, led: 'D9', button: 'D2', analog: 'A0', buzzer: 'D8', servo: 'D9', motor: 'D9', trig: 'D7', echo: 'D6' },
+  esp32: { chip: 'esp32', volt: 3.3, plus: '3V3', five: '5V', most: 4095, high: 2.475, low: 0.825, supply: { '5V': 5, '3V3': 3.3 }, same: {}, number: n => ({ 1: 'TX', 3: 'RX', 36: 'VP', 39: 'VN' })[n] ?? `IO${n}`, code: p => ({ VP: '36', VN: '39' })[p] ?? p.replace('IO', ''), servoLib: 'ESP32Servo.h', led: 'IO23', button: 'IO4', analog: 'IO34', buzzer: 'IO19', servo: 'IO18', motor: 'IO23', trig: 'IO17', echo: 'IO16' },
+  pico: { chip: 'esp32', volt: 3.3, plus: '3V3', five: 'VBUS', most: 1023, high: 2, low: 0.8, supply: { VBUS: 5, VSYS: 4.7, '3V3': 3.3 }, same: { AGND: 'GND' }, number: n => `GP${n}`, code: p => p.replace('GP', ''), servoLib: 'Servo.h', led: 'GP15', button: 'GP14', analog: 'GP26', buzzer: 'GP13', servo: 'GP16', motor: 'GP15', trig: 'GP17', echo: 'GP18' },
+  nodemcu: { chip: 'esp32', volt: 3.3, plus: '3V3', five: 'VIN', most: 1023, high: 2.475, low: 0.825, supply: { ...PLUS5, '3V3': 3.3 }, same: {}, number: n => NODE[n], code: p => (p === 'A0' ? p : Object.keys(NODE).find(n => NODE[n] === p)), note: p => (p === 'A0' ? '' : `  // ${p} on the board`), servoLib: 'Servo.h', led: 'D1', button: 'D2', analog: 'A0', buzzer: 'D5', servo: 'D6', motor: 'D7', trig: 'D5', echo: 'D6' },
+};

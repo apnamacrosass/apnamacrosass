@@ -114,7 +114,7 @@ $('#wBefore').onclick = () => { shown = plus(shown, phone.matches ? -1 : -7); al
 $('#new').onclick = () => edit({ kind: 'work', days: [weekday(shown)] }); $('#print').onclick = () => print();
 $('#ics').onclick = () => { const list = store.list('block'); if (!list.length) { say(t('Nothing is planned yet.')); return; } save('my-timetable.ics', toCalendar(list, key()), 'text/calendar;charset=utf-8'); say(t('Open the file on your phone, then its calendar takes over the times and alarms.')); };
 $('#clear').onclick = async () => { const old = store.list('block'); if (!old.length || !confirm(t('Empty the whole timetable?'))) return; await attempt(async () => { for (const b of old) await store.del(b.id); }); say(t('The timetable is empty.'), async () => { for (const b of old) await store.put('block', b); }); };
-function all() { week(); check(); calendar(); $('#empty').hidden = blocks().length > 0; }
+function all() { week(); check(); calendar(); $('#empty').hidden = blocks().length > 0; $('#main').dataset.up = ''; }
 // Many entries saved at once are drawn once, and never while something is being pulled
 let soon = 0; const later = () => { soon ||= requestAnimationFrame(() => { soon = 0; if ($('.drag', grid)) later(); else if (!offer) all(); }); };
 all(); store.on(['block', 'me'], later); phone.addEventListener('change', all); setInterval(() => { if (!document.hidden && !$('.drag', grid) && !grid.contains(document.activeElement)) week(); }, 60000);

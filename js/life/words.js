@@ -2,12 +2,14 @@
 // language is a file with the English text as key (data/life/words/hi.json). A text without a translation stays English, and
 // tools/life/words.mjs lists what is missing.
 export const LANGS = { en: 'English', hi: 'हिन्दी' };
-let dict = {};
+let dict = {}, now = 'en';
 export const w = text => text; // marks a text that is translated later, for example in a table: { name: w(…) }
 export const t = (text, data) => (dict[text] ?? text).replace(/\{(\w+)\}/g, (all, k) => data?.[k] ?? all);
+// Long texts of a data file carry their languages with them: { en: 'Rinse …', hi: '…' }
+export const both = x => typeof x === 'string' ? x : x?.[now] ?? x?.en ?? '';
 export async function language(code) {
-  dict = {}; if (code === 'en' || !LANGS[code]) return 'en';
-  try { const r = await fetch(new URL(`../../data/life/words/${code}.json`, import.meta.url)); if (!r.ok) throw new Error(r.status); dict = await r.json(); return code; } catch { return 'en'; }
+  dict = {}; now = 'en'; if (code === 'en' || !LANGS[code]) return 'en';
+  try { const r = await fetch(new URL(`../../data/life/words/${code}.json`, import.meta.url)); if (!r.ok) throw new Error(r.status); dict = await r.json(); now = code; return code; } catch { return 'en'; }
 }
 // Texts that stand in the page itself: <h2 data-t>Your day</h2>. An element with other elements inside keeps them.
 export function translate(root) {

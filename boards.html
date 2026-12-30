@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- security: start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="style" href="css/fonts.css?v=20ddea9e76">
+<link rel="preload" as="style" href="css/pages.css?v=20ddea9e76">
+<link rel="preload" as="style" href="css/kit.css?v=20ddea9e76">
+<link rel="preload" as="style" href="css/boards.css?v=20ddea9e76">
+<!-- security: end -->
+<title>3D board lab: Arduino, ESP32, Pico and more | ApNamaCroSasS</title>
+<meta name="description" content="Turn eight electronics boards in 3D, learn every pin, build a board from its parts and wire real projects that run your Arduino program.">
+<link rel="icon" type="image/svg+xml" href="assets/ams-logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="js/theme.js?v=20ddea9e76"></script>
+<link rel="stylesheet" href="css/fonts.css?v=20ddea9e76">
+<link rel="stylesheet" href="css/pages.css?v=20ddea9e76">
+<link rel="stylesheet" href="css/kit.css?v=20ddea9e76">
+<link rel="stylesheet" href="css/boards.css?v=20ddea9e76">
+<script src="js/site.js?v=20ddea9e76" defer></script>
+<script src="js/hear.js?v=20ddea9e76" defer></script>
+<script src="js/vendor/three/three.min.js?v=20ddea9e76" defer></script>
+<script src="js/progress.js?v=20ddea9e76" defer></script>
+<!-- seo: start (tools/seo.py) -->
+<meta name="author" content="Mahesh">
+<meta name="copyright" content="Mahesh">
+<link rel="canonical" href="https://apnamacrosass.github.io/apnamacrosass/boards.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="ApNamaCroSasS">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3D board lab: Arduino, ESP32, Pico and more">
+<meta property="og:description" content="Turn eight electronics boards in 3D, learn every pin, build a board from its parts and wire real projects that run your Arduino program.">
+<meta property="og:url" content="https://apnamacrosass.github.io/apnamacrosass/boards.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://apnamacrosass.github.io/apnamacrosass/assets/share/lab-boards.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An Arduino Uno wired to a breadboard with a glowing red LED and a turning knob, drawn in 3D on a black ground">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://apnamacrosass.github.io/apnamacrosass/#website","url":"https://apnamacrosass.github.io/apnamacrosass/","name":"ApNamaCroSasS","inLanguage":"en","creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","publisher":{"@type":"Organization","name":"ApNamaCroSasS","url":"https://apnamacrosass.github.io/apnamacrosass/","logo":"https://apnamacrosass.github.io/apnamacrosass/assets/icon-512.png","sameAs":["https://www.instagram.com/apnamacrosass"]}},{"@type":"TechArticle","@id":"https://apnamacrosass.github.io/apnamacrosass/boards.html#page","url":"https://apnamacrosass.github.io/apnamacrosass/boards.html","name":"3D board lab: Arduino, ESP32, Pico and more","description":"Turn eight electronics boards in 3D, learn every pin, build a board from its parts and wire real projects that run your Arduino program.","inLanguage":"en","isPartOf":{"@id":"https://apnamacrosass.github.io/apnamacrosass/#website"},"image":{"@id":"https://apnamacrosass.github.io/apnamacrosass/#picture-lab-boards"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","headline":"Board lab","mainEntityOfPage":"https://apnamacrosass.github.io/apnamacrosass/boards.html"},{"@type":"ImageObject","@id":"https://apnamacrosass.github.io/apnamacrosass/#picture-lab-boards","contentUrl":"https://apnamacrosass.github.io/apnamacrosass/assets/share/lab-boards.jpg","url":"https://apnamacrosass.github.io/apnamacrosass/assets/share/lab-boards.jpg","name":"Board lab","caption":"An Arduino Uno wired to a breadboard with a glowing red LED and a turning knob, drawn in 3D on a black ground","width":"1200 px","height":"630 px","encodingFormat":"image/jpeg","creator":{"@type":"Person","name":"Mahesh"},"author":{"@type":"Person","name":"Mahesh"},"copyrightHolder":{"@type":"Person","name":"Mahesh"},"copyrightYear":2026,"copyrightNotice":"© 2026 Mahesh. All Rights Reserved.","creditText":"Mahesh","license":"https://apnamacrosass.github.io/apnamacrosass/policy.html#copyright","acquireLicensePage":"https://apnamacrosass.github.io/apnamacrosass/policy.html#copyright"},{"@type":"BreadcrumbList","@id":"https://apnamacrosass.github.io/apnamacrosass/boards.html#path","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apnamacrosass.github.io/apnamacrosass/"},{"@type":"ListItem","position":2,"name":"3D board lab: Arduino, ESP32, Pico and more","item":"https://apnamacrosass.github.io/apnamacrosass/boards.html"}]}]}</script>
+<!-- seo: end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ptop"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ApNamaCroSasS, home page"><img src="assets/ams-logo.svg" alt="" width="38" height="38"><span class="bname">ApNamaCroSasS</span></a>
+    <button type="button" class="hearbtn" aria-pressed="false" aria-label="Listen to this page" title="Listen to this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.5 9a4.5 4.5 0 0 1 0 6"/><path class="w" d="M19 6.5a8 8 0 0 1 0 11"/></svg><b>Listen</b></button>
+  <nav id="pnav" aria-label="Main"><a href="index.html">Home</a><details class="more" name="pnav" style="--gc:#22d3ee"><summary>Learn</summary><div class="morelist"><a class="mmain" href="learn.html"><b>📚 Learn</b><span>Subjects, quizzes and explainers from beginner to advanced.</span></a><div class="mcols"><div class="mg"><p class="mhd">Study</p><a href="learn.html">Learning center: 12 subjects</a><a href="learn.html#daily">Daily challenge</a><a href="index.html#quiz">Daily quiz</a><a href="index.html#orgs">Universities and research</a><a href="index.html#glossary">Glossary</a></div><div class="mg"><p class="mhd">Languages</p><a href="english.html">English: 100 videos in Hinglish</a><a href="japanese.html">Japanese: 100 videos in English</a></div><div class="mg"><p class="mhd">Work skills</p><a href="skills.html">Work skills: 20 with 10 lessons each</a><a href="cybersecurity.html">Cybersecurity course</a></div><div class="mg"><p class="mhd">Videos</p><a href="videos/">▶ 6,454 videos in 150 topics</a><a href="videos/categories/">Video categories</a><a href="videos/browse/">Search all videos</a><a href="videos/playlists/">My video playlists</a><a href="engineering-videos.html">Real engineering videos: factories and labs</a></div><div class="mg"><p class="mhd">Safety</p><a href="safety.html">🆘 In danger: what to do first</a><a href="safety.html#women">Women's safety and rights</a><a href="safety.html#learn">Self-defence: 13 lessons</a><a href="safety.html#arts">🥋 12 martial arts</a><a href="safety.html#help">Emergency numbers</a></div><div class="mg"><p class="mhd">Explainers</p><a href="index.html#chips">Chips</a><a href="index.html#cpu">CPU</a><a href="index.html#os">Operating systems</a><a href="index.html#internet">Internet</a><a href="index.html#security">Encryption</a><a href="index.html#gps">GPS</a><a href="index.html#cutting">Cutting metal</a><a href="semiconductors.html">Semiconductor engineering: real projects</a></div></div></div></details><details class="more" name="pnav" style="--gc:#2dd4bf"><summary>Markets</summary><div class="morelist"><a class="mmain" href="live.html"><b>📈 Markets</b><span>Every second: what falls, what rises and what could fall next.</span></a><div class="mcols"><div class="mg"><p class="mhd">Live</p><a href="live.html">🔴 Live market: every second</a><a href="live.html#shares">Shares of India, USA and the world</a><a href="live.html#open">Which exchange is open now</a><a href="live.html#alarm">Price alarm</a><a href="live.html#guess">60-second game: up or down?</a></div><div class="mg"><p class="mhd">Learn</p><a href="market.html">Market lab: 240 shares on the chart</a><a href="market.html#strategies">26 strategies tested</a><a href="market.html#practice">Practice without money</a><a href="market.html#risk">How many shares can I buy?</a></div></div></div></details><details class="more on" name="pnav" style="--gc:#fb923c"><summary>Robotics</summary><div class="morelist"><a class="mmain" href="robots.html"><b>🤖 Robotics</b><span>See 50 robots from the inside, take the course and design your own.</span></a><div class="mcols"><div class="mg"><p class="mhd">Robotics</p><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a></div><div class="mg"><p class="mhd">Electronics</p><a href="boards.html" aria-current="page">Boards in 3D: explore, build, wire</a><a href="circuit.html">Circuit simulator with Arduino code</a></div><div class="mg"><p class="mhd">Machines</p><a href="suspension.html">Truck suspension in 3D</a></div><div class="mg"><p class="mhd">Make</p><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a><a href="models.html">1000 3D models</a></div></div></div></details><details class="more" name="pnav" style="--gc:#38bdf8"><summary>GPU and AI</summary><div class="morelist"><a class="mmain" href="index.html#gpus"><b>🧠 GPU and AI</b><span>Choose a GPU, build a server and see how AI runs.</span></a><div class="mcols"><div class="mg"><p class="mhd">GPU cloud</p><a href="index.html#gpus">Choose a GPU</a><a href="index.html#cloud">GPU and CPU cloud</a><a href="index.html#wallet">Buy tokens</a></div><div class="mg"><p class="mhd">AI</p><a href="index.html#ai">AI and LLMs</a><a href="index.html#quantum">Quantum computers</a><a href="index.html#assistant">Assistant</a><a href="assistant.html">Offline assistant: ask anything</a></div><div class="mg"><p class="mhd">3D data center</p><a href="index.html#lab">3D lab</a><a href="index.html#designlab">Design lab</a><a href="index.html#assembly">Build a server</a><a href="index.html#connections">Power and network</a><a href="index.html#cooling">Cooling</a><a href="index.html#simulation">Simulation</a><a href="index.html#renewables">Renewables</a></div></div></div></details><details class="more" name="pnav" style="--gc:#a78bfa"><summary>Space and Earth</summary><div class="morelist"><a class="mmain" href="space.html"><b>🌍 Space and Earth</b><span>Fly to every planet and explore the real streets of any city.</span></a><div class="mcols"><div class="mg"><p class="mhd">Space</p><a href="space.html">Planet explorer</a><a href="space.html#earth">Every country on Earth</a><a href="space.html#physics">Space physics</a><a href="index.html#home3d">Sun to computers in 3D</a></div><div class="mg"><p class="mhd">Real world</p><a href="drive.html">World Explorer: any city</a><a href="listen.html">Drive and Listen: 3D drives and radio</a></div></div></div></details><details class="more" name="pnav" style="--gc:#fb7185"><summary>Games</summary><div class="morelist"><a class="mmain" href="battle.html"><b>🎮 Games</b><span>Full 3D games: a battle royale in India and an ambulance in city traffic.</span></a><div class="mcols"><div class="mg"><p class="mhd">Games</p><a href="battle.html">🎯 Battle royale: Last Zone India</a><a href="ambulance.html">🚑 Ambulance Run: 20 cities</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f472b6"><summary>Tools</summary><div class="morelist"><a class="mmain" href="tools.html"><b>🛠️ Tools</b><span>Office files, code, video and design tools, free in the browser.</span></a><div class="mcols"><div class="mg"><p class="mhd">My life</p><a href="life.html">Today: my day at a glance</a><a href="planner.html">Timetable maker</a><a href="budget.html">Budget and salary planner</a><a href="wardrobe.html">Wardrobe and style</a></div><div class="mg"><p class="mhd">Office</p><a href="sheets.html">Sheets: Excel files</a><a href="docs.html">Docs: Word files</a><a href="mail.html">Mail: send with Outlook</a><a href="mail.html#calendar">Calendar and tasks</a><a href="templates.html">1,038 work templates</a><a href="files.html">My drive</a><a href="journal.html">Typewriter journal</a></div><div class="mg"><p class="mhd">Developer</p><a href="code.html">Code playground</a><a href="code.html#dev">Developer tools</a><a href="tools.html#news">Live tech news</a></div><div class="mg"><p class="mhd">Shopping</p><a href="shop.html">🛒 Find a product in any country</a><a href="shop.html#compare">Compare prices</a><a href="shop.html#list">Grocery list</a><a href="shop.html#prices">My price list</a></div><div class="mg"><p class="mhd">Media and money</p><a href="tools.html#video">Video editor</a><a href="tools.html#canvas">Design canvas</a><a href="tools.html#sip">SIP calculator</a></div></div></div></details><details class="more" name="pnav" style="--gc:#39e58c"><summary>Jobs</summary><div class="morelist"><a class="mmain" href="jobs.html"><b>💼 Jobs</b><span>Career pages of more than 600 companies, with search.</span></a><div class="mcols"><div class="mg"><p class="mhd">Jobs</p><a href="jobs.html">Job portal: 600+ companies</a><a href="abroad.html">Jobs abroad: skills and demand to 2040</a></div></div></div></details><details class="more" name="pnav" style="--gc:#facc15"><summary>Earn</summary><div class="morelist"><a class="mmain" href="earn.html"><b>💰 Earn</b><span>50 kinds of part-time work with colleges, schools, companies and cafes.</span></a><div class="mcols"><div class="mg"><p class="mhd">Earn</p><a href="earn.html#work">50 kinds of part-time work</a><a href="earn.html#hours">Hourly pay and work log</a><a href="earn.html#offers">Student earning offers</a></div></div></div></details><details class="more" name="pnav" style="--gc:#f87171"><summary>Community</summary><div class="morelist"><a class="mmain" href="feed.html"><b>👥 Community</b><span>HumindHub: free account, photos, videos, stories and songs.</span></a><div class="mcols"><div class="mg"><p class="mhd">Together</p><a href="feed.html">📸 HumindHub: photos, stories, songs</a><a href="community.html">Ideas and problem board</a><a href="feedback.html">Feedback and support</a><a href="index.html#contact">Contact</a></div><div class="mg"><p class="mhd">Contact</p><a href="mailto:humindhub@gmail.com">HumindHub: humindhub@gmail.com</a><a href="mailto:apnamacrosass@gmail.com">Website: apnamacrosass@gmail.com</a><a href="https://www.instagram.com/apnamacrosass/">@apnamacrosass on Instagram</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/">LinkedIn</a></div><div class="mg"><p class="mhd">ApNamaCroSasS</p><a href="install.html">⬇ Install the free app</a><a href="about.html">About</a><a href="index.html#why">Why use this website</a><a href="explore.html">Explore everything</a><a href="policy.html">Privacy and terms</a></div></div></div></details></nav>
+  <div class="pact">
+    <span class="socpair"><a class="pig" href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener" aria-label="ApNamaCroSasS on Instagram, @apnamacrosass"></a><a class="pli" href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></span>
+    <div class="themesw"></div>
+  </div>
+  <button type="button" class="navtog" aria-controls="pnav" aria-expanded="false"><span aria-hidden="true">☰</span><b>Menu</b></button>
+</div></header>
+<main id="main">
+<section class="lab" id="lab" aria-label="Board lab">
+  <div class="bl-top">
+    <div class="bl-title"><h1>Board lab</h1><p>Pick a board, learn its pins, build it from parts and connect it.</p></div>
+    <div class="bl-modes" role="tablist" aria-label="What do you want to do?">
+      <button type="button" role="tab" id="choose" data-tab="choose" aria-controls="p-choose" aria-selected="true">Choose</button>
+      <button type="button" role="tab" id="explore" data-tab="explore" aria-controls="p-explore" aria-selected="false" tabindex="-1">Explore</button>
+      <button type="button" role="tab" id="build" data-tab="build" aria-controls="p-build" aria-selected="false" tabindex="-1">Build</button>
+      <button type="button" role="tab" id="wire" data-tab="wire" aria-controls="p-wire" aria-selected="false" tabindex="-1">Wire</button>
+    </div>
+  </div>
+  <div class="bl-main" data-mode="choose">
+    <div class="bl-stage">
+      <canvas id="blcanvas" role="img" aria-label="Eight electronics boards on turning discs"></canvas>
+      <canvas id="blloupe" aria-hidden="true" width="300" height="300" hidden></canvas>
+      <p class="bl-none" id="blnone" hidden>Your browser cannot show the 3D stage. The text on this page works without it.</p>
+      <div class="bl-tag" id="bltag" hidden></div>
+      <p class="bl-hint" id="blhint" hidden></p>
+      <div class="bl-tools" id="bltools" hidden>
+        <button type="button" data-do="in" aria-label="Closer">+</button><button type="button" data-do="out" aria-label="Further away">−</button>
+        <button type="button" data-do="left" aria-label="Turn to the left">↺</button><button type="button" data-do="right" aria-label="Turn to the right">↻</button>
+        <button type="button" data-do="flip" id="blflip">Other side</button><button type="button" data-do="home">Start view</button>
+      </div>
+      <button type="button" class="bl-go prev" id="blprev" aria-label="Previous board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button type="button" class="bl-go next" id="blnext" aria-label="Next board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <div class="bl-side" id="blside">
+      <div class="bl-board" id="blboard" hidden><label for="blpick">Board</label><select id="blpick"></select></div>
+      <div class="bl-panel" id="p-choose" role="tabpanel" aria-labelledby="choose"></div>
+      <div class="bl-panel" id="p-explore" role="tabpanel" aria-labelledby="explore" hidden><h2 class="sr">Explore the board</h2></div>
+      <div class="bl-panel" id="p-build" role="tabpanel" aria-labelledby="build" hidden><h2 class="sr">Build the board</h2></div>
+      <div class="bl-panel" id="p-wire" role="tabpanel" aria-labelledby="wire" hidden><h2 class="sr">Wire a project</h2></div>
+    </div>
+  </div>
+</section>
+<section class="psec" id="compare">
+  <div class="wrap">
+    <div class="head"><h2>Which board for which job</h2><p>All eight have pins, but they are made for different things. Six of them can be wired in the lab above. The Raspberry Pi 4 and the micro:bit cannot, because the lab runs Arduino programs.</p></div>
+    <table class="bl-table">
+      <thead><tr><th scope="col">Board</th><th scope="col">Good for</th><th scope="col">Pins work with</th><th scope="col">Digital pins</th><th scope="col">Analog inputs</th><th scope="col">Radio</th><th scope="col">Programs in</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Arduino Uno R3<button type="button" data-open="explore/uno">Explore<span class="sr"> Arduino Uno R3</span></button></th><td data-th="Good for">First projects. Many guides and add-on boards are made for it.</td><td data-th="Pins work with">5 V</td><td data-th="Digital pins">14, 6 with PWM</td><td data-th="Analog inputs">6</td><td data-th="Radio">none</td><td data-th="Programs in">Arduino code</td></tr>
+<tr><th scope="row">Arduino Nano<button type="button" data-open="explore/nano">Explore<span class="sr"> Arduino Nano</span></button></th><td data-th="Good for">The projects of the Uno, but small: on a breadboard or in a case.</td><td data-th="Pins work with">5 V</td><td data-th="Digital pins">14, 6 with PWM</td><td data-th="Analog inputs">8</td><td data-th="Radio">none</td><td data-th="Programs in">Arduino code</td></tr>
+<tr><th scope="row">Arduino Mega 2560<button type="button" data-open="explore/mega">Explore<span class="sr"> Arduino Mega 2560</span></button></th><td data-th="Good for">Many sensors, lights and motors at the same time.</td><td data-th="Pins work with">5 V</td><td data-th="Digital pins">54, 15 with PWM</td><td data-th="Analog inputs">16</td><td data-th="Radio">none</td><td data-th="Programs in">Arduino code</td></tr>
+<tr><th scope="row">ESP32-DevKitC<button type="button" data-open="explore/esp32">Explore<span class="sr"> ESP32-DevKitC</span></button></th><td data-th="Good for">Projects that talk to a phone or to the internet.</td><td data-th="Pins work with">3.3 V</td><td data-th="Digital pins">26, 4 of them only as inputs</td><td data-th="Analog inputs">16</td><td data-th="Radio">Wi-Fi, Bluetooth</td><td data-th="Programs in">Arduino code, MicroPython</td></tr>
+<tr><th scope="row">NodeMCU ESP8266<button type="button" data-open="explore/nodemcu">Explore<span class="sr"> NodeMCU ESP8266</span></button></th><td data-th="Good for">One or two sensors in the <span style="white-space:nowrap">Wi-Fi</span> at home, for little money.</td><td data-th="Pins work with">3.3 V</td><td data-th="Digital pins">9 free, 8 with PWM</td><td data-th="Analog inputs">1</td><td data-th="Radio">Wi-Fi</td><td data-th="Programs in">Arduino code, MicroPython, Lua</td></tr>
+<tr><th scope="row">Raspberry Pi Pico<button type="button" data-open="explore/pico">Explore<span class="sr"> Raspberry Pi Pico</span></button></th><td data-th="Good for">Learning MicroPython, and fast signals.</td><td data-th="Pins work with">3.3 V</td><td data-th="Digital pins">26, all with PWM</td><td data-th="Analog inputs">3</td><td data-th="Radio">none</td><td data-th="Programs in">MicroPython, C++, Arduino code</td></tr>
+<tr><th scope="row">Raspberry Pi 4<button type="button" data-open="explore/pi4">Explore<span class="sr"> Raspberry Pi 4</span></button></th><td data-th="Good for">A small computer with a screen, cameras or your own server.</td><td data-th="Pins work with">3.3 V</td><td data-th="Digital pins">26, 4 with real PWM</td><td data-th="Analog inputs">none</td><td data-th="Radio">Wi-Fi, Bluetooth</td><td data-th="Programs in">Python, C and many more</td></tr>
+<tr><th scope="row">micro:bit V2<button type="button" data-open="explore/microbit">Explore<span class="sr"> micro:bit V2</span></button></th><td data-th="Good for">School and first steps without loose parts.</td><td data-th="Pins work with">3.3 V</td><td data-th="Digital pins">18, some shared with the lights and buttons</td><td data-th="Analog inputs">6</td><td data-th="Radio">Bluetooth</td><td data-th="Programs in">Blocks, MicroPython</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="psec" id="words">
+  <div class="wrap">
+    <div class="head"><h2>Eight words for the pins</h2><p>Know these, and you can read the pin picture of every board. The buttons light up the pins on the board you have chosen.</p></div>
+    <ul class="bl-words">
+<li style="--k: var(--l-power)"><svg viewBox="0 0 160 42" aria-hidden="true"><path class="z" d="M4 36H156"/><path d="M4 8H156"/></svg><div><h3>Power <span>5V, 3V3, VIN</span></h3><p>Gives voltage to your parts. The pin 5V gives five volts, 3V3 gives 3.3 volts.</p><p class="dim" lang="hi-Latn">Yahan se part ko bijli milti hai.</p></div><button type="button" data-open="explore//power">Show the pins<span class="sr"> for Power</span></button></li>
+<li style="--k: var(--l-ground)"><svg viewBox="0 0 160 42" aria-hidden="true"><path d="M80 3V17M58 17H102M67 25H93M75 33H85"/></svg><div><h3>Ground <span>GND, 0 volts</span></h3><p>The way back for the current. If GND is not joined, nothing works.</p><p class="dim" lang="hi-Latn">Current ke wapas jaane ka raasta. GND ke bina kuch nahi chalta.</p></div><button type="button" data-open="explore//ground">Show the pins<span class="sr"> for Ground</span></button></li>
+<li style="--k: var(--l-gpio)"><svg viewBox="0 0 160 42" aria-hidden="true"><path class="z" d="M4 36H156"/><path d="M4 36H42V8H106V36H156"/></svg><div><h3>GPIO <span>digital pin</span></h3><p>Your program switches it on or off. Or it reads if something is on or off, like a button.</p><p class="dim" lang="hi-Latn">Program is pin ko on ya off karta hai, ya dekhta hai ki button daba hai ya nahi.</p></div><button type="button" data-open="explore//gpio">Show the pins<span class="sr"> for GPIO</span></button></li>
+<li style="--k: var(--l-analog)"><svg viewBox="0 0 160 42" aria-hidden="true"><path class="z" d="M4 36H156"/><path d="M4 27C18 8 32 5 46 15S72 36 90 27 112 5 130 11s20 13 26 11"/></svg><div><h3>Analog <span>measures a voltage</span></h3><p>Does not only see on and off, but how much: how bright, how loud, how far a knob is turned.</p><p class="dim" lang="hi-Latn">Sirf on ya off nahi, kitna hai woh bhi batata hai.</p></div><button type="button" data-open="explore//analog">Show the pins<span class="sr"> for Analog</span></button></li>
+<li style="--k: var(--l-pwm)"><svg viewBox="0 0 160 42" aria-hidden="true"><path class="z" d="M4 36H156"/><path d="M4 36H12V8H16V36H36V8H45V36H60V8H76V36H84V8H105V36H109V8H133V36H156"/></svg><div><h3>PWM <span>very fast on and off</span></h3><p>The eye does not see the blinking. The light only looks weaker, and a motor turns slower.</p><p class="dim" lang="hi-Latn">Itni tezi se on aur off hota hai ki LED halki roshni mein dikhti hai.</p></div><button type="button" data-open="explore//pwm">Show the pins<span class="sr"> for PWM</span></button></li>
+<li style="--k: var(--l-i2c)"><svg viewBox="0 0 160 42" aria-hidden="true"><path d="M4 6H34V16H66V6H82V16H114V6H156M4 26H38V36H46V26H54V36H62V26H70V36H78V26H86V36H94V26H102V36H110V26H118V36H126V26H156"/></svg><div><h3>I2C <span>SDA and SCL</span></h3><p>Two wires for many parts. SDA carries the data, SCL gives the beat. Small screens and sensors use it.</p><p class="dim" lang="hi-Latn">Sirf do taar se kai sensor aur chhoti screen jud jaate hain.</p></div><button type="button" data-open="explore//i2c">Show the pins<span class="sr"> for I2C</span></button></li>
+<li style="--k: var(--l-spi)"><svg viewBox="0 0 160 42" aria-hidden="true"><path d="M4 3H18V9H142V3H156M4 20H26V14H34V20H42V14H50V20H58V14H66V20H74V14H82V20H90V14H98V20H106V14H114V20H156M4 30H30V24H46V30H78V24H94V30H110V24H126V30H156M4 40H46V34H62V40H94V34H126V40H156"/></svg><div><h3>SPI <span>SCK, MOSI, MISO, CS</span></h3><p>Four wires, and much faster than I2C. For colour screens and memory cards.</p><p class="dim" lang="hi-Latn">Chaar taar, bahut tez. Colour screen aur memory card ke liye.</p></div><button type="button" data-open="explore//spi">Show the pins<span class="sr"> for SPI</span></button></li>
+<li style="--k: var(--l-uart)"><svg viewBox="0 0 160 42" aria-hidden="true"><path d="M4 8H26V34H42V8H58V34H90V8H106V34H122V8H156"/></svg><div><h3>UART <span>TX and RX</span></h3><p>Two partners talk to each other. TX sends and RX listens, so TX goes to the RX of the other one.</p><p class="dim" lang="hi-Latn">TX bolta hai, RX sunta hai. Isliye TX ko doosre ke RX se jodo.</p></div><button type="button" data-open="explore//uart">Show the pins<span class="sr"> for UART</span></button></li>
+    </ul>
+  </div>
+</section>
+<section class="psec" id="safe">
+  <div class="wrap bl-two">
+    <div><h2>Before you connect a real board</h2>
+      <p>On the bench of this page nothing can break. A real part can, so take these six rules with you.</p></div>
+    <ol class="bl-rules">
+<li><b>Pull out the USB cable first.</b> Change wires only when the board has no power.</li>
+<li><b>Never connect 5V or 3V3 straight to GND.</b> That is a short circuit. The board or the USB port can get damaged.</li>
+<li><b>Keep 5 V away from 3.3 V pins.</b> ESP32, NodeMCU, Pico, Raspberry Pi and micro:bit take 3.3 V at their pins, not more.</li>
+<li><b>Give every LED a resistor.</b> 220 to 330 ohm in the same line. Without it the LED takes too much current.</li>
+<li><b>A pin is a signal, not a power supply.</b> A motor or a servo gets its current from the 5V pin or from its own battery. The pin only gives the command.</li>
+<li><b>Join all GND lines.</b> When a second battery is used, its minus also goes to GND. Otherwise the signal has no way back.</li>
+    </ol>
+  </div>
+</section>
+<section class="psec" id="sources">
+  <div class="wrap bl-two">
+    <div><h2>Where the pins come from</h2>
+      <p>Pin names, pin order and the size of the boards follow the documents of the makers. Tiny parts and thin copper lines are drawn freely. The bench calculates voltages and currents with simple models of the parts.</p>
+      <p class="dim">Boards change over time, and shops sell copies. Compare the names printed on your own board before you connect it. This page does not belong to any of the makers.</p></div>
+    <ul class="bl-src">
+<li><a href="https://docs.arduino.cc/hardware/uno-rev3/" rel="noopener" target="_blank">Arduino, Uno R3</a></li>
+<li><a href="https://docs.arduino.cc/hardware/nano/" rel="noopener" target="_blank">Arduino, Nano</a></li>
+<li><a href="https://docs.arduino.cc/hardware/mega-2560/" rel="noopener" target="_blank">Arduino, Mega 2560</a></li>
+<li><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html" rel="noopener" target="_blank">Espressif, ESP32-DevKitC</a></li>
+<li><a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html" rel="noopener" target="_blank">Raspberry Pi, Pico</a></li>
+<li><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" rel="noopener" target="_blank">Raspberry Pi, Raspberry Pi 4</a></li>
+<li><a href="https://github.com/nodemcu/nodemcu-devkit-v1.0" rel="noopener" target="_blank">NodeMCU, development kit V1.0</a></li>
+<li><a href="https://tech.microbit.org/hardware/edge-connector/" rel="noopener" target="_blank">Micro:bit Educational Foundation, edge connector</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="pfoot"><div class="wrap fcols">
+  <div><b class="fbrand">ApNamaCroSasS</b><p>Learn science, understand technology, build real projects and work on real problems with people around the world.</p><p class="fsoc"><a href="https://www.instagram.com/apnamacrosass/" target="_blank" rel="noopener">Instagram @apnamacrosass</a><a href="https://www.linkedin.com/in/shankar-kumar-a927b3409/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:humindhub@gmail.com">HumindHub community: humindhub@gmail.com</a></p></div>
+  <nav aria-label="Main areas"><b>Main areas</b><a href="learn.html">Learn</a><a href="live.html">Markets</a><a href="robots.html">Robotics</a><a href="index.html#gpus">GPU and AI</a><a href="space.html">Space and Earth</a><a href="battle.html">Games</a><a href="tools.html">Tools</a><a href="jobs.html">Jobs</a><a href="earn.html">Earn</a><a href="feed.html">Community</a></nav>
+  <nav aria-label="Labs and games"><b>Labs and games</b><a href="robots.html">Robotics lab: 50 robots</a><a href="robots.html#course">Robotics course</a><a href="robots.html#design">Robot design studio</a><a href="robots.html#start">How people learn robotics</a><a href="humanoids.html">Humanoid robotics: real robots</a><a href="boards.html">Boards in 3D: explore, build, wire</a><a href="circuit.html">Circuit simulator with Arduino code</a><a href="suspension.html">Truck suspension in 3D</a><a href="create.html">Design and innovation studio</a><a href="create.html#projects">My projects</a></nav>
+  <div><b>Contact</b><a href="mailto:apnamacrosass@gmail.com">apnamacrosass@gmail.com</a><a href="install.html#android">⬇ App for Android</a><a href="install.html#mac">⬇ App for Mac</a><a href="install.html">⬇ App for iPhone and Windows</a><a href="feedback.html">Feedback and support</a><a href="https://apnamacrosass.github.io/apnamacrosass/">🌐 Live site: apnamacrosass.github.io/apnamacrosass</a><a href="policy.html">Privacy policy and terms</a></div>
+  <p class="fcopy">© 2026 Mahesh. All Rights Reserved. <a href="policy.html#copyright">Photos, videos, music and maps by other people belong to them.</a></p>
+</div></footer>
+<script type="module" src="js/boards/page.js?v=20ddea9e76"></script>
+</body>
+</html>

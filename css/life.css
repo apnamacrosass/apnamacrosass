@@ -7,7 +7,7 @@ html[data-bg=blue] { --k-sleep: #a9b6d6; --k-work: #64adff; --k-school: #b9a9ff;
 /* the frame: the seven pages in one line, the chosen country at its end */
 .lf-bar { position: sticky; top: 61px; z-index: 20; background: var(--bg2); border-bottom: 1px solid var(--line); } .lf-bar .wrap { display: flex; align-items: center; gap: 8px; }
 .lf-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; } .lf-nav::-webkit-scrollbar { display: none; }
-.lf-nav a { padding: 12px 12px 10px; min-height: 44px; color: var(--mute); text-decoration: none; white-space: nowrap; font-size: 15px; border-bottom: 3px solid transparent; } .lf-nav a:hover { color: var(--ink); } .lf-nav a[aria-current] { color: var(--ink); font-weight: 650; border-color: var(--lf-main); }
+.lf-nav a { flex: none; padding: 12px 12px 10px; min-height: 44px; color: var(--mute); text-decoration: none; white-space: nowrap; font-size: 15px; border-bottom: 3px solid transparent; } .lf-nav a:hover { color: var(--ink); } .lf-nav a[aria-current] { color: var(--ink); font-weight: 650; border-color: var(--lf-main); }
 .lf-set { flex: none; min-height: 42px; padding: 0 12px; font-size: 14px; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; max-width: 42vw; } .lf-set span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #main .pri { background: var(--lf-main); border-color: var(--lf-main); color: var(--lf-on); box-shadow: none; } .lf-box .pri { background: var(--lf-main); border-color: var(--lf-main); color: var(--lf-on); box-shadow: none; }
 .lf-part { padding: 30px 0; } .lf-part + .lf-part { border-top: 1px solid var(--line); } .lf-part h2 { font-size: clamp(21px, 2.4vw, 27px); margin: 0 0 4px; } .lf-part .dim { max-width: 68ch; }
@@ -52,4 +52,6 @@ html[data-bg=blue] { --k-sleep: #a9b6d6; --k-work: #64adff; --k-school: #b9a9ff;
 @media (min-width: 640px) { .lf-quickly { grid-template-columns: repeat(6, 1fr); } }
 @media (min-width: 940px) { .lf-day { grid-template-columns: minmax(400px, 460px) minmax(0, 1fr); align-items: start; padding-top: 34px; } .lf-mid b { font-size: 40px; } .lf-duo { grid-template-columns: 1fr 1fr; } .lf-duo.wide { grid-template-columns: 1.3fr 1fr; } }
 @media (max-width: 720px) { .lf-bar { top: 57px; } .lf-bar .wrap { padding-inline: 8px; } .lf-set { max-width: 30vw; padding-inline: 6px; } }
+/* The month and the week wait for the storage. They become visible when they are drawn, so nothing jumps on a slow phone. */
+main:not([data-up]) :is(.bu-top > .wrap > :is(.lf-note, .bu-board, .bu-table, .bu-under), #weekpart) { visibility: hidden; }
 @media print { .lf-bar, .lf-slip, .lf-quickly { display: none; } }
