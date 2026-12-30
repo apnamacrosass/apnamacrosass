@@ -59,7 +59,7 @@ pre { background: var(--panel2); border: 1px solid var(--line); border-radius: 1
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .tabs button[aria-selected=true] { background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; border-color: #3b82f6; }
 .empty { padding: 18px; text-align: center; color: var(--mute); border: 1px dashed var(--line); border-radius: 12px; }
-.warnbox { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.45); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.warnbox { border: 1px solid rgba(245,158,11,.6); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
 
 footer.pfoot { padding: 26px 0 40px; color: var(--mute); font-size: 14px; }
 footer.pfoot .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
@@ -77,7 +77,7 @@ a[href*="instagram.com"]::before, a[href*="ig.me/"]::before { content: ""; displ
    switched off for people who ask for reduced motion.
    ====================================================================== */
 :root, html[data-bg=dark] { --glass: rgba(24,25,29,.72); --glass2: rgba(14,15,18,.75); --glow: rgba(34,211,238,.35); --grad: linear-gradient(135deg, #22d3ee, #6366f1 55%, #a78bfa); }
-html[data-bg=white] { --glass: rgba(255,255,255,.72); --glass2: rgba(241,245,251,.8); --glow: rgba(37,99,235,.18); }
+html[data-bg=white] { --glass: #ffffff; --glass2: #ffffff; --glow: rgba(37,99,235,.18); }   /* white means white: no pale tint on cards and footer */
 html[data-bg=blue] { --glass: rgba(19, 58, 160, 0.78); --glass2: rgba(5, 36, 126, 0.82); --glow: rgba(140, 190, 255, .4); }
 /* Only three page colours: black, white and blue. No shimmer, no grey, no light blue. */
 h1 { letter-spacing: -.02em; }
@@ -203,8 +203,8 @@ footer.pfoot { border-top: 1px solid var(--line); margin-top: 20px; background: 
 .fcols a { color: var(--mute); text-decoration: none; padding: 5px 0; } .fcols a:hover { color: var(--acc); }
 
 /* ---- v2 page components: Earn, Learn, Create, Community, Feedback ---- */
-.note { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(245,158,11,.45); background: rgba(245,158,11,.08); font-size: 14.5px; }
-.note.info { border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.08); }
+.note { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(245,158,11,.6); font-size: 14.5px; }
+.note.info { border-color: rgba(56,189,248,.6); }
 .note b { color: var(--ink); }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
 .toolbar label, .toolbar .tlab { display: grid; gap: 4px; font-size: 13px; color: var(--mute); font-weight: 600; min-width: 170px; flex: 1; }
@@ -315,7 +315,7 @@ table.plain th, table.plain td { text-align: left; padding: 9px 10px; border-bot
 @media (min-width: 1241px) { .morelist { display: block; columns: 2; column-gap: 6px; width: 460px; } .morelist a { display: block; break-inside: avoid; } }
 .morelist .mg { display: grid; break-inside: avoid; }
 /* Office: file bar, sheet tabs */
-.ofiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border: 1px solid var(--line, rgba(148,163,184,.25)); border-radius: 12px; background: rgba(59,130,246,.06); }
+.ofiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border: 1px solid var(--line, rgba(148,163,184,.25)); border-radius: 12px; background: transparent; }
 .ofiles button { min-height: 38px; padding: 0 11px; font-size: 14px; }
 .ofl { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; flex: 1 1 240px; max-width: 380px; }
 .ofl select { flex: 1; min-width: 0; min-height: 38px; }

@@ -1,6 +1,6 @@
 /* Market lab. The stage has the colour of the page: black, white or blue. */
 :root, html[data-bg=dark] { --stage: #000000; --stage2: #17181c; --up: #2fd6a3; --down: #ff7a90; --now: #ffc24b; --c1: #7aa7ff; --c2: #c79bff; }
-html[data-bg=white] { --stage: #ffffff; --stage2: #eef2fb; --up: #0b7a57; --down: #c2224a; --now: #a65a00; --c1: #2a5bd7; --c2: #7a35c9; }
+html[data-bg=white] { --stage: #ffffff; --stage2: #ffffff; --up: #0b7a57; --down: #c2224a; --now: #a65a00; --c1: #2a5bd7; --c2: #7a35c9; }
 html[data-bg=blue] { --stage: #05247e; --stage2: #143ca1; --up: #4fe3b4; --down: #ffa3b0; --now: #ffcf6b; --c1: #a9c6ff; --c2: #ddbdff; }
 .u { color: var(--up); } .d { color: var(--down); }
 .mk-top { padding: 34px 0 22px; background: var(--stage); }
