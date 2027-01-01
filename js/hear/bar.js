@@ -19,6 +19,7 @@ let where = '', page = 'index', lang = keep('lang') ?? (/^hi/i.test(navigator.la
 let list = [], at = 0, run = 0, state = '', marked = null, moved = 0, beat = 0, short = false, spoke = 0;
 
 export const about = name => { page = name; };
+const own = () => page === 'entry' ? `entry-${location.pathname.split('/').pop().replace(/\.html$/, '')}` : page;                  // every page of the engineering part has a recording of its own
 const t = () => T[lang];
 
 // ---------- the player ----------
@@ -84,7 +85,7 @@ function phone() { // the player of the phone: title on the locked screen, keys 
   const m = navigator.mediaSession; if (!m || !window.MediaMetadata) return; m.metadata = new MediaMetadata({ title: document.title, artist: 'ApNamaCroSasS' });
   for (const [k, f] of [['play', () => state !== 'on' && DO.hold()], ['pause', () => state === 'on' && pause()], ['nexttrack', () => DO.next()]]) try { m.setActionHandler(k, f); } catch { /* not on this device */ }
 }
-async function open(greeting) { dispatchEvent(new Event('apnama-videos:pause')); book('intro', 'en', 'hi'); if (RECORDED.has(page)) book(`page-${page}`, 'en', 'hi'); if (!bar) await build(); keep('used', String(+(keep('used') ?? 0) + 1)); bar.hidden = false; await gather(greeting); phone(); play(); room(); }
+async function open(greeting) { dispatchEvent(new Event('apnama-videos:pause')); book('intro', 'en', 'hi'); if (RECORDED.has(own())) book(`page-${own()}`, 'en', 'hi'); if (!bar) await build(); keep('used', String(+(keep('used') ?? 0) + 1)); bar.hidden = false; await gather(greeting); phone(); play(); room(); }
 
 // ---------- what js/hear.js calls ----------
 export async function press(button) { touch(); from = button; document.querySelector('.hearcall')?.remove(); if (bar && !bar.hidden) shut(); else await open(false); }

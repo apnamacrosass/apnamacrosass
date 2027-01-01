@@ -73,6 +73,21 @@ An estimated price is the usual share of a healthy day (middle of all countries 
 
 In `tools/life/`: `test.mjs` (data model, time, proposals, calendar, translations), `test-budget.mjs`, `test-wardrobe.mjs`, `test-wellness.mjs`, `test-grooming.mjs`, `test-nutrition.mjs`. Run one with `node tools/life/NAME`. `node tools/life/words.mjs hi --list` shows texts without a translation. The flows (entries, password, copy, deletion, two windows, no storage, failing services, other countries, Hindi, eight widths, three backgrounds) are tested in a browser before every release.
 
+Last complete run, 1 January 2027:
+
+| Page | Calculation (`tools/life/`) | In the browser | Wrong |
+| --- | --- | --- | --- |
+| Today and timetable | 38 checks | 40 | 0 |
+| Money | 131 | 231 | 0 |
+| Food | 27,536 | 729 | 0 |
+| Sleep and mind | 8,844 | 262 | 0 |
+| Hygiene | 2,904 | 460 | 0 |
+| Clothes | 1,618 | 176 | 0 |
+
+Also measured: no text without a Hindi translation on the seven pages, no fault in the automatic accessibility check (axe-core) in the states that were tried, no movement of the page while it loads, no missing file, and the voice of every page through a sound card.
+
+Not tested: a real phone, Safari on an iPhone, a real screen reader, and the live exchange rates, because their server cannot be reached from the place where the tests run. The search for places and the product list were tried out with invented answers; the weather with the real service.
+
 ## Sources
 
 | What | Source |

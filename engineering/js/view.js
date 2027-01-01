@@ -170,7 +170,9 @@ export function detail(e, { topics, videos, list = '', one = false }) {
       .filter(videoOk),
     refs = arr(e.refs),
     film = v => h('div', { class: 'en-vid' }, video(v, { live: !one }));
+  // data-quiet: for the eye only, the voice of the page (js/hear/text.js) leaves it out
   const part = (title, ...kids) => h('section', null, h(S, null, title), kids),
+    aside = (title, ...kids) => h('section', { 'data-quiet': true }, h(S, null, title), kids),
     rows = (kind, l) =>
       h(
         'dl',
@@ -195,7 +197,7 @@ export function detail(e, { topics, videos, list = '', one = false }) {
     ['Place', e.place],
     ['When', e.year],
   ].filter(x => x[1]);
-  const source = n => refs[n - 1] && out(refs[n - 1].url, `Source ${n}`, { class: 'en-src', 'aria-label': `Source ${n}: ${refs[n - 1].title}` });
+  const source = n => refs[n - 1] && out(refs[n - 1].url, `Source ${n}`, { class: 'en-src', 'data-quiet': true, 'aria-label': `Source ${n}: ${refs[n - 1].title}` });
   const star = photos.length ? null : best(all),
     films = all.filter(v => v !== star),
     top = photos.length ? figure(photos[0], { eager: true, sizes: LEAD }) : star ? film(star) : h('p', { class: 'en-nopic' }, 'No picture');
@@ -205,7 +207,7 @@ export function detail(e, { topics, videos, list = '', one = false }) {
     h(
       'div',
       { class: 'en-lead' },
-      h('div', { class: 'en-top' }, top),
+      h('div', { class: 'en-top', 'data-quiet': true }, top),
       h(
         'div',
         { class: 'en-intro' },
@@ -220,7 +222,7 @@ export function detail(e, { topics, videos, list = '', one = false }) {
         text(e.explain).map(p => h('p', null, p)),
         h(
           'p',
-          { class: 'en-topics' },
+          { class: 'en-topics', 'data-quiet': true },
           arr(e.topics)
             .filter(t => topics.has(t))
             .map(t => h('a', { href: `${list}#t=${encodeURIComponent(t)}` }, topics.get(t))),
@@ -258,7 +260,7 @@ export function detail(e, { topics, videos, list = '', one = false }) {
       ),
     ),
     photos.length > 1 &&
-      part(
+      aside(
         'More photos',
         h(
           'div',
@@ -267,7 +269,7 @@ export function detail(e, { topics, videos, list = '', one = false }) {
         ),
       ),
     films.length > 0 &&
-      part(
+      aside(
         'Videos',
         !one && h('p', { class: 'en-quiet' }, 'The player loads after you press play. YouTube then sees your IP address.'),
         h('div', { class: 'en-films' }, films.map(film)),
@@ -276,12 +278,12 @@ export function detail(e, { topics, videos, list = '', one = false }) {
       'div',
       { class: 'en-two' },
       refs.length > 0 &&
-        part(
+        aside(
           'References',
           links('ol', refs, r => [word(REF, r.kind), host(r.url)].filter(Boolean).join(' · ')),
         ),
       arr(e.learn).length > 0 &&
-        part(
+        aside(
           'Learning resources',
           links('ul', arr(e.learn), r => host(r.url)),
         ),

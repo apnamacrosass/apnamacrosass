@@ -22,6 +22,7 @@ export function pieces(root = document.querySelector('main') ?? document.body) {
     };
     for (const n of e.childNodes) {
       if (n.nodeType === 3) { run += n.data; continue; } if (n.nodeType !== 1) continue; if (n.tagName === 'BR') { run += ' '; continue; } if (n.matches(NOT) || !seen(n)) continue;
+      if (n.matches('.en-rows > div')) { flush(); const t = [...n.children].map(c => plain(words(c))).filter(Boolean).join(': '); if (t) out.push({ el: n, text: /[.!?।:;…]["')\]]*$/.test(t) ? t : `${t}.` }); continue; }      // a name and its value: "Country: India."
       if (/^(inline|contents)$/.test(getComputedStyle(n).display) && !n.querySelector('p,h1,h2,h3,h4,li,div')) run += words(n); else { flush(); walk(n); }
     }
     flush();

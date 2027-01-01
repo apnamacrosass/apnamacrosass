@@ -3,7 +3,7 @@
 //   #t=litho&q=euv    topic and search words (also g= group of videos, c= country, k= kind)
 //   #e=euv-nxe        one project,   #v=Jv40Viz-KTc    one video
 // The words of the long texts are loaded when somebody searches, and the file of a project when somebody opens it.
-import { h, toDom, detail, plain, arr } from './view.js?v=4b2ef19206';
+import { h, toDom, detail, plain, arr } from './view.js?v=8111cbb001';
 
 const $ = (q, el = document) => el.querySelector(q),
   $$ = (q, el = document) => [...el.querySelectorAll(q)],
