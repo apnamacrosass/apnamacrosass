@@ -6,7 +6,7 @@
 
 Only files are read: no browser, no internet, no packages.
 """
-import collections, html, json, pathlib, re, sys
+import collections, html, json, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / 'tools/site.json').read_text(encoding='utf-8'))
@@ -155,6 +155,17 @@ class Site:
         if 'js/hear.js' in page:
             self.wrong += [f'{name}: audio/say/hello/{who}-{lang}.mp3 is missing' for lang in ('en', 'hi') if not (ROOT / f'audio/say/hello/{who}-{lang}.mp3').exists()]
 
+    def parts(self):
+        """js/hear.js fetches every part of the player before it starts it. A part that is missing in its list gets no second chance on a weak line."""
+        said = set(json.loads(re.search(r'var PARTS = (\[.*?\]);', self.read('js/hear.js'))[1].replace("'", '"'))); real, todo = {'css/hear.css'}, ['js/hear/bar.js']
+        while todo:
+            f = todo.pop(); real.add(f)
+            todo += [x for x in (os.path.normpath(os.path.join(os.path.dirname(f), m)) for m in re.findall(r"^(?:import|export)[^;]*?from '(\.[^']+)'", self.read(f), re.M)) if x not in real]
+        if said != real:
+            self.wrong.append(f'js/hear.js: PARTS must be {sorted(real)}')
+        for f in sorted((ROOT / 'data/say/hello').glob('*.json')):
+            self.wrong += [f'audio/say/hello/{f.stem}-{lang}-2.mp3 is missing' for lang, words in json.loads(f.read_text(encoding='utf-8')).items() if words[-1][3] == 2 and not (ROOT / f'audio/say/hello/{f.stem}-{lang}-2.mp3').exists()]
+
     def recorded(self):
         """The player asks only for recordings that stand in this list, so a list that is too old makes finished recordings useless."""
         said = set(json.loads(re.search(r'new Set\((\[.*?\])\)', self.read('js/hear/recorded.js'))[1]))
@@ -187,6 +198,7 @@ def main():
     site.pages()
     site.sitemap()
     site.recorded()
+    site.parts()
     site.pictures()
     site.wrong += [f'{p}: no link leads to this page' for p in site.orphans()]
     pages = sum(f.endswith('.html') for f in site.files)

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'tools/film'))
 from speech import RATE, clip, english, hindi
-SITE = json.loads((ROOT / 'tools/site.json').read_text()); GAP, LONG = .3, 150
+SITE = json.loads((ROOT / 'tools/site.json').read_text()); GAP, LONG, FIRST = .3, 150, 1.4
 VOICE = {'en': 'af_heart', 'hi': 'hf_alpha', 'him': 'am_michael', 'es': 'ef_dora', 'fr': 'ff_siwis'}
 
 # How signs, units and pieces of program code are read
@@ -44,14 +44,24 @@ def write(name, title, pieces):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '32k', '-metadata', f'title={title}', '-metadata', f"artist={SITE['owner']}", '-metadata', f'copyright={own}', str(out)], input=pcm, check=True)
     return out
 def hello(rows):
-    """The first words of a page: one whole file for every page and language, so that the browser can play it as it comes, started inside the press (js/hear.js).
-    data/say/hello.json: { page: { language: [second at which every sentence begins] } }"""
-    begins = {}
+    """The introduction of every page in two files: the first words (2 to 7 seconds, 7 to 30 KB), which start inside the press (js/hear.js), and the rest.
+    A small first file, because Chrome begins to play only when 32 KB or the whole file are there: on a slow line that is the difference between two seconds and ten.
+    data/say/hello/PAGE.json: { language: [[text, from, to, file], ...] }"""
+    pages, made = {}, set()
     for page, lang, texts in rows:
-        t, at, a = .25, [], [np.zeros(int(.25 * RATE), np.float32)]                                                   # a short rest: the two notes of the button come first
-        for text in texts: s = clip(VOICE[lang], SOUNDS[lang](call(text)), 1.0); at.append(round(t, 2)); a += [s, np.zeros(int(GAP * RATE), np.float32)]; t += len(s) / RATE + GAP
-        write(f'hello/{page}-{lang}', f'{page} {lang}', a); begins.setdefault(page, {})[lang] = at
-    (ROOT / 'data/say/hello.json').write_text(json.dumps(begins, separators=(',', ':'))); print('hello', len(rows), 'files', flush=True)
+        files = [[]]; t = .25                                                                                         # a short rest: the two notes of the button come first
+        for text in texts:
+            if len(files) == 1 and t > FIRST: files.append([]); t = .1
+            s = clip(VOICE[lang], SOUNDS[lang](call(text)), 1.0); end = t + len(s) / RATE; files[-1].append(s); pages.setdefault(page, {}).setdefault(lang, []).append([text, round(t, 2), round(end, 2), len(files)]); t = end + GAP
+        for n, sounds in enumerate(files, 1):
+            a = [np.zeros(int((.25 if n == 1 else .1) * RATE), np.float32)]; name = f'{page}-{lang}' + (f'-{n}' if n > 1 else '')
+            for s in sounds: a += [s, np.zeros(int(GAP * RATE), np.float32)]
+            write(f'hello/{name}', f'{page} {lang} {n}', a); made.add(name)
+    for old in (ROOT / 'audio/say/hello').glob('*.mp3'):
+        if old.stem not in made: old.unlink()
+    out = ROOT / 'data/say/hello'; out.mkdir(parents=True, exist_ok=True)
+    for page, words in pages.items(): (out / f'{page}.json').write_text(json.dumps(words, ensure_ascii=False, separators=(',', ':')))
+    size = [(ROOT / f'audio/say/hello/{n}.mp3').stat().st_size / 1024 for n in made if not n.endswith('-2')]; print('hello', len(pages), 'pages,', len(made), 'files, first words', round(min(size)), 'to', round(max(size)), 'KB', flush=True)
 def record(part, rows):
     want = hashlib.sha1(json.dumps(rows, ensure_ascii=False).encode()).hexdigest()[:12]; index = ROOT / f'data/say/{part}.json'; mark = Path(os.environ['CLIPS']).parent / f'say/{part}.txt'
     if index.exists() and mark.exists() and mark.read_text() == want: print(part, 'is up to date'); return

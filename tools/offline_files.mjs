@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), O
 const FIRST = ['offline.html', 'assistant.html', 'safety.html'];
 const LATER = 'js/ai/engineering-index.json'; // the assistant asks it only when the main list has no answer: it comes with the whole website
 // needs the internet anyway, or is too big: AI program (saved with the AI), map, videos, sounds and the lists of the recorded voices, photos of the lessons
-const NEVER = /^(?:js\/vendor\/(?:ai|maplibre)\/|data\/say\/|assets\/(?:hub|people|tunes)\/|videos\/|server\/|db\/|tools\/|node_modules\/|sw\.js)|\.(?:mp4|webm|mp3|m4a|ogg|zip|md|py|sql)$/;
+const NEVER = /^(?:js\/vendor\/(?:ai|maplibre)\/|data\/say\/(?!hello\/)|js\/hear\/intro\.js|assets\/(?:hub|people|tunes)\/|videos\/|server\/|db\/|tools\/|node_modules\/|sw\.js)|\.(?:mp4|webm|mp3|m4a|ogg|zip|md|py|sql)$/;
 const EXT = /\.(?:html|js|mjs|css|json|svg|png|jpg|jpeg|webp|webmanifest|ico|wasm|dat|glb|woff2)$/;
 const has = f => EXT.test(f) && !NEVER.test(f) && !f.startsWith('..') && fs.existsSync(path.join(ROOT, f)) && fs.statSync(path.join(ROOT, f)).isFile();
 function like(dir, pattern) { // '../data/sos/${l}.js' → every file it can mean
@@ -27,8 +27,8 @@ function follow(start, seen) {
   }
   return seen;
 }
-const first = follow([...FIRST, OUT], new Set()); first.delete(OUT); first.delete(LATER); for (const f of first) if (f.startsWith('js/voice/')) first.delete(f); // 1.4 MB: only with "Save the website", not on every first visit
-const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), all = follow([...pages, LATER], new Set(first)); all.delete(OUT);
+const first = follow([...FIRST, OUT], new Set()); first.delete(OUT); first.delete(LATER); const later = [...first].filter(f => /^(?:js\/voice|data\/say)\//.test(f)); for (const f of later) first.delete(f); // the small voice (1.4 MB) and the introductions of all pages: only with "Save the website", not on every first visit
+const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), all = follow([...pages, LATER, ...later], new Set(first)); all.delete(OUT);
 const files = [...first, ...[...all].filter(f => !first.has(f)).sort()], size = l => l.reduce((a, f) => a + fs.statSync(path.join(ROOT, f)).size, 0);
 // the size that visitors read before they press "Save the website" has to be true
 const said = [Number(/SITE_MB = (\d+)/.exec(fs.readFileSync(path.join(ROOT, 'js/ai/offline.js'), 'utf8'))?.[1]), Number(/id="svTxt">About (\d+) MB/.exec(fs.readFileSync(path.join(ROOT, 'assistant.html'), 'utf8'))?.[1])], real = Math.round(size(files) / 1e6);

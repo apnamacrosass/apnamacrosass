@@ -1,22 +1,21 @@
 // The player at the bottom edge: reads the introduction of the page (recorded), then the page itself, sentence by sentence.
 // It marks what it reads, says which voice is speaking, and helps when somebody hears nothing: a page cannot know how loud a phone is.
-import { book, read, whole, soon, place, hush, hold, voice, siteVoice, touch } from '../say.js';
-import { split } from '../spoken.js';
+import { book, learn, read, whole, soon, place, hush, hold, voice, siteVoice, touch } from '../say.js';
 import { sentences } from './text.js';
 import { RECORDED } from './recorded.js';
 
 const T = {
   en: { name: 'Voice of this page', go: 'Go on', hold: 'Pause', next: 'Next', other: 'हिन्दी', none: 'No sound?', shut: 'Close the voice', loading: 'Getting the voice …', slow: 'Slow connection. The voice is on its way …', recording: 'Recorded computer voice', device: 'Voice of your device', site: 'Small voice of this website', paused: 'Paused', done: 'That was the whole page.',
     intro: 'That was the introduction. Press Next to hear the page.', blocked: 'Press “Go on”, then the voice may speak.', lost: 'No voice for this part here. Press Next.', hint: 'Hear nothing? Press the volume key up now.', help: 'You hear nothing?', tips: ['Press the volume key up while the voice speaks. The voice uses the volume for music, not the one for ringing. On silent or vibrate it is often at zero.', 'Are earphones, a speaker or a car connected by Bluetooth? Then the sound goes there.', 'In Chrome: three dots, Settings, Site settings, Sound. It must be allowed.', 'Did you open this page inside another app? Choose “Open in Chrome” in its menu.'],
-    test: 'Play the sound test', testing: 'Listen: one, two, three.', ways: ['sound file', 'sound mixer', 'voice of your device'], sent: 'sent', failed: 'did not work', heard: 'Which numbers did you hear? None: the music volume of the phone is at zero, or the sound goes to Bluetooth. Some: tell us which ones, with the line below.', look: 'This site has a newer version. Load it', own: 'Use the voice of this website, not the one of my device', ownWhy: 'For phones where the test can be heard, but not the page.', all: 'Speak on every page that I open', call: 'Tap to hear this page · सुनिए' },
+    test: 'Play the sound test', three: 'Number three.', testing: 'Listen: one, two, three.', ways: ['sound file', 'sound mixer', 'voice of your device'], sent: 'sent', failed: 'did not work', heard: 'Which numbers did you hear? None: the music volume of the phone is at zero, or the sound goes to Bluetooth. Some: tell us which ones, with the line below.', look: 'This site has a newer version. Load it', own: 'Use the voice of this website, not the one of my device', ownWhy: 'For phones where the test can be heard, but not the page.', all: 'Speak on every page that I open', call: 'Tap to hear this page · सुनिए' },
   hi: { name: 'इस पेज की आवाज़', go: 'आगे बोलिए', hold: 'रोकिए', next: 'अगला', other: 'English', none: 'आवाज़ नहीं?', shut: 'आवाज़ बंद कीजिए', loading: 'आवाज़ आ रही है …', slow: 'इंटरनेट धीमा है। आवाज़ आ रही है …', recording: 'रिकॉर्ड की हुई कंप्यूटर आवाज़', device: 'आपके फ़ोन की आवाज़', site: 'इस वेबसाइट की छोटी आवाज़', paused: 'रुका हुआ', done: 'पूरा पेज हो गया।',
     intro: 'परिचय पूरा हुआ। पेज इंग्लिश में है, सुनने के लिए “अगला” दबाइए।', blocked: '“आगे बोलिए” दबाइए, तब आवाज़ आएगी।', lost: 'इस हिस्से की आवाज़ यहाँ नहीं है। “अगला” दबाइए।', hint: 'कुछ सुनाई नहीं दे रहा? अभी वॉल्यूम का + बटन दबाइए।', help: 'कुछ सुनाई नहीं दे रहा?', tips: ['जब आवाज़ बोल रही हो, तब वॉल्यूम का + बटन दबाइए। यह गाने वाला वॉल्यूम है, घंटी वाला नहीं। साइलेंट या वाइब्रेट पर यह अक्सर शून्य रहता है।', 'क्या ब्लूटूथ से ईयरफ़ोन, स्पीकर या गाड़ी जुड़ी है? तब आवाज़ वहाँ जाती है।', 'क्रोम में: तीन बिंदु, सेटिंग, साइट सेटिंग, साउंड। यह चालू होना चाहिए।', 'क्या यह पेज किसी दूसरे ऐप के अंदर खुला है? उसके मेन्यू में “क्रोम में खोलें” चुनिए।'],
-    test: 'आवाज़ की जाँच कीजिए', testing: 'सुनिए: एक, दो, तीन।', ways: ['साउंड फ़ाइल', 'साउंड मिक्सर', 'आपके फ़ोन की आवाज़'], sent: 'भेजी गई', failed: 'नहीं चली', heard: 'कौन से नंबर सुनाई दिए? एक भी नहीं: फ़ोन में गाने वाला वॉल्यूम शून्य पर है, या आवाज़ ब्लूटूथ पर जा रही है। कुछ नंबर: हमें बताइए कौन से, नीचे वाली लाइन के साथ।', look: 'इस साइट का नया वर्शन आ गया है। खोलिए', own: 'फ़ोन की नहीं, इस वेबसाइट की आवाज़ इस्तेमाल कीजिए', ownWhy: 'उन फ़ोन के लिए जहाँ जाँच सुनाई देती है, पर पेज नहीं।', all: 'जो भी पेज खोलूँ, उस पर बोलिए', call: 'यह पेज सुनने के लिए दबाइए' },
+    test: 'आवाज़ की जाँच कीजिए', three: 'नंबर तीन।', testing: 'सुनिए: एक, दो, तीन।', ways: ['साउंड फ़ाइल', 'साउंड मिक्सर', 'आपके फ़ोन की आवाज़'], sent: 'भेजी गई', failed: 'नहीं चली', heard: 'कौन से नंबर सुनाई दिए? एक भी नहीं: फ़ोन में गाने वाला वॉल्यूम शून्य पर है, या आवाज़ ब्लूटूथ पर जा रही है। कुछ नंबर: हमें बताइए कौन से, नीचे वाली लाइन के साथ।', look: 'इस साइट का नया वर्शन आ गया है। खोलिए', own: 'फ़ोन की नहीं, इस वेबसाइट की आवाज़ इस्तेमाल कीजिए', ownWhy: 'उन फ़ोन के लिए जहाँ जाँच सुनाई देती है, पर पेज नहीं।', all: 'जो भी पेज खोलूँ, उस पर बोलिए', call: 'यह पेज सुनने के लिए दबाइए' },
 };
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(`apnama-voice-${k}`); if (v === null) localStorage.removeItem(`apnama-voice-${k}`); else localStorage.setItem(`apnama-voice-${k}`, v); } catch { /* no storage: only for this page */ } return null; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, by = s => bar.querySelector(`[data-h=${s}]`);
-let where = '', page = 'index', lang = keep('lang') ?? (/^hi/i.test(navigator.language) ? 'hi' : 'en'), bar = null, from = null, style = null, words = null;
-let list = [], at = 0, run = 0, state = '', marked = null, moved = 0, beat = 0, short = false, spoke = -1e4, since = 0, telling = false;   // telling: the introduction is heard, one sound file
+let where = '', page = 'index', lang = keep('lang') ?? (/^hi/i.test(navigator.language) ? 'hi' : 'en'), bar = null, from = null, style = null, words = null, coming = null;      // coming: the sentence to fetch while the first words are heard
+let list = [], at = 0, run = 0, state = '', marked = null, moved = 0, beat = 0, short = false, spoke = -1e4, since = 0, telling = false;   // telling: the first words are heard, one sound file that the press has started
 
 export const about = name => { page = name; };
 const own = () => page === 'entry' ? `entry-${location.pathname.split('/').pop().replace(/\.html$/, '')}` : page;                  // every page of the engineering part has a recording of its own
@@ -54,10 +53,16 @@ function mark(e) {
 }
 
 // ---------- what is read ----------
-const hello = name => new URL(`../../audio/say/hello/${name}-${lang}.mp3`, import.meta.url).href;
-const say = () => words ??= Promise.all([import('./intro.js'), fetch(new URL('../../data/say/hello.json', import.meta.url)).then(r => r.json()).catch(() => ({}))]);      // the words, and the second at which every sentence begins
+const hello = (name, file = 1) => new URL(`../../audio/say/hello/${name}-${lang}${file > 1 ? `-${file}` : ''}.mp3`, import.meta.url).href;
+// The introduction of this page: { en: [[text, from, to, file], …], hi: […] }. File 1 holds the first words, file 2 the rest. A weak line gets three chances, and the next press three more.
+async function say() {
+  for (let n = 1; !words && n < 4; n++) {
+    try { const r = await fetch(new URL(`../../data/say/hello/${page}.json`, import.meta.url)); words = r.status === 404 ? {} : r.ok ? await r.json() : null; } catch { /* once more */ } if (!words && n < 3) await new Promise(ok => { setTimeout(ok, n * 600); });
+  }
+  return words ?? {};
+}
 async function gather(greeting, going) {
-  where = location.pathname; const [{ INTRO }, begins] = await say(), own = INTRO[page] ?? [], intro = split(own[lang === 'hi' ? 1 : 0] ?? '').map((text, i) => ({ text, lang, piece: -1, from: begins[page]?.[lang]?.[i] })); short = greeting;
+  where = location.pathname; const intro = ((await say())[lang] ?? []).map(([text, from, to, file]) => { learn(text, lang, { src: hello(page, file), from, to }); return { text, lang, piece: -1, from: file === 1 ? from : undefined }; }); short = greeting;
   const body = greeting ? [] : sentences(); list = [...intro, ...body];
   // somebody who has scrolled down wants to hear what is on the screen now
   const here = !going && lang !== 'hi' && scrollY > innerHeight * 0.8 ? list.findIndex(s => s.el && s.el.getBoundingClientRect().bottom > 90 && s.el.getBoundingClientRect().top < innerHeight) : 0; at = Math.max(0, here);
@@ -65,15 +70,15 @@ async function gather(greeting, going) {
 // the video library changes its page without loading a new one
 const gone = () => location.pathname !== where;
 const show = s => { by('text').textContent = s.text; by('text').lang = s.lang; };
-const clock = () => { clearInterval(beat); beat = setInterval(() => { if (gone()) return shut(); if (telling) { const now = at; while (list[at + 1]?.piece === -1 && list[at + 1].from <= place() + 0.1) at++; if (at !== now) show(list[at]); } paint(); }, 250); };
-// told: the introduction, when it is already on its way
+const clock = () => { clearInterval(beat); beat = setInterval(() => { if (gone()) return shut(); if (telling) { const now = at; while (list[at + 1]?.from <= place() + 0.1) at++; if (at !== now) show(list[at]); if (coming && place() > 0.05) { soon(coming.text, coming.lang); coming = null; } } paint(); }, 250); };
+// told: the first words, when they are already on their way
 async function play(told = null) {
   const mine = ++run; let empty = 0, end = 'done'; state = 'on'; clock(); paint();
-  if (told) at = 0; else if (list[at]?.piece === -1) told = whole(hello(page), false, at && list[at].from);
+  if (told) at = 0; else if (list[at]?.from !== undefined) told = whole(hello(page), false, at && list[at].from);
   if (told) {
-    telling = true; if (list[at]) show(list[at]); const next = list.find(s => s.piece !== -1); if (next) soon(next.text, next.lang);
+    telling = true; if (list[at]) show(list[at]); coming = list.find(s => s.from === undefined);
     const how = await told; if (mine !== run) return; telling = false;
-    if (how === 'end') while (list[at]?.piece === -1) at++; else if (how !== 'lost') end = how === 'blocked' ? 'blocked' : 'paused';                 // lost: the other voices read it, sentence by sentence
+    if (how === 'end') while (list[at]?.from !== undefined) at++; else if (how !== 'lost') end = how === 'blocked' ? 'blocked' : 'paused';                 // lost: the other voices read it, sentence by sentence
   }
   while (end === 'done' && at < list.length) {
     const s = list[at]; if (s.el && !s.el.isConnected) { at++; continue; }
@@ -94,10 +99,10 @@ const DO = {
   // Three numbers on three ways. Which of them is heard tells where the sound gets lost: in the page, in the browser or in the phone. Nothing of this is sent to anybody.
   async test() {
     const mixer = new (window.AudioContext ?? window.webkitAudioContext)(), rows = [...bar.querySelectorAll('.hb-count li')], facts = []; touch(); still(); state = 'paused'; mark(null); paint(); mixer.resume(); const mine = run; bar.dataset.test = '1';
-    const [{ TEST }] = await say(), deaf = ms => new Promise(no => { setTimeout(no, ms, 'silent'); }); by('testing').textContent = t().testing; by('facts').textContent = ''; for (const r of rows) { r.className = ''; r.querySelector('i').textContent = ''; }
+    const deaf = ms => new Promise(no => { setTimeout(no, ms, 'silent'); }); by('testing').textContent = t().testing; by('facts').textContent = ''; for (const r of rows) { r.className = ''; r.querySelector('i').textContent = ''; }
     const ways = [() => whole(hello('one')),
       async () => { const sound = mixer.createBufferSource(); sound.buffer = await mixer.decodeAudioData(await (await fetch(hello('two'))).arrayBuffer()); sound.connect(mixer.destination); return Promise.race([new Promise(ok => { sound.onended = () => ok('end'); sound.start(); }), deaf(6000)]); },
-      () => Promise.race([new Promise(ok => { const u = new SpeechSynthesisUtterance(TEST[2][lang === 'hi' ? 1 : 0]), v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(lang)); if (v) u.voice = v; u.lang = v?.lang ?? `${lang}-IN`; facts.push(v ? v.name.slice(0, 30) : `no ${lang} voice`); u.onend = () => ok('end'); u.onerror = e => ok(e.error); speechSynthesis.cancel(); speechSynthesis.speak(u); }), deaf(7000)])];
+      () => Promise.race([new Promise(ok => { const u = new SpeechSynthesisUtterance(t().three), v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(lang)); if (v) u.voice = v; u.lang = v?.lang ?? `${lang}-IN`; facts.push(v ? v.name.slice(0, 30) : `no ${lang} voice`); u.onend = () => ok('end'); u.onerror = e => ok(e.error); speechSynthesis.cancel(); speechSynthesis.speak(u); }), deaf(7000)])];
     for (const [i, way] of ways.entries()) {
       rows[i].className = 'now'; const born = performance.now(), how = await way().catch(e => e.name); if (mine !== run) break;
       rows[i].className = how === 'end' ? 'sent' : 'failed'; rows[i].querySelector('i').textContent = how === 'end' ? t().sent : t().failed; facts.push(`${i + 1}: ${how === 'end' ? 'ok' : how} ${((performance.now() - born) / 1000).toFixed(1)} s`);

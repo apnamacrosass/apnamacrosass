@@ -1,5 +1,5 @@
 // What the voice says first on every page: what the page is for and how to begin. [English, Hindi]
-// Every page has its own recording of these sentences in audio/say/hello. After a change: node tools/say/collect.mjs LIST.json, then python tools/say/make.py LIST.json hello.
+// Every page has its own recording of these sentences in audio/say/hello, and the player reads the words from data/say/hello. So this file is only the source for both. After a change: node tools/say/collect.mjs LIST.json, then python tools/say/make.py LIST.json hello.
 export const TEST = [['Number one.', 'नंबर एक।'], ['Number two.', 'नंबर दो।'], ['Number three.', 'नंबर तीन।']];                   // the sound test: a file, the sound mixer of the browser, the voice of the device
 export const INTRO = {
   index: ['Welcome. On this website you learn by trying things out. At the top there is a typewriter: write on it, and what you write stays on your own device. Further down you find new labs, fifty robots, eight planets and real cities. Open the menu to see every area, from learning and markets to games, tools and jobs. Everything is free, and almost everything works without an account.',

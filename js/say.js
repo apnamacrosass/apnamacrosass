@@ -25,6 +25,8 @@ export function book(name, ...speaks) {
   return books.get(name);
 }
 const known = (text, l) => at.get(key(text, l));
+// A single sentence with its recording { src, from, to }, where no list is needed.
+export const learn = (text, l, piece) => { langs.add(l); at.set(key(text, l), piece); };
 
 // ---------- 2. the voice of the device ----------
 const mute = new Set(), keep = new Set(); let talking = null;                                                 // mute: languages in which this device stayed silent
@@ -60,14 +62,15 @@ async function small(text, rate, my) {
 // ---------- one sentence after the other ----------
 let later = 0;                                                                                               // a slow or missing connection: for twenty seconds the other voices speak at once
 const free = async my => { while (held && my === turn) await wait(100); };                                   // Pause was pressed while the voice was still loading
-async function recorded(piece, rate, my) {
+const other = l => !!synth && !mute.has(l) && !(site && l === 'en') && !!pick(l);                             // can this device say it at once? If not, a slow recording is still the best voice there is
+async function recorded(piece, l, rate, my) {
   if (!piece || performance.now() < later) return 'lost';
-  let sound; try { sound = await recording(piece); } catch { later = performance.now() + 20000; return 'lost'; }
+  let sound; try { sound = await recording(piece, other(l) ? 8000 : 30000); } catch { if (other(l)) later = performance.now() + 20000; return 'lost'; }
   await free(my); if (my !== turn) return 'stop'; by = 'recording'; return play(sound, rate);
 }
 async function line(text, l, rate, my) {
-  by = 'loading'; let piece = known(text, l); if (!piece && open) { await Promise.race([Promise.all(books.values()), wait(5000)]); if (my !== turn) return 'stop'; piece = known(text, l); }
-  let how = await recorded(piece, rate, my); if (how === 'lost' && my === turn) { by = 'loading'; await free(my); how = await device(text, l, rate, my); } if (how === 'lost' && my === turn && l === 'en') { by = 'loading'; how = await small(text, rate, my); }
+  by = 'loading'; let piece = known(text, l); if (!piece && open) { await Promise.race([Promise.all(books.values()), wait(other(l) ? 5000 : 20000)]); if (my !== turn) return 'stop'; piece = known(text, l); }
+  let how = await recorded(piece, l, rate, my); if (how === 'lost' && my === turn) { by = 'loading'; await free(my); how = await device(text, l, rate, my); } if (how === 'lost' && my === turn && l === 'en') { by = 'loading'; how = await small(text, rate, my); }
   return my === turn ? how : 'stop';
 }
 const reset = () => { if (button) { button.textContent = button.dataset.l; button.setAttribute('aria-pressed', 'false'); button = null; } };
@@ -94,7 +97,7 @@ export async function read(text, { lang = 'en', rate = 1 } = {}) {
   if (Array.isArray(text) && !open && !text.every(x => known(x, l))) lines.splice(0, lines.length, text.join(' '));
   for (const s of lines) { const how = await line(s, l, rate, my); if (how !== 'end') { if (my === turn) by = ''; return how; } } if (my !== turn) return 'stop'; by = ''; return 'end';
 }
-// One whole sound file: the introduction of a page, or a number of the sound test. going: the press has started it already.
+// One whole sound file: the first words of a page, or a number of the sound test. going: the press has started it already.
 export async function whole(src, going, from) { stop(going); const my = turn; by = 'recording'; const how = await stream(src, { going, from }); if (my !== turn) return 'stop'; by = ''; return how; }
 // The next sentence is on its way while this one is heard.
 export const soon = (text, lang = 'en') => { const piece = known(text, code(lang)); if (piece) clip(piece).catch(() => { /* asked for again when it is its turn */ }); };
