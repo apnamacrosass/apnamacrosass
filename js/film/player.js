@@ -14,7 +14,7 @@ const SPEEDS = [0.75, 1, 1.25, 1.5], WAIT = 4;                                  
 export function makePlayer(host) {
   let n = 0, l = null, f = null, scenes = [], at = -1, act = null, picked = {}, moving = false, countdown = 0, saved = 0, lock = null, turn = 0; const watch = [];
   const back = el('div.fm-back'), stage = el('div.fm-stage', null, back), message = el('p.fm-msg', { role: 'status', hidden: true });
-  const big = el('button.fm-big', { type: 'button', onclick: e => { e.stopPropagation(); toggle(); } });
+  const big = el('button.fm-big', { type: 'button', onclick: e => { e.stopPropagation(); toggle(); play.focus({ preventScroll: true }); } });        // it hides while the film plays: the keys go on at the small button
   const key = (symbol, label, act, cls = '') => el(`button.fm-key${cls}`, { type: 'button', 'aria-label': label, title: label, onclick: act }, icon(symbol));
   const play = key('play', 'Play', () => toggle(), '.fm-go1'), prev = key('back', 'Previous video', () => open(n - 1, { play: true })), next = key('skip', 'Next video', () => open(n + 1, { play: true })), again = key('again', 'Repeat this part', () => { seek(scenes[Math.max(0, at)].at); if (clock.state !== 'play') start(); });
   const fullKey = key('full', 'Full screen', () => fullscreen()), speed = el('button.fm-key.fm-speed', { type: 'button', onclick: () => { set({ speed: SPEEDS[(SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length] ?? 1 }); clock.speed(state.speed); look(); } });
