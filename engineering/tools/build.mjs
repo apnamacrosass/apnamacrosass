@@ -274,7 +274,7 @@ ${html([
   // Chrome does not look ahead in a page with its rules in a <meta> tag, so the styles are named before the first script (see tools/security.py)
   ...STYLES(css).map(href => h('link', { rel: 'preload', as: 'style', href })),
   h('script', { src: '../../js/theme.js' }),
-  h('script', { src: '../../js/hear.js', defer: true }),
+  h('script', { src: '../../js/hear.js' }),
   ...STYLES(css).map(href => h('link', { rel: 'stylesheet', href })),
 ])}
 ${ctx.seo}</head>

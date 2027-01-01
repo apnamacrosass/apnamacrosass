@@ -1,28 +1,59 @@
-// The voice of every page: the speaker button in the header. The player (js/hear/bar.js) arrives when the page has time, or at once when somebody presses.
+// The voice of every page: the speaker button in the header.
+// This file stands at the top of every page and is read before the button is drawn, so no press is ever lost.
+// The first words are one plain sound file that starts inside the press itself, before any other part of the player is there: a slow connection must not look like silence.
+// The player (js/hear/bar.js) comes when the page has time, or with the press, and goes on from there.
 (function () {
   'use strict';
-  var base = document.currentScript.src, player = null, library = /\/videos\//.test(location.pathname), page = library ? 'videos' : /\/engineering\//.test(location.pathname) ? 'entry' : (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
-  function load() { if (!player) player = import(new URL('hear/bar.js', base).href).then(function (m) { m.about(page); return m; }, function (e) { player = null; throw e; }); return player; }
+  var base = document.currentScript.src, player = null, here = false, turn = 0, library = /\/videos\//.test(location.pathname), page = library ? 'videos' : /\/engineering\//.test(location.pathname) ? 'entry' : (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+  function load() { if (!player) player = import(new URL('hear/bar.js', base).href).then(function (m) { m.about(page); here = true; return m; }, function (e) { player = null; throw e; }); return player; }
   function kept(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lang() { return kept('apnama-voice-lang') || (/^hi/i.test(navigator.language) ? 'hi' : 'en'); }
 
+  // ---------- the press ----------
+  var sound = window.apnamaSound = new Audio(); sound.preload = 'none';                                  // the one sound element of the page: js/clip.js goes on with it
+  function speak() {
+    sound.begun = true; sound.src = new URL('../audio/say/hello/' + page + '-' + lang() + '.mp3', base).href;
+    var go = sound.play(); if (go) go.catch(function () { /* the player says what is wrong */ });
+  }
+  // Two short notes, made here and not loaded. Who hears them knows at once that the sound of the phone is on and the voice is coming.
+  function ring() {
+    var hz = 11025, n = hz * 0.42 | 0, b = new ArrayBuffer(44 + n), v = new DataView(b), i, t, a, go;
+    [0x46464952, 36 + n, 0x45564157, 0x20746d66, 16, 0x10001, hz, hz, 0x80001, 0x61746164, n].forEach(function (x, k) { v.setUint32(k * 4, x, true); });   // the head of a sound file: one channel, 8 bits
+    for (i = 0; i < n; i++) { t = i / hz; v.setUint8(44 + i, 128 + 64 * Math.sin(6.2832 * t * (t < 0.11 ? 660 : 990)) * Math.exp(-12 * (t < 0.11 ? t : t - 0.11))); }
+    a = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); a.onended = function () { URL.revokeObjectURL(a.src); }; go = a.play(); if (go) go.catch(function () { /* no sound allowed: the player says so */ });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.hearbtn'), mine = ++turn, open, going; if (!b) return;
+    if (!here && !sound.paused) { sound.pause(); b.classList.remove('on', 'waits'); return; }              // pressed again before the player is there: off
+    open = document.querySelector('.hearbar:not([hidden])'); going = !open && !(here && scrollY > innerHeight * 0.8 && lang() !== 'hi');   // who has scrolled down wants to hear what is on the screen
+    if (!open) ring(); if (going) { speak(); b.classList.add('on'); }
+    b.classList.add('waits'); load().then(function (m) { if (mine === turn) m.press(b, going); }).catch(function () { if (sound.paused) b.classList.remove('on'); b.title = 'The voice could not be loaded. Check your connection and press again.'; }).finally(function () { b.classList.remove('waits'); });
+  });
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* an older iPhone */ }      // iPhone: the games, the typewriter and all other sounds are heard with the silent switch on, like a video
+
+  // ---------- when the page stands ----------
+  var first;
   // Wide screens have no room left in the header of the inner pages: there the button stands above "Ask" and "Feedback".
-  var first = document.querySelector('.hearbtn'), wide = first && first.closest('.ptop') && document.getElementById('pnav');
-  if (wide) { var pill = first.cloneNode(true); pill.className = 'hearbtn hearfab'; document.body.append(pill); }
-
+  function stand() {
+    first = document.querySelector('.hearbtn'); if (!first || !first.closest('.ptop') || !document.getElementById('pnav')) return;
+    var pill = first.cloneNode(true); pill.className = 'hearbtn hearfab'; document.body.append(pill);
+  }
   // The video library is an app of its own, without the header of the other pages: its button stands at the lower edge.
   function hang() {
     if (!library || first) return; var l = document.createElement('link'), b = document.createElement('button'); l.rel = 'stylesheet'; l.href = new URL('../css/hear.css', base).href; l.onload = function () { document.body.append(b); };
     b.type = 'button'; b.className = 'hearbtn hearfab'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Listen to this page'); b.title = 'Listen to this page';
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16.5 9a4.5 4.5 0 0 1 0 6"/><path class="w" d="M19 6.5a8 8 0 0 1 0 11"/></svg><b>Listen</b>'; document.head.append(l);
   }
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.hearbtn'); if (!b) return;
-    b.classList.add('waits'); load().then(function (m) { m.press(b); }).catch(function () { b.title = 'The voice could not be loaded. Check your connection and press again.'; }).finally(function () { b.classList.remove('waits'); });
-  });
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* an older iPhone */ }      // iPhone: the games, the typewriter and all other sounds are heard with the silent switch on, like a video
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stand); else stand();
   if (window.top !== window) return;                                       // the typewriter page inside the first page: the first page speaks
-  var time = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); }, thrifty = navigator.connection && navigator.connection.saveData;
-  function ready() { hang(); if (kept('apnama-voice-always') === '1') load().then(function (m) { m.greet(); }).catch(function () {}); else if (!thrifty) time(function () { load().then(function (m) { m.point(); }).catch(function () {}); }); }
+  var time = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); }, thrifty = navigator.connection && navigator.connection.saveData, left = 0;
+  function ready() {
+    var mine = turn; hang(); if (turn) return;                                              // somebody was faster
+    if (location.hash === '#sound-test') load().then(function (m) { m.check(); }).catch(function () {});
+    else if (kept('apnama-voice-always') === '1') { speak(); load().then(function (m) { if (mine === turn) m.greet(); }).catch(function () {}); }
+    else if (!thrifty) time(function () { load().then(function (m) { m.point(); }).catch(function () {}); });
+  }
   if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+  // A phone keeps a tab for days. When it comes back to the front, the page asks once whether the site has a newer version.
+  document.addEventListener('visibilitychange', function () { if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 600000) load().then(function (m) { m.look(); }).catch(function () {}); });
 })();

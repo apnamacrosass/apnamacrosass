@@ -7,8 +7,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), O
 // saved on the first visit already, so that help is there without internet too
 const FIRST = ['offline.html', 'assistant.html', 'safety.html'];
 const LATER = 'js/ai/engineering-index.json'; // the assistant asks it only when the main list has no answer: it comes with the whole website
-// needs the internet anyway, or is too big: AI program (saved with the AI), map, videos, sounds, photos of the lessons
-const NEVER = /^(?:js\/vendor\/(?:ai|maplibre)\/|assets\/(?:hub|people|tunes)\/|videos\/|server\/|db\/|tools\/|node_modules\/|sw\.js)|\.(?:mp4|webm|mp3|m4a|ogg|zip|md|py|sql)$/;
+// needs the internet anyway, or is too big: AI program (saved with the AI), map, videos, sounds and the lists of the recorded voices, photos of the lessons
+const NEVER = /^(?:js\/vendor\/(?:ai|maplibre)\/|data\/say\/|assets\/(?:hub|people|tunes)\/|videos\/|server\/|db\/|tools\/|node_modules\/|sw\.js)|\.(?:mp4|webm|mp3|m4a|ogg|zip|md|py|sql)$/;
 const EXT = /\.(?:html|js|mjs|css|json|svg|png|jpg|jpeg|webp|webmanifest|ico|wasm|dat|glb|woff2)$/;
 const has = f => EXT.test(f) && !NEVER.test(f) && !f.startsWith('..') && fs.existsSync(path.join(ROOT, f)) && fs.statSync(path.join(ROOT, f)).isFile();
 function like(dir, pattern) { // '../data/sos/${l}.js' → every file it can mean

@@ -30,9 +30,10 @@ async function sorry() { // the offline page, for any address: <base> makes its 
   const r = await copy(new URL('offline.html', root).href); if (!r) return Response.error();
   return new Response((await r.text()).replace('<head>', `<head>\n<base href="${root.href}">`), { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
-const load = (e, k) => fetch(e.request).then(r => { if (r.ok && r.type === 'basic' && !r.redirected) { const x = r.clone(); e.waitUntil(keep(k, x).catch(() => {})); } return r; });
+const load = (e, k, ask = e.request) => fetch(ask).then(r => { if (r.ok && r.type === 'basic' && !r.redirected) { const x = r.clone(); e.waitUntil(keep(k, x).catch(() => {})); } return r; });
 async function page(e, k) {
-  const net = load(e, k), old = await copy(k); e.waitUntil(net.catch(() => {}));
+  // A tab that the browser brings back after hours asks only for its old copy. So the page is always asked for anew: an answer "unchanged" costs almost nothing.
+  const net = load(e, k, new Request(e.request.url, { cache: 'no-cache', redirect: 'manual', credentials: 'same-origin' })), old = await copy(k); e.waitUntil(net.catch(() => {}));
   if (!old) return net.catch(sorry);
   const r = await Promise.race([net.catch(() => null), new Promise(ok => { setTimeout(ok, SLOW, null); })]); if (r && r.status < 500) return r;
   slowTill = Date.now() + 30000; return old; // a very slow network counts as none for a while, or every file would wait again

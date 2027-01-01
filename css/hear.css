@@ -25,7 +25,12 @@ html[data-bg=white] .hearbar.flip .hb-x svg { filter: none; } /* the first page 
 .hb-help { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .hb-help h2 { font: 800 18px/1.3 Archivo, 'Archivo stand-in', Inter, sans-serif; }
 .hb-help ol { padding: 8px 0 12px 20px; } .hb-help li { padding: 3px 0; color: var(--ink); }
-.hb-help .hb-test { width: 100%; } .hb-say { min-height: 1.45em; padding: 6px 0; font-size: 14px; color: var(--soft) !important; }
+/* the sound test: three numbers, one after the other */
+.hb-help .hb-count { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 0 4px; list-style: none; } .hb-count li { display: grid; justify-items: center; gap: 2px; padding: 8px 4px !important; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.hb-help .hb-count b { font: 800 28px/1.1 Archivo, 'Archivo stand-in', Inter, sans-serif; } .hb-count :is(span, i) { font-size: 13px; line-height: 1.3; font-style: normal; } .hb-count i { min-height: 1.3em; font-weight: 700; } .hb-count .now { border-color: var(--beat); box-shadow: inset 0 0 0 2px var(--beat); } .hb-count .failed { border-style: dashed; }
+.hb-facts { font-size: 13px; line-height: 1.4; color: var(--soft) !important; overflow-wrap: anywhere; user-select: all; } .hb-facts:empty { display: none; }
+.hb-all { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 6px 0 -8px; font-size: 14px; color: var(--soft); cursor: pointer; } .hb-all input { width: 22px; height: 22px; margin: 0; accent-color: #2563eb; }
+.hb-help .hb-test { width: 100%; margin-top: 12px; } .hb-say { min-height: 1.45em; padding: 6px 0; font-size: 14px; color: var(--soft) !important; }
 .hb-help label { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; min-height: 44px; padding: 8px 0; cursor: pointer; color: var(--ink); } .hb-help input { width: 22px; height: 22px; margin: 0; accent-color: #2563eb; } .hb-help b, .hb-help small { display: block; font-size: 15px; } .hb-help b { font-weight: 600; } .hb-help small { font-size: 13px; color: var(--soft); }
 /* the video library has no other style of this site: its button */
 html[data-theme] .hearfab { position: fixed; right: 16px; bottom: 16px; z-index: 35; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 18px 0 14px; border: 1px solid #fff; border-radius: 99px; background: #fff; color: #05247e; font: 800 16px/1 Inter, system-ui, sans-serif; box-shadow: 0 10px 28px rgba(0, 0, 0, .45); cursor: pointer; }
@@ -36,6 +41,7 @@ html[data-theme] .hearfab svg { width: 24px; height: 24px; flex: none; fill: non
 /* the small note for new visitors under the speaker button */
 .hearcall { position: fixed; z-index: 119; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--hb); color: var(--ink); font: 700 15px/1.2 Inter, 'Inter stand-in', system-ui, sans-serif; cursor: pointer; }
 .hearcall::before { content: ""; position: absolute; left: 20px; top: -7px; width: 12px; height: 12px; border: 1px solid var(--line); border-right: 0; border-bottom: 0; background: var(--hb); transform: rotate(45deg); }
+.hearcall.new { left: 50%; top: 76px; max-width: calc(100vw - 32px); transform: translateX(-50%); } .hearcall.new::before { display: none; }
 @media (min-width: 760px) { .hearbar { bottom: 14px; border-bottom: 1px solid var(--line); border-radius: 18px; } .hb-keys { grid-template-columns: 1.3fr 1fr 1fr 1.2fr; } }
 @media (max-width: 350px) { .hearbar button { font-size: 13px; padding: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .hearbar .hb-line i { animation: none !important; height: 20px !important; } }

@@ -38,8 +38,8 @@ for (const c of CATALOG) for (let i = 0; i < 5; i++) add('chips', 'en', S.chip(c
 // the live market: names, moves and numbers, put together by js/livemarket/words.js
 const [{ ALL }, { SAY, aloud }] = await Promise.all(['book', 'words'].map(f => load(`js/livemarket/${f}.js`)));
 for (const lang of ['en', 'hi']) { const p = `market-${lang}`, w = SAY[lang]; piece(p, lang, S.MARKET[lang]); for (const x of ALL) piece(p, lang, aloud(x)); for (const [k, x] of Object.entries(w)) if (k !== 'point') piece(p, lang, x); for (let i = 0; i < 100; i++) piece(p, lang, String(i)); for (let i = 1; i < 10; i++) piece(p, lang, `${w.point} ${i}`); }
-// what every page says about itself (js/hear)
-const { INTRO, TEST } = await load('js/hear/intro.js'); for (const [en, hi] of [TEST, ...Object.values(INTRO)]) { add('intro', 'en', en); add('intro', 'hi', hi); }
+// what every page says about itself (js/hear), and the numbers of the sound test: [page, language, sentences], one file each
+const { INTRO, TEST } = await load('js/hear/intro.js'); out.hello = [...Object.entries(INTRO), ['one', TEST[0]], ['two', TEST[1]]].flatMap(([page, texts]) => ['en', 'hi'].map((l, i) => [page, l, S.split(texts[i])]));
 for (const s of Object.values(S.CALLS)) add('games', 'en', s);
 for (const s of await (await load('js/boards/voice.js')).texts()) add('boards', 'en', s);
 for (const s of await (await load('js/esp32/voice.js')).texts()) add('esp32', 'en', s);
@@ -48,4 +48,4 @@ for (const x of json('data/life/wellness.json').exercises) for (const l of ['en'
 add('small', 'hi', S.AMBULANCE.hi); add('small', 'en', S.AMBULANCE.en);
 
 fs.writeFileSync(process.argv[2], JSON.stringify(out));
-let all = 0; for (const [p, l] of Object.entries(out)) { const n = l.reduce((s, x) => s + x[2].length, 0); all += n; console.log(p.padEnd(18), String(l.length).padStart(5), 'sentences', String(n).padStart(7), 'letters', (n / 15.5 / 60).toFixed(1).padStart(6), 'min'); } console.log('all', all, (all / 15.5 / 3600).toFixed(2), 'hours');
+let all = 0; for (const [p, l] of Object.entries(out)) { const n = l.reduce((s, x) => s + String(x[2]).length, 0); all += n; console.log(p.padEnd(18), String(l.length).padStart(5), 'sentences', String(n).padStart(7), 'letters', (n / 15.5 / 60).toFixed(1).padStart(6), 'min'); } console.log('all', all, (all / 15.5 / 3600).toFixed(2), 'hours');

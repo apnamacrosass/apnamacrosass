@@ -3,8 +3,8 @@
 // say(text, button, lang) toggles: the same button again stops it. speak(text, { lang, rate }) is one line for a playlist.
 // voice() tells who is speaking at this moment, so that a page can show it: 'recording', 'device', 'site', 'loading' or ''.
 import { split, key } from './spoken.js';
-import { recording, play, pause, quiet, state, touch, wav } from './clip.js';
-export { touch };
+import { clip, recording, stream, place, play, pause, quiet, state, touch, wav } from './clip.js';
+export { touch, place };
 
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null, home = new URL('..', import.meta.url);
 const LOCALE = { en: 'en-IN', hi: 'hi-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', ur: 'ur-PK', or: 'or-IN', es: 'es-ES', fr: 'fr-FR', ar: 'ar-SA', ja: 'ja-JP', de: 'de-DE' };
@@ -71,7 +71,7 @@ async function line(text, l, rate, my) {
   return my === turn ? how : 'stop';
 }
 const reset = () => { if (button) { button.textContent = button.dataset.l; button.setAttribute('aria-pressed', 'false'); button = null; } };
-function stop() { turn++; held = false; by = ''; quiet(); if (talking) { const end = talking; synth.cancel(); end('stop'); } reset(); }
+function stop(going) { turn++; held = false; by = ''; if (!going) quiet(); if (talking) { const end = talking; synth.cancel(); end('stop'); } reset(); }
 
 export const canSay = true;                                                                                   // there is always a voice: in the worst case the small one
 // false only when nothing can speak this language here
@@ -94,5 +94,9 @@ export async function read(text, { lang = 'en', rate = 1 } = {}) {
   if (Array.isArray(text) && !open && !text.every(x => known(x, l))) lines.splice(0, lines.length, text.join(' '));
   for (const s of lines) { const how = await line(s, l, rate, my); if (how !== 'end') { if (my === turn) by = ''; return how; } } if (my !== turn) return 'stop'; by = ''; return 'end';
 }
+// One whole sound file: the introduction of a page, or a number of the sound test. going: the press has started it already.
+export async function whole(src, going, from) { stop(going); const my = turn; by = 'recording'; const how = await stream(src, { going, from }); if (my !== turn) return 'stop'; by = ''; return how; }
+// The next sentence is on its way while this one is heard.
+export const soon = (text, lang = 'en') => { const piece = known(text, code(lang)); if (piece) clip(piece).catch(() => { /* asked for again when it is its turn */ }); };
 export const speak = async (text, how) => await read(text, how) === 'end';
 voices(); addEventListener('pagehide', hush);

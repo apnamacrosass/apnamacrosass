@@ -92,8 +92,9 @@ HEAR = ('<button type="button" class="hearbtn" aria-pressed="false" aria-label="
 def hear(s):
     s = re.sub(r'\s*<button type="button" class="hearbtn".*?</button>', '', s, flags=re.S)
     s = re.sub(r'(<header(?: class="ptop")?>.*?<a class="(?:brand|logo)".*?</a>)', lambda m: m[1] + '\n    ' + HEAR, s, count=1, flags=re.S)
-    if 'js/hear.js' not in s:
-        s = re.sub(r'(<script src="js/site\.js[^>]*></script>)', lambda m: m[1] + '\n<script src="js/hear.js" defer></script>', s, count=1)
+    # Right after the theme and without "defer": the browser has read it before it draws the button, so an early press is never lost
+    s = re.sub(r'\n?<script src="js/hear\.js[^>]*></script>', '', s)
+    s = re.sub(r'(<script src="js/theme\.js[^>]*></script>)', lambda m: f'{m[1]}\n<script src="js/hear.js?v={VERSION}"></script>', s, count=1)
     return s
 
 

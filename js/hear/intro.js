@@ -1,6 +1,6 @@
 // What the voice says first on every page: what the page is for and how to begin. [English, Hindi]
-// tools/say/collect.mjs records these sentences. After a change: collect.mjs, then make.py for the part "intro".
-export const TEST = ['This is the sound test. One, two, three. If you hear this, the sound works.', 'यह आवाज़ की जाँच है। एक, दो, तीन। अगर आपको यह सुनाई दे रहा है, तो आवाज़ ठीक है।'];
+// Every page has its own recording of these sentences in audio/say/hello. After a change: node tools/say/collect.mjs LIST.json, then python tools/say/make.py LIST.json hello.
+export const TEST = [['Number one.', 'नंबर एक।'], ['Number two.', 'नंबर दो।'], ['Number three.', 'नंबर तीन।']];                   // the sound test: a file, the sound mixer of the browser, the voice of the device
 export const INTRO = {
   index: ['Welcome. On this website you learn by trying things out. At the top there is a typewriter: write on it, and what you write stays on your own device. Further down you find new labs, fifty robots, eight planets and real cities. Open the menu to see every area, from learning and markets to games, tools and jobs. Everything is free, and almost everything works without an account.',
     'नमस्ते। इस वेबसाइट पर आप चीज़ें खुद करके सीखते हैं। सबसे ऊपर एक टाइपराइटर है, उस पर लिखिए, आपका लिखा हुआ आपके अपने फ़ोन में ही रहता है। नीचे नई लैब, पचास रोबोट, आठ ग्रह और असली शहर हैं। मेन्यू खोलिए, वहाँ पढ़ाई, मार्केट, गेम, टूल और नौकरी, सब मिलेगा। सब कुछ मुफ़्त है, और लगभग सब कुछ बिना अकाउंट के चलता है।'],

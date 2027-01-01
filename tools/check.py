@@ -131,6 +131,7 @@ class Site:
             for what, rx in (every if videos else ours).items():
                 if not re.search(rx, page):
                     self.wrong.append(f'{name}: {what} is missing')
+            self.voice(name, page, videos)
             hidden = re.search(r'<meta name="robots" content="[^"]*noindex', page) or name == 'offline.html'
             if not hidden and not re.search(r'<link rel="canonical" href="https://', page):
                 self.wrong.append(f'{name}: its own address (canonical) is missing')
@@ -145,6 +146,14 @@ class Site:
                 self.wrong.append(f'{name}: data for search engines is missing')
             for data in found:
                 self.owner_everywhere(name, json.loads(data))
+
+    def voice(self, name, page, videos):
+        """The speaker button answers the first press only when its script is read before the button is drawn, and when the first words of the page are recorded."""
+        who = 'videos' if videos else 'entry' if name.startswith('engineering/') else name[:-5]
+        if 'class="hearbtn"' in page and not re.search(r'<script src="[^"]*js/hear\.js[^"]*"></script>.*class="hearbtn"', page, re.S):
+            self.wrong.append(f'{name}: js/hear.js must stand before the speaker button, without defer or async')
+        if 'js/hear.js' in page:
+            self.wrong += [f'{name}: audio/say/hello/{who}-{lang}.mp3 is missing' for lang in ('en', 'hi') if not (ROOT / f'audio/say/hello/{who}-{lang}.mp3').exists()]
 
     def owner_everywhere(self, name, data):
         for thing in data.get('@graph', [data]):

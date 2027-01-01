@@ -34,25 +34,32 @@ export function wav(samples, hz) {
   samples.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true)); return new Blob([v], { type: 'audio/wav' });
 }
 
-const audio = new Audio(); audio.preload = 'auto'; let now = null, touched = false;
+const audio = window.apnamaSound ?? new Audio(); audio.preload = 'auto'; let now = null, touched = false;            // the speaker button of the page has made it already (js/hear.js)
 // Called inside the press: a moment of silence, so that the element may speak later, when the sound has arrived.
 export function touch() {
-  if (touched) return; touched = true; const src = URL.createObjectURL(wav(new Float32Array(400), 8000)); audio.src = src;
+  if (touched || audio.begun) return; touched = true; const src = URL.createObjectURL(wav(new Float32Array(400), 8000)); audio.src = src;
   audio.play().catch(e => { if (e.name !== 'AbortError') touched = false; }).finally(() => URL.revokeObjectURL(src));
 }
 export const quiet = () => { now?.end('stop'); audio.pause(); };
 export const state = () => !now ? '' : audio.paused || audio.readyState < 3 ? 'waiting' : 'on';
 export const pause = on => { if (!now) return false; now.held = on; if (on) audio.pause(); else audio.play().catch(() => now?.end('stop')); return true; };
 // Plays a Blob from its beginning to its end: 'end', 'stop' (something else began, headphones pulled out), 'blocked' (the browser wants a press first) or 'lost' (it cannot play it, or it stands still).
-export function play(sound, rate = 1) {
-  now?.end('stop'); const src = URL.createObjectURL(sound);
+export function play(sound, rate = 1) { now?.end('stop'); const src = URL.createObjectURL(sound); return run(src, { rate, over: () => URL.revokeObjectURL(src) }); }
+// Plays a whole file as it comes over the line. going: the press has started it already, so it is not started again. from: the second to begin at.
+export function stream(src, { going = false, from = 0 } = {}) {
+  now?.end('stop'); if (going && audio.src === src && audio.ended) return Promise.resolve('end');
+  if (from) audio.addEventListener('loadedmetadata', () => { audio.currentTime = from; }, { once: true });      // not earlier: Safari would stay silent
+  return run(src, { going, patience: 12000 });
+}
+export const place = () => audio.currentTime;
+function run(src, { rate = 1, going = false, patience = 2600, over = () => {} }) {
   return new Promise(done => {
     const born = performance.now(); let timer = 0, place = -1, moved = born, looked = born;
-    const me = now = { held: false, end(how) { if (now !== me) return; now = null; clearInterval(timer); audio.onended = null; if (how !== 'end') audio.pause(); URL.revokeObjectURL(src); done(how); } };
-    audio.src = src; audio.defaultPlaybackRate = audio.playbackRate = rate; audio.onended = () => me.end('end');
+    const me = now = { held: false, end(how) { if (now !== me) return; now = null; clearInterval(timer); audio.onended = null; if (how !== 'end') audio.pause(); over(); done(how); } };
+    if (!going || audio.src !== src || audio.error) audio.src = src; audio.defaultPlaybackRate = audio.playbackRate = rate; audio.onended = () => me.end('end');
     timer = setInterval(() => {
       const t = performance.now(); if (me.held || audio.currentTime !== place || t - looked > 1500) { place = audio.currentTime; moved = t; } looked = t; if (me.held) return;   // a phone that slept is not a sound that stands still
-      if (audio.ended) me.end('end'); else if (audio.error) me.end('lost'); else if (audio.paused && t - born > 400) me.end('stop'); else if (t - moved > 2600) me.end('lost');
+      if (audio.ended) me.end('end'); else if (audio.error) me.end('lost'); else if (audio.paused && t - born > 400) me.end('stop'); else if (t - moved > patience) me.end('lost');
     }, 120);
     audio.play().catch(e => { if (e.name !== 'AbortError') me.end(e.name === 'NotAllowedError' ? 'blocked' : 'lost'); });
   });

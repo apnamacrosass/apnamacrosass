@@ -39,6 +39,19 @@ from speech import engine
 # Telephone numbers are read digit by digit: 112 is "one one two"
 call = lambda t: re.sub(r'(?<![\d,.])(112|\d{5,})(?![\d,]|\.\d)', lambda m: ', '.join(' '.join(m[0][i:i + 5]) for i in range(0, len(m[0]), 5)), t)
 SOUNDS = {'en': lambda t: english(read(t)), 'hi': lambda t: ''.join(english(x) + ' ' if i % 2 else hindi(x).strip() + ' ' if x.strip() else x for i, x in enumerate(re.split(r'([A-Za-z][A-Za-z0-9 .&\'()-]*)', t))).strip(), 'es': lambda t: engine().tokenizer.phonemize(t, 'es'), 'fr': lambda t: engine().tokenizer.phonemize(t, 'fr-fr')}
+def write(name, title, pieces):
+    out = ROOT / f'audio/say/{name}.mp3'; out.parent.mkdir(parents=True, exist_ok=True); pcm = (np.clip(np.concatenate(pieces), -1, 1) * 32767).astype(np.int16).tobytes(); own = f"© {SITE['year']} {SITE['owner']}. All Rights Reserved."
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '32k', '-metadata', f'title={title}', '-metadata', f"artist={SITE['owner']}", '-metadata', f'copyright={own}', str(out)], input=pcm, check=True)
+    return out
+def hello(rows):
+    """The first words of a page: one whole file for every page and language, so that the browser can play it as it comes, started inside the press (js/hear.js).
+    data/say/hello.json: { page: { language: [second at which every sentence begins] } }"""
+    begins = {}
+    for page, lang, texts in rows:
+        t, at, a = .25, [], [np.zeros(int(.25 * RATE), np.float32)]                                                   # a short rest: the two notes of the button come first
+        for text in texts: s = clip(VOICE[lang], SOUNDS[lang](call(text)), 1.0); at.append(round(t, 2)); a += [s, np.zeros(int(GAP * RATE), np.float32)]; t += len(s) / RATE + GAP
+        write(f'hello/{page}-{lang}', f'{page} {lang}', a); begins.setdefault(page, {})[lang] = at
+    (ROOT / 'data/say/hello.json').write_text(json.dumps(begins, separators=(',', ':'))); print('hello', len(rows), 'files', flush=True)
 def record(part, rows):
     want = hashlib.sha1(json.dumps(rows, ensure_ascii=False).encode()).hexdigest()[:12]; index = ROOT / f'data/say/{part}.json'; mark = Path(os.environ['CLIPS']).parent / f'say/{part}.txt'
     if index.exists() and mark.exists() and mark.read_text() == want: print(part, 'is up to date'); return
@@ -50,11 +63,7 @@ def record(part, rows):
     for d in ('audio/say', 'data/say'): (ROOT / d).mkdir(parents=True, exist_ok=True)
     for old in (ROOT / 'audio/say').glob(f'{part}-*.mp3'):
         if re.fullmatch(re.escape(part) + r'-\d+\.mp3', old.name): old.unlink()
-    marks, own = [], f"© {SITE['year']} {SITE['owner']}. All Rights Reserved."
-    for n, f in enumerate(files, 1):
-        out = ROOT / f'audio/say/{part}-{n}.mp3'; pcm = (np.clip(np.concatenate(f['a']), -1, 1) * 32767).astype(np.int16).tobytes()
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '32k', '-metadata', f'title={part} {n}', '-metadata', f"artist={SITE['owner']}", '-metadata', f'copyright={own}', str(out)], input=pcm, check=True)
-        marks.append(hashlib.sha1(out.read_bytes()).hexdigest()[:6])
+    marks = [hashlib.sha1(write(f'{part}-{n}', f'{part} {n}', f['a']).read_bytes()).hexdigest()[:6] for n, f in enumerate(files, 1)]
     index.write_text(json.dumps({'v': marks, 'f': [f['i'] for f in files]}, separators=(',', ':'))); mark.parent.mkdir(parents=True, exist_ok=True); mark.write_text(want)
     print(part, len(rows), 'sentences', len(files), 'files', round(sum(f['i'][-1] for f in files) / 60, 1), 'min', flush=True)
 
@@ -62,7 +71,7 @@ if __name__ == '__main__':
     lists = json.loads(Path(sys.argv[1]).read_text()); names = [a for a in sys.argv[2:] if not a.startswith('--')] or list(lists)
     if '--show' in sys.argv:
         for p in names:
-            for _, lang, text, *_ in lists[p]:
+            for _, lang, text, *_ in [] if p == 'hello' else lists[p]:
                 if lang == 'en' and read(text) != text: print(f'{text}\n    {read(text)}')
     else:
-        for p in names: record(p, lists[p])
+        for p in names: hello(lists[p]) if p == 'hello' else record(p, lists[p])
