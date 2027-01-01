@@ -20,6 +20,7 @@ html:is([data-bg=white], [data-theme=light]) :is(.hearbar, .hearcall):not(.flip)
 .hearbar button.hb-main { border-color: #2563eb; background: #2563eb; color: #fff; }
 .hearbar button.hb-main:hover { background: #1d4ed8; }
 .hearbar button.hb-x { min-height: 44px; padding: 0; border-color: transparent; } .hb-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; display: block; margin: auto; }
+html[data-bg=white] .hearbar.flip .hb-x svg { filter: none; } /* the first page is turned around for White; this icon has the colour of the writing and turns with it */
 .hearbar :is(button, input):focus-visible, .hearcall:focus-visible { outline: 3px solid var(--beat); outline-offset: 2px; }
 .hb-help { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .hb-help h2 { font: 800 18px/1.3 Archivo, 'Archivo stand-in', Inter, sans-serif; }
