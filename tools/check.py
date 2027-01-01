@@ -155,6 +155,13 @@ class Site:
         if 'js/hear.js' in page:
             self.wrong += [f'{name}: audio/say/hello/{who}-{lang}.mp3 is missing' for lang in ('en', 'hi') if not (ROOT / f'audio/say/hello/{who}-{lang}.mp3').exists()]
 
+    def recorded(self):
+        """The player asks only for recordings that stand in this list, so a list that is too old makes finished recordings useless."""
+        said = set(json.loads(re.search(r'new Set\((\[.*?\])\)', self.read('js/hear/recorded.js'))[1]))
+        real = {f.stem[5:] for f in (ROOT / 'data/say').glob('page-*.json')}
+        if said != real:
+            self.wrong.append(f'js/hear/recorded.js is old ({len(said)} pages, {len(real)} are recorded): run tools/build.py')
+
     def owner_everywhere(self, name, data):
         for thing in data.get('@graph', [data]):
             if thing['@type'] == 'BreadcrumbList':
@@ -179,6 +186,7 @@ def main():
     site.scan()
     site.pages()
     site.sitemap()
+    site.recorded()
     site.pictures()
     site.wrong += [f'{p}: no link leads to this page' for p in site.orphans()]
     pages = sum(f.endswith('.html') for f in site.files)
