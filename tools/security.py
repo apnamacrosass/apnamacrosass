@@ -74,6 +74,9 @@ PAGES['code.html'] = {'script-src': PAGES['tools.html']['script-src'], 'connect-
 for _p in ('life.html', 'planner.html', 'budget.html', 'wellness.html', 'grooming.html', 'wardrobe.html', 'nutrition.html'): PAGES.setdefault(_p, {}).setdefault('connect-src', []).extend(CURRENCY)
 # The wardrobe also asks for the weather of the chosen place and finds that place by its name
 PAGES['wardrobe.html']['connect-src'] += ['https://api.open-meteo.com', 'https://photon.komoot.io']
+# The hygiene page finds barbers on the free map and looks up products, with their photos, in Open Beauty Facts: only after a press
+PAGES['grooming.html']['connect-src'] += ['https://photon.komoot.io', 'https://world.openbeautyfacts.org']
+PAGES['grooming.html']['img-src'] = ['https://images.openbeautyfacts.org']
 for _p in sorted(f.name for f in ROOT.glob('*.html')):
     if _p != 'index.html' and "'wasm-unsafe-eval'" not in PAGES.setdefault(_p, {}).setdefault('script-src', []):
         PAGES[_p]['script-src'] = [*PAGES[_p]['script-src'], "'wasm-unsafe-eval'"]

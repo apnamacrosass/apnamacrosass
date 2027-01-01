@@ -43,7 +43,7 @@ export const way = km => imperial() ? `${num(km / 1.609, 1)} mi` : `${num(km, 1)
 const KEEP = 'apnama-life-rates'; let asked;
 async function fetchRates() {
   const old = store.get(KEEP); if (old?.of?.USD && Date.now() - old.got < 432e5) return old;
-  try { const r = await (await fetch('https://open.er-api.com/v6/latest/USD', { signal: AbortSignal.timeout(6000) })).json(); if (r.result !== 'success' || !(r.rates?.EUR > 0)) throw new Error('rates'); const x = { of: r.rates, date: new Date(r.time_last_update_unix * 1000).toISOString().slice(0, 10), live: true, got: Date.now() }; store.set(KEEP, x); return x; } catch { /* the saved ones */ }
+  try { const r = await (await fetch('https://open.er-api.com/v6/latest/USD', { signal: AbortSignal.timeout(6000) })).json(); if (r.result !== 'success' || !(r.rates?.EUR > 0)) throw new Error('rates'); if (r.rates.SYP > 1000) r.rates.SYP /= 100; /* old Syrian pounds: two zeros went in 2026 */ const x = { of: r.rates, date: new Date(r.time_last_update_unix * 1000).toISOString().slice(0, 10), live: true, got: Date.now() }; store.set(KEEP, x); return x; } catch { /* the saved ones */ }
   if (old?.of?.USD) return { ...old, live: false };
   try { return { ...await (await fetch(new URL('../../data/life/rates.json', import.meta.url))).json(), live: false }; } catch { return null; }
 }

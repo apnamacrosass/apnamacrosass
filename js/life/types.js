@@ -48,7 +48,7 @@ const portion = shape({ id: text(40, true), g: number(0, 5000, true) });
 
 const TYPES = {
   // the visitor's own settings; body, born and now are asked only where reference values need them
-  me: { country: land, cur, lang: like(/^[a-z]{2,3}$/, 'Please choose a language.'), units: one('metric', 'imperial'), age: one('child', 'teen', 'adult', 'older'), born: whole(1900, 2100), body: one('female', 'male'), now: one('pregnant', 'breastfeeding'),
+  me: { country: land, cur, lang: like(/^[a-z]{2,3}$/, 'Please choose a language.'), units: one('metric', 'imperial'), age: one('child', 'teen', 'adult', 'older'), born: whole(1900, 2100), body: one('female', 'male'), now: one('pregnant', 'breastfeeding'), guide: one('icmr', 'nasem', 'efsa', 'who'),
     height: number(40, 250), weight: number(2, 400), active: one('low', 'some', 'much', 'very'), diet: one('all', 'egg', 'veg', 'vegan'), avoid: many(text(30), 30), wearing: one('women', 'men', 'any'), dress: many(text(24), 12), skin: text(20), hair: text(20),
     place: v => none(v) ? undefined : shape({ name: text(80, true), lat: number(-90, 90, true), lon: number(-180, 180, true) })(v, 'place'), profile: text(24), week: one(0, 1, 6), ring: yes, parts: many(text(24), 20), tips: many(text(40), 200) },
   // one day: what was done, slept, felt, eaten and moved

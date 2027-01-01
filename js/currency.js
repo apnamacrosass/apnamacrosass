@@ -73,6 +73,7 @@
         if (!r.ok) continue;
         const p = s.parse(await r.json());
         if (!p || !p.rates || !p.rates.INR) continue;
+        if (p.rates.SYP > 1000) p.rates.SYP /= 100; // Syria took two zeros off its money in 2026; some services still count old pounds
         fx = { rates: Object.assign({}, FALLBACK, p.rates), live: true, source: s.name, date: p.date };
         store.set(CACHE, JSON.stringify({ at: Date.now(), fx }));
         sync(); subs.forEach(f => f(code)); return;

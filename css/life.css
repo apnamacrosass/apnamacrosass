@@ -12,6 +12,7 @@ html[data-bg=blue] { --k-sleep: #a9b6d6; --k-work: #64adff; --k-school: #b9a9ff;
 #main .pri { background: var(--lf-main); border-color: var(--lf-main); color: var(--lf-on); box-shadow: none; } .lf-box .pri { background: var(--lf-main); border-color: var(--lf-main); color: var(--lf-on); box-shadow: none; }
 .lf-part { padding: 30px 0; } .lf-part + .lf-part { border-top: 1px solid var(--line); } .lf-part h2 { font-size: clamp(21px, 2.4vw, 27px); margin: 0 0 4px; } .lf-part .dim { max-width: 68ch; }
 .lf-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } p + .lf-row { margin-top: 12px; } .lf-date + .lf-tip { margin-top: 12px; } .lf-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px 16px; }
+a.lf-quiet { display: inline-flex; align-items: center; min-height: 42px; color: inherit; white-space: nowrap; }
 .lf-quiet { background: none !important; border: 0; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; padding-inline: 4px; } .lf-danger { color: var(--bad); border-color: var(--bad); }
 
 /* the day: the dial and beside it what is open */

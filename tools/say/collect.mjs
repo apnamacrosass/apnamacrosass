@@ -43,6 +43,7 @@ const { INTRO, TEST } = await load('js/hear/intro.js'); for (const [en, hi] of [
 for (const s of Object.values(S.CALLS)) add('games', 'en', s);
 for (const s of await (await load('js/boards/voice.js')).texts()) add('boards', 'en', s);
 for (const s of await (await load('js/esp32/voice.js')).texts()) add('esp32', 'en', s);
+for (const g of json('data/life/grooming.json').guides) for (const l of ['en', 'hi']) for (const s of g.steps) add(l === 'en' ? 'grooming' : `grooming-${l}`, l, `${s.t[l]}. ${s.x[l]}`);
 for (const x of json('data/life/wellness.json').exercises) for (const l of ['en', 'hi']) for (const s of [x.hint, ...x.steps.map(y => y.text ?? y)]) if (s?.[l]) add(l === 'en' ? 'wellness' : `wellness-${l}`, l, s[l]);
 add('small', 'hi', S.AMBULANCE.hi); add('small', 'en', S.AMBULANCE.en);
 
